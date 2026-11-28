@@ -128,9 +128,19 @@
     if (ladder) { const lg = new THREE.Group(); lg.position.set(0, 3.1, -2.5); g.add(lg); const lr = M(0xD0D4DA, { metalness: .6, roughness: .35 }); box(.9, .35, 11, lr, 0, 0, 5.5, lg); lg.rotation.x = -.62; }
     return g;
   }
-  engine(-6, 11.5, Math.PI / 2, '펌프차 1', false);
+  engine(-13, 11.5, Math.PI / 2, '펌프차 1', false); // 선착대(도착 직후 장면에는 이것만)
+  /* 출동대 전개(교육생이 결정한 뒤 「전개 보기」로 보여 줌): 펌프차 2 · 고가사다리차 · 수관 · 진입 대원 */
+  const DEP = new THREE.Group(); S.add(DEP); let mark = S.children.length;
+  const toDEP = () => { const add = S.children.slice(mark); add.forEach(o => DEP.add(o)); mark = S.children.length; };
   engine(5, 16.5, -Math.PI / 2, '펌프차 2', false);
-  engine(15.2, 11.5, Math.PI, '고가사다리차', true);
+  engine(-1.5, 11.5, Math.PI / 2, '고가사다리차', false);
+  { // 사다리: 바람 위쪽(왼쪽)에서 4층 요구조자 창으로
+    const lg = new THREE.Group(); lg.position.set(-3.2, 3.3, 11.5); S.add(lg);
+    const tgt = new THREE.Vector3(-1.9, 3 * 3.6 + 1.3, 7.6); const L = lg.position.distanceTo(tgt);
+    const lr = M(0xD0D4DA, { metalness: .6, roughness: .35 }); box(.9, .35, L, lr, 0, 0, L / 2, lg); box(1.1, .5, .9, lr, 0, 0, L - .2, lg);
+    lg.lookAt(tgt); cyl(.6, .7, .5, M(0x8A8F99, { metalness: .5 }), -3.2, 3.05, 11.5);
+  }
+  toDEP();
   // 지휘차 + 현장지휘소(길 건너 보도)
   const CP = new THREE.Vector3(-1.5, 0, 25.5);
   (() => {
@@ -147,8 +157,10 @@
   // 소화전 · 수관
   const hyd = new THREE.Vector3(-12, 0, 6.2); cyl(.25, .3, .9, M(0xD7261E), hyd.x, .45, hyd.z); sph(.26, M(0xD7261E), hyd.x, .95, hyd.z);
   const hose = (pts, c) => { const cur = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))); const m = new THREE.Mesh(new THREE.TubeGeometry(cur, 40, .09, 6), M(c || 0xEDE6D2)); S.add(m); };
-  hose([[hyd.x, .3, hyd.z], [-10, .15, 9], [-7.5, .15, 11]]);
-  hose([[-5, .3, 10.5], [-1, .15, 8.5], [4, .15, 7.6], [7.6, .15, 7.2], [7.6, .3, 6.9]]);
+  mark = S.children.length;
+  hose([[hyd.x, .3, hyd.z], [-12.5, .15, 8], [-13, .15, 10.3]]);
+  hose([[-11.8, .3, 10.4], [-6, .15, 8.6], [2, .15, 7.6], [7.6, .15, 7.2], [7.6, .3, 6.9]]);
+  toDEP();
 
   /* ---------- 대원(단순) ---------- */
   const tan = M(0xB89A5A, { roughness: .9 }), refl = M(0xE8F04A, { emissive: 0xE8F04A, emissiveIntensity: .35 }), blk = M(0x15171B);
@@ -159,7 +171,9 @@
     sph(.2, M(0xE9E2CF), 0, 1.78, 0, g); box(.5, .6, .18, M(0x8A8F99, { metalness: .5 }), 0, 1.25, -.28, g); // 공기호흡기
     return g;
   }
-  crew(6.6, 8.2, Math.PI); crew(7.9, 8.4, Math.PI); crew(-6.5, 8.8, -2.6); crew(14, 8, Math.PI);
+  crew(-11.6, 8.9, -2.4); crew(-10.4, 9.4, -2.8); // 선착대 2명
+  mark = S.children.length; crew(6.6, 8.2, Math.PI); crew(7.9, 8.4, Math.PI); crew(-3.4, 9.2, Math.PI); toDEP();
+  DEP.visible = q.get('dep') === '1';
 
   /* ---------- 요구조자(4층 창가) ---------- */
   const waving = [];
@@ -259,7 +273,7 @@
 
   /* ---------- 시점 ---------- */
   const V = {
-    cmd: { name: '지휘소 시점', pos: [CP.x, 2.7, CP.z + 8.6], tgt: [CP.x, 6.2, 0] },
+    cmd: { name: '지휘소 시점', pos: [CP.x + .6, 3.3, CP.z + 8.6], tgt: [CP.x - 1.2, 6.6, 0] },
     front: { name: '전면', pos: [0, 8, 31], tgt: [0, 8.5, 0] },
     left: { name: '좌측', pos: [-40, 10, 10], tgt: [-6, 8, 0] },
     rear: { name: '후면', pos: [6, 9, -34], tgt: [3, 7, -4] },
@@ -270,7 +284,7 @@
   let tw = null, view = 'cmd';
   const vname = document.getElementById('vname');
   function go(k, instant) {
-    const v = V[k]; if (!v) return; view = k; vname.textContent = v.name; aiLabel.visible = k !== 'cmd' && k !== 'front'; floorLabels.visible = k !== 'rear';
+    const v = V[k]; if (!v) return; view = k; vname.textContent = v.name; aiLabel.visible = k !== 'cmd' && k !== 'front'; floorLabels.visible = !['rear', 'cmd', 'front'].includes(k); /* 앞면은 벽 간판으로 충분 */
     document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === k)));
     const t1 = new THREE.Vector3(...v.tgt), s1 = new THREE.Spherical().setFromVector3(new THREE.Vector3(...v.pos).sub(t1));
     if (instant || RM || STILL) { target.copy(t1); sph0.copy(s1); tw = null; return; }
@@ -280,6 +294,9 @@
   }
   function applyCam() { const p = new THREE.Vector3().setFromSpherical(sph0).add(target); cam.position.copy(p); cam.lookAt(target); }
   document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { go(b.dataset.v); kick(); }));
+  const bD = document.getElementById('bDep');
+  bD.setAttribute('aria-pressed', String(DEP.visible)); bD.textContent = DEP.visible ? '전개 숨기기' : '출동대 전개 보기';
+  bD.addEventListener('click', () => { DEP.visible = !DEP.visible; bD.setAttribute('aria-pressed', String(DEP.visible)); bD.textContent = DEP.visible ? '전개 숨기기' : '출동대 전개 보기'; kick(); });
   const bL = document.getElementById('bLabels');
   bL.addEventListener('click', () => { labels.visible = !labels.visible; bL.setAttribute('aria-pressed', String(labels.visible)); kick(); });
   go(V[q.get('view')] ? q.get('view') : 'cmd', true);
