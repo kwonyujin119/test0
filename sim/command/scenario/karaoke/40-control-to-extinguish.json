@@ -1,0 +1,361 @@
+{
+  "file": "40-control-to-extinguish",
+  "contract": {
+    "requires": {
+      "flagsMayRead": [
+        "bad_vent"
+      ]
+    },
+    "sets": [
+      "checked_exit"
+    ],
+    "hands": [
+      "min",
+      "fire",
+      "danger",
+      "risk",
+      "rescued",
+      "flags"
+    ]
+  },
+  "stages": [
+    {
+      "id": "knockdown",
+      "name": "초진",
+      "scene": {
+        "cam": "knockdown",
+        "show": [
+          "road",
+          "neighbors",
+          "building",
+          "engine1",
+          "engine2",
+          "hydrant1",
+          "crew1",
+          "crew2",
+          "ladder1",
+          "smoke",
+          "fire"
+        ]
+      },
+      "mood": "knockdown",
+      "enter": [
+        {
+          "effect": {
+            "min": 8,
+            "fire": -40
+          }
+        },
+        {
+          "flag": "bad_vent",
+          "effect": {
+            "fire": 10,
+            "min": 4
+          }
+        }
+      ],
+      "intro": [
+        {
+          "who": "진입조",
+          "text": "3층 주 불길 잡음. 연기는 남아 있음."
+        },
+        {
+          "who": "진입조",
+          "text": "불길이 세졌던 탓에 시간이 더 걸렸다.",
+          "flag": "bad_vent"
+        }
+      ],
+      "points": [
+        {
+          "id": "p9",
+          "kind": "무전",
+          "title": "불길을 잡았다",
+          "text": "큰 불은 잡혔다. 아직 찾지 못한 방이 있을 수 있다. 다음은?",
+          "timeout": 30,
+          "choices": [
+            {
+              "id": "a",
+              "label": "초진 보고. 잔불 정리와 함께 전 구역 2차 검색",
+              "grade": "권장",
+              "effect": {
+                "rescue": 3,
+                "danger": -10
+              },
+              "result": "2차 검색에서 화장실 · 창고에 숨은 사람을 찾았다.",
+              "why": "큰 불을 잡은 뒤에야 구석구석을 볼 수 있다. 2차 검색이 놓친 사람을 찾는다.",
+              "basis": "초진 정의는 원문 교관 검수 필요"
+            },
+            {
+              "id": "b",
+              "label": "초진 보고 후 지원대 일부를 먼저 돌려보낸다",
+              "grade": "허용",
+              "effect": {
+                "rescue": 1,
+                "danger": 5
+              },
+              "result": "남은 인원으로 검색을 이어 간다. 속도가 느리다.",
+              "why": "자원을 줄이는 것은 검색이 끝난 뒤가 안전하다.",
+              "basis": "교관 검수 필요"
+            },
+            {
+              "id": "c",
+              "label": "불이 꺼졌으니 완진으로 보고한다",
+              "grade": "위험",
+              "effect": {
+                "fire": 15,
+                "danger": 10
+              },
+              "result": "천장 속에 남은 불씨가 다시 연기를 낸다.",
+              "why": "숨은 불씨를 확인하기 전 완진 보고는 재발화로 이어질 수 있다.",
+              "basis": "완진 정의는 원문 교관 검수 필요"
+            }
+          ],
+          "timeoutEffect": {
+            "danger": 8
+          },
+          "timeoutResult": "지시가 없어 대원들이 잔불만 정리한다.",
+          "review": "불길을 잡은 뒤에도 2차 검색으로 놓친 사람을 찾고, 숨은 불씨를 확인하기 전에는 완진으로 보지 않는다.",
+          "basis": "초진 · 완진의 공식 정의와 보고 기준은 규정 원문 확인 필요.",
+          "verify": true,
+          "scene": {
+            "focus": "building"
+          }
+        }
+      ]
+    },
+    {
+      "id": "meeting",
+      "name": "상황판단회의",
+      "scene": {
+        "cam": "meeting",
+        "show": [
+          "road",
+          "neighbors",
+          "building",
+          "engine1",
+          "engine2",
+          "hydrant1",
+          "crew1",
+          "crew2",
+          "crew3",
+          "ladder1",
+          "smoke",
+          "fire"
+        ]
+      },
+      "mood": "meeting",
+      "enter": [
+        {
+          "effect": {
+            "min": 10,
+            "fire": -15
+          }
+        }
+      ],
+      "intro": [
+        {
+          "who": "지휘소",
+          "text": "상위 지휘관 도착. 지휘권을 넘겨받고 지휘소에서 회의를 연다."
+        },
+        {
+          "who": "지휘소",
+          "text": "각 대장 보고: 진압 · 구조 · 구급 · 화재조사."
+        }
+      ],
+      "points": [
+        {
+          "id": "p10",
+          "kind": "회의",
+          "title": "상황판단회의",
+          "text": "회의에서 먼저 정할 것은?",
+          "timeout": 40,
+          "choices": [
+            {
+              "id": "a",
+              "label": "남은 위험(재발화 · 구조물 · CO), 검색 완료 여부, 자원 유지 · 해제, 언론 · 가족 대응 창구",
+              "grade": "권장",
+              "effect": {
+                "risk": -5,
+                "danger": -5
+              },
+              "result": "남은 일과 맡을 사람이 정리됐다.",
+              "why": "남은 위험과 할 일을 한 번에 정리해야 철수 · 인계가 빠짐없이 된다.",
+              "basis": "상황판단회의 근거는 원문 교관 검수 필요"
+            },
+            {
+              "id": "b",
+              "label": "결과 보고서 작성 분담만 정한다",
+              "grade": "허용",
+              "effect": {
+                "risk": 3
+              },
+              "result": "보고는 정리됐지만 남은 위험은 따로 논의하지 않았다.",
+              "why": "보고서도 필요하지만 남은 위험을 먼저 봐야 한다.",
+              "basis": "교관 검수 필요"
+            },
+            {
+              "id": "c",
+              "label": "불이 잡혔으니 회의 없이 철수 준비",
+              "grade": "위험",
+              "effect": {
+                "risk": 10,
+                "fire": 5
+              },
+              "result": "각 대가 따로 철수를 준비한다. 확인 안 된 곳이 남았다.",
+              "why": "회의 없이 흩어지면 확인 안 된 곳이 남는다.",
+              "basis": "교관 검수 필요"
+            }
+          ],
+          "timeoutEffect": {
+            "risk": 5
+          },
+          "timeoutResult": "회의가 늘어졌다. 결정 없이 시간이 흐른다.",
+          "review": "회의에서는 남은 위험, 검색 완료 여부, 자원 운용, 대외 창구를 정리해 다음 단계를 정한다.",
+          "basis": "상황판단회의의 법적 근거 · 구성 · 시점은 원문 확인 필요.",
+          "verify": true,
+          "scene": {
+            "focus": "engine1"
+          }
+        },
+        {
+          "id": "p11",
+          "kind": "관측",
+          "title": "기자가 묻는다",
+          "text": "기자: 「비상구가 막혀 있었다는 게 사실인가요?」",
+          "timeout": 35,
+          "info": {
+            "label": "화재조사 담당에게 비상구 상태 확인",
+            "cost": 8,
+            "min": 1,
+            "flag": "checked_exit",
+            "reveal": "화재조사: 「안쪽 비상구 앞에 짐이 쌓여 있었다. 사진 기록했다. 원인과 관계는 조사 중.」",
+            "why": "말하기 전에 조사 담당에게 확인하면 사실과 추측을 나눌 수 있다.",
+            "basis": "교관 검수 필요"
+          },
+          "choices": [
+            {
+              "id": "a",
+              "label": "정해진 대변인 창구로 확인된 사실만 짧게. 원인은 조사 후 발표",
+              "grade": "권장",
+              "effect": {},
+              "result": "브리핑 시간을 알리고 확인된 사실만 전했다.",
+              "why": "조사 전 단정은 뒤에 바로잡기 어렵다. 정해진 창구가 혼선을 막는다.",
+              "basis": "교관 검수 필요"
+            },
+            {
+              "id": "b",
+              "label": "「비상구가 막혀 피해가 컸다」고 바로 말한다",
+              "grade": "위험",
+              "effect": {},
+              "result": "조사가 끝나기 전 말이 기사 제목이 됐다.",
+              "why": "확인 안 된 원인을 말하면 조사 · 가족 · 업소 모두에 영향을 준다.",
+              "basis": "교관 검수 필요"
+            },
+            {
+              "id": "c",
+              "label": "아무 말 없이 자리를 피한다",
+              "grade": "허용",
+              "effect": {},
+              "result": "기자들이 다른 사람에게 묻기 시작한다.",
+              "why": "피하면 다른 경로로 확인 안 된 말이 퍼질 수 있다.",
+              "basis": "교관 검수 필요"
+            }
+          ],
+          "timeoutEffect": {},
+          "timeoutResult": "대답을 머뭇거리는 장면이 찍혔다.",
+          "review": "현장에서는 정해진 창구로 확인된 사실만 알리고, 원인 · 책임은 조사 결과로 말한다.",
+          "basis": "언론 대응 창구 · 범위는 기관 지침 확인 필요.",
+          "verify": true,
+          "scene": {
+            "focus": "crew3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "name": "완진",
+      "scene": {
+        "cam": "done",
+        "show": [
+          "road",
+          "neighbors",
+          "building",
+          "engine1",
+          "engine2",
+          "hydrant1",
+          "crew1",
+          "crew2",
+          "crew3",
+          "ladder1",
+          "smoke"
+        ]
+      },
+      "mood": "done",
+      "enter": [
+        {
+          "effect": {
+            "min": 25,
+            "fire": -100
+          }
+        }
+      ],
+      "intro": [
+        {
+          "who": "진압대",
+          "text": "잔불 정리 끝. 다시 타오를 곳은 보이지 않음."
+        }
+      ],
+      "points": [
+        {
+          "id": "p12",
+          "kind": "무전",
+          "title": "마무리",
+          "text": "불은 모두 꺼진 것으로 보인다. 마무리는?",
+          "timeout": 30,
+          "choices": [
+            {
+              "id": "a",
+              "label": "재발화 점검 후 완진 보고 · 현장 보존 · 조사팀 인계 · 대원 건강(CO · 열) 확인",
+              "grade": "권장",
+              "effect": {
+                "risk": -10
+              },
+              "result": "현장을 조사팀에 넘기고 대원들은 건강 확인을 받았다.",
+              "why": "현장 보존은 원인 조사의 출발점이고, CO 노출 · 열 스트레스는 뒤늦게 증상이 나타날 수 있다.",
+              "basis": "교관 검수 필요"
+            },
+            {
+              "id": "b",
+              "label": "완진 보고 후 장비 정리부터",
+              "grade": "허용",
+              "effect": {},
+              "result": "장비는 정리됐지만 대원 건강 확인은 뒤로 밀렸다.",
+              "why": "장비보다 사람 확인이 먼저다.",
+              "basis": "교관 검수 필요"
+            },
+            {
+              "id": "c",
+              "label": "완진 보고 후 전원 바로 복귀",
+              "grade": "위험",
+              "effect": {
+                "risk": 5
+              },
+              "result": "현장 보존 · 인계가 빠진 채 철수했다.",
+              "why": "인계 없이 떠나면 조사에 필요한 현장이 훼손될 수 있다.",
+              "basis": "교관 검수 필요"
+            }
+          ],
+          "timeoutEffect": {},
+          "timeoutResult": "마무리 지시가 늦어졌다.",
+          "review": "완진 뒤에는 현장을 보존해 조사팀에 넘기고, 대원의 CO 노출 · 열 스트레스 · 심리 상태를 확인한다.",
+          "basis": "완진의 공식 정의와 현장 인계 절차는 규정 원문 확인 필요.",
+          "verify": true,
+          "scene": {
+            "focus": "building"
+          }
+        }
+      ]
+    }
+  ]
+}

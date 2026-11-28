@@ -1,0 +1,458 @@
+/* 현장지휘 의사결정 롤플레잉 — 진행 엔진 · 화면
+   시나리오: scenario/<이름>/00-meta.json 의 files 순서대로 단계 파일을 불러와 이어 붙인다.
+   불러온 뒤 core.js 의 검사기로 데이터를 확인하고, 오류가 있으면 시작 화면에 목록을 띄우고 시작을 막는다.
+   주소 옵션: ?s=karaoke (시나리오) · ?fast=1 (시험용: 제한시간 3초 · 연출 짧게, &limit=초 로 바꿈) · ?lite=1 (간소 모드로 시작) */
+(function () {
+  'use strict';
+  const Q = new URLSearchParams(location.search);
+  const FAST = Q.get('fast') === '1';
+  const FAST_LIMIT = Math.max(1, Math.min(60, Number(Q.get('limit')) || 3)); /* ?fast=1&limit=초 */
+  const SC = (Q.get('s') || 'karaoke').replace(/[^a-z0-9_-]/gi, '');
+  const BASE = 'scenario/' + SC + '/';
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LS_SET = 'sim:command:settings', LS_RUNS = 'sim:command:runs';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const VERIFY = '교관 검수 필요';
+  /* 근거 문장: 「교관 검수 필요」만 있으면 꼬리표만, 문장 안에 있으면 문장 + 꼬리표 */
+  const basisHtml = b => {
+    const t = String(b || VERIFY).trim(), tag = '<span class="vtag">교관 검수 필요</span>';
+    if (t === VERIFY) return '근거: ' + tag;
+    return '근거: ' + esc(t) + (t.includes(VERIFY) ? ' ' + tag : '');
+  };
+
+  /* ---------- 보이는 동안만 흐르는 시계(숨긴 탭 시간은 빼고 셈) ---------- */
+  let hidTotal = 0, hidSince = document.hidden ? performance.now() : 0;
+  document.addEventListener('visibilitychange', () => {
+    const now = performance.now();
+    if (document.hidden) { if (!hidSince) hidSince = now; }
+    else if (hidSince) { hidTotal += now - hidSince; hidSince = 0; }
+  });
+  const vnow = () => performance.now() - hidTotal - (hidSince ? performance.now() - hidSince : 0);
+  /* 보이는 시간으로 ms 만큼 기다림. 숨긴 동안은 멈춘다. */
+  const wait = ms => new Promise(r => {
+    const end = vnow() + (FAST ? Math.min(ms, 120) : ms);
+    const tick = () => { const left = end - vnow(); if (left <= 0) r(); else setTimeout(tick, Math.min(100, left)); };
+    tick();
+  });
+
+  /* ---------- 기기 안 저장(try/catch) ---------- */
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 불가 — 무시 */ } }
+  };
+  const set = Object.assign({ sound: true, vol: .6, lite: false, mode: 'train', slack: 1 }, store.get(LS_SET, {}));
+  if (![0, 1, 1.5, 2].includes(set.slack)) set.slack = 1;
+  if (Q.get('lite') === '1') set.lite = true;
+  const saveSet = () => store.set(LS_SET, set);
+  const slackMul = () => set.slack || 1; /* 자막 · 제한시간에 곱함(끔이면 제한시간 없음, 자막은 ×1) */
+
+  /* ---------- 시나리오 불러오기 · 검사 ---------- */
+  let META = null, STAGES = [], PROBLEMS = [];
+  async function load() {
+    const get = async f => {
+      const r = await fetch(BASE + f, { cache: 'no-cache' }); if (!r.ok) throw new Error(f + ' 를 불러오지 못함(' + r.status + ')');
+      try { return await r.json(); } catch (e) { throw new Error(f + ' JSON 문법 오류: ' + e.message); }
+    };
+    META = SimCore.normalize(await get('00-meta.json'));
+    const res = await Promise.allSettled((META.files || []).map(get));
+    const parts = res.map(r => r.status === 'fulfilled' ? r.value : null);
+    res.forEach(r => { if (r.status === 'rejected') PROBLEMS.push(r.reason.message); });
+    const known = { types: Object.keys(SimScene.OBJECTS), cams: Object.keys(SimScene.CAMS), moods: Object.keys(SimAudio.MOODS) };
+    const v = SimCore.validate(META, parts, known);
+    PROBLEMS.push(...v.errors); v.warnings.forEach(w => console.warn('[시나리오 주의] ' + w));
+    parts.forEach(p => { if (p && p.stages) p.stages.forEach(s => STAGES.push(s)); });
+  }
+
+  /* ---------- 상태 ---------- */
+  let st, flags, log, run;
+  function reset() {
+    st = SimCore.initState(META); flags = new Set(); log = []; run = { at: Date.now(), mode: set.mode, aar: {} }; copied = true;
+  }
+  const ok = o => SimCore.ok(o, flags);
+  function apply(e) { SimCore.apply(st, flags, e, META); hud(); }
+  function clock(min) {
+    const [h, m] = (META.clockStart || '00:00').split(':').map(Number), t = h * 60 + m + Math.round(min);
+    return String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+  }
+
+  /* ---------- 계기판 ---------- */
+  function gauge(id, txt, pct, hot, sub) {
+    const g = $(id); g.querySelector('strong').textContent = txt;
+    const em = g.querySelector('em'); if (em) em.textContent = sub || '';
+    g.querySelector('.bar i').style.width = Math.max(0, Math.min(100, pct)) + '%';
+    g.classList.toggle('hot', !!hot);
+  }
+  function hud() {
+    if (!st) return;
+    const known = flags.has(META.victimsHiddenUntil);
+    const sub = known ? `구조 ${st.rescued}/${META.victimsTotal}` : (st.rescued ? `구조 ${st.rescued}명` : '인원 확인 중');
+    gauge('#gV', st.danger + '%', st.danger, st.danger >= 60, sub);
+    gauge('#gF', st.fire + '%', st.fire, st.fire >= 60);
+    gauge('#gR', st.risk + '%', st.risk, st.risk >= 50);
+    gauge('#gT', st.min + '분', st.min / 1.2, false);
+    $('#clock').textContent = clock(st.min) + ' · 경과 ' + st.min + '분';
+    SimScene.setFire(st.fire / 100);
+    document.documentElement.style.setProperty('--glow', (st.fire / 100 * .6).toFixed(2));
+  }
+  function chips(i) {
+    $('#chips').innerHTML = STAGES.map((s, k) => `<span class="${k < i ? 'done' : k === i ? 'now' : ''}" title="${esc(s.name)}"></span>`).join('');
+  }
+
+  /* ---------- 설정(소리 · 음량 · 시간 여유 · 간소 모드) — 한 번 만들고 값만 갱신(포커스 유지) ---------- */
+  const SLACKS = [[1, '×1'], [1.5, '×1.5'], [2, '×2'], [0, '끔']];
+  function buildSets() {
+    document.querySelectorAll('[data-sets]').forEach(box => {
+      box.innerHTML = `
+        <div class="set"><span>소리</span><button type="button" class="tog" data-k="sound"></button></div>
+        <div class="set"><span>음량</span><input type="range" min="0" max="100" step="5" data-k="vol" aria-label="음량"></div>
+        <div class="set col"><span>시간 여유 <span class="small">(제한시간 · 자막)</span></span>
+          <div class="slk" role="group" aria-label="시간 여유">${SLACKS.map(([v, t]) => `<button type="button" data-slack="${v}">${t}</button>`).join('')}</div></div>
+        <div class="set"><span>간소 모드 <span class="small">(그림 · 움직임 끔)</span></span><button type="button" class="tog" data-k="lite"></button></div>`;
+    });
+    syncSets();
+  }
+  function syncSets() {
+    document.querySelectorAll('.tog[data-k]').forEach(b => { const on = !!set[b.dataset.k]; b.setAttribute('aria-pressed', on); b.textContent = on ? '켜짐' : '꺼짐'; });
+    document.querySelectorAll('input[data-k="vol"]').forEach(r => { if (document.activeElement !== r) r.value = Math.round(set.vol * 100); r.disabled = !set.sound; });
+    document.querySelectorAll('[data-slack]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.slack) === set.slack));
+  }
+  document.addEventListener('click', e => {
+    const s = e.target.closest('[data-slack]');
+    if (s) { set.slack = Number(s.dataset.slack); saveSet(); syncSets(); return; }
+    const b = e.target.closest('.tog[data-k]'); if (!b) return;
+    const k = b.dataset.k; set[k] = !set[k]; saveSet(); syncSets();
+    if (k === 'sound') SimAudio.setOn(set.sound);
+    if (k === 'lite') applyLite();
+  });
+  document.addEventListener('input', e => {
+    const r = e.target.closest('input[data-k="vol"]'); if (!r) return;
+    set.vol = r.value / 100; saveSet(); SimAudio.setVolume(set.vol); syncSets();
+  });
+  let sceneTried = false, sceneOn = false;
+  function applyLite() {
+    if (!set.lite && !sceneTried && started) {
+      sceneTried = true;
+      sceneOn = SimScene.init($('#cv'), META, { reduced: REDUCED });
+      if (!sceneOn) { set.lite = true; syncSets(); toast('그림을 켤 수 없어 간소 모드로 진행합니다'); }
+      else if (curView) SimScene.setView(curView);
+    }
+    document.body.classList.toggle('lite', set.lite);
+    SimScene.enable(!set.lite && !inAAR);
+  }
+  function closeSet(focusBtn) {
+    const p = $('#setPanel'); if (p.hidden) return;
+    p.hidden = true; $('#btnSet').setAttribute('aria-expanded', 'false'); if (focusBtn) $('#btnSet').focus();
+  }
+  $('#btnSet').addEventListener('click', () => {
+    const p = $('#setPanel'), open = p.hidden; p.hidden = !open; $('#btnSet').setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('pointerdown', e => {
+    const p = $('#setPanel'); if (!p.hidden && !p.contains(e.target) && !e.target.closest('#btnSet')) closeSet(false);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSet(true); });
+
+  /* ---------- 모드 ---------- */
+  function renderMode() {
+    document.querySelectorAll('#modeSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === set.mode));
+  }
+  $('#modeSeg').addEventListener('click', e => { const b = e.target.closest('button[data-mode]'); if (!b) return; set.mode = b.dataset.mode; saveSet(); renderMode(); });
+
+  /* ---------- 연출 ---------- */
+  function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
+  function say(t) { const el = $('#sr'); el.textContent = ''; setTimeout(() => { el.textContent = t; }, 30); }
+  async function banner(i, s) {
+    $('#bnNo').textContent = (i + 1) + '단계'; $('#bnName').textContent = s.name;
+    $('#banner').classList.add('on'); await wait(1600); $('#banner').classList.remove('on'); await wait(300);
+  }
+  async function captions(lines) {
+    const cap = $('#caption');
+    for (const l of lines.filter(ok)) {
+      $('#capWho').textContent = l.who || '무전'; $('#capText').textContent = l.text; cap.classList.add('on');
+      SimAudio.radio();
+      await wait(Math.max(1800, l.text.length * 75) * slackMul());
+    }
+    cap.classList.remove('on');
+  }
+  let curView = null;
+  function view(stage, point) {
+    const v = Object.assign({}, stage.scene || {}); v.show = (v.show || []).slice();
+    (v.if || []).forEach(c => { if (ok(c)) v.show.push(...(c.show || [])); });
+    if (point && point.scene && point.scene.show) v.show.push(...point.scene.show);
+    v.focus = point && point.scene ? point.scene.focus : null;
+    curView = v;
+    if (SimScene.ok) SimScene.setView(v);
+  }
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  /* ---------- 판단 포인트 ---------- */
+  function ask(stage, si, p) {
+    return new Promise(done => {
+      const card = $('#card'), box = $('#choices');
+      const text = ((p.variants || []).find(ok) || p).text;
+      const noLimit = set.slack === 0;
+      const limit = (FAST ? FAST_LIMIT : (p.timeout || 30)) * 1000 * slackMul();
+      const t0 = vnow(); let penalty = 0, raf = 0, lastSec = -1, finished = false, infoUsed = false, said10 = false, said5 = false;
+      const startMin = st.min;
+      const order = shuffle(p.choices); /* 판마다 표시 순서를 섞음. 기록은 choice id */
+      $('#cKind').textContent = p.kind || '상황'; $('#cKind').className = 'kind k-' + (p.kind || '');
+      $('#cStage').textContent = (si + 1) + '단계 · ' + stage.name;
+      $('#cTitle').textContent = p.title; $('#sit').textContent = text;
+      $('#reveal').hidden = true; $('#after').hidden = true; $('#learn').hidden = true; $('#reason').value = '';
+      $('#tbar').hidden = noLimit; $('#tsec').hidden = noLimit;
+      const opts = order.map((c, i) => `<button type="button" class="ch" data-c="${esc(c.id)}"><span class="n">${i + 1}</span><span>${esc(c.label)}</span></button>`);
+      if (p.info) opts.push(`<button type="button" class="ch info" data-info="1"><span class="n">?</span><span>${esc(p.info.label)}<small>정보 확인 · 시간 ${p.info.cost}초 소모</small></span></button>`);
+      box.innerHTML = opts.join(''); box.hidden = false;
+      card.hidden = false;
+      const first = box.querySelector('button'); if (first) first.focus({ preventScroll: true });
+      if (noLimit) say('제한시간 없음');
+
+      function frame() {
+        if (finished) return;
+        if (!noLimit) {
+          const left = limit - (vnow() - t0) - penalty;
+          const k = Math.max(0, left / limit), sec = Math.ceil(Math.max(0, left) / 1000);
+          $('#tbar i').style.transform = `scaleX(${k})`;
+          $('#tbar').setAttribute('aria-valuenow', Math.round(k * 100));
+          const low = sec <= 5;
+          $('#tsec').textContent = sec + '초'; $('#tsec').classList.toggle('low', low); $('#tbar').classList.toggle('low', low);
+          SimAudio.urgent(low);
+          if (low && sec !== lastSec && sec > 0) SimAudio.tick();
+          if (sec <= 10 && sec > 5 && !said10 && limit > 10500) { said10 = true; say('남은 시간 10초'); }
+          if (sec <= 5 && sec > 0 && !said5) { said5 = true; said10 = true; say('남은 시간 5초'); }
+          lastSec = sec;
+          if (left <= 0) return finish(null);
+        }
+        raf = requestAnimationFrame(frame);
+      }
+      raf = requestAnimationFrame(frame);
+
+      function finish(c) {
+        if (finished) return; finished = true; cancelAnimationFrame(raf); SimAudio.urgent(false);
+        const secTaken = Math.round((vnow() - t0) / 100) / 10; /* 숨긴 시간은 빠짐 */
+        let resText, grade, late = !c;
+        if (c) {
+          SimAudio.click();
+          apply(c.effect);
+          resText = c.result;
+          const ri = (c.resultIf || []).find(ok);
+          if (ri) { resText = ri.text; apply(ri.effect); }
+          grade = c.grade;
+        } else {
+          apply(p.timeoutEffect); resText = '결정 지연 — ' + (p.timeoutResult || '시간이 지났다.'); grade = '지연';
+        }
+        apply({ min: 1 });
+        const rec = { stage: stage.name, si, id: p.id, title: p.title, text, choice: c ? c.id : null, label: c ? c.label : '(결정 지연)', grade, sec: secTaken, at: startMin, clock: clock(startMin), info: infoUsed, reason: '', order: order.map(x => x.id) };
+        log.push(rec);
+        box.hidden = true; $('#tbar').hidden = true; $('#tsec').hidden = true;
+        $('#result').textContent = resText; $('#result').classList.toggle('late', late);
+        if (set.mode === 'learn') {
+          const why = c ? c.why : '정해진 시간 안의 결정도 지휘의 일부다. 늦은 결정은 상황을 키운다.';
+          const basis = c ? c.basis : VERIFY;
+          $('#learn').innerHTML = `<h3>왜 중요한가</h3><p><span class="grade g-${esc(grade)}">${esc(grade)}</span>${esc(why || '')}</p>
+            <p class="src">${basisHtml(basis)}</p>`;
+          $('#learn').hidden = false;
+        }
+        $('#after').hidden = false;
+        $('#btnNext').focus({ preventScroll: true }); /* 휴대폰 키보드가 저절로 뜨지 않게 이유 칸은 자동 포커스하지 않음 */
+        say(late ? '결정 지연' : '결정했습니다');
+        const next = skip => { rec.reason = skip ? '' : $('#reason').value.trim(); card.hidden = true; done(rec); };
+        $('#btnNext').onclick = () => next(false);
+        $('#btnSkip').onclick = () => next(true);
+        $('#reason').onkeydown = e => {
+          if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return; /* 한글 조합 중 Enter 무시 */
+          e.preventDefault(); next(false);
+        };
+      }
+      box.onclick = e => {
+        const b = e.target.closest('button'); if (!b || finished) return;
+        if (b.dataset.info) {
+          infoUsed = true; SimAudio.radio();
+          penalty += (FAST ? p.info.cost / 10 : p.info.cost) * 1000 * slackMul();
+          const eff = { min: p.info.min || 0 }; if (p.info.flag) eff.flag = p.info.flag;
+          apply(eff);
+          $('#reveal').innerHTML = `<b>확인한 정보</b>${esc(p.info.reveal)}`; $('#reveal').hidden = false;
+          log.push({ stage: stage.name, si, id: p.id + '-info', title: '정보 확인', text: p.info.label, label: p.info.label, grade: '확인', sec: Math.round((vnow() - t0) / 100) / 10, at: st.min, clock: clock(st.min), info: true, reason: '', infoOf: p.id });
+          b.remove(); const f = box.querySelector('button'); if (f) f.focus({ preventScroll: true });
+          return;
+        }
+        const c = p.choices.find(x => x.id === b.dataset.c); if (c) finish(c);
+      };
+      document.onkeydown = e => {
+        if (finished || card.hidden) return;
+        const a = document.activeElement;
+        if (/input|textarea|select/i.test(a.tagName) || a.closest('#setPanel') || !$('#setPanel').hidden) return; /* 설정 판에서는 숫자키 무시 */
+        const n = parseInt(e.key, 10); const bs = box.querySelectorAll('button');
+        if (n >= 1 && n <= bs.length) bs[n - 1].click();
+      };
+    });
+  }
+
+  /* ---------- 진행 ---------- */
+  let started = false, inAAR = false, copied = true;
+  async function play() {
+    reset(); hud(); inAAR = false; SimScene.enable(!set.lite);
+    for (let i = 0; i < STAGES.length; i++) {
+      const s = STAGES[i];
+      (s.enter || []).forEach(x => { if (ok(x)) apply(x.effect); });
+      chips(i); $('#stageName').textContent = s.name;
+      SimAudio.setMood(s.mood || 'calm');
+      SimScene.setMood(s.mood);
+      view(s, null);
+      await banner(i, s);
+      await captions(s.intro || []);
+      for (const p of s.points) {
+        if (!ok(p.when)) continue;
+        view(s, p);
+        await ask(s, i, p);
+        await wait(250);
+      }
+    }
+    SimAudio.setMood('done');
+    SimAudio.fadeOut(6, 4);
+    showAAR();
+  }
+
+  /* ---------- 강평 ---------- */
+  function scoreOf() {
+    const ds = log.filter(r => !r.infoOf), gs = META.gradeScore || {};
+    const max = ds.length * Math.max(...Object.values(gs), 1);
+    const sum = ds.reduce((a, r) => a + (gs[r.grade] || 0), 0);
+    const k = max ? sum / max : 0;
+    return { k, stars: Math.max(1, Math.round(k * 5)), word: k >= .8 ? '안정적' : k >= .55 ? '보완 필요' : '다시 훈련 권장', n: ds.length, late: ds.filter(r => r.grade === '지연').length };
+  }
+  function outcome() {
+    const v = st.danger >= 70 ? '요구조자 다수가 연기를 많이 마셨다. 생명이 위험한 사람이 있다.' : st.danger >= 40 ? '일부 요구조자가 연기 흡입으로 병원에 이송됐다.' : '구조된 사람들은 의식이 있는 상태로 이송됐다.';
+    const r = st.risk >= 60 ? '대원 중 다친 사람이 나왔다.' : st.risk >= 35 ? '대원 몇 명이 탈진 · 경상을 입었다.' : '대원은 모두 무사하다.';
+    return v + ' ' + r;
+  }
+  function showAAR() {
+    const sc = scoreOf(); run.score = sc;
+    inAAR = true; SimScene.pause(true);
+    $('#card').hidden = true; $('#hud').hidden = true; $('#setPanel').hidden = true; $('#caption').classList.remove('on');
+    $('#aDisc').textContent = META.disclaimer;
+    $('#aSum').innerHTML = `
+      <h2>결과</h2>
+      <div class="stars" aria-label="별 ${sc.stars}개 / 5">${'★'.repeat(sc.stars)}<span>${'★'.repeat(5 - sc.stars)}</span></div>
+      <p style="margin:4px 0 10px"><b>${esc(sc.word)}</b> <span class="small">· 점수는 참고용입니다. 아래 타임라인과 검토 포인트가 본 내용입니다.</span></p>
+      <p style="margin:0 0 10px">${esc(outcome())}</p>
+      <div class="sum">
+        <div><b>구조 인원</b><strong>${st.rescued} / ${META.victimsTotal}명</strong></div>
+        <div><b>경과 시간</b><strong>${st.min}분 (${clock(st.min)})</strong></div>
+        <div><b>요구조자 위험 · 대원 위험</b><strong>${st.danger}% · ${st.risk}%</strong></div>
+        <div><b>결정 지연</b><strong>${sc.late}회 / ${sc.n}회</strong></div>
+      </div>`;
+    $('#aTl').innerHTML = log.map(r => `<li><time>${esc(r.clock)}</time><div>
+        <div class="q">${esc(r.stage)} · ${esc(r.title)}</div>
+        <div class="a">${r.infoOf ? '정보 확인: ' : ''}${esc(r.label)}</div>
+        <div class="m">${r.infoOf ? '' : `<span class="grade g-${esc(r.grade)}">${esc(r.grade)}</span>`}결정까지 ${r.sec}초${r.reason ? ' · 이유: ' + esc(r.reason) : ''}</div></div></li>`).join('');
+    const pts = {}; STAGES.forEach(s => s.points.forEach(p => pts[p.id] = p));
+    $('#aRv').innerHTML = log.filter(r => !r.infoOf).map(r => {
+      const p = pts[r.id];
+      const info = p.info ? `<div class="opt ${log.some(x => x.infoOf === p.id) ? 'me' : ''}"><span class="grade" style="background:#11253c;color:#9fd0ff">정보 확인</span>${esc(p.info.label)}${log.some(x => x.infoOf === p.id) ? ' <b>(확인함)</b>' : ''}<p>${esc(p.info.why || '')}</p><p class="src">${basisHtml(p.info.basis)}</p></div>` : '';
+      return `<details class="rv"><summary><span class="grade g-${esc(r.grade)}">${esc(r.grade)}</span>${esc(r.title)}</summary>
+        <p class="dir"><b>모범 방향</b> ${esc(p.review || '')}</p>
+        <p class="dir small">근거: ${esc(p.basis || '')}${p.verify ? ' <span class="vtag">교관 검수 필요</span>' : ''}</p>
+        ${p.choices.map(c => `<div class="opt ${c.id === r.choice ? 'me' : ''}"><span class="grade g-${esc(c.grade)}">${esc(c.grade)}</span>${esc(c.label)}${c.id === r.choice ? ' <b>(내 선택)</b>' : ''}
+          <p>${esc(c.why || '')}</p><p class="src">${basisHtml(c.basis)}</p></div>`).join('')}
+        ${info}${r.grade === '지연' ? '<div class="opt me"><span class="grade g-지연">지연</span>제한시간 안에 결정하지 못함</div>' : ''}
+      </details>`;
+    }).join('');
+    ['q1', 'q2', 'q3', 'q4'].forEach(id => { $('#' + id).value = ''; });
+    run.final = Object.assign({}, st); run.flags = [...flags]; run.log = log; run.aar = {}; copied = true;
+    const runs = store.get(LS_RUNS, []); runs.unshift(run); store.set(LS_RUNS, runs.slice(0, 10));
+    $('#aar').hidden = false; $('#aar').scrollTop = 0;
+    $('#aar h1').setAttribute('tabindex', '-1'); $('#aar h1').focus({ preventScroll: true });
+  }
+  ['q1', 'q2', 'q3', 'q4'].forEach(id => $('#' + id).addEventListener('input', () => {
+    run.aar = run.aar || {}; run.aar[id] = $('#' + id).value; copied = false;
+    const runs = store.get(LS_RUNS, []); if (runs[0] && runs[0].at === run.at) { runs[0].aar = run.aar; store.set(LS_RUNS, runs); }
+  }));
+  function resultText() {
+    const sc = scoreOf();
+    const L = [`[현장지휘 롤플레잉] ${META.title}`, `(${META.disclaimer})`, `모드: ${run.mode === 'learn' ? '학습' : '훈련'} · 별 ${sc.stars}/5 (${sc.word})`,
+      `구조 ${st.rescued}/${META.victimsTotal} · 경과 ${st.min}분 · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}% · 지연 ${sc.late}회`, '', '타임라인'];
+    log.forEach(r => L.push(`${r.clock} ${r.stage} · ${r.title}: ${r.infoOf ? '정보 확인 — ' : ''}${r.label}${r.infoOf ? '' : ` [${r.grade}]`} (${r.sec}초)${r.reason ? ' — ' + r.reason : ''}`));
+    const a = run.aar || {};
+    L.push('', 'AAR', '1. 계획: ' + (a.q1 || ''), '2. 실제: ' + (a.q2 || ''), '3. 차이 이유: ' + (a.q3 || ''), '4. 다음에: ' + (a.q4 || ''));
+    return L.join('\n');
+  }
+  $('#btnCopy').addEventListener('click', async () => {
+    const t = resultText();
+    try { await navigator.clipboard.writeText(t); copied = true; toast('결과를 복사했습니다. 교관에게 붙여 넣어 내세요'); }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+      let okc = false; try { okc = document.execCommand('copy'); } catch (_) { /* */ }
+      ta.remove(); if (okc) copied = true; toast(okc ? '결과를 복사했습니다. 교관에게 붙여 넣어 내세요' : '복사하지 못했습니다');
+    }
+  });
+  $('#btnImg').addEventListener('click', () => {
+    const sc = scoreOf(), W = 1080, c = document.createElement('canvas'), lines = log.filter(r => !r.infoOf);
+    const H = 420 + lines.length * 58 + 80; c.width = W; c.height = H;
+    const g = c.getContext('2d'), F = '"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif';
+    g.fillStyle = '#090C14'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#FF8A4C'; g.font = `800 28px ${F}`; g.fillText('현장지휘 롤플레잉 · 강평', 60, 80);
+    g.fillStyle = '#EEF1F7'; g.font = `900 54px ${F}`; g.fillText(META.title, 60, 150);
+    g.fillStyle = '#FF8A4C'; g.font = `48px ${F}`; g.fillText('★'.repeat(sc.stars) + '☆'.repeat(5 - sc.stars), 60, 225);
+    g.fillStyle = '#EEF1F7'; g.font = `700 30px ${F}`; g.fillText(sc.word, 380, 220);
+    g.fillStyle = '#9AA4B8'; g.font = `500 26px ${F}`;
+    g.fillText(`구조 ${st.rescued}/${META.victimsTotal} · 경과 ${st.min}분 · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}%`, 60, 285);
+    g.fillText(META.disclaimer, 60, 330);
+    const col = { 권장: '#3CCB8B', 허용: '#F2C14E', 위험: '#FF6464', 지연: '#FF6464' };
+    lines.forEach((r, i) => {
+      const y = 410 + i * 58;
+      g.fillStyle = '#FFB27F'; g.font = `800 26px ${F}`; g.fillText(r.clock, 60, y);
+      g.fillStyle = col[r.grade] || '#9AA4B8'; g.fillText(r.grade, 170, y);
+      g.fillStyle = '#EEF1F7'; g.font = `600 26px ${F}`;
+      let t = `${r.title} — ${r.label}`; while (g.measureText(t).width > W - 330 && t.length > 4) t = t.slice(0, -2);
+      if (t !== `${r.title} — ${r.label}`) t += '…';
+      g.fillText(t, 260, y);
+    });
+    c.toBlob(b => {
+      if (!b) { toast('이미지를 만들지 못했습니다'); return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `현장지휘-강평-${new Date(run.at).toISOString().slice(0, 10)}.png`;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('이미지를 저장했습니다');
+    }, 'image/png');
+  });
+  $('#btnAgain').addEventListener('click', () => {
+    const typed = ['q1', 'q2', 'q3', 'q4'].some(id => $('#' + id).value.trim());
+    if (typed && !copied && !confirm('AAR 답을 아직 복사하지 않았습니다. 답은 이 기기에 저장돼 있습니다.\n그래도 처음 화면으로 갈까요?')) return;
+    $('#aar').hidden = true; $('#start').hidden = false; $('#lastRun').textContent = lastRunLine();
+    $('#start').scrollTop = 0; $('#btnStart').focus({ preventScroll: true });
+  });
+
+  /* ---------- 시작 ---------- */
+  function lastRunLine() {
+    const r = store.get(LS_RUNS, [])[0]; if (!r || !r.score) return '';
+    return `지난 기록: ${new Date(r.at).toLocaleString('ko-KR')} · 별 ${r.score.stars}/5 (${r.score.word})`;
+  }
+  $('#btnStart').addEventListener('click', () => {
+    if (PROBLEMS.length) return;
+    SimAudio.start(); SimAudio.setOn(set.sound); SimAudio.setVolume(set.vol);
+    started = true; $('#start').hidden = true; $('#hud').hidden = false;
+    applyLite();
+    play();
+  });
+
+  async function boot() {
+    buildSets(); renderMode();
+    $('#btnStart').disabled = true; $('#btnStart').textContent = '불러오는 중…';
+    try { await load(); }
+    catch (e) { PROBLEMS.push(e.message); }
+    if (META) {
+      $('#sTitle').textContent = META.title; $('#sRole').textContent = '내 역할: ' + META.role;
+      $('#sDisc').textContent = META.disclaimer; $('#sSource').textContent = META.source; $('#sCase').textContent = META.caseNote || '';
+    }
+    $('#lastRun').textContent = lastRunLine();
+    document.body.classList.toggle('lite', set.lite);
+    if (PROBLEMS.length) {
+      $('#valErr').hidden = false;
+      $('#valList').innerHTML = PROBLEMS.map(t => `<li>${esc(t)}</li>`).join('');
+      $('#btnStart').textContent = '시나리오 오류 — 시작할 수 없음';
+      return;
+    }
+    $('#btnStart').disabled = false; $('#btnStart').textContent = '탭해서 시작';
+  }
+  window.__sim = { get state() { return st; }, get flags() { return flags && [...flags]; }, get log() { return log; }, get set() { return set; }, get problems() { return PROBLEMS; }, vnow };
+  boot();
+})();

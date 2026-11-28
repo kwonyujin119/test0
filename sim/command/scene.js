@@ -1,0 +1,208 @@
+/* 현장지휘 롤플레잉 — 2D 장면(SVG). 스토리가 굳으면 같은 API 로 3D 렌더러로 바꿔 끼운다.
+   ■ API (window.SimScene): init(el, META, {reduced}) · setView({cam, show, focus}) · setFire(0~1) · setMood(이름)
+     · enable(켜기) · pause(멈춤) · ok · OBJECTS · CAMS
+   ■ 사물 등록표(OBJECTS): 종류 → (opts, ctx) => { svg: '<g>…</g> 조각', focus?: [dx, dy] }
+     - 원점은 사물의 바닥 가운데. 시나리오 파일은 00-meta.json objects 의 이름(id)으로만 부른다.
+     - 디자인 작업은 이 표의 함수만 바꿔 끼우면 된다(움직임은 아래 CSS 클래스).
+   ■ 3D 좌표 → 2D: at=[x,y,z] 에서 가로 = X0 - z·K, 세로 = GROUND - y·K, 앞뒤 순서 = x(작을수록 뒤).
+   ■ 카메라(CAMS): 화면 가운데(cx, cy)와 보이는 높이 h. 화면 비율에 맞춰 viewBox 를 만든다.
+   이 파일은 맨 위에서 DOM 을 건드리지 않는다(Node 검사기가 OBJECTS · CAMS 목록을 읽음). */
+(function () {
+  'use strict';
+  const K = 30, GROUND = 760, X0 = 700;
+  const at2d = a => a ? [X0 - (a[2] || 0) * K, GROUND - (a[1] || 0) * K] : [0, 0];
+  const rnd = (i, s) => { const x = Math.sin(i * 12.9898 + (s || 0) * 78.233) * 43758.5453; return x - Math.floor(x); };
+
+  /* ---------- 사물 등록표 ---------- */
+  const OBJECTS = {
+    road() {
+      let lamps = '';
+      for (let x = -900; x <= 2700; x += 320) lamps += `<g transform="translate(${x},740)"><rect x="-3" y="-190" width="6" height="190" fill="#2b3240"/><rect x="-3" y="-194" width="44" height="6" rx="3" fill="#2b3240"/><ellipse cx="38" cy="-186" rx="12" ry="5" fill="#ffd9a0"/><path d="M28 -184 L-10 0 L90 0 L48 -184Z" fill="url(#gLamp)" opacity=".35"/></g>`;
+      return { svg: `<rect x="-1200" y="740" width="4200" height="22" fill="#262c37"/><rect x="-1200" y="762" width="4200" height="200" fill="#161b24"/>
+        <line class="lane" x1="-1200" y1="842" x2="3000" y2="842" stroke="#8a8f99" stroke-width="5" stroke-dasharray="60 60"/>${lamps}` };
+    },
+    neighbors() {
+      let b = '';
+      for (let x = -1800; x < 3600; x += 600) {
+        [[0, 230, 300], [240, 200, 210], [450, 150, 380]].forEach(([dx, w, h], j) => {
+          b += `<rect x="${x + dx}" y="${740 - h}" width="${w - 14}" height="${h}" fill="url(#pWin${j % 2})"/>`;
+        });
+      }
+      return { svg: `<g class="nb">${b}</g>` };
+    },
+    building(opts) {
+      const fl = opts.floors || 5, fh = 96, W = 480, ff = opts.fireFloor || 3;
+      let s = `<rect x="${-W / 2}" y="${-fl * fh}" width="${W}" height="${fl * fh}" fill="#323a49"/>
+        <rect x="${-W / 2 - 6}" y="${-fl * fh - 14}" width="${W + 12}" height="16" fill="#252b36"/>`;
+      for (let f = 0; f < fl; f++) {
+        s += `<rect x="${-W / 2}" y="${-f * fh - 4}" width="${W}" height="4" fill="#4a5466"/>`;
+        if (f === 0) continue;
+        for (let i = 0; i < 5; i++) {
+          const x = -W / 2 + 24 + i * 92, y = -f * fh - 72;
+          const fire = f === ff - 1, lit = !fire && rnd(f * 5 + i) < .35;
+          s += `<rect class="${fire ? 'fw' : ''}" x="${x}" y="${y}" width="64" height="46" rx="2" fill="${fire ? 'url(#gFireWin)' : lit ? '#d6c08e' : '#1a2130'}"/>`;
+        }
+      }
+      /* 1층 상가: 유리창 · 출입구 · 차양 */
+      s += `<rect x="${-W / 2 + 20}" y="-74" width="300" height="60" fill="#1f2838"/><rect x="140" y="-84" width="60" height="84" fill="#0b0e14"/>
+        <rect x="${-W / 2 - 10}" y="-100" width="${W + 20}" height="14" fill="#7a2b22"/>`;
+      /* 세로 간판 */
+      const ch = [...(opts.sign || '노래연습장')];
+      s += `<g transform="translate(${W / 2 + 6},${-fl * fh + 110})"><rect width="46" height="${ch.length * 42 + 20}" rx="4" fill="#1a0f2a" stroke="#ff5fb0" stroke-width="3"/>
+        ${ch.map((c, i) => `<text x="23" y="${42 + i * 42}" text-anchor="middle" font-size="30" font-weight="800" fill="#ffd0ec">${c}</text>`).join('')}</g>`;
+      return { svg: s, focus: [0, -((ff - 1) * fh + 51)] };
+    },
+    engine() { /* 펌프차 옆모습, 앞이 오른쪽 */
+      return { svg: `<g class="eng"><rect x="-120" y="-82" width="182" height="66" rx="4" fill="#c81e1e"/>
+        <path d="M62 -76 H104 Q118 -76 120 -60 V-16 H62Z" fill="#d82626"/><rect x="76" y="-70" width="34" height="22" rx="3" fill="#8fb4d8"/>
+        <rect x="-120" y="-40" width="240" height="7" fill="#f2f2f2"/><rect x="-112" y="-94" width="160" height="8" fill="#b8bec8"/>
+        <text x="-30" y="-50" font-size="18" font-weight="800" fill="#ffe3e3" text-anchor="middle">119</text>
+        <rect class="lr" x="66" y="-86" width="20" height="8" rx="2" fill="#ff3030"/><rect class="lb" x="90" y="-86" width="20" height="8" rx="2" fill="#3060ff"/>
+        <circle cx="-80" cy="-14" r="16" fill="#111"/><circle cx="-80" cy="-14" r="6" fill="#555"/><circle cx="84" cy="-14" r="16" fill="#111"/><circle cx="84" cy="-14" r="6" fill="#555"/></g>`, focus: [0, -50] };
+    },
+    firefighter() { /* 단순 실루엣 자리표시 */
+      return { svg: `<g class="ffx"><rect x="-8" y="-24" width="7" height="24" fill="#1d1b16"/><rect x="2" y="-24" width="7" height="24" fill="#1d1b16"/>
+        <rect x="-11" y="-52" width="22" height="30" rx="7" fill="#3a352a"/><rect x="-11" y="-32" width="22" height="4" fill="#d8ff5a"/>
+        <rect x="-16" y="-50" width="7" height="20" rx="3" fill="#9aa0a8"/><circle cx="0" cy="-60" r="9" fill="#f2c200"/></g>`, focus: [0, -40] };
+    },
+    hydrant() {
+      return { svg: `<path d="M-9 0 V-24 Q-9 -34 0 -34 Q9 -34 9 -24 V0Z" fill="#d4282a"/><rect x="-14" y="-22" width="28" height="6" rx="3" fill="#a81f20"/>` };
+    },
+    ladder() {
+      let r = ''; for (let y = -20; y > -300; y -= 22) r += `<line x1="-14" y1="${y}" x2="14" y2="${y}" stroke="#c9ced6" stroke-width="4"/>`;
+      return { svg: `<g transform="skewX(-6)"><line x1="-14" y1="0" x2="-14" y2="-310" stroke="#c9ced6" stroke-width="5"/><line x1="14" y1="0" x2="14" y2="-310" stroke="#c9ced6" stroke-width="5"/>${r}</g>` };
+    },
+    smoke(opts, ctx) { /* 연기: 퍼프 여러 개, 세기 = --fire. 위치 = 불난 층 창 줄 */
+      const n = ctx.small ? 10 : 16; let s = '';
+      for (let i = 0; i < n; i++) {
+        const x = Math.round((rnd(i, 1) - .5) * 400), d = (-rnd(i, 2) * 9).toFixed(2), dx = Math.round(60 + rnd(i, 3) * 140);
+        s += `<circle class="pf" data-i="${i}" cx="${x}" cy="-10" r="44" fill="url(#gSmoke)" style="--d:${d}s;--dx:${dx}px"/>`;
+      }
+      return { svg: `<g class="smk" data-n="${n}">${s}</g>` };
+    },
+    fire() {
+      let fl = '';
+      for (let i = 0; i < 5; i++) fl += `<path class="fl" style="--d:${(-i * .37).toFixed(2)}s" d="M${-184 + i * 92} 10 q-14 -36 0 -64 q14 28 4 40 q16 -12 12 -38 q20 30 0 62Z" fill="url(#gFlame)"/>`;
+      return { svg: `<ellipse class="glow" cx="0" cy="0" rx="320" ry="110" fill="url(#gGlow)"/>${fl}` };
+    }
+  };
+
+  /* ---------- 카메라 ---------- */
+  const CAMS = {
+    drive: { cx: 1720, cy: 610, h: 500, pcy: 730 }, /* pcy: 세로 화면에서 쓸 cy(있으면) */
+    arrive: { cx: 760, cy: 500, h: 760 },
+    close: { cx: 700, cy: 500, h: 400 },
+    knockdown: { cx: 740, cy: 510, h: 580 },
+    meeting: { cx: 760, cy: 470, h: 900 },
+    done: { cx: 760, cy: 500, h: 760 }
+  };
+
+  const CSS = `
+  .sim2d{width:100%;height:100%;display:block;--fire:.3}
+  .sim2d .sky{fill:url(#gSky)} .sim2d[data-mood=done] .sky{fill:url(#gDawn)}
+  .sim2d .smk{opacity:calc(.15 + var(--fire) * .85)}
+  .sim2d .pf{transform-box:fill-box;transform-origin:center;animation:simRise 9s linear infinite;animation-delay:var(--d)}
+  .sim2d .glow{opacity:calc(var(--fire) * .9);animation:simFlick 1.3s ease-in-out infinite alternate}
+  .sim2d .fl{opacity:var(--fire);transform-box:fill-box;transform-origin:bottom;transform:scaleY(calc(.3 + var(--fire)));animation:simFlame .9s ease-in-out infinite alternate;animation-delay:var(--d)}
+  .sim2d .fw{opacity:calc(.25 + var(--fire) * .75)}
+  .sim2d .lr{animation:simBlink .5s steps(1) infinite} .sim2d .lb{animation:simBlink .5s steps(1) infinite reverse}
+  .sim2d.driving .nb{animation:simScroll 6s linear infinite} .sim2d.driving .lane{animation:simLane .6s linear infinite}
+  .sim2d.driving .eng{animation:simBob .4s ease-in-out infinite alternate}
+  .sim2d.still *{animation-play-state:paused!important}
+  @keyframes simRise{0%{transform:translate(0,0) scale(.35);opacity:0}15%{opacity:.85}100%{transform:translate(var(--dx),-460px) scale(2.8);opacity:0}}
+  @keyframes simFlick{from{opacity:calc(var(--fire) * .7)}to{opacity:calc(var(--fire) * 1)}}
+  @keyframes simFlame{from{transform:scaleY(calc(.25 + var(--fire) * .8))}to{transform:scaleY(calc(.35 + var(--fire) * 1.1))}}
+  @keyframes simBlink{0%{opacity:1}50%{opacity:.15}}
+  @keyframes simScroll{from{transform:translateX(0)}to{transform:translateX(-600px)}}
+  @keyframes simLane{from{stroke-dashoffset:0}to{stroke-dashoffset:120}}
+  @keyframes simBob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+  @media (prefers-reduced-motion:reduce){.sim2d *{animation:none!important}}`;
+  const DEFS = `<defs>
+    <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070d"/><stop offset="1" stop-color="#111a2c"/></linearGradient>
+    <linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2440"/><stop offset=".7" stop-color="#4a4a62"/><stop offset="1" stop-color="#b07a5a"/></linearGradient>
+    <linearGradient id="gFireWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff5a14"/></linearGradient>
+    <linearGradient id="gFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a14"/><stop offset=".6" stop-color="#ffb347"/><stop offset="1" stop-color="#fff1b0" stop-opacity=".2"/></linearGradient>
+    <radialGradient id="gSmoke"><stop offset="0" stop-color="#9a9ea8" stop-opacity=".8"/><stop offset=".6" stop-color="#5d616b" stop-opacity=".5"/><stop offset="1" stop-color="#2a2c33" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gGlow"><stop offset="0" stop-color="#ff7a2a" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gLamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></linearGradient>
+    <pattern id="pWin0" width="40" height="44" patternUnits="userSpaceOnUse"><rect width="40" height="44" fill="#151a24"/><rect x="10" y="12" width="20" height="18" fill="#232a37"/></pattern>
+    <pattern id="pWin1" width="40" height="44" patternUnits="userSpaceOnUse"><rect width="40" height="44" fill="#121722"/><rect x="10" y="12" width="20" height="18" fill="#3a3324"/></pattern>
+  </defs>`;
+
+  /* ---------- 장면 관리 ---------- */
+  const S = { ok: false };
+  function vb(c) {
+    const r = S.el.getBoundingClientRect(), asp = (r.width || innerWidth) / (r.height || innerHeight);
+    let { cx, cy, h } = c;
+    if (asp < .8) { h *= 1.7; cy = (c.pcy || cy) + h * .15; } /* 세로 화면: 넓게 보고, 아래 결정 카드에 가리지 않게 위로 */
+    const w = h * asp;
+    if (asp > 1.8) cx += w * .2;              /* 가로 휴대폰: 오른쪽 카드가 넓어 더 왼쪽으로 */
+    else if (asp > 1.2) cx += w * .12;        /* 가로 화면: 오른쪽 카드를 피해 왼쪽으로 */
+    return [cx - w / 2, cy - h / 2, w, h];
+  }
+  function target() {
+    const c = Object.assign({}, CAMS[S.cam] || CAMS.arrive);
+    const f = S.focus && S.items[S.focus];
+    if (f && S.cam !== 'drive') { c.cx += (f.fx - c.cx) * .35; c.cy += (f.fy - c.cy) * .35; }
+    return vb(c);
+  }
+  function go(jump) {
+    const to = target(); cancelAnimationFrame(S.tw);
+    if (jump || S.reduced || !S.cur) { S.cur = to; S.svg.setAttribute('viewBox', to.join(' ')); return; }
+    const from = S.cur.slice(), t0 = performance.now(), D = 900;
+    const step = now => { /* 전환하는 동안만 도는 짧은 보간(상시 루프 아님) */
+      const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      S.cur = from.map((v, i) => v + (to[i] - v) * e); S.svg.setAttribute('viewBox', S.cur.join(' '));
+      if (k < 1) S.tw = requestAnimationFrame(step);
+    };
+    S.tw = requestAnimationFrame(step);
+  }
+  function init(el, meta, o) {
+    try {
+      S.el = el; S.reduced = !!(o && o.reduced); S.items = {};
+      if (!document.getElementById('sim2d-css')) { const st = document.createElement('style'); st.id = 'sim2d-css'; st.textContent = CSS; document.head.appendChild(st); }
+      const ctx = { small: Math.min(innerWidth, innerHeight) < 600 };
+      const ents = Object.entries(meta.objects || {}).sort((a, b) => ((a[1].at || [-99])[0]) - ((b[1].at || [-99])[0]));
+      let body = '';
+      for (const [id, d] of ents) {
+        const make = OBJECTS[d.type]; if (!make) { console.warn('사물 없음:', d.type); continue; }
+        const r = make(d.opts || {}, ctx) || {}, [x, y] = d.at ? at2d(d.at) : [0, 0];
+        const f = r.focus || [0, 0];
+        S.items[id] = { x, y, fx: x + f[0], fy: y + f[1] };
+        body += `<g class="obj o-${d.type}" data-id="${id}" transform="translate(${x},${y})">${r.svg || ''}</g>`;
+      }
+      el.innerHTML = `<svg class="sim2d" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="현장 그림">${DEFS}
+        <rect class="sky" x="-3000" y="-3000" width="9000" height="6000"/>${body}</svg>`;
+      S.svg = el.querySelector('svg'); S.cam = 'arrive'; S.ok = true;
+      for (const [id, it] of Object.entries(S.items)) it.g = S.svg.querySelector(`[data-id="${id}"]`);
+      S.puffs = [...S.svg.querySelectorAll('.pf')];
+      addEventListener('resize', () => go(true));
+      go(true); setFire(.3);
+      return true;
+    } catch (e) { console.warn('그림 시작 실패', e); S.ok = false; return false; }
+  }
+  function setView(v) {
+    if (!S.ok) return;
+    if (v.show) { const show = new Set(v.show); for (const [id, it] of Object.entries(S.items)) it.g.style.display = show.has(id) ? '' : 'none'; }
+    if (v.cam) S.cam = v.cam;
+    S.focus = v.focus || null;
+    const drive = S.cam === 'drive', e = S.items.engine1;
+    S.svg.classList.toggle('driving', drive);
+    if (e) e.g.setAttribute('transform', drive ? `translate(${CAMS.drive.cx},${GROUND})` : `translate(${e.x},${e.y})`);
+    go(false);
+  }
+  function setFire(k) {
+    if (!S.ok) return; k = Math.max(0, Math.min(1, k));
+    S.svg.style.setProperty('--fire', k.toFixed(2));
+    const n = Math.max(2, Math.round(S.puffs.length * (.15 + k * .85)));
+    S.puffs.forEach((p, i) => { p.style.display = i < n ? '' : 'none'; });
+  }
+  function setMood(m) { if (S.ok) S.svg.dataset.mood = m || ''; }
+  function pause(b) { if (S.ok) S.svg.classList.toggle('still', !!b); }
+  function enable(on) { S.on = !!on; pause(!on); }
+
+  window.SimScene = {
+    OBJECTS, CAMS, init, setView, setFire, setMood, enable, pause,
+    get ok() { return S.ok; }
+  };
+})();
