@@ -1,350 +1,208 @@
-/* 현장지휘 롤플레잉 — 단순 3D 장면 (Three.js r160, 전역 THREE)
-   ■ 사물 등록표(OBJECTS): id → 만드는 함수 (THREE, opts, env) => THREE.Object3D
-     - 디자인 작업은 이 표의 함수만 바꿔 끼우면 된다. 시나리오 파일은 id 로만 부른다.
-     - 함수가 돌려준 물체의 userData.tick(dt, env) 가 있으면 매 프레임 불린다.
-       env = { t: 경과초, fire: 0~1(화재 확대도), reduced: 움직임 줄임, maxParticles }
-   ■ 사물 배치(instance)는 00-meta.json 의 objects { 이름: { type, at:[x,y,z], rot:도, opts } }.
-   ■ 카메라 프리셋(CAMS): drive · arrive · close · knockdown · meeting · done
-     판단 포인트의 scene.focus 가 있으면 그 사물 쪽을 바라본다. */
+/* 현장지휘 롤플레잉 — 2D 장면(SVG). 스토리가 굳으면 같은 API 로 3D 렌더러로 바꿔 끼운다.
+   ■ API (window.SimScene): init(el, META, {reduced}) · setView({cam, show, focus}) · setFire(0~1) · setMood(이름)
+     · enable(켜기) · pause(멈춤) · ok · OBJECTS · CAMS
+   ■ 사물 등록표(OBJECTS): 종류 → (opts, ctx) => { svg: '<g>…</g> 조각', focus?: [dx, dy] }
+     - 원점은 사물의 바닥 가운데. 시나리오 파일은 00-meta.json objects 의 이름(id)으로만 부른다.
+     - 디자인 작업은 이 표의 함수만 바꿔 끼우면 된다(움직임은 아래 CSS 클래스).
+   ■ 3D 좌표 → 2D: at=[x,y,z] 에서 가로 = X0 - z·K, 세로 = GROUND - y·K, 앞뒤 순서 = x(작을수록 뒤).
+   ■ 카메라(CAMS): 화면 가운데(cx, cy)와 보이는 높이 h. 화면 비율에 맞춰 viewBox 를 만든다.
+   이 파일은 맨 위에서 DOM 을 건드리지 않는다(Node 검사기가 OBJECTS · CAMS 목록을 읽음). */
 (function () {
   'use strict';
-  const T = () => window.THREE;
-  const deg = d => d * Math.PI / 180;
-
-  /* ---------- 작은 도우미 ---------- */
-  function box(w, h, d, color, emissive) {
-    const THREE = T();
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d),
-      new THREE.MeshLambertMaterial({ color, emissive: emissive || 0x000000 }));
-    return m;
-  }
-  function canvasTex(w, h, draw) {
-    const THREE = T();
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    draw(c.getContext('2d'), w, h);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-  }
-  function spriteTex() {
-    return canvasTex(64, 64, (g, w, h) => {
-      const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-      r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.45, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)');
-      g.fillStyle = r; g.fillRect(0, 0, w, h);
-    });
-  }
+  const K = 30, GROUND = 760, X0 = 700;
+  const at2d = a => a ? [X0 - (a[2] || 0) * K, GROUND - (a[1] || 0) * K] : [0, 0];
+  const rnd = (i, s) => { const x = Math.sin(i * 12.9898 + (s || 0) * 78.233) * 43758.5453; return x - Math.floor(x); };
 
   /* ---------- 사물 등록표 ---------- */
   const OBJECTS = {
-    /* 도로 · 보도 · 차선 (도로는 z 축 방향, 건물은 도로 왼쪽 x<0) */
     road() {
-      const THREE = T(), g = new THREE.Group();
-      const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ color: 0x10141c }));
-      ground.rotation.x = -Math.PI / 2; g.add(ground);
-      const road = new THREE.Mesh(new THREE.PlaneGeometry(12, 400), new THREE.MeshLambertMaterial({ color: 0x1b2029 }));
-      road.rotation.x = -Math.PI / 2; road.position.set(0, .01, 0); g.add(road);
-      const lineMat = new THREE.MeshBasicMaterial({ color: 0x8a8f99 });
-      for (let z = -190; z < 200; z += 8) {
-        const l = new THREE.Mesh(new THREE.PlaneGeometry(.25, 3.5), lineMat);
-        l.rotation.x = -Math.PI / 2; l.position.set(0, .02, z); g.add(l);
-      }
-      [-7, 7].forEach(x => { const s = box(2, .25, 400, 0x262b35); s.position.set(x, .12, 0); g.add(s); });
-      /* 가로등 */
-      for (let z = -120; z <= 160; z += 28) {
-        const p = box(.18, 6, .18, 0x2c3340); p.position.set(7.3, 3, z); g.add(p);
-        const h = box(.9, .2, .5, 0xffe2b0, 0x8a6a30); h.position.set(6.9, 6, z); g.add(h);
-      }
-      return g;
+      let lamps = '';
+      for (let x = -900; x <= 2700; x += 320) lamps += `<g transform="translate(${x},740)"><rect x="-3" y="-190" width="6" height="190" fill="#2b3240"/><rect x="-3" y="-194" width="44" height="6" rx="3" fill="#2b3240"/><ellipse cx="38" cy="-186" rx="12" ry="5" fill="#ffd9a0"/><path d="M28 -184 L-10 0 L90 0 L48 -184Z" fill="url(#gLamp)" opacity=".35"/></g>`;
+      return { svg: `<rect x="-1200" y="740" width="4200" height="22" fill="#262c37"/><rect x="-1200" y="762" width="4200" height="200" fill="#161b24"/>
+        <line class="lane" x1="-1200" y1="842" x2="3000" y2="842" stroke="#8a8f99" stroke-width="5" stroke-dasharray="60 60"/>${lamps}` };
     },
-
-    /* 이웃 건물들 */
     neighbors() {
-      const THREE = T(), g = new THREE.Group();
-      const tex = canvasTex(64, 128, (c, w, h) => {
-        c.fillStyle = '#151a24'; c.fillRect(0, 0, w, h);
-        for (let y = 6; y < h; y += 16) for (let x = 6; x < w; x += 14) {
-          c.fillStyle = Math.random() < .28 ? '#c9a86a' : '#232a37'; c.fillRect(x, y, 8, 9);
-        }
-      });
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      const spots = [[-14, -22, 18], [-14, 24, 12], [-14, -44, 22], [-14, 46, 15], [-14, 70, 26], [-14, -70, 14], [-14, 96, 18], [-14, 122, 13],
-        /* 길 건너편: 카메라 시선을 막지 않게 장면 가운데(z -30~50)는 비움 */
-        [22, -40, 16], [22, -64, 20], [22, 62, 24], [22, 86, 12], [22, 110, 19], [22, 136, 22]];
-      spots.forEach(([x, z, h]) => {
-        const t = tex.clone(); t.needsUpdate = true; t.repeat.set(2, h / 8);
-        const m = new THREE.Mesh(new THREE.BoxGeometry(12, h, 12), new THREE.MeshLambertMaterial({ map: t, color: 0x9aa3b5, emissive: 0x0b0e14 }));
-        m.position.set(x, h / 2, z); g.add(m);
-      });
-      return g;
+      let b = '';
+      for (let x = -1800; x < 3600; x += 600) {
+        [[0, 230, 300], [240, 200, 210], [450, 150, 380]].forEach(([dx, w, h], j) => {
+          b += `<rect x="${x + dx}" y="${740 - h}" width="${w - 14}" height="${h}" fill="url(#pWin${j % 2})"/>`;
+        });
+      }
+      return { svg: `<g class="nb">${b}</g>` };
     },
-
-    /* 5층 상가 건물: 정면은 +x 쪽(도로 쪽). opts.fireFloor 층 창이 불빛 */
-    building(THREE_, opts) {
-      const THREE = T(), g = new THREE.Group();
-      const floors = opts.floors || 5, fh = 3.2, W = 16, D = 12, fireFloor = opts.fireFloor || 3;
-      const body = box(D, floors * fh, W, 0x3a4150); body.position.y = floors * fh / 2; g.add(body);
-      const fireWins = [];
-      for (let f = 0; f < floors; f++) {
-        const band = box(.12, .25, W + .1, 0x596273); band.position.set(D / 2 + .02, f * fh, 0); g.add(band);
+    building(opts) {
+      const fl = opts.floors || 5, fh = 96, W = 480, ff = opts.fireFloor || 3;
+      let s = `<rect x="${-W / 2}" y="${-fl * fh}" width="${W}" height="${fl * fh}" fill="#323a49"/>
+        <rect x="${-W / 2 - 6}" y="${-fl * fh - 14}" width="${W + 12}" height="16" fill="#252b36"/>`;
+      for (let f = 0; f < fl; f++) {
+        s += `<rect x="${-W / 2}" y="${-f * fh - 4}" width="${W}" height="4" fill="#4a5466"/>`;
+        if (f === 0) continue;
         for (let i = 0; i < 5; i++) {
-          const isFire = f === fireFloor - 1;
-          const lit = !isFire && Math.random() < .4;
-          const mat = new THREE.MeshBasicMaterial({ color: isFire ? 0xff7a2a : (lit ? 0xd6c08e : 0x1a2130) });
-          const w = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.6), mat);
-          w.rotation.y = Math.PI / 2; w.position.set(D / 2 + .03, f * fh + 1.7, -6 + i * 3); g.add(w);
-          if (isFire) fireWins.push(mat);
+          const x = -W / 2 + 24 + i * 92, y = -f * fh - 72;
+          const fire = f === ff - 1, lit = !fire && rnd(f * 5 + i) < .35;
+          s += `<rect class="${fire ? 'fw' : ''}" x="${x}" y="${y}" width="64" height="46" rx="2" fill="${fire ? 'url(#gFireWin)' : lit ? '#d6c08e' : '#1a2130'}"/>`;
         }
       }
-      /* 1층 상가 출입구 · 차양 */
-      const door = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4), new THREE.MeshBasicMaterial({ color: 0x0c0f15 }));
-      door.rotation.y = Math.PI / 2; door.position.set(D / 2 + .04, 1.2, 4.5); g.add(door);
-      const awning = box(1.4, .15, 14, 0x7a2b22); awning.position.set(D / 2 + .7, 2.9, 0); g.add(awning);
+      /* 1층 상가: 유리창 · 출입구 · 차양 */
+      s += `<rect x="${-W / 2 + 20}" y="-74" width="300" height="60" fill="#1f2838"/><rect x="140" y="-84" width="60" height="84" fill="#0b0e14"/>
+        <rect x="${-W / 2 - 10}" y="-100" width="${W + 20}" height="14" fill="#7a2b22"/>`;
       /* 세로 간판 */
-      const sign = canvasTex(96, 384, (c, w, h) => {
-        c.fillStyle = '#1a0f2a'; c.fillRect(0, 0, w, h);
-        c.strokeStyle = '#ff5fb0'; c.lineWidth = 6; c.strokeRect(5, 5, w - 10, h - 10);
-        c.fillStyle = '#ffd0ec'; c.font = 'bold 54px sans-serif'; c.textAlign = 'center';
-        [...(opts.sign || '노래연습장')].forEach((ch, i) => c.fillText(ch, w / 2, 70 + i * 66));
-      });
-      const sg = new THREE.Mesh(new THREE.BoxGeometry(.4, 7, 1.6), [
-        new THREE.MeshBasicMaterial({ map: sign }), new THREE.MeshBasicMaterial({ color: 0x1a0f2a }),
-        new THREE.MeshBasicMaterial({ color: 0x1a0f2a }), new THREE.MeshBasicMaterial({ color: 0x1a0f2a }),
-        new THREE.MeshBasicMaterial({ map: sign }), new THREE.MeshBasicMaterial({ map: sign })]);
-      sg.position.set(D / 2 + .9, 8.6, 7.4); g.add(sg);
-      const roof = box(D + .4, .5, W + .4, 0x2b313c); roof.position.y = floors * fh + .25; g.add(roof);
-      const base = new THREE.Color(0xff7a2a), dark = new THREE.Color(0x3a1a0e);
-      g.userData.tick = (dt, env) => {
-        const k = Math.max(0, Math.min(1, env.fire * 1.3 + (env.reduced ? 0 : Math.sin(env.t * 9) * .06 + Math.sin(env.t * 23) * .04)));
-        fireWins.forEach(m => m.color.copy(dark).lerp(base, k));
-      };
-      g.userData.focus = new (T().Vector3)(D / 2, (fireFloor - 1) * fh + 1.7, 0);
-      return g;
+      const ch = [...(opts.sign || '노래연습장')];
+      s += `<g transform="translate(${W / 2 + 6},${-fl * fh + 110})"><rect width="46" height="${ch.length * 42 + 20}" rx="4" fill="#1a0f2a" stroke="#ff5fb0" stroke-width="3"/>
+        ${ch.map((c, i) => `<text x="23" y="${42 + i * 42}" text-anchor="middle" font-size="30" font-weight="800" fill="#ffd0ec">${c}</text>`).join('')}</g>`;
+      return { svg: s, focus: [0, -((ff - 1) * fh + 51)] };
     },
-
-    /* 소방차(펌프차): 앞이 -z. 경광등 깜박임 */
-    engine() {
-      const THREE = T(), g = new THREE.Group();
-      const body = box(2.5, 2.4, 6, 0xc81e1e); body.position.set(0, 1.7, .6); g.add(body);
-      const cab = box(2.5, 2, 2, 0xd82626); cab.position.set(0, 1.5, -3.3); g.add(cab);
-      const glass = box(2.3, .9, .05, 0x8fb4d8, 0x203040); glass.position.set(0, 2, -4.32); g.add(glass);
-      const stripe = box(2.56, .25, 8, 0xf2f2f2); stripe.position.set(0, 1.2, -.4); g.add(stripe);
-      const ladder = box(.9, .25, 6.5, 0xb8bec8); ladder.position.set(0, 3.05, .4); g.add(ladder);
-      const wheelGeo = new THREE.CylinderGeometry(.55, .55, .4, 14), wm = new THREE.MeshLambertMaterial({ color: 0x111111 });
-      [[-1.25, -3.1], [1.25, -3.1], [-1.25, 2], [1.25, 2]].forEach(([x, z]) => {
-        const w = new THREE.Mesh(wheelGeo, wm); w.rotation.z = Math.PI / 2; w.position.set(x, .55, z); g.add(w);
-      });
-      const red = new THREE.MeshBasicMaterial({ color: 0xff2020 }), blue = new THREE.MeshBasicMaterial({ color: 0x2050ff });
-      const l1 = new THREE.Mesh(new THREE.BoxGeometry(.8, .25, .4), red); l1.position.set(-.55, 2.65, -3.3); g.add(l1);
-      const l2 = new THREE.Mesh(new THREE.BoxGeometry(.8, .25, .4), blue); l2.position.set(.55, 2.65, -3.3); g.add(l2);
-      const beacon = new THREE.PointLight(0xff3030, 6, 18, 1.2); beacon.position.set(0, 3.4, -3.3); g.add(beacon);
-      g.userData.tick = (dt, env) => {
-        const on = env.reduced ? true : Math.floor(env.t * 4) % 2 === 0;
-        red.color.setHex(on ? 0xff3030 : 0x401010); blue.color.setHex(on ? 0x101840 : 0x3060ff);
-        beacon.color.setHex(on ? 0xff3030 : 0x3060ff);
-      };
-      return g;
+    engine() { /* 펌프차 옆모습, 앞이 오른쪽 */
+      return { svg: `<g class="eng"><rect x="-120" y="-82" width="182" height="66" rx="4" fill="#c81e1e"/>
+        <path d="M62 -76 H104 Q118 -76 120 -60 V-16 H62Z" fill="#d82626"/><rect x="76" y="-70" width="34" height="22" rx="3" fill="#8fb4d8"/>
+        <rect x="-120" y="-40" width="240" height="7" fill="#f2f2f2"/><rect x="-112" y="-94" width="160" height="8" fill="#b8bec8"/>
+        <text x="-30" y="-50" font-size="18" font-weight="800" fill="#ffe3e3" text-anchor="middle">119</text>
+        <rect class="lr" x="66" y="-86" width="20" height="8" rx="2" fill="#ff3030"/><rect class="lb" x="90" y="-86" width="20" height="8" rx="2" fill="#3060ff"/>
+        <circle cx="-80" cy="-14" r="16" fill="#111"/><circle cx="-80" cy="-14" r="6" fill="#555"/><circle cx="84" cy="-14" r="16" fill="#111"/><circle cx="84" cy="-14" r="6" fill="#555"/></g>`, focus: [0, -50] };
     },
-
-    /* 소방관: 단순 캡슐 자리표시(몸 · 헬멧 · 공기호흡기) */
-    firefighter() {
-      const THREE = T(), g = new THREE.Group();
-      const body = new THREE.Mesh(new THREE.CapsuleGeometry(.32, .9, 4, 8), new THREE.MeshLambertMaterial({ color: 0x2d2a22 }));
-      body.position.y = .8; g.add(body);
-      const band = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .1, 10), new THREE.MeshBasicMaterial({ color: 0xd8ff5a }));
-      band.position.y = .6; g.add(band);
-      const helmet = new THREE.Mesh(new THREE.SphereGeometry(.26, 10, 8), new THREE.MeshLambertMaterial({ color: 0xf2c200 }));
-      helmet.position.y = 1.62; g.add(helmet);
-      const tank = box(.32, .55, .2, 0x9aa0a8); tank.position.set(0, 1, .3); g.add(tank);
-      const y0 = Math.random() * 6;
-      g.userData.tick = (dt, env) => { if (!env.reduced) body.rotation.z = Math.sin(env.t * 2 + y0) * .03; };
-      return g;
+    firefighter() { /* 단순 실루엣 자리표시 */
+      return { svg: `<g class="ffx"><rect x="-8" y="-24" width="7" height="24" fill="#1d1b16"/><rect x="2" y="-24" width="7" height="24" fill="#1d1b16"/>
+        <rect x="-11" y="-52" width="22" height="30" rx="7" fill="#3a352a"/><rect x="-11" y="-32" width="22" height="4" fill="#d8ff5a"/>
+        <rect x="-16" y="-50" width="7" height="20" rx="3" fill="#9aa0a8"/><circle cx="0" cy="-60" r="9" fill="#f2c200"/></g>`, focus: [0, -40] };
     },
-
-    /* 소화전 */
     hydrant() {
-      const THREE = T(), g = new THREE.Group();
-      const p = new THREE.Mesh(new THREE.CylinderGeometry(.22, .26, .9, 10), new THREE.MeshLambertMaterial({ color: 0xd4282a }));
-      p.position.y = .45; g.add(p);
-      const cap = new THREE.Mesh(new THREE.SphereGeometry(.24, 10, 6), new THREE.MeshLambertMaterial({ color: 0xd4282a }));
-      cap.position.y = .92; g.add(cap);
-      return g;
+      return { svg: `<path d="M-9 0 V-24 Q-9 -34 0 -34 Q9 -34 9 -24 V0Z" fill="#d4282a"/><rect x="-14" y="-22" width="28" height="6" rx="3" fill="#a81f20"/>` };
     },
-
-    /* 벽에 기댄 사다리 */
     ladder() {
-      const THREE = T(), g = new THREE.Group(), m = 0xc9ced6;
-      const L = 10;
-      const s1 = box(.1, L, .1, m); s1.position.set(0, L / 2, -.4); g.add(s1);
-      const s2 = box(.1, L, .1, m); s2.position.set(0, L / 2, .4); g.add(s2);
-      for (let y = .4; y < L; y += .6) { const r = box(.08, .08, .8, m); r.position.set(0, y, 0); g.add(r); }
-      g.rotation.z = deg(-12);
-      return g;
+      let r = ''; for (let y = -20; y > -300; y -= 22) r += `<line x1="-14" y1="${y}" x2="14" y2="${y}" stroke="#c9ced6" stroke-width="4"/>`;
+      return { svg: `<g transform="skewX(-6)"><line x1="-14" y1="0" x2="-14" y2="-310" stroke="#c9ced6" stroke-width="5"/><line x1="14" y1="0" x2="14" y2="-310" stroke="#c9ced6" stroke-width="5"/>${r}</g>` };
     },
-
-    /* 연기: Points 하나 + 투명 스프라이트. 세기 = env.fire */
-    smoke(THREE_, opts, env) {
-      const THREE = T();
-      const N = env.maxParticles;
-      const pos = new Float32Array(N * 3), col = new Float32Array(N * 4), vel = new Float32Array(N * 3), life = new Float32Array(N), max = new Float32Array(N);
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setAttribute('color', new THREE.BufferAttribute(col, 4));
-      const mat = new THREE.PointsMaterial({ size: 3.2, map: spriteTex(), transparent: true, depthWrite: false, vertexColors: true, sizeAttenuation: true });
-      const pts = new THREE.Points(geo, mat); pts.frustumCulled = false;
-      const reset = i => {
-        pos[i * 3] = .2 + Math.random() * .6; pos[i * 3 + 1] = Math.random() * 1.2 - .4; pos[i * 3 + 2] = (Math.random() - .5) * 14;
-        vel[i * 3] = .4 + Math.random() * .9; vel[i * 3 + 1] = 1.2 + Math.random() * 1.6; vel[i * 3 + 2] = (Math.random() - .5) * .6;
-        life[i] = 0; max[i] = 5 + Math.random() * 6;
-      };
-      for (let i = 0; i < N; i++) { reset(i); life[i] = Math.random() * max[i]; }
-      pts.userData.tick = (dt, env) => {
-        const active = Math.round(N * Math.max(.06, Math.min(1, env.fire)) * (env.reduced ? .35 : 1));
-        geo.setDrawRange(0, active);
-        const s = env.reduced ? .35 : 1;
-        for (let i = 0; i < active; i++) {
-          life[i] += dt * s;
-          if (life[i] > max[i]) reset(i);
-          const k = life[i] / max[i];
-          pos[i * 3] += vel[i * 3] * dt * s * (1 - k * .6);
-          pos[i * 3 + 1] += vel[i * 3 + 1] * dt * s;
-          pos[i * 3 + 2] += (vel[i * 3 + 2] + Math.sin(env.t * .3 + i) * .15) * dt * s;
-          const c = .16 + k * .22; col[i * 4] = c; col[i * 4 + 1] = c; col[i * 4 + 2] = c * 1.05;
-          col[i * 4 + 3] = Math.min(1, k * 6) * (1 - k) * .55;
-        }
-        geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
-      };
-      return pts;
+    smoke(opts, ctx) { /* 연기: 퍼프 여러 개, 세기 = --fire. 위치 = 불난 층 창 줄 */
+      const n = ctx.small ? 10 : 16; let s = '';
+      for (let i = 0; i < n; i++) {
+        const x = Math.round((rnd(i, 1) - .5) * 400), d = (-rnd(i, 2) * 9).toFixed(2), dx = Math.round(60 + rnd(i, 3) * 140);
+        s += `<circle class="pf" data-i="${i}" cx="${x}" cy="-10" r="44" fill="url(#gSmoke)" style="--d:${d}s;--dx:${dx}px"/>`;
+      }
+      return { svg: `<g class="smk" data-n="${n}">${s}</g>` };
     },
-
-    /* 불빛: 깜박이는 주황 점광원 */
     fire() {
-      const THREE = T(), g = new THREE.Group();
-      const l = new THREE.PointLight(0xff7a2a, 0, 40, 1.1); l.position.set(2.5, 0, 0); g.add(l);
-      const glow = new THREE.Mesh(new THREE.PlaneGeometry(16, 3), new THREE.MeshBasicMaterial({ color: 0xff6a1a, transparent: true, opacity: .0, blending: THREE.AdditiveBlending, depthWrite: false }));
-      glow.rotation.y = Math.PI / 2; glow.position.set(.1, 0, 0); g.add(glow);
-      g.userData.tick = (dt, env) => {
-        const f = env.reduced ? 1 : 1 + Math.sin(env.t * 11) * .12 + Math.sin(env.t * 27) * .08;
-        l.intensity = env.fire * 40 * f; glow.material.opacity = env.fire * .35 * f;
-      };
-      return g;
+      let fl = '';
+      for (let i = 0; i < 5; i++) fl += `<path class="fl" style="--d:${(-i * .37).toFixed(2)}s" d="M${-184 + i * 92} 10 q-14 -36 0 -64 q14 28 4 40 q16 -12 12 -38 q20 30 0 62Z" fill="url(#gFlame)"/>`;
+      return { svg: `<ellipse class="glow" cx="0" cy="0" rx="320" ry="110" fill="url(#gGlow)"/>${fl}` };
     }
   };
 
-  /* ---------- 카메라 프리셋 ---------- */
+  /* ---------- 카메라 ---------- */
   const CAMS = {
-    drive: null, /* engine1 을 따라감 */
-    arrive: { pos: [20, 7, 26], look: [-4, 7, -7] },
-    close: { pos: [4, 12, 9], look: [-9, 9, 0] },
-    knockdown: { pos: [14, 8, 18], look: [-4, 7, -6] },
-    meeting: { pos: [28, 22, 34], look: [-6, 4, 2] },
-    done: { pos: [22, 6, 24], look: [-4, 6, -7] }
+    drive: { cx: 1720, cy: 610, h: 500, pcy: 730 }, /* pcy: 세로 화면에서 쓸 cy(있으면) */
+    arrive: { cx: 760, cy: 500, h: 760 },
+    close: { cx: 700, cy: 500, h: 400 },
+    knockdown: { cx: 740, cy: 510, h: 580 },
+    meeting: { cx: 760, cy: 470, h: 900 },
+    done: { cx: 760, cy: 500, h: 760 }
   };
+
+  const CSS = `
+  .sim2d{width:100%;height:100%;display:block;--fire:.3}
+  .sim2d .sky{fill:url(#gSky)} .sim2d[data-mood=done] .sky{fill:url(#gDawn)}
+  .sim2d .smk{opacity:calc(.15 + var(--fire) * .85)}
+  .sim2d .pf{transform-box:fill-box;transform-origin:center;animation:simRise 9s linear infinite;animation-delay:var(--d)}
+  .sim2d .glow{opacity:calc(var(--fire) * .9);animation:simFlick 1.3s ease-in-out infinite alternate}
+  .sim2d .fl{opacity:var(--fire);transform-box:fill-box;transform-origin:bottom;transform:scaleY(calc(.3 + var(--fire)));animation:simFlame .9s ease-in-out infinite alternate;animation-delay:var(--d)}
+  .sim2d .fw{opacity:calc(.25 + var(--fire) * .75)}
+  .sim2d .lr{animation:simBlink .5s steps(1) infinite} .sim2d .lb{animation:simBlink .5s steps(1) infinite reverse}
+  .sim2d.driving .nb{animation:simScroll 6s linear infinite} .sim2d.driving .lane{animation:simLane .6s linear infinite}
+  .sim2d.driving .eng{animation:simBob .4s ease-in-out infinite alternate}
+  .sim2d.still *{animation-play-state:paused!important}
+  @keyframes simRise{0%{transform:translate(0,0) scale(.35);opacity:0}15%{opacity:.85}100%{transform:translate(var(--dx),-460px) scale(2.8);opacity:0}}
+  @keyframes simFlick{from{opacity:calc(var(--fire) * .7)}to{opacity:calc(var(--fire) * 1)}}
+  @keyframes simFlame{from{transform:scaleY(calc(.25 + var(--fire) * .8))}to{transform:scaleY(calc(.35 + var(--fire) * 1.1))}}
+  @keyframes simBlink{0%{opacity:1}50%{opacity:.15}}
+  @keyframes simScroll{from{transform:translateX(0)}to{transform:translateX(-600px)}}
+  @keyframes simLane{from{stroke-dashoffset:0}to{stroke-dashoffset:120}}
+  @keyframes simBob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+  @media (prefers-reduced-motion:reduce){.sim2d *{animation:none!important}}`;
+  const DEFS = `<defs>
+    <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070d"/><stop offset="1" stop-color="#111a2c"/></linearGradient>
+    <linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2440"/><stop offset=".7" stop-color="#4a4a62"/><stop offset="1" stop-color="#b07a5a"/></linearGradient>
+    <linearGradient id="gFireWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff5a14"/></linearGradient>
+    <linearGradient id="gFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a14"/><stop offset=".6" stop-color="#ffb347"/><stop offset="1" stop-color="#fff1b0" stop-opacity=".2"/></linearGradient>
+    <radialGradient id="gSmoke"><stop offset="0" stop-color="#9a9ea8" stop-opacity=".8"/><stop offset=".6" stop-color="#5d616b" stop-opacity=".5"/><stop offset="1" stop-color="#2a2c33" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gGlow"><stop offset="0" stop-color="#ff7a2a" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gLamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></linearGradient>
+    <pattern id="pWin0" width="40" height="44" patternUnits="userSpaceOnUse"><rect width="40" height="44" fill="#151a24"/><rect x="10" y="12" width="20" height="18" fill="#232a37"/></pattern>
+    <pattern id="pWin1" width="40" height="44" patternUnits="userSpaceOnUse"><rect width="40" height="44" fill="#121722"/><rect x="10" y="12" width="20" height="18" fill="#3a3324"/></pattern>
+  </defs>`;
 
   /* ---------- 장면 관리 ---------- */
   const S = { ok: false };
-  function init(canvas, meta, o) {
-    const THREE = T(); if (!THREE) return false;
-    try {
-      const mobile = Math.min(innerWidth, innerHeight) < 600;
-      S.reduced = !!o.reduced;
-      S.renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: 'low-power' });
-      S.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
-      S.scene = new THREE.Scene();
-      S.scene.background = new THREE.Color(0x090c14);
-      S.scene.fog = new THREE.Fog(0x090c14, 40, 170);
-      S.camera = new THREE.PerspectiveCamera(55, 1, .1, 400);
-      S.hemi = new THREE.HemisphereLight(0x4a5a80, 0x0a0c10, 1.1); S.scene.add(S.hemi);
-      S.moon = new THREE.DirectionalLight(0x8ea4d8, .5); S.moon.position.set(30, 50, 20); S.scene.add(S.moon);
-      S.env = { t: 0, fire: .3, reduced: S.reduced, maxParticles: mobile ? 1000 : 1500 };
-      S.items = {};
-      for (const [id, d] of Object.entries(meta.objects || {})) {
-        const make = OBJECTS[d.type]; if (!make) { console.warn('사물 없음:', d.type); continue; }
-        const obj = make(THREE, d.opts || {}, S.env);
-        if (d.at) obj.position.set(d.at[0], d.at[1], d.at[2]);
-        if (d.rot) obj.rotation.y = deg(d.rot);
-        obj.visible = false; S.scene.add(obj); S.items[id] = obj;
-      }
-      S.cur = { pos: new THREE.Vector3(20, 7, 26), look: new THREE.Vector3(-10, 7, 0) };
-      S.tgt = { pos: S.cur.pos.clone(), look: S.cur.look.clone() };
-      S.cam = 'arrive'; S.clock = new THREE.Clock(); S.ok = true; S.on = true; S.driveZ = 120;
-      resize(); addEventListener('resize', resize);
-      loop();
-      return true;
-    } catch (e) { console.warn('3D 시작 실패', e); S.ok = false; return false; }
+  function vb(c) {
+    const r = S.el.getBoundingClientRect(), asp = (r.width || innerWidth) / (r.height || innerHeight);
+    let { cx, cy, h } = c;
+    if (asp < .8) { h *= 1.7; cy = (c.pcy || cy) + h * .15; } /* 세로 화면: 넓게 보고, 아래 결정 카드에 가리지 않게 위로 */
+    const w = h * asp;
+    if (asp > 1.8) cx += w * .2;              /* 가로 휴대폰: 오른쪽 카드가 넓어 더 왼쪽으로 */
+    else if (asp > 1.2) cx += w * .12;        /* 가로 화면: 오른쪽 카드를 피해 왼쪽으로 */
+    return [cx - w / 2, cy - h / 2, w, h];
   }
-  function resize() {
-    if (!S.ok) return;
-    const w = S.renderer.domElement.clientWidth || innerWidth, h = S.renderer.domElement.clientHeight || innerHeight;
-    S.renderer.setSize(w, h, false); S.camera.aspect = w / h;
-    S.camera.fov = w / h < .8 ? 68 : 55; S.camera.updateProjectionMatrix();
-    if (S.tgt) aim(false);
+  function target() {
+    const c = Object.assign({}, CAMS[S.cam] || CAMS.arrive);
+    const f = S.focus && S.items[S.focus];
+    if (f && S.cam !== 'drive') { c.cx += (f.fx - c.cx) * .35; c.cy += (f.fy - c.cy) * .35; }
+    return vb(c);
+  }
+  function go(jump) {
+    const to = target(); cancelAnimationFrame(S.tw);
+    if (jump || S.reduced || !S.cur) { S.cur = to; S.svg.setAttribute('viewBox', to.join(' ')); return; }
+    const from = S.cur.slice(), t0 = performance.now(), D = 900;
+    const step = now => { /* 전환하는 동안만 도는 짧은 보간(상시 루프 아님) */
+      const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      S.cur = from.map((v, i) => v + (to[i] - v) * e); S.svg.setAttribute('viewBox', S.cur.join(' '));
+      if (k < 1) S.tw = requestAnimationFrame(step);
+    };
+    S.tw = requestAnimationFrame(step);
+  }
+  function init(el, meta, o) {
+    try {
+      S.el = el; S.reduced = !!(o && o.reduced); S.items = {};
+      if (!document.getElementById('sim2d-css')) { const st = document.createElement('style'); st.id = 'sim2d-css'; st.textContent = CSS; document.head.appendChild(st); }
+      const ctx = { small: Math.min(innerWidth, innerHeight) < 600 };
+      const ents = Object.entries(meta.objects || {}).sort((a, b) => ((a[1].at || [-99])[0]) - ((b[1].at || [-99])[0]));
+      let body = '';
+      for (const [id, d] of ents) {
+        const make = OBJECTS[d.type]; if (!make) { console.warn('사물 없음:', d.type); continue; }
+        const r = make(d.opts || {}, ctx) || {}, [x, y] = d.at ? at2d(d.at) : [0, 0];
+        const f = r.focus || [0, 0];
+        S.items[id] = { x, y, fx: x + f[0], fy: y + f[1] };
+        body += `<g class="obj o-${d.type}" data-id="${id}" transform="translate(${x},${y})">${r.svg || ''}</g>`;
+      }
+      el.innerHTML = `<svg class="sim2d" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="현장 그림">${DEFS}
+        <rect class="sky" x="-3000" y="-3000" width="9000" height="6000"/>${body}</svg>`;
+      S.svg = el.querySelector('svg'); S.cam = 'arrive'; S.ok = true;
+      for (const [id, it] of Object.entries(S.items)) it.g = S.svg.querySelector(`[data-id="${id}"]`);
+      S.puffs = [...S.svg.querySelectorAll('.pf')];
+      addEventListener('resize', () => go(true));
+      go(true); setFire(.3);
+      return true;
+    } catch (e) { console.warn('그림 시작 실패', e); S.ok = false; return false; }
   }
   function setView(v) {
     if (!S.ok) return;
-    const show = new Set(v.show || []);
-    if (v.show) for (const [id, o] of Object.entries(S.items)) o.visible = show.has(id);
+    if (v.show) { const show = new Set(v.show); for (const [id, it] of Object.entries(S.items)) it.g.style.display = show.has(id) ? '' : 'none'; }
     if (v.cam) S.cam = v.cam;
     S.focus = v.focus || null;
-    const engine = S.items.engine1;
-    if (engine && S.cam === 'drive') { S.driveZ = 120; engine.position.set(2.8, 0, S.driveZ); }
-    else if (engine && engine.userData.home) engine.position.copy(engine.userData.home);
-    aim(true);
+    const drive = S.cam === 'drive', e = S.items.engine1;
+    S.svg.classList.toggle('driving', drive);
+    if (e) e.g.setAttribute('transform', drive ? `translate(${CAMS.drive.cx},${GROUND})` : `translate(${e.x},${e.y})`);
+    go(false);
   }
-  function aim(jump) {
-    const THREE = T(); const p = CAMS[S.cam];
-    if (p) {
-      S.tgt.pos.set(...p.pos); S.tgt.look.set(...p.look);
-      if (S.focus && S.items[S.focus]) {
-        const o = S.items[S.focus], f = new THREE.Vector3();
-        if (o.userData.focus) f.copy(o.userData.focus).add(o.position); else { o.getWorldPosition(f); f.y += 1.4; }
-        S.tgt.look.lerp(f, .45);
-      }
-      /* 세로 화면: 좁은 화면 가운데에 건물을 두고, 아래 카드에 가리지 않게 화면 위쪽으로 올린다 */
-      if (S.camera.aspect < .8) {
-        const b = S.items.building;
-        if (b && b.userData.focus) S.tgt.look.lerp(b.userData.focus.clone().add(b.position), .7);
-        const back = S.tgt.pos.clone().sub(S.tgt.look).normalize().multiplyScalar(10);
-        S.tgt.pos.add(back); S.tgt.look.y -= 9;
-      }
-    }
-    if (jump && S.reduced) { S.cur.pos.copy(S.tgt.pos); S.cur.look.copy(S.tgt.look); }
+  function setFire(k) {
+    if (!S.ok) return; k = Math.max(0, Math.min(1, k));
+    S.svg.style.setProperty('--fire', k.toFixed(2));
+    const n = Math.max(2, Math.round(S.puffs.length * (.15 + k * .85)));
+    S.puffs.forEach((p, i) => { p.style.display = i < n ? '' : 'none'; });
   }
-  function setFire(k) { if (S.env) S.env.fire = Math.max(0, Math.min(1, k)); }
-  function setMood(m) { /* 완진: 새벽빛 */
-    if (!S.ok) return;
-    const dawn = m === 'done';
-    S.scene.background.setHex(dawn ? 0x1a2236 : 0x090c14); S.scene.fog.color.setHex(dawn ? 0x1a2236 : 0x090c14);
-    S.hemi.intensity = dawn ? 1.6 : 1.1;
-  }
-  function loop() {
-    if (!S.ok) return;
-    requestAnimationFrame(loop);
-    if (!S.on || document.hidden) { S.clock.getDelta(); return; }
-    const dt = Math.min(.05, S.clock.getDelta()); S.env.t += dt;
-    const e = S.items.engine1;
-    if (S.cam === 'drive' && e) {
-      S.driveZ -= dt * (S.reduced ? 0 : 14); if (S.driveZ < 34) S.driveZ = 120;
-      e.position.set(2.8, 0, S.driveZ);
-      if (S.camera.aspect < .8) { S.tgt.pos.set(2.8, 1.8, S.driveZ + 16); S.tgt.look.set(.5, -3, S.driveZ - 6); }
-      else { S.tgt.pos.set(2.8, 6.2, S.driveZ + 15); S.tgt.look.set(0, 3, S.driveZ - 30); }
-      S.cur.pos.copy(S.tgt.pos); S.cur.look.copy(S.tgt.look);
-    } else {
-      const k = S.reduced ? 1 : 1 - Math.exp(-dt * 1.4);
-      S.cur.pos.lerp(S.tgt.pos, k); S.cur.look.lerp(S.tgt.look, k);
-    }
-    S.camera.position.copy(S.cur.pos); S.camera.lookAt(S.cur.look);
-    for (const o of Object.values(S.items)) if (o.visible && o.userData.tick) o.userData.tick(dt, S.env);
-    S.renderer.render(S.scene, S.camera);
-  }
-  function enable(on) { S.on = !!on; }
-  function remember() { /* 배치 위치 기억(주행 후 돌아오게) */
-    for (const o of Object.values(S.items || {})) o.userData.home = o.position.clone();
-  }
+  function setMood(m) { if (S.ok) S.svg.dataset.mood = m || ''; }
+  function pause(b) { if (S.ok) S.svg.classList.toggle('still', !!b); }
+  function enable(on) { S.on = !!on; pause(!on); }
 
   window.SimScene = {
-    OBJECTS, CAMS,
-    init(canvas, meta, o) { const r = init(canvas, meta, o || {}); if (r) remember(); return r; },
-    setView, setFire, setMood, enable,
-    get ok() { return S.ok; },
-    get particles() { return S.env ? S.env.maxParticles : 0; },
-    snapshot() { return S.ok ? S.renderer.domElement : null; }
+    OBJECTS, CAMS, init, setView, setFire, setMood, enable, pause,
+    get ok() { return S.ok; }
   };
 })();

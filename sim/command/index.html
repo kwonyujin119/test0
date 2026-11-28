@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090C14">
+<meta name="robots" content="noindex">
 <title>현장지휘 롤플레잉</title>
 <style>
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
@@ -24,7 +25,7 @@ button{cursor:pointer}
 
 /* 3D 무대 */
 #view{position:fixed;inset:0;z-index:0}
-#cv{width:100%;height:100%;display:block}
+#cv{position:absolute;inset:0}
 #liteBg{position:absolute;inset:0;display:none;
   background:radial-gradient(120% 70% at 30% 30%,rgba(255,122,42,var(--glow,.25)),transparent 60%),linear-gradient(180deg,#0d1220,#090C14 70%)}
 body.lite #cv{display:none} body.lite #liteBg{display:block}
@@ -46,7 +47,8 @@ body.lite #cv{display:none} body.lite #liteBg{display:block}
 #gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .g{background:rgba(15,20,32,.78);border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-width:0}
 .g b{display:block;font-size:11px;color:var(--mu);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.g strong{display:block;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.g strong{display:block;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g .sub{display:block;font-style:normal;font-size:10.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
 .g .bar{height:4px;border-radius:2px;background:#232c40;margin-top:4px;overflow:hidden}
 .g .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .6s,background .6s}
 .g.hot .bar i{background:var(--bad)}
@@ -56,7 +58,8 @@ body.lite #cv{display:none} body.lite #liteBg{display:block}
 #banner.on{opacity:1}
 #banner small{display:block;color:var(--ac2);font-weight:700;letter-spacing:.08em;font-size:13px}
 #banner strong{display:block;font-size:clamp(28px,7vw,46px);font-weight:900;text-shadow:0 4px 30px rgba(0,0,0,.6)}
-#caption{position:fixed;left:var(--gut);right:var(--gut);bottom:calc(24px + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:center;pointer-events:none}
+#caption{visibility:hidden;opacity:0;transition:opacity .25s;position:fixed;left:var(--gut);right:var(--gut);bottom:calc(24px + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:center;pointer-events:none}
+#caption.on{visibility:visible;opacity:1}
 #caption div{max-width:620px;background:rgba(8,10,16,.88);border:1px solid var(--line2);border-left:3px solid var(--info);border-radius:10px;padding:10px 14px;font-size:15px}
 #caption em{font-style:normal;color:var(--info);font-weight:800;margin-right:8px}
 
@@ -93,6 +96,7 @@ body.lite #cv{display:none} body.lite #liteBg{display:block}
 .btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:700}
 .btn.pri{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
 .btn.grow{flex:1}
+.btn:disabled{background:#2a3142;border-color:#2a3142;color:#9AA4B8;cursor:not-allowed}
 .learn{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#141b2a;border:1px solid var(--line2);font-size:14px}
 .learn h3{margin:0 0 4px;font-size:13px;color:var(--ac2)}
 .learn p{margin:0}
@@ -109,6 +113,13 @@ body.lite #cv{display:none} body.lite #liteBg{display:block}
 .set > span{flex:1;font-weight:600}
 .tog{min-width:64px;height:40px;border-radius:20px;border:1px solid var(--line2);background:#1b2233;font-weight:800;font-size:13px}
 .tog[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
+.set.col{flex-direction:column;align-items:stretch;gap:6px}
+.slk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.slk button{min-height:44px;border-radius:10px;border:1px solid var(--line2);background:#1b2233;font-weight:800;font-size:13px}
+.slk button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.err{border-color:#7a2a2a;background:rgba(60,14,14,.85)}
+.err h2{color:#ff9a9a} .err ol{margin:0;padding-left:20px;font-size:13px;color:#ffd0d0}
 .set input[type=range]{flex:1.4;accent-color:var(--ac);min-height:44px;min-width:0}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .seg button{min-height:56px;border-radius:12px;border:1px solid var(--line2);background:#121827;text-align:left;padding:8px 12px}
@@ -166,13 +177,23 @@ details.rv[open] summary::before{content:"–"}
   .g{padding:5px 6px} .g strong{font-size:13px} .g b{font-size:10.5px}
   #stageName{font-size:13px}
 }
+/* 가로 휴대폰: 계기판 한 줄로 */
+@media (max-height:500px) and (orientation:landscape){
+  #hud{grid-template-columns:auto 1fr;align-items:center;padding-top:6px;gap:6px 10px}
+  #hud .hrow{min-width:0} #chips{min-width:60px}
+  #gauges{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .g{padding:3px 6px} .g .bar{margin-top:2px} .g .sub{display:none} .g b{font-size:10px} .g strong{font-size:12px}
+  #card{max-height:calc(100% - 70px);bottom:6px;left:auto;right:8px;transform:none;width:min(460px,60%);animation:none;padding:10px 12px}
+  #card h2{font-size:16px} .ch{min-height:44px;padding:8px 10px;font-size:14px}
+  #caption{right:calc(60% + 16px);justify-content:flex-start;bottom:8px}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
-<div id="view" aria-hidden="true"><canvas id="cv"></canvas><div id="liteBg"><div class="bld"><i></i></div></div></div>
+<div id="view" aria-hidden="true"><div id="cv"></div><div id="liteBg"><div class="bld"><i></i></div></div></div>
 
 <header id="hud" hidden>
   <div class="hrow">
@@ -184,7 +205,7 @@ details.rv[open] summary::before{content:"–"}
     </button>
   </div>
   <div id="gauges" role="group" aria-label="현장 상태">
-    <div class="g" id="gV"><b>요구조자</b><strong>확인 중</strong><div class="bar"><i></i></div></div>
+    <div class="g" id="gV"><b>요구조자 위험</b><strong>20%</strong><em class="sub"></em><div class="bar"><i></i></div></div>
     <div class="g" id="gF"><b>화재 확대</b><strong>30%</strong><div class="bar"><i></i></div></div>
     <div class="g" id="gR"><b>대원 위험</b><strong>10%</strong><div class="bar"><i></i></div></div>
     <div class="g" id="gT"><b>경과</b><strong>1분</strong><div class="bar"><i></i></div></div>
@@ -194,7 +215,7 @@ details.rv[open] summary::before{content:"–"}
 <div id="setPanel" hidden><div class="sets" data-sets></div></div>
 
 <div id="banner" aria-hidden="true"><small id="bnNo">1단계</small><strong id="bnName">출동 중</strong></div>
-<div id="caption" aria-live="polite" hidden><div><em id="capWho">상황실</em><span id="capText"></span></div></div>
+<div id="caption" aria-live="polite"><div><em id="capWho">상황실</em><span id="capText"></span></div></div>
 
 <section id="card" role="dialog" aria-labelledby="cTitle" aria-describedby="sit" hidden>
   <div class="ctop"><span class="kind" id="cKind">무전</span><span id="cStage"></span><span id="tsec" aria-live="off"></span></div>
@@ -227,6 +248,7 @@ details.rv[open] summary::before{content:"–"}
       <ul class="tight small">
         <li>6단계: 출동 중 → 현장 도착 → 현장 활동 → 초진 → 상황판단회의 → 완진</li>
         <li>상황 카드가 뜨면 제한시간 안에 고릅니다. 시간이 지나면 「결정 지연」으로 기록되고 상황이 나빠집니다.</li>
+        <li>선택지 순서는 판마다 바뀝니다. 숫자 키 1~4 로도 고를 수 있습니다.</li>
         <li>파란 점선 칸은 「정보 확인」입니다. 숨은 정보를 볼 수 있지만 시간이 듭니다.</li>
         <li>무전 내용은 화면 아래 글자로도 나옵니다. 끝나면 강평(AAR)으로 돌아봅니다.</li>
       </ul>
@@ -239,6 +261,7 @@ details.rv[open] summary::before{content:"–"}
       </div>
     </div>
     <div class="box"><h2>소리 · 화면</h2><div class="sets" data-sets></div></div>
+    <div class="box err" id="valErr" hidden><h2>시나리오 데이터 오류</h2><p class="small" style="margin:0 0 6px;color:#ffd0d0">고친 뒤 다시 여세요. (<code>node sim/command/tools/validate.js</code> 로도 확인)</p><ol id="valList"></ol></div>
     <button class="btn pri big" id="btnStart">탭해서 시작</button>
     <p class="small" id="lastRun"></p>
   </div>
@@ -259,16 +282,18 @@ details.rv[open] summary::before{content:"–"}
       <label for="q4">4. 다음에는 무엇을 하겠나 <small>(다음에)</small></label><textarea id="q4"></textarea>
       <p class="small">이 기기에만 저장됩니다.</p>
     </div>
+    <div class="box"><h2>소리 · 화면</h2><div class="sets" data-sets></div></div>
     <div class="row">
-      <button class="btn pri grow" id="btnAgain">다시 하기</button>
-      <button class="btn grow" id="btnCopy">결과 글 복사</button>
+      <button class="btn pri grow" id="btnCopy">결과 복사(교관 제출)</button>
       <button class="btn grow" id="btnImg">결과 이미지 저장</button>
+      <button class="btn grow" id="btnAgain">다시 하기(처음 화면)</button>
     </div>
   </div>
 </section>
 <div id="toast" role="status"></div>
+<div id="sr" class="sr" role="status" aria-live="polite"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js" defer></script>
+<script src="core.js" defer></script>
 <script src="audio.js" defer></script>
 <script src="scene.js" defer></script>
 <script src="app.js" defer></script>

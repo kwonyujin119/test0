@@ -53,7 +53,7 @@
     /* 박동 예약 */
     A.next = ctx.currentTime + .1;
     A.timer = setInterval(schedule, 60);
-    document.addEventListener('visibilitychange', () => { if (!A.ctx) return; if (document.hidden) A.ctx.suspend(); else A.ctx.resume(); });
+    document.addEventListener('visibilitychange', () => { if (!A.ctx) return; if (document.hidden) A.ctx.suspend(); else if (A.on) A.ctx.resume(); });
     return true;
   }
   function thump(t, f0, g) {
@@ -74,9 +74,11 @@
   function ramp(p, v, s) { const t = A.ctx.currentTime; p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(v, t + (s || 1.5)); }
 
   const api = {
-    start() { if (!A.ctx && !build()) return false; A.ctx.resume(); api.setMood(A.mood); return true; },
+    MOODS,
+    start() { if (!A.ctx && !build()) return false; if (A.on) A.ctx.resume(); api.setMood(A.mood); return true; },
     setMood(name) {
       A.mood = name; if (!A.ctx) return; const m = MOODS[name] || MOODS.calm;
+      clearTimeout(A.fadeT); ramp(A.music.gain, .9, .5);
       ramp(A.filt.frequency, m.cut, 2); ramp(A.droneG.gain, m.drone, 2.5);
       ramp(A.sirenG.gain, m.siren, 1.5); ramp(A.pumpG.gain, m.pump, 2);
       ramp(A.padG.gain, m.resolve ? .05 : 0, m.resolve ? 4 : 1.2);
@@ -102,10 +104,22 @@
       g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.001, t + .07);
       o.connect(g); g.connect(A.fx); o.start(t); o.stop(t + .08);
     },
-    setOn(on) { A.on = !!on; if (A.ctx) ramp(A.master.gain, A.on ? A.vol : 0, .2); },
+    /* 배경음만 몇 초 뒤 서서히 끔(강평 화면) */
+    fadeOut(after, sec) {
+      if (!A.ctx) return; clearTimeout(A.fadeT);
+      A.fadeT = setTimeout(() => ramp(A.music.gain, 0, sec || 4), (after || 0) * 1000);
+    },
+    /* 끄면 AudioContext 를 멈추고, 켜면 다시 돌린다 */
+    setOn(on) {
+      A.on = !!on; if (!A.ctx) return;
+      if (A.on) { A.ctx.resume(); ramp(A.master.gain, A.vol, .2); }
+      else { ramp(A.master.gain, 0, .15); setTimeout(() => { if (!A.on && A.ctx) A.ctx.suspend(); }, 200); }
+    },
     setVolume(v) { A.vol = Math.max(0, Math.min(1, v)); if (A.ctx && A.on) ramp(A.master.gain, A.vol, .1); },
     get on() { return A.on; }, get vol() { return A.vol; },
     get running() { return !!A.ctx && A.ctx.state === 'running'; },
+    get state() { return A.ctx ? A.ctx.state : 'none'; },
+    get musicGain() { return A.music ? A.music.gain.value : null; },
     get gain() { return A.master ? A.master.gain.value : null; }
   };
   window.SimAudio = api;

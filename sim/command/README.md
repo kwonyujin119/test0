@@ -4,7 +4,8 @@
 **교육용 가상 훈련 · 실제 SOP 와 다를 수 있음 · 교관 검수 전 초안.**
 
 - 열기: `sim/command/index.html` (주소 옵션 `?s=karaoke` 시나리오, `?lite=1` 간소 모드, `?fast=1&limit=3` 시험용 단축)
-- 파일: `index.html`(화면 · 스타일) · `app.js`(진행 엔진 · 강평) · `audio.js`(Web Audio 합성 소리) · `scene.js`(Three.js 3D, **사물 등록표**)
+- 파일: `index.html`(화면 · 스타일) · `app.js`(진행 엔진 · 강평) · `core.js`(조건 · 효과 · **검사기** · 경로 모의 실행, 화면과 Node 공용) · `audio.js`(Web Audio 합성 소리) · `scene.js`(2D SVG 그림, **사물 등록표**)
+- **커밋 전 검사**: `node sim/command/tools/validate.js` — 오류가 있으면 종료 코드 1. 세 경로(전부 권장 · 전부 위험 · 전부 지연)의 최종 상태 표도 찍는다. 화면도 같은 검사를 해서 오류면 시작 화면에 빨간 목록을 띄우고 시작을 막는다.
 - 시나리오: `scenario/<이름>/` 폴더. `00-meta.json` 의 `files` 순서대로 단계 파일을 불러와 이어 붙인다.
 
 ## 시나리오 폴더 (karaoke)
@@ -29,12 +30,13 @@
 | `fire` | 화재 확대도 | 0~100 % | 3D 연기 · 불빛 세기도 이 값 |
 | `danger` | 요구조자 위험 | 0~100 % | 강평 결과 문구에 쓰임 |
 | `risk` | 대원 위험 | 0~100 % | 강평 결과 문구에 쓰임 |
-| `rescued` | 구조 인원 | 0~`victimsTotal` | effect 에서는 `rescue` 로 쓴다 |
-| `flags` | 표지(분기용 이름 모음) | — | effect 의 `"flag": "이름"` 으로 켠다. 끄는 기능 없음 |
+| `rescued` | 구조 인원 | 0~`victimsTotal` | effect 에서는 `rescue` 로 쓴다. 최댓값은 `victimsTotal` 에서 파생(meta 에 max 를 따로 쓰지 않음) |
+| `flags` | 표지(분기용 이름 모음) | — | effect 의 `"flag": "이름"`(또는 이름 배열)으로 켠다. 끄는 기능 없음 |
 
 - 요구조자 총원은 `victimsHiddenUntil` 표지(`knows_inside`)가 켜지기 전까지 계기판에 「확인 중」.
-- **진입 조건**: 단계 파일은 앞 파일이 넘긴 상태를 그대로 받는다. 읽는 표지는 `contract.requires.flagsMayRead` 에 적는다(앞 파일 `sets` 에 없으면 콘솔 경고).
-- **종료 시 넘기는 상태**: `contract.hands` = `min, fire, danger, risk, rescued, flags` 전부. 새로 켜는 표지는 `contract.sets` 에 적는다.
+- **조건 형식**: `flag` · `notFlag` 는 이름 하나 또는 이름 배열(배열이면 모두 켜짐 / 모두 꺼짐).
+- **진입 조건**: 단계 파일은 앞 파일이 넘긴 상태를 그대로 받는다. 앞 파일 표지를 읽으면 `contract.requires.flagsMayRead` 에 적는다. 어디서도 만들지 않은 표지를 읽으면(when · variants · enter · intro · resultIf · scene.if) 검사 오류.
+- **종료 시 넘기는 상태**: `contract.hands` = `min, fire, danger, risk, rescued, flags` 전부. 새로 켜는 표지는 `contract.sets` 에 적는다(빠지면 검사 오류).
 - 지금 쓰는 표지: `pre_brief` `early_support` `late_support`(10) → `command` `knows_inside` `search_first` `rit`(20) → `coord_vent` `bad_vent`(30) → `checked_exit`(40).
 
 ## 단계 파일 작성 규칙
@@ -50,22 +52,25 @@
 ```
 
 판단 포인트:
-- `id`(시나리오 전체에서 겹치지 않게) · `kind`(무전 · 신고 · 관측 · 회의) · `title` · `text` · `variants: [{flag|notFlag, text}]` · `when`(조건이 맞을 때만 나옴)
+- `id`(시나리오 전체 · 파일 간에도 겹치지 않게) · `kind`(무전 · 신고 · 관측 · 회의) · `title` · `text` · `variants: [{flag|notFlag, text}]` · `when`(조건이 맞을 때만 나옴)
 - `timeout`(초, 20~45) · `timeoutEffect` · `timeoutResult` — 시간이 지나면 「결정 지연」으로 기록
 - `info`(정보 확인, 선택): `label` · `reveal`(드러나는 정보) · `cost`(제한시간에서 빼는 초) · `min` · `flag` · `why` · `basis`
-- `choices`: 3~4개. 각각 `id` · `label` · `grade`(**권장 · 허용 · 위험**) · `effect` · `result`(바로 보이는 결과 문장, 해설 아님) · `resultIf` · **`why`**(왜 중요한가 1~2문장) · **`basis`**(근거 출처, 확인 안 됐으면 `"교관 검수 필요"`)
+- `choices`: 3~4개. 화면에서는 판마다 순서를 섞어 보여 준다(기록은 `id`). 각각 `id` · `label` · `grade`(**권장 · 허용 · 위험**) · `effect` · `result`(바로 보이는 결과 문장, 해설 아님) · `resultIf` · **`why`**(왜 중요한가 1~2문장) · **`basis`**(근거 출처, 확인 안 됐으면 `"교관 검수 필요"`)
 - `review`(모범 방향) · `basis` · `verify`(true 면 강평에 「교관 검수 필요」 꼬리표)
 - `scene`: `{ "focus": 사물 이름, "show": [추가로 보일 사물] }`
 
 규칙: 정답 하나로 단정하지 않는다(3등급 + 근거). 법령 조문 · 대응단계 발령 기준 수치 · 초진/완진 공식 정의는 원문 확인 전까지 쓰지 않고 「교관 검수 필요」로 둔다. 문장은 쉽고 짧게.
 
-## 3D 사물 등록표 (scene.js)
+## 그림: 2D 렌더러 (scene.js) — 나중에 같은 API 로 3D 교체
 
-`OBJECTS` 의 id → 만드는 함수 `(THREE, opts, env) => Object3D`: `road` `neighbors` `building` `engine`(소방차) `firefighter`(캡슐 자리표시) `hydrant` `ladder` `smoke`(Points 하나) `fire`(불빛).
-물체의 `userData.tick(dt, env)` 가 있으면 매 프레임 불린다(`env.fire` 0~1, `env.reduced`). 디자인은 함수만 바꿔 끼운다.
-배치(사물 이름 → 종류 · 위치)는 `00-meta.json` 의 `objects`, 카메라 프리셋은 `scene.js` 의 `CAMS`(drive · arrive · close · knockdown · meeting · done).
+지금은 가벼운 2D SVG 로 그린다. 스토리 완성도가 잡히면 **같은 `window.SimScene` API** 를 가진 3D 렌더러로 바꿔 끼운다(시나리오 · app.js 는 그대로).
+- API: `init(el, META, {reduced})` · `setView({cam, show, focus})` · `setFire(0~1)` · `setMood(이름)` · `enable(켜기)` · `pause(멈춤)` · `ok` · `OBJECTS` · `CAMS`
+- 사물 등록표 `OBJECTS`: 종류 → `(opts, ctx) => { svg: 'SVG 조각', focus?: [dx, dy] }`. 원점은 사물 바닥 가운데. 종류: `road` `neighbors` `building` `engine`(소방차) `firefighter`(실루엣 자리표시) `hydrant` `ladder` `smoke` `fire`. 디자인은 함수만 바꿔 끼운다.
+- 배치(사물 이름 → 종류 · 위치 `at:[x,y,z]`)는 `00-meta.json` 의 `objects`. 2D 에서는 가로 = 700 − z·30, 세로 = 760 − y·30, 앞뒤 순서 = x.
+- 카메라 `CAMS`(drive · arrive · close · knockdown · meeting · done) = 화면 가운데와 보이는 높이. 바뀔 때만 짧게 보간하고 상시 루프는 없다. 연기 · 불빛은 `fire` 값과 CSS 애니메이션. reduced-motion · 강평 · 간소 모드에서는 움직임을 멈춘다.
 
 ## 모드 · 기록
 
 - 훈련 모드: 결정 뒤 결과 문장과 「결정 이유 한 줄」만. 등급 · 근거는 강평에서. 학습 모드: 결정마다 「왜 중요한가」(등급 · why · basis).
-- 기록: `sim:command:settings`(소리 · 음량 · 간소 · 모드), `sim:command:runs`(최근 10회, AAR 4문 답 포함).
+- 설정: 소리 · 음량 · **시간 여유**(×1 · ×1.5 · ×2 · 끔 — 제한시간과 자막 시간에 곱함, 끔은 제한시간 없음) · 간소 모드(그림 · 움직임 끔). 남은 10초 · 5초를 화면 읽기 프로그램에 한 번씩 알린다. 탭을 숨긴 동안은 제한시간 · 자막이 멈춘다.
+- 기록: `sim:command:settings`(소리 · 음량 · 시간 여유 · 간소 · 모드), `sim:command:runs`(최근 10회, 선택지 표시 순서 · AAR 4문 답 포함). 강평의 기본 버튼은 「결과 복사(교관 제출)」.
