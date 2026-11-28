@@ -50,6 +50,67 @@
      }
     }
    ]
+  },
+  {
+   "id": "gb1",
+   "bg": null,
+   "transition": "",
+   "notes": "방명록 1–1번째 글(자동 저장)",
+   "gb": true,
+   "elements": [
+    {
+     "id": "gb1h",
+     "type": "text",
+     "role": "heading",
+     "step": 0,
+     "x": 80,
+     "y": 48,
+     "w": 1300,
+     "h": 100,
+     "html": "SACHIL 방명록",
+     "style": {
+      "fontSize": 56,
+      "valign": "middle"
+     }
+    },
+    {
+     "id": "gb1p",
+     "type": "text",
+     "role": "caption",
+     "step": 0,
+     "x": 1440,
+     "y": 58,
+     "w": 400,
+     "h": 80,
+     "html": "1 / 1 · 모두 1개",
+     "style": {
+      "align": "right",
+      "valign": "middle",
+      "fontSize": 26
+     }
+    },
+    {
+     "id": "gb1c1",
+     "type": "text",
+     "role": "body",
+     "step": 0,
+     "x": 80,
+     "y": 180,
+     "w": 332,
+     "h": 270,
+     "html": "47플랫폼 성공 기원합니다.<br><span style=\"font-size:15px;opacity:.6\">2026. 11. 28. 23:17</span>",
+     "style": {
+      "fontSize": 32,
+      "lineHeight": 1.45,
+      "color": "#1e293b",
+      "bg": "#ffffff",
+      "radius": 18,
+      "padding": 22,
+      "shadow": true,
+      "valign": "top"
+     }
+    }
+   ]
   }
  ],
  "modified": "2026-11-28T13:09:01.874Z"
