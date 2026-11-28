@@ -1,0 +1,71 @@
+# 현장지휘 의사결정 롤플레잉
+
+교육생 혼자 휴대폰 · PC 브라우저에서 하는 가상 지휘 훈련. 서버 없음, 기록은 그 기기에만(localStorage) 남는다.
+**교육용 가상 훈련 · 실제 SOP 와 다를 수 있음 · 교관 검수 전 초안.**
+
+- 열기: `sim/command/index.html` (주소 옵션 `?s=karaoke` 시나리오, `?lite=1` 간소 모드, `?fast=1&limit=3` 시험용 단축)
+- 파일: `index.html`(화면 · 스타일) · `app.js`(진행 엔진 · 강평) · `audio.js`(Web Audio 합성 소리) · `scene.js`(Three.js 3D, **사물 등록표**)
+- 시나리오: `scenario/<이름>/` 폴더. `00-meta.json` 의 `files` 순서대로 단계 파일을 불러와 이어 붙인다.
+
+## 시나리오 폴더 (karaoke)
+
+| 파일 | 맡은 단계 |
+|---|---|
+| `00-meta.json` | 시나리오 정보 · 상태 변수 정의 · 초기 상태 · 3D 사물 배치(objects) · 파일 순서 |
+| `10-dispatch.json` | ① 출동 중 |
+| `20-arrival.json` | ② 현장 도착(선착대, 지·상·전·투) |
+| `30-operations.json` | ③ 현장 활동(화재진압 · 인명구조) |
+| `40-control-to-extinguish.json` | ④ 초진 ⑤ 상황판단회의 ⑥ 완진 |
+
+한 사람(세션)이 한 파일만 고친다. 다른 단계 파일은 건드리지 않는다.
+
+## 상태 변수 (단계 사이 계약)
+
+정의는 `00-meta.json` 의 `state`. 효과(effect)는 모두 **더하기**(음수 = 줄이기)이고 범위 밖은 잘린다.
+
+| 이름 | 뜻 | 범위 | 비고 |
+|---|---|---|---|
+| `min` | 경과 시간(신고 뒤 가상 분) | 0~240 | 결정마다 +1 자동. 시각 = `clockStart` + min |
+| `fire` | 화재 확대도 | 0~100 % | 3D 연기 · 불빛 세기도 이 값 |
+| `danger` | 요구조자 위험 | 0~100 % | 강평 결과 문구에 쓰임 |
+| `risk` | 대원 위험 | 0~100 % | 강평 결과 문구에 쓰임 |
+| `rescued` | 구조 인원 | 0~`victimsTotal` | effect 에서는 `rescue` 로 쓴다 |
+| `flags` | 표지(분기용 이름 모음) | — | effect 의 `"flag": "이름"` 으로 켠다. 끄는 기능 없음 |
+
+- 요구조자 총원은 `victimsHiddenUntil` 표지(`knows_inside`)가 켜지기 전까지 계기판에 「확인 중」.
+- **진입 조건**: 단계 파일은 앞 파일이 넘긴 상태를 그대로 받는다. 읽는 표지는 `contract.requires.flagsMayRead` 에 적는다(앞 파일 `sets` 에 없으면 콘솔 경고).
+- **종료 시 넘기는 상태**: `contract.hands` = `min, fire, danger, risk, rescued, flags` 전부. 새로 켜는 표지는 `contract.sets` 에 적는다.
+- 지금 쓰는 표지: `pre_brief` `early_support` `late_support`(10) → `command` `knows_inside` `search_first` `rit`(20) → `coord_vent` `bad_vent`(30) → `checked_exit`(40).
+
+## 단계 파일 작성 규칙
+
+```
+{ "file": "20-arrival", "contract": { "requires": {...}, "sets": [...], "hands": [...] },
+  "stages": [ {
+    "id", "name", "mood"(소리: dispatch·arrive·active·knockdown·meeting·done),
+    "scene": { "cam": 카메라, "show": [사물 이름…], "if": [{ "flag", "show": [...] }] },
+    "enter": [ { "flag"?, "notFlag"?, "effect": {...} } ],      // 단계 시작 때 조건부 효과
+    "intro": [ { "who", "text", "flag"?, "notFlag"? } ],         // 무전 자막(소리 + 글)
+    "points": [ 판단 포인트 … ] } ] }
+```
+
+판단 포인트:
+- `id`(시나리오 전체에서 겹치지 않게) · `kind`(무전 · 신고 · 관측 · 회의) · `title` · `text` · `variants: [{flag|notFlag, text}]` · `when`(조건이 맞을 때만 나옴)
+- `timeout`(초, 20~45) · `timeoutEffect` · `timeoutResult` — 시간이 지나면 「결정 지연」으로 기록
+- `info`(정보 확인, 선택): `label` · `reveal`(드러나는 정보) · `cost`(제한시간에서 빼는 초) · `min` · `flag` · `why` · `basis`
+- `choices`: 3~4개. 각각 `id` · `label` · `grade`(**권장 · 허용 · 위험**) · `effect` · `result`(바로 보이는 결과 문장, 해설 아님) · `resultIf` · **`why`**(왜 중요한가 1~2문장) · **`basis`**(근거 출처, 확인 안 됐으면 `"교관 검수 필요"`)
+- `review`(모범 방향) · `basis` · `verify`(true 면 강평에 「교관 검수 필요」 꼬리표)
+- `scene`: `{ "focus": 사물 이름, "show": [추가로 보일 사물] }`
+
+규칙: 정답 하나로 단정하지 않는다(3등급 + 근거). 법령 조문 · 대응단계 발령 기준 수치 · 초진/완진 공식 정의는 원문 확인 전까지 쓰지 않고 「교관 검수 필요」로 둔다. 문장은 쉽고 짧게.
+
+## 3D 사물 등록표 (scene.js)
+
+`OBJECTS` 의 id → 만드는 함수 `(THREE, opts, env) => Object3D`: `road` `neighbors` `building` `engine`(소방차) `firefighter`(캡슐 자리표시) `hydrant` `ladder` `smoke`(Points 하나) `fire`(불빛).
+물체의 `userData.tick(dt, env)` 가 있으면 매 프레임 불린다(`env.fire` 0~1, `env.reduced`). 디자인은 함수만 바꿔 끼운다.
+배치(사물 이름 → 종류 · 위치)는 `00-meta.json` 의 `objects`, 카메라 프리셋은 `scene.js` 의 `CAMS`(drive · arrive · close · knockdown · meeting · done).
+
+## 모드 · 기록
+
+- 훈련 모드: 결정 뒤 결과 문장과 「결정 이유 한 줄」만. 등급 · 근거는 강평에서. 학습 모드: 결정마다 「왜 중요한가」(등급 · why · basis).
+- 기록: `sim:command:settings`(소리 · 음량 · 간소 · 모드), `sim:command:runs`(최근 10회, AAR 4문 답 포함).

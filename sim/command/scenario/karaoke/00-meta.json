@@ -1,0 +1,159 @@
+{
+  "id": "karaoke-v1",
+  "title": "상가 건물 노래연습장 화재",
+  "role": "선착 진압대장(초기 현장지휘관)",
+  "source": "실제 사례(2012 부산 서면 노래주점 화재 등)를 참고해 꾸민 가상 시나리오입니다. 등장하는 건물 · 업소 · 인물 · 시각은 모두 가상입니다.",
+  "caseNote": "참고 사례: 2012년 5월 5일 부산 서면 노래주점 화재 — 9명 사망, 대부분 연기 질식. 비상구 3개 중 2개가 막혀 있었다는 보도가 있었습니다.",
+  "disclaimer": "교육용 가상 훈련 · 실제 SOP 와 다를 수 있음 · 교관 검수 전 초안",
+  "clockStart": "22:14",
+  "files": [
+    "10-dispatch.json",
+    "20-arrival.json",
+    "30-operations.json",
+    "40-control-to-extinguish.json"
+  ],
+  "state": {
+    "min": {
+      "label": "경과 시간",
+      "unit": "분",
+      "min": 0,
+      "max": 240,
+      "start": 1,
+      "desc": "신고 시각(clockStart) 뒤로 흐른 가상 분. 모든 효과는 더하기로만 늘린다."
+    },
+    "fire": {
+      "label": "화재 확대도",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "start": 30,
+      "desc": "0 = 불 없음, 100 = 건물 전체로 번짐. 3D 연기 · 불빛 세기도 이 값을 따른다."
+    },
+    "danger": {
+      "label": "요구조자 위험",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "start": 20,
+      "desc": "갇힌 사람들이 연기 · 열에 노출된 정도. 강평의 결과 문구에 쓰인다."
+    },
+    "risk": {
+      "label": "대원 위험",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "start": 10,
+      "desc": "진입 대원이 다치거나 고립될 위험."
+    },
+    "rescued": {
+      "label": "구조 인원",
+      "unit": "명",
+      "min": 0,
+      "max": 7,
+      "start": 0,
+      "desc": "구조해 밖으로 데려온 사람 수. 최대 = victimsTotal."
+    }
+  },
+  "victimsTotal": 7,
+  "victimsHiddenUntil": "knows_inside",
+  "gradeScore": {
+    "권장": 3,
+    "허용": 1.5,
+    "위험": 0,
+    "지연": 0
+  },
+  "objects": {
+    "road": {
+      "type": "road"
+    },
+    "neighbors": {
+      "type": "neighbors"
+    },
+    "building": {
+      "type": "building",
+      "at": [
+        -14,
+        0,
+        0
+      ],
+      "opts": {
+        "floors": 5,
+        "fireFloor": 3,
+        "sign": "노래연습장"
+      }
+    },
+    "engine1": {
+      "type": "engine",
+      "at": [
+        -3,
+        0,
+        6
+      ]
+    },
+    "engine2": {
+      "type": "engine",
+      "at": [
+        -3,
+        0,
+        -12
+      ],
+      "rot": 180
+    },
+    "hydrant1": {
+      "type": "hydrant",
+      "at": [
+        -6.5,
+        0,
+        14
+      ]
+    },
+    "crew1": {
+      "type": "firefighter",
+      "at": [
+        -6.6,
+        0,
+        2
+      ]
+    },
+    "crew2": {
+      "type": "firefighter",
+      "at": [
+        -6.2,
+        0,
+        0.6
+      ]
+    },
+    "crew3": {
+      "type": "firefighter",
+      "at": [
+        1.5,
+        0,
+        12
+      ]
+    },
+    "ladder1": {
+      "type": "ladder",
+      "at": [
+        -7.6,
+        0,
+        -5
+      ]
+    },
+    "smoke": {
+      "type": "smoke",
+      "at": [
+        -8,
+        8,
+        0
+      ]
+    },
+    "fire": {
+      "type": "fire",
+      "at": [
+        -8,
+        8,
+        0
+      ]
+    }
+  }
+}
