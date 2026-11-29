@@ -286,6 +286,328 @@
    "decor": "none"
   },
   {
+   "id": "wgsxcommand",
+   "notes": "[2분] 지휘대 도착 — 47 AI(현장대응단장)가 지휘차에서 내려 건물을 봅니다.\n질문: ① 선착대장에게 무엇을 보고받을까? ② 지휘권 선언 무전에 무엇을 담을까? (지휘권 선언 · 현장지휘소 위치)\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
+   "elements": [
+    {
+     "id": "wgicommand",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/wargame/scene-command.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "wgecommand",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/real.html?s=command",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "muted": true,
+     "loop": true,
+     "po": true
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  },
+  {
+   "id": "wgsxhydrant",
+   "notes": "[1분] 중요탱크 · 소화전 점령 — 탱크차를 소화전에 연결해 1선 펌프로 용수를 보급합니다.\n질문: 공격 전략에서 물이 끊기지 않으려면 선착 탱크에 무엇을 맡길까?\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
+   "elements": [
+    {
+     "id": "wgihydrant",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/wargame/scene-hydrant.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "wgehydrant",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/real.html?s=hydrant",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "muted": true,
+     "loop": true,
+     "po": true
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  },
+  {
+   "id": "wgsxaerial",
+   "notes": "[2분] 굴절차 · 4층 구조 — 바스켓을 불난 3층 위 4층 창가에 붙이고 아래에서 수막 방수로 엄호합니다.\n질문: ① 굴절차와 소형사다리차(18m)를 어디에 쓸까? ② 화염 위 창가에 붙을 때 엄호 방수가 필요한가?(교관 검수)\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
+   "elements": [
+    {
+     "id": "wgiaerial",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/wargame/scene-aerial.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "wgeaerial",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/real.html?s=aerial",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "muted": true,
+     "loop": true,
+     "po": true
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  },
+  {
+   "id": "wgsxdrone",
+   "notes": "[1분] 드론 — 생활안전대 드론으로 지휘소에서 안 보이는 C면(후면) · 옥상 · 연기 방향을 확인합니다.\n질문: 드론에 무엇을 보고, 어디로 날지(사다리 작업 반경 밖) 지시할까?\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
+   "elements": [
+    {
+     "id": "wgidrone",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/wargame/scene-drone.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "wgedrone",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/real.html?s=drone",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "muted": true,
+     "loop": true,
+     "po": true
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  },
+  {
+   "id": "wgsxsearch",
+   "notes": "[2분] 3층 실내 검색 — 수관 · 유도선을 따라 낮은 자세로 한쪽부터 차례로 검색하고 열화상으로 확인합니다.\n질문: 미로 같은 노래연습장 통로에서 검색 순서와 공기 잔량 관리는?\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
+   "elements": [
+    {
+     "id": "wgisearch",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/wargame/scene-search.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "wgesearch",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/real.html?s=search",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "muted": true,
+     "loop": true,
+     "po": true
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  },
+  {
+   "id": "wgsxev",
+   "notes": "[2분] 전기차 화재 — 진압장비 확인 → 질식소화덮개 → 상방향관창으로 배터리 냉각 → 이동식 소화수조로 재발화 차단.\n질문: 위에서 많은 물을 뿌리는 것은 왜 효과가 적을까?(물이 배터리 팩에 닿지 않음)\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
+   "elements": [
+    {
+     "id": "wgiev",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/wargame/scene-ev.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "wgeev",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/real.html?s=ev",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "muted": true,
+     "loop": true,
+     "po": true
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  },
+  {
+   "id": "wgsxmayday",
+   "notes": "[2분] 메이데이 · RIT — 폭발 뒤 3층 복도에서 대원 1명 부상. 메이데이 수신 → 무전 통제 → 인원 · 위치 확인 → RIT 투입.\n질문: 선착대장이 출동 중에 RIT를 미리 정해 두지 않았다면 무엇이 늦어질까?\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
+   "elements": [
+    {
+     "id": "wgimayday",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/wargame/scene-mayday.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "wgemayday",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/real.html?s=mayday",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "muted": true,
+     "loop": true,
+     "po": true
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  },
+  {
    "id": "wgs0m",
    "notes": "[3분] 상황판단회의 — 초진 뒤 지휘차 뒷문 상황판 앞. 47 AI(단장)가 층별 단위지휘관 보고를 받는다.\n질문: ① 단위지휘관에게 무엇을 차례로 물을까? (화점 진압 · 잔불, 1 · 2차 인명 검색, 대원 인원 이상 유무) ② 「3층 7 · 8번 방 2차 검색 미완료」 보고가 오면 완진을 선언할까? ③ 회의에서 정할 남은 일은? (재발화 · 구조물 · CO, 자원 유지 · 해제, 언론 · 가족 창구)\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
    "elements": [
@@ -317,6 +639,52 @@
      "w": 1920,
      "h": 1080,
      "url": "https://kwonyujin119.github.io/test0/sim/scene3d/meeting.html",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "muted": true,
+     "loop": true,
+     "po": true
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  },
+  {
+   "id": "wgsxdone",
+   "notes": "[1분] 완진 · 새벽 — 재발화 점검 뒤 완진 보고, 현장 보존 · 조사팀 인계, 대원 건강(CO · 열) 확인.\n질문: 완진(불)과 인명 검색 종료(사람)는 각각 무엇을 확인하고 선언할까?\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
+   "elements": [
+    {
+     "id": "wgidone",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/wargame/scene-done.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "wgedone",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/real.html?s=done",
      "radius": 0,
      "shadow": false,
      "autoplay": true,

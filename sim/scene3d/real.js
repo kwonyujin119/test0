@@ -45,14 +45,14 @@
   };
   /* 롤플레잉 장면(AI 생성 사진 · 글자 없음). 효과 좌표는 사진 픽셀(1536×864) */
   const SC = (src, o) => Object.assign({ src: '../../assets/wargame/plate-' + src + '.jpg', w: 1536, h: 864, ai: false, wash: false, embers: 0, flames: [], glows: [], smoke: [], strobes: [], road: [] }, o);
-  SCENES.command = SC('command', { smokeK: .7, embers: .5, flames: [[862, 395, 110, 90, .4], [780, 398, 70, 60, .3]], glows: [[790, 380, 240, 50]], smoke: [[850, 330], [780, 340]], strobes: [[219, 540, 'r'], [300, 535, 'b'], [1300, 450, 'r'], [1360, 450, 'b']] });
-  SCENES.hydrant = SC('hydrant', { smokeK: .5, flames: [[1100, 270, 90, 60, .3]], glows: [[1080, 260, 200, 40]], smoke: [[1080, 230]], strobes: [[690, 195, 'b'], [760, 200, 'r'], [1310, 365, 'r'], [1395, 362, 'b']], road: [[1150, 700, 'r'], [1350, 690, 'b']], roadSize: [300, 90] });
-  SCENES.aerial = SC('aerial', { smokeK: .8, embers: .6, flames: [[1010, 400, 150, 90, .45]], glows: [[1000, 385, 260, 50]], smoke: [[960, 330], [1060, 340]], strobes: [[60, 560, 'r'], [130, 560, 'b']], road: [[150, 820, 'r']], roadSize: [300, 90] });
-  SCENES.drone = SC('drone', { smokeK: .8, embers: .4, flames: [[790, 375, 160, 70, .4]], glows: [[780, 362, 260, 45]], smoke: [[760, 320], [840, 320]], strobes: [[50, 500, 'r'], [140, 495, 'b'], [1560 - 40, 470, 'r']], screens: [[1980 / 2, 660, 30, 20]] });
-  SCENES.ev = SC('ev', { smokeK: .6, embers: .5, flames: [[880, 375, 150, 70, .4], [930, 760, 140, 60, .7]], glows: [[860, 360, 260, 45]], smoke: [[860, 320], [960, 700]], strobes: [[80, 540, 'r'], [150, 535, 'b'], [1430, 550, 'r'], [1490, 548, 'b']], road: [[930, 820, 'r']], roadSize: [320, 80] });
-  SCENES.search = SC('search', { smokeK: .7, flames: [[1258, 420, 90, 110, .6]], glows: [[1258, 380, 160, 140]], smoke: [[1000, 150], [700, 120], [1250, 260]], screens: [[770, 660, 70, 55]] });
-  SCENES.mayday = SC('mayday', { smokeK: .7, embers: .4, flames: [[150, 300, 150, 140, .6]], glows: [[150, 250, 200, 160]], smoke: [[300, 200], [700, 150], [1100, 180]], strobes: [[1260, 80, 'r']] });
-  SCENES.done = SC('done', { smokeK: .4, heat: 0, smoke: [[760, 375], [860, 372]], strobes: [[90, 540, 'r'], [1440, 545, 'b']] });
+  SCENES.command = SC('command', { tag: '지휘대 도착', sub: '47 AI(현장대응단장)가 지휘차에서 내려 건물을 본다', aria: '밤, 화재 건물 건너편에 지휘차가 서고 47 AI가 태블릿을 들고 건물을 본다. 건물 앞에서는 대원 두 명이 수관을 끌고 출입구로 달려간다.', smokeK: .7, embers: .5, flames: [[862, 395, 110, 90, .4], [780, 398, 70, 60, .3]], glows: [[790, 380, 240, 50]], smoke: [[850, 330], [780, 340]], strobes: [[219, 540, 'r'], [300, 535, 'b'], [1300, 450, 'r'], [1360, 450, 'b']] });
+  SCENES.hydrant = SC('hydrant', { tag: '중요탱크 · 소화전 점령', sub: '탱크차를 소화전에 연결해 1선 펌프로 용수 보급', aria: '밤, 물탱크차 옆 소화전에 대원이 수관을 연결하고, 수관이 펌프차로 이어진다. 뒤로 3층에서 불길이 보인다.', smokeK: .5, flames: [[1100, 270, 90, 60, .3]], glows: [[1080, 260, 200, 40]], smoke: [[1080, 230]], strobes: [[690, 195, 'b'], [760, 200, 'r'], [1310, 365, 'r'], [1395, 362, 'b']], road: [[1150, 700, 'r'], [1350, 690, 'b']], roadSize: [300, 90] });
+  SCENES.aerial = SC('aerial', { tag: '굴절차 · 4층 구조', sub: '바스켓으로 4층 창가 2명 구조 · 아래에서 수막 방수', aria: '굴절사다리차 바스켓이 불난 3층 위 4층 창가에 붙어 요구조자를 옮겨 태우고, 아래에서 수막 방수를 한다.', smokeK: .8, embers: .6, flames: [[1010, 400, 150, 90, .45]], glows: [[1000, 385, 260, 50]], smoke: [[960, 330], [1060, 340]], strobes: [[60, 560, 'r'], [130, 560, 'b']], road: [[150, 820, 'r']], roadSize: [300, 90] });
+  SCENES.drone = SC('drone', { tag: '드론 · 후면(C면) 확인', sub: '생활안전대 드론으로 옥외계단 · 연기 확산 확인', aria: '드론이 건물 후면 옥외계단과 연기를 비추며 떠 있고, 아래 생활안전차 옆 대원이 조종기를 든다.', smokeK: .8, embers: .4, flames: [[790, 375, 160, 70, .4]], glows: [[780, 362, 260, 45]], smoke: [[760, 320], [840, 320]], strobes: [[50, 500, 'r'], [140, 495, 'b'], [1560 - 40, 470, 'r']], screens: [[1980 / 2, 660, 30, 20]] });
+  SCENES.ev = SC('ev', { tag: '전기차 화재', sub: '질식소화덮개 · 상방향관창 · 이동식 소화수조', aria: '건물 앞 전기차 아래에서 불꽃과 흰 연기. 대원들이 질식소화덮개를 덮고 차 아래로 관창을 겨누며, 옆에 이동식 소화수조가 있다.', smokeK: .6, embers: .5, flames: [[880, 375, 150, 70, .4], [930, 760, 140, 60, .7]], glows: [[860, 360, 260, 45]], smoke: [[860, 320], [960, 700]], strobes: [[80, 540, 'r'], [150, 535, 'b'], [1430, 550, 'r'], [1490, 548, 'b']], road: [[930, 820, 'r']], roadSize: [320, 80] });
+  SCENES.search = SC('search', { tag: '3층 실내 검색', sub: '수관 · 유도선을 따라 낮은 자세로 검색, 열화상 확인', aria: '연기 찬 3층 노래연습장 복도에서 대원 두 명이 수관을 따라 낮게 기며 열화상카메라로 방을 확인한다.', smokeK: .7, flames: [[1258, 420, 90, 110, .6]], glows: [[1258, 380, 160, 140]], smoke: [[1000, 150], [700, 120], [1250, 260]], screens: [[770, 660, 70, 55]] });
+  SCENES.mayday = SC('mayday', { tag: '메이데이 · RIT 투입', sub: '폭발 뒤 3층 복도, 부상 대원에게 RIT 진입', aria: '폭발 직후 연기 찬 3층 복도에 다친 대원이 쓰러져 있고, 신속동료구조팀 세 명이 장비를 들고 달려간다.', smokeK: .7, embers: .4, flames: [[150, 300, 150, 140, .6]], glows: [[150, 250, 200, 160]], smoke: [[300, 200], [700, 150], [1100, 180]], strobes: [[1260, 80, 'r']] });
+  SCENES.done = SC('done', { tag: '완진 · 새벽', sub: '재발화 점검 · 현장 보존 · 장비 정리', aria: '새벽, 3층 창이 그을린 건물에 흰 김만 조금 오르고, 대원들이 젖은 도로의 수관을 정리한다.', smokeK: .4, heat: 0, smoke: [[760, 375], [860, 372]], strobes: [[90, 540, 'r'], [1440, 545, 'b']] });
   SCENES.arrival = {
     src: '../../assets/wargame/plate-arrival.jpg', w: 1536, h: 864,
     flames: [ // [x, 아래 y, 폭, 높이, 세기] — 창에서 밖으로 나오는 불길
@@ -67,6 +67,10 @@
   };
   const SCN = (window.SCENE || q.get('s') || 'arrival').replace(/[^a-z]/g, '');
   const PLATE = Object.assign({ ai: true, wash: true, smokeK: 1, heat: 1, lamp: null, embers: 1, shake: false, screens: [], rain: null, roadSize: [330, 150] }, SCENES[SCN] || SCENES.arrival);
+  if (PLATE.tag) { /* 장면별 왼쪽 위 표시 · 화면 읽기 문구 */
+    const tg = document.getElementById('tag'); if (tg) tg.innerHTML = `<b>${PLATE.tag}</b><small>가상 현장 · 교육용 · ${PLATE.sub || ''}</small>`;
+    if (PLATE.aria) cv.setAttribute('aria-label', PLATE.aria);
+  }
 
   /* ---------- 렌더 타깃 · 후처리(빛 번짐) ---------- */
   const HF = THREE.HalfFloatType;
