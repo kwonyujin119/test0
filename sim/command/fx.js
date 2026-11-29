@@ -169,8 +169,15 @@
       const ms = Math.max(700, [...l.text].length * 34) * (mul || 1);
       const stop = wave(d.querySelector('canvas'), ms);
       if (window.SimAudio) SimAudio.radio();
+      d.classList.add('typing');
       await hyper(d.querySelector('.tx'), l.text, ms * .75);
-      if (hl) d.querySelector('.tx').innerHTML = hl(l.text);
+      d.classList.remove('typing');
+      if (hl) {
+        d.querySelector('.tx').innerHTML = hl(l.text);
+        /* AI 증강: 무전에서 절차 핵심어를 뽑아 태그로 보여 줌 */
+        const kws = [...new Set([...d.querySelectorAll('.tx mark')].map(m => m.textContent))].slice(0, 4);
+        if (kws.length) { const ai = document.createElement('div'); ai.className = 'ai'; ai.innerHTML = `<i>AI</i>${kws.map(k => `<span>${esc(k)}</span>`).join('')}`; d.appendChild(ai); requestAnimationFrame(() => ai.classList.add('on')); }
+      }
       await sleep(Math.max(ms * .25 + 120, RM() ? Math.max(900, [...l.text].length * 38) * (mul || 1) - ms * .75 : 0)); stop(); d.classList.add('done');
     }
   }

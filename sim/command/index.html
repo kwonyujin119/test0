@@ -369,6 +369,26 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:10p
 @keyframes sweep{to{transform:rotate(360deg)}}
 @keyframes blip{50%{transform:scale(1.8);opacity:.5}}
 @media (prefers-reduced-motion:reduce){.cm-node.now i,.cm-link.now em,.cm-sig i,.mp-card .pulse,.fx-radar .sw,body.fx-alarm::after,body.fx-alarm #view,body.fx-hazard::after,#card .rb.glitch.on{animation:none}.mp-card .rt{stroke-dashoffset:0;animation:none}}
+
+/* 무전 텍스트: 디지털 증강(수신 = 형광연두 HUD, 송신 = 주황) */
+#card .rb{--rc:#C8FF3C;background:linear-gradient(160deg,rgba(18,30,14,.72),rgba(8,12,10,.82));border:1px solid rgba(200,255,60,.28);box-shadow:inset 0 0 18px rgba(200,255,60,.06)}
+#card .rb.me{--rc:#FFB27F;background:linear-gradient(160deg,rgba(40,22,10,.72),rgba(14,9,6,.82));border-color:rgba(255,138,76,.35);box-shadow:inset 0 0 18px rgba(255,138,76,.07)}
+#card .rb .tx{color:var(--rc);text-shadow:0 0 6px color-mix(in srgb,var(--rc) 45%,transparent);letter-spacing:.01em}
+#card .rb .rh b{color:var(--rc)}
+#card .rb .rh .wv{color:var(--rc)}
+#card .rb::after{content:"";position:absolute;inset:4px;pointer-events:none;
+  background:linear-gradient(var(--rc),var(--rc)) 0 0/10px 1.5px no-repeat,linear-gradient(var(--rc),var(--rc)) 0 0/1.5px 10px no-repeat,
+  linear-gradient(var(--rc),var(--rc)) 100% 100%/10px 1.5px no-repeat,linear-gradient(var(--rc),var(--rc)) 100% 100%/1.5px 10px no-repeat;opacity:.7}
+#card .rb.typing .tx::after{content:"▌";margin-left:1px;animation:caret .6s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+#card .rb.typing::before{background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--rc) 18%,transparent) 50%,transparent 100%) 0 -40px/100% 40px no-repeat,repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);animation:scan 1.1s linear infinite}
+@keyframes scan{to{background-position:0 140%,0 0}}
+#card .rb .tx mark.kw{color:#fff;box-shadow:inset 0 -.45em 0 color-mix(in srgb,var(--rc) 35%,transparent)}
+#card .rb .ai{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;opacity:0;transform:translateY(3px);transition:opacity .3s,transform .3s}
+#card .rb .ai.on{opacity:1;transform:none}
+#card .rb .ai i{font:800 9.5px ui-monospace,monospace;font-style:normal;letter-spacing:.12em;color:#0b1406;background:var(--rc);border-radius:3px;padding:1px 5px}
+#card .rb .ai span{font:700 11px ui-monospace,"Pretendard Variable",monospace;color:var(--rc);border:1px solid color-mix(in srgb,var(--rc) 50%,transparent);border-radius:4px;padding:0 6px}
+@media (prefers-reduced-motion:reduce){#card .rb.typing .tx::after,#card .rb.typing::before{animation:none}}
 </style>
 </head>
 <body>
