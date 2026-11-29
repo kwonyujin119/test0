@@ -246,6 +246,7 @@
       seen.add(t); L.push({ label: t, hint: '이 화면', run: () => b.click() });
     });
     L.push({ label: document.documentElement.dataset.theme === 'dark' ? '화면을 밝게' : '화면을 어둡게', hint: '보기', run: () => { if (window.UiTheme) UiTheme.set(UiTheme.get() === 'dark' ? 'light' : 'dark'); } });
+    if (window.CursorSpot && CursorSpot.ok()) L.push({ label: CursorSpot.el ? '커서 스포트라이트 끄기' : '커서 스포트라이트 켜기', hint: '보기', run: () => CursorSpot.set(!CursorSpot.el) });
     L.push({ label: '단축키 안내', hint: '도움말 · ?', run: () => { location.href = 'shortcuts.html'; } });
     L.push({ label: '새 기능 안내 다시 보기', hint: '도움말', run: () => { window.DPV.resetCoach(); location.reload(); } });
     return L;
