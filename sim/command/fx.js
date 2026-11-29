@@ -1,6 +1,7 @@
 /* 현장지휘 롤플레잉 — 몰입 효과(FX)
    map(지도 · 맥박핀 · 경로) · flash(텍스트 스크램블 상황 표시) · comm(통신 로더 단계 표시) · radio(무전: 음성파형 · 하이퍼텍스트 · 글리치)
-   · radar(레이더 스캔) · warp(하이퍼 스피드) · alarm(경보) · hazard(위험 줄무늬).
+   · radar(레이더 스캔) · warp(하이퍼 스피드) · alarm(경보) · hazard(위험 줄무늬)
+   · beam(판의 깎은 테두리를 도는 빛: 판단 카드 = 남은 시간, 예측 = 10초, 다른 판 = 들어올 때 한 바퀴).
    움직임 줄이기 · 간소 모드 · 시험 모드(fast)에서는 연출을 짧게 하거나 끈다. 모든 글은 화면 읽기용 #sr 에도 알린다. */
 (function () {
   'use strict';
@@ -64,7 +65,7 @@
       for (let y = 20; y < H; y += 60) streets += `<line x1="0" y1="${y}" x2="${W}" y2="${y - 30}" class="st"/>`;
       const blocks = Array.from({ length: 46 }, (_, i) => { const x = (i * 97) % (W - 60) + 20, y = ((i * 61) % (H - 60)) + 20; return `<rect x="${x}" y="${y}" width="${30 + (i * 13) % 40}" height="${22 + (i * 7) % 30}" rx="3" class="bk"/>`; }).join('');
       const path = o.route || `M${S[0]} ${S[1]} L${S[0] + 120} ${S[1] - 20} L${S[0] + 170} ${S[1] - 140} L${T[0] - 130} ${T[1] + 40} L${T[0]} ${T[1]}`;
-      box.innerHTML = `<div class="mp-card"><div class="mp-head"><small>119 종합상황실 · 출동 경로</small><b id="mpTitle"></b></div>
+      box.innerHTML = `<div class="mp-card panel"><div class="mp-head"><small>119 종합상황실 · 출동 경로</small><b id="mpTitle"></b></div>
         <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="출동 경로 지도: ${esc(o.stationName)}에서 ${esc(o.targetName)}까지">
           <rect width="${W}" height="${H}" class="sea"/>${blocks}${streets}
           <path d="${path}" class="rt-bg"/><path d="${path}" class="rt" pathLength="100"/>
@@ -77,7 +78,7 @@
         <div class="mp-foot"><span>거리 <b>${esc(o.distance || '')}</b></span><span>도착 예정 <b>${esc(o.eta || '')}</b></span><span class="mp-st" id="mpStatus">위치 확인 중…</span></div>
         <button class="btn pri big" id="mpGo" disabled>출동</button></div>`;
       box.hidden = false; ['#hud', '#view'].forEach(q => { const el = $(q); if (el) el.inert = true; });
-      const card = box.querySelector('.mp-card'); card.tabIndex = -1; card.focus({ preventScroll: true });
+      const card = box.querySelector('.mp-card'); card.tabIndex = -1; card.focus({ preventScroll: true }); beam.sweep(card);
       say('지도: ' + (o.stationName || '') + '에서 ' + (o.targetName || '') + '까지 ' + (o.distance || '') + ', 도착 예정 ' + (o.eta || ''));
       scramble($('#mpTitle'), o.targetName || '', 700);
       const go = $('#mpGo');
@@ -164,7 +165,8 @@
     for (const l of lines) {
       if (l.fx === 'radar') await radar(box, l.scan || '탐색', l.found);
       const d = document.createElement('div'); d.className = 'rb' + (l.me ? ' me' : '') + (RM() ? '' : ' glitch');
-      d.innerHTML = `<div class="rh"><b>${esc(l.who)}</b><span class="chn">${esc(l.ch || (l.me ? '송신' : '수신'))}</span><canvas class="wv" aria-hidden="true"></canvas></div><span class="tx"></span>`;
+      /* 한 줄: 시각 │ 보낸 이 → 받는 이 (채널 · 파형) │ 글 */
+      d.innerHTML = `<span class="rtm">${esc(l.t || '')}</span><div class="rh"><b>${esc(l.who)}</b>${l.to ? `<span class="rto">→ ${esc(l.to)}</span>` : ''}<span class="chn">${esc(l.ch || (l.me ? '송신' : '수신'))}</span><canvas class="wv" aria-hidden="true"></canvas></div><span class="tx"></span>`;
       box.appendChild(d); requestAnimationFrame(() => d.classList.add('on'));
       const ms = Math.max(700, [...l.text].length * 34) * (mul || 1);
       const stop = wave(d.querySelector('canvas'), ms);
@@ -181,7 +183,58 @@
       await sleep(Math.max(ms * .25 + 120, RM() ? Math.max(900, [...l.text].length * 38) * (mul || 1) - ms * .75 : 0)); stop(); d.classList.add('done');
     }
   }
+  /* ---------- 테두리 빛: 판(.panel)의 깎은 모서리 다각형을 따라가는 SVG 선 ----------
+     pathLength=1000 으로 두고 크기가 바뀔 때만(ResizeObserver) 경로를 다시 그린다. 매 프레임에는 stroke-dashoffset 만 바꾼다.
+     set(판, k, tone): k = 남은 비율(1 → 0). 빛 꼬리가 줄어들고, 빛 머리가 꼬리 끝에 붙어 돈다. tone: '' · 'low'(빨강) · 'mute'(흐린 흰색) */
+  const NS = 'http://www.w3.org/2000/svg';
+  const beam = {
+    get(panel) {
+      if (panel._bm) return panel._bm;
+      const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'bm'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+      const t = document.createElementNS(NS, 'path'), h = document.createElementNS(NS, 'path');
+      t.setAttribute('class', 'bm-t'); h.setAttribute('class', 'bm-h'); [t, h].forEach(x => { x.setAttribute('pathLength', '1000'); svg.appendChild(x); });
+      const fit = () => {
+        const w = panel.clientWidth, H = panel.clientHeight; if (!w || !H) return;
+        /* 판 좌표(안쪽 위 = 0). 위 테두리 2px 는 y -2~0 → 선 가운데 y -1. 깎은 선은 (w-cut,-2)→(w,cut-2) */
+        const cut = parseFloat(getComputedStyle(panel).getPropertyValue('--cut')) || 22, bt = parseFloat(getComputedStyle(panel).borderTopWidth) || 0;
+        svg.setAttribute('width', w); svg.setAttribute('height', H + bt); svg.setAttribute('viewBox', `0 ${-bt} ${w} ${H + bt}`); svg.style.top = -bt + 'px';
+        const y0 = -bt / 2 || 1, d = `M1 ${y0}H${w - cut + 1}L${w - 1} ${cut - bt - 1}V${H - 1}H1Z`;
+        t.setAttribute('d', d); h.setAttribute('d', d);
+      };
+      panel.appendChild(svg);
+      const b = panel._bm = { svg, t, h, fit, tone: null, on: false, k: -1 };
+      if (window.ResizeObserver) { b.ro = new ResizeObserver(fit); b.ro.observe(panel); } else addEventListener('resize', fit);
+      fit();
+      return b;
+    },
+    set(panel, k, tone) {
+      if (!panel) return;
+      if (RM()) { this.off(panel); return; } /* 움직임 줄이기 · 간소 모드로 바꾸면 빛을 바로 끔 */
+      const b = this.get(panel);
+      if (!b.on) { b.on = true; b.fit(); b.svg.classList.add('on'); panel.classList.add('bm-live'); }
+      tone = tone || '';
+      if (tone !== b.tone) { b.svg.classList.toggle('low', tone === 'low'); b.svg.classList.toggle('mute', tone === 'mute'); b.tone = tone; }
+      k = Math.max(0, Math.min(1, k)); const q = Math.round(k * 1000) / 1000; if (q === b.k) return; b.k = q;
+      b.t.style.strokeDashoffset = 1000 * (1 - q); /* 꼬리: 시작점 ~ 1000·k */
+      b.h.style.strokeDashoffset = 28 - 1000 * q; /* 머리: 꼬리 끝 28 */
+    },
+    off(panel) {
+      const b = panel && panel._bm; if (!b) return; cancelAnimationFrame(b.sw || 0);
+      b.on = false; b.k = -1; b.svg.classList.remove('on'); panel.classList.remove('bm-live');
+    },
+    /* 들어올 때 한 바퀴(≤900ms) 뒤 고정 테두리 */
+    sweep(panel, ms) {
+      if (!panel || RM()) return;
+      const D = ms || 800, t0 = performance.now(), b = this.get(panel); cancelAnimationFrame(b.sw || 0);
+      const step = now => {
+        const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+        this.set(panel, e, '');
+        if (k < 1) b.sw = requestAnimationFrame(step); else this.off(panel);
+      };
+      b.sw = requestAnimationFrame(step);
+    }
+  };
   function say(t) { const el = $('#sr'); if (!el) return; el.textContent = ''; setTimeout(() => { el.textContent = t; }, 30); }
 
-  window.SimFX = { scramble, flash, comm, map, warp, alarm, hazard, radio };
+  window.SimFX = { scramble, flash, comm, map, warp, alarm, hazard, radio, beam };
 })();

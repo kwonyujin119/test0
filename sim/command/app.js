@@ -87,22 +87,27 @@
     return String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
   }
 
-  /* ---------- 계기판 ---------- */
-  function gauge(id, txt, pct, hot, sub) {
-    const g = $(id); g.querySelector('strong').textContent = txt;
-    const em = g.querySelector('em'); if (em) em.textContent = sub || '';
-    g.querySelector('.bar i').style.width = Math.max(0, Math.min(100, pct)) + '%';
-    g.classList.toggle('hot', !!hot);
+  /* ---------- 계기판: 상단 줄(단계 · 경과 · 판단 · 요구조자) + 왼쪽 20칸 계기(문턱을 넘은 칸은 빨강) ---------- */
+  const SEGS = 20;
+  function gauge(id, name, pct) {
+    const g = $(id), th = Number(g.dataset.th) || 60, v = Math.max(0, Math.min(100, Math.round(pct)));
+    if (g._v === v) return; g._v = v;
+    const segs = g.querySelector('.seg20');
+    if (!segs.children.length) segs.innerHTML = '<i></i>'.repeat(SEGS);
+    const fill = Math.round(v / (100 / SEGS)), red = th / (100 / SEGS) - 1; /* 숫자가 빨강이 되는 순간(값 ≥ 문턱) 그 칸부터 빨강 */
+    [...segs.children].forEach((s, i) => { s.classList.toggle('f', i < fill); s.classList.toggle('r', i >= red); });
+    g.querySelector('.gh b').innerHTML = v + '<small>%</small>'; g.classList.toggle('hot', v >= th);
+    g.setAttribute('aria-valuenow', v); g.setAttribute('aria-valuetext', `${v}%${v >= th ? ' 위험' : ''}`); g.setAttribute('aria-label', name);
   }
+  const decided = () => (log || []).filter(r => !r.infoOf).length;
+  const totalPoints = () => STAGES.reduce((a, s) => a + s.points.filter(p => !p.when || ok(p.when)).length, 0);
   function hud() {
     if (!st) return;
     const known = flags.has(META.victimsHiddenUntil);
-    const sub = known ? `구조 ${st.rescued}/${META.victimsTotal}` : (st.rescued ? `구조 ${st.rescued}명` : '인원 확인 중');
-    gauge('#gV', st.danger + '%', st.danger, st.danger >= 60, sub);
-    gauge('#gF', st.fire + '%', st.fire, st.fire >= 60);
-    gauge('#gR', st.risk + '%', st.risk, st.risk >= 50);
-    gauge('#gT', st.min + '분', st.min / 1.2, false);
-    $('#clock').textContent = clock(st.min) + ' · 경과 ' + st.min + '분';
+    gauge('#gF', '화세', st.fire); gauge('#gR', '대원 위험', st.risk); gauge('#gV', '요구조자 위험', st.danger);
+    $('#vict').textContent = known ? `${st.rescued} / ${META.victimsTotal}명` : (st.rescued ? `구조 ${st.rescued}명` : '확인 중');
+    $('#judge').textContent = decided() + ' / ' + totalPoints();
+    $('#clock').innerHTML = st.min + '분<small>' + clock(st.min) + '</small>';
     if (G) G.setFire(st.fire / 100);
     document.documentElement.style.setProperty('--glow', (st.fire / 100 * .6).toFixed(2));
   }
@@ -188,13 +193,18 @@
     const o = META.dispatch; if (!o) return Promise.resolve();
     return new Promise(res => {
       const box = $('#order');
-      $('#odTitle').textContent = o.title || '출동지령서'; $('#odNo').textContent = (o.no || '') + (o.received ? ` · 접수 ${o.received} · 지령 ${o.dispatched || ''}` : '');
-      const rows = [['사고 종류', o.type], ['발생 장소', o.address], ['대상물', o.target], ['신고 내용', o.report], ['요구조자', o.victims]].filter(r => r[1]);
-      $('#odList').innerHTML = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
-      $('#odUnits').innerHTML = (o.units || []).map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('');
-      $('#odNote').textContent = o.note || ''; $('#odNote').hidden = !o.note;
+      $('#odTitle').textContent = o.title || '출동지령서'; $('#odNo').textContent = '119 종합상황실' + (o.no ? ' · ' + o.no : '');
+      $('#odTime').innerHTML = o.dispatched ? `지령<b>${esc(o.dispatched)}</b>${o.received ? '접수 ' + esc(o.received) : ''}` : '';
+      /* 두 칸 격자: 작은 흐린 이름 + 내용. 출동대 · 주의는 한 줄 전체 */
+      const rows = [['사고 종류', o.type], ['발생 장소', o.address], ['대상물', o.target], ['요구조자', o.victims, 'y'], ['신고 내용', o.report]].filter(r => r[1]);
+      let cells = rows.map(([k, v, c], i) => `<div class="cell${i === rows.length - 1 && rows.length % 2 ? ' w' : ''}"><small>${esc(k)}</small><span class="${c || ''}">${esc(v)}</span></div>`).join('');
+      if ((o.units || []).length) cells += `<div class="cell w" id="odUnits"><small>출동대</small><div class="un">${o.units.map(([k, v]) => `<b>${esc(k)}</b><span>${esc(v)}</span>`).join('')}</div></div>`;
+      if (o.note) cells += `<div class="cell w" id="odNote"><small>주의</small>${esc(o.note)}</div>`;
+      $('#odList').innerHTML = cells;
+      const mp = o.map || {}; $('#odFoot').textContent = [mp.distance && '거리 ' + mp.distance, mp.eta && '도착 예정 ' + mp.eta].filter(Boolean).join(' · ');
       ['#hud', '#view'].forEach(q => { const el = $(q); if (el) el.inert = true; });
       box.hidden = false; box.scrollTop = 0; SimAudio.radio(); say((o.title || '출동지령서') + '. 확인을 누르면 출동 경로 지도로 넘어갑니다');
+      if (window.SimFX) SimFX.beam.sweep(box.querySelector('.od'));
       const go = $('#odGo'); go.focus({ preventScroll: true });
       const key = e => { if (e.key === 'Tab') { e.preventDefault(); go.focus({ preventScroll: true }); } else if (e.key === 'Escape') { e.preventDefault(); close(); } };
       let closed = false;
@@ -211,6 +221,7 @@
       box.dataset.r = s.role || ''; $('#rcTag').textContent = c.tag || '내 역할'; $('#rcTitle').textContent = c.title;
       $('#rcLines').innerHTML = (c.lines || []).map(t => `<li>${esc(t)}</li>`).join('');
       box.hidden = false; SimAudio.radio(); say(c.title);
+      if (window.SimFX) SimFX.beam.sweep(box.querySelector('.rc'));
       const prev = document.activeElement, ok = $('#rcOk'); ok.focus({ preventScroll: true });
       ['#hud', '#view', '#setPanel'].forEach(q => { const el = $(q); if (el) el.inert = true; }); /* 카드가 열린 동안 뒤쪽은 막음 */
       const close = () => {
@@ -231,7 +242,7 @@
   async function captions(lines) {
     const cap = $('#caption');
     for (const l of lines.filter(ok)) {
-      $('#capWho').textContent = l.who || '무전'; $('#capText').textContent = l.text; cap.classList.add('on');
+      $('#capTime').textContent = clock(st.min); $('#capWho').textContent = l.who || '무전'; $('#capText').textContent = l.text; cap.classList.add('on');
       SimAudio.radio();
       await wait(Math.max(1800, l.text.length * 75) * slackMul());
     }
@@ -256,11 +267,12 @@
     const tok = t => String(t).replace(/\{clock\}/g, clock(st.min)).replace(/\{rescued\}/g, st.rescued).replace(/\{injured\}/g, flags.has('crew_injured') ? 1 : 0); /* 최종 보고 숫자 */
     const body = tok(c.say || c.label).replace(/^무전:\s*/, '').replace(/^「|」$/g, '');
     const send = c.say ? `「${body}」` : face ? `「${body}」` : `「${to}, ${me}. ${body}. 이상.」`;
-    if (c.replies && c.replies.length) return [{ who: me + ' (나)', me: true, text: send, ch: face ? '발언' : '송신' }].concat(c.replies.map(r => Object.assign({}, r, { text: `「${r.text}」`, ch: face ? '발언' : '수신' })));
+    const t = clock(st.min); /* 무전 기록 줄의 시각 */
+    if (c.replies && c.replies.length) return [{ who: me + ' (나)', to: face ? '' : to, t, me: true, text: send, ch: face ? '발언' : '송신' }].concat(c.replies.map(r => Object.assign({ to: face ? '' : me, t }, r, { text: `「${r.text}」`, ch: face ? '발언' : '수신' })));
     /* 정해 둔 응답(p.ack)은 권장 답일 때만 — 다른 답에 「지휘권 이양」 같은 응답이 붙지 않게 */
     const reply = c.reply || (c.grade === '권장' && p.ack) || (face ? '「알겠습니다.」' : to === '상황실' ? '「상황실 수신.」' : `「${to} 수신.」`);
     const m = /^([^「:]+):\s*(「[\s\S]*)$/.exec(reply); /* 「받는 이: 「…」」 형식이면 받는 이를 바꿈(예: 선착대장 · 안전팀장) */
-    return [{ who: me + ' (나)', me: true, text: send, ch: face ? '발언' : '송신' }, { who: m ? m[1].trim() : to, text: m ? m[2] : reply, ch: face ? '발언' : '수신' }];
+    return [{ who: me + ' (나)', to: face ? '' : to, t, me: true, text: send, ch: face ? '발언' : '송신' }, { who: m ? m[1].trim() : to, to: face ? '' : me, t, text: m ? m[2] : reply, ch: face ? '발언' : '수신' }];
   }
   async function radioPlay(lines) {
     if (window.SimFX) return SimFX.radio($('#radio'), lines, slackMul(), hl);
@@ -290,14 +302,18 @@
       $('#cTitle').textContent = p.title; $('#sit').textContent = text;
       $('#radio').hidden = true; $('#radio').innerHTML = ''; $('#reveal').hidden = true; $('#after').hidden = true; $('#learn').hidden = true; $('#reason').value = '';
       $('#tbar').hidden = noLimit; $('#tsec').hidden = noLimit;
-      const opts = order.map((c, i) => `<button type="button" class="ch" data-c="${esc(c.id)}"><span class="n">${i + 1}</span><span>${hlc(c)}</span></button>`);
-      if (p.info) opts.push(`<button type="button" class="ch info" data-info="1"><span class="n">?</span><span>${esc(p.info.label)}<small>정보 확인 · 시간 ${p.info.cost}초 소모</small></span></button>`);
+      const opts = order.map((c, i) => `<button type="button" class="ch" data-c="${esc(c.id)}" style="--i:${i}"><span class="n">${i + 1}</span><span>${hlc(c)}</span></button>`);
+      if (p.info) opts.push(`<button type="button" class="ch info" data-info="1" style="--i:${order.length}"><span class="n">?</span><span>${esc(p.info.label)}<small>정보 확인 · 시간 ${p.info.cost}초 소모</small></span></button>`);
       box.innerHTML = opts.join('');
-      card.hidden = false;
+      card.hidden = false; card.querySelector('.cin').scrollTop = 0;
+      /* 테두리 빛 = 남은 시간(제한시간 없음이면 빛 없음). 예측 10초는 흐린 흰색 */
+      const BM = window.SimFX && SimFX.beam;
+      if (BM) BM.off(card);
       /* 먼저 예측: 보기를 가린 채 10초 동안 「나라면?」을 떠올리게 함(떠올려 꺼내는 연습). 제한시간은 보기가 열린 뒤 시작 */
       const openChoices = () => {
         predicting = false; $('#predict').hidden = true; box.hidden = false; $('#tbar').hidden = noLimit; $('#tsec').hidden = noLimit;
         const first = box.querySelector('button'); if (first) first.focus({ preventScroll: true });
+        if (BM) BM.off(card);
         if (noLimit) say('제한시간 없음'); t0 = vnow(); raf = requestAnimationFrame(frame);
       };
       if (set.predict && !FAST) {
@@ -307,6 +323,7 @@
         const go = $('#prGo'); go.focus({ preventScroll: true });
         const tickP = () => { if (!predicting) return; const left = PT - (vnow() - p0);
           pr.style.setProperty('--k', Math.max(0, left / PT).toFixed(3)); $('#prSec').textContent = Math.ceil(Math.max(0, left) / 1000);
+          if (BM) BM.set(card, left / PT, 'mute');
           if (left <= 0) openChoices(); else requestAnimationFrame(tickP); };
         go.onclick = openChoices; requestAnimationFrame(tickP);
       } else { box.hidden = false; openChoices(); }
@@ -317,6 +334,7 @@
           const left = limit - (vnow() - t0) - penalty;
           const k = Math.max(0, left / limit), sec = Math.ceil(Math.max(0, left) / 1000);
           $('#tbar i').style.transform = `scaleX(${k})`;
+          if (BM) BM.set(card, k, sec <= 5 ? 'low' : '');
           $('#tbar').setAttribute('aria-valuenow', Math.round(k * 100));
           const low = sec <= 5;
           $('#tsec').textContent = sec + '초'; $('#tsec').classList.toggle('low', low); $('#tbar').classList.toggle('low', low);
@@ -331,7 +349,7 @@
       }
 
       function finish(c) {
-        if (finished) return; finished = true; cancelAnimationFrame(raf); SimAudio.urgent(false);
+        if (finished) return; finished = true; cancelAnimationFrame(raf); SimAudio.urgent(false); if (BM) BM.off(card);
         const secTaken = Math.round((vnow() - t0) / 100) / 10; /* 숨긴 시간은 빠짐 */
         let resText, grade, late = !c;
         if (c) {
@@ -347,7 +365,7 @@
         apply({ min: 1 });
         view(stage, p); /* 고른 결과(표지)를 3D 연출에 바로 반영 — 무전이 오가는 동안 차량 · 장비가 움직임 */
         const rec = { stage: (stage.role ? '[' + stage.role + '] ' : '') + stage.name, si, id: p.id, title: p.title, text, choice: c ? c.id : null, label: c ? c.label : '(결정 지연)', grade, sec: secTaken, at: startMin, clock: clock(startMin), info: infoUsed, reason: '', order: order.map(x => x.id) };
-        log.push(rec);
+        log.push(rec); hud();
         box.hidden = true; $('#tbar').hidden = true; $('#tsec').hidden = true;
         if (c && !p.noRadio && !c.noRadio) { const ls = radioLines(stage, p, c); rec.radio = ls.map(l => l.who + ': ' + l.text); radioPlay(ls).then(reveal); }
         else reveal();
@@ -385,7 +403,7 @@
           b.remove(); const f = box.querySelector('button'); if (f) f.focus({ preventScroll: true });
           return;
         }
-        const c = p.choices.find(x => x.id === b.dataset.c); if (c) finish(c);
+        const c = p.choices.find(x => x.id === b.dataset.c); if (c) { b.classList.add('sel'); finish(c); }
       };
       document.onkeydown = e => {
         if (finished || card.hidden || predicting) return;
@@ -437,6 +455,7 @@
 
   /* ---------- 강평 ---------- */
   /* 실제 소요 시간: 시작 ~ 강평. 보이는 시간(숨긴 탭 빼고)과 숨긴 시간을 나눠 잰다 */
+  const clk = ms => { const t = Math.max(0, Math.round(ms / 1000)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
   const mmss = ms => { const t = Math.max(0, Math.round(ms / 1000)); return (t >= 60 ? Math.floor(t / 60) + '분 ' : '') + (t % 60) + '초'; };
   function realTime() {
     if (!run) return null;
@@ -470,22 +489,26 @@
     inAAR = true; if (G) G.pause(true);
     $('#card').hidden = true; $('#hud').hidden = true; $('#setPanel').hidden = true; $('#caption').classList.remove('on');
     $('#aDisc').textContent = META.disclaimer;
-    $('#aSum').innerHTML = `
-      <h2>결과</h2>
-      <div class="stars" aria-label="별 ${sc.stars}개 / 5">${'★'.repeat(sc.stars)}<span>${'★'.repeat(5 - sc.stars)}</span></div>
-      <p style="margin:4px 0 10px"><b>${esc(sc.word)}</b> <span class="small">· 점수는 참고용입니다. 아래 타임라인과 검토 포인트가 본 내용입니다.</span></p>
-      <p style="margin:0 0 10px">${esc(outcome())}</p>
-      <div class="sum">
-        <div><b>구조 인원</b><strong>${st.rescued} / ${META.victimsTotal}명</strong></div>
-        <div><b>경과 시간(가상)</b><strong>${st.min}분 (${clock(st.min)})</strong></div>
-        <div><b>요구조자 위험 · 대원 위험</b><strong>${st.danger}% · ${st.risk}%</strong></div>
-        <div><b>결정 지연</b><strong>${sc.late}회 / ${sc.n}회</strong></div>
-        <div class="wide"><b>실제 소요 시간</b><strong>${mmss(rt.vis)}</strong><em>판단에 쓴 시간 ${mmss(rt.dec)} · 판단당 평균 ${mmss(rt.avg)}${rt.hid > 5000 ? ` · 화면을 떠나 있던 시간 ${mmss(rt.hid)}(빼고 셈)` : ''}</em></div>
-      </div>`;
-    $('#aTl').innerHTML = log.map(r => `<li><time>${esc(r.clock)}</time><div>
-        <div class="q">${esc(r.stage)} · ${esc(r.title)}</div>
-        <div class="a">${r.infoOf ? '정보 확인: ' : ''}${esc(r.label)}</div>
-        <div class="m">${r.infoOf ? '' : `<span class="grade g-${esc(r.grade)}">${esc(r.grade)}</span>`}결정까지 ${r.sec}초${r.reason ? ' · 이유: ' + esc(r.reason) : ''}</div></div></li>`).join('');
+    /* 왼쪽: 핵심 수치(구조 · 대원 부상 · 실제 소요 시간 · 등급 분포 막대). 오른쪽: 타임라인 표. 별점은 보이지 않음(점수 자료는 그대로 저장) */
+    const ds = log.filter(r => !r.infoOf), cnt = g => ds.filter(r => r.grade === g).length;
+    const D = [['권장', cnt('권장'), 'd1'], ['허용', cnt('허용'), 'd2'], ['위험', cnt('위험'), 'd3'], ['지연', cnt('지연'), 'd4']];
+    /* 대원 부상: 메이데이 폭발 부상(crew_injured)은 시나리오에서 반드시 일어남 → 크게 빨강으로 쓰지 않음. 대원 위험 60% 이상일 때만 추가 부상 가능으로 빨강 */
+    const hurt = flags.has('crew_injured') ? 1 : 0, more = st.risk >= 60;
+    const hurtB = more ? `<b class="r">${hurt ? '1명 이상' : '부상 가능'}</b><em>대원 위험 60% 이상: 추가 부상 가능</em>` : `<b>${hurt}명</b>${hurt ? '<em>폭발 사고(시나리오 고정) · RIT 구출</em>' : ''}`;
+    $('#aKick').textContent = '사후 강평 (AAR) · ' + META.title;
+    $('#aar h1').textContent = '완진 ' + clock(st.min);
+    $('#aSum').innerHTML = `<div class="kpi">
+        <div><span>구조</span><b class="${st.rescued >= META.victimsTotal ? 'y' : 'r'}">${st.rescued} / ${META.victimsTotal}명</b></div>
+        <div><span>대원 부상</span>${hurtB}</div>
+        <div class="wd"><span>실제 소요 시간</span><b>${clk(rt.vis)}</b><em>판단에 쓴 시간 ${mmss(rt.dec)} · 판단당 평균 ${mmss(rt.avg)}${rt.hid > 5000 ? ` · 화면을 떠나 있던 시간 ${mmss(rt.hid)}(빼고 셈)` : ''}</em></div>
+        <div class="wd"><span>판단 ${ds.length} · ${D.filter(d => d[1] || d[0] !== '지연').map(d => d[0] + ' ' + d[1]).join(' · ')}</span>
+          <div class="dist" role="img" aria-label="${D.map(d => d[0] + ' ' + d[1]).join(', ')}">${D.filter(d => d[1]).map(d => `<i class="${d[2]}" style="flex:${d[1]}"></i>`).join('')}</div></div>
+        <div class="wd"><span>종합 · 참고용</span><b class="s">${esc(sc.word)}</b><em>가상 경과(훈련 속 시간) ${st.min}분 · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}%. 아래 타임라인과 검토 포인트가 본 내용입니다.</em></div>
+      </div>
+      <p class="oc">${esc(outcome())}</p>`;
+    $('#aTl').innerHTML = log.map(r => `<tr class="${r.infoOf ? 'inf' : ''}"><td class="tm">${esc(r.clock)}</td><td class="st">${esc(r.stage)}</td><td class="q">${esc(r.title)}</td>
+        <td class="a">${r.infoOf ? '정보 확인: ' : ''}${esc(r.label)}${r.reason ? `<span class="why">이유: ${esc(r.reason)}</span>` : ''}</td>
+        <td class="gr">${r.infoOf ? '' : `<span class="grade g-${esc(r.grade)}">${esc(r.grade)}</span>`}</td></tr>`).join('');
     const pts = {}; STAGES.forEach(s => s.points.forEach(p => pts[p.id] = p));
     $('#aRv').innerHTML = log.filter(r => !r.infoOf).map(r => {
       const p = pts[r.id];
@@ -502,6 +525,7 @@
     run.final = Object.assign({}, st); run.flags = [...flags]; run.log = log; run.aar = {}; copied = true;
     const runs = store.get(LS_RUNS, []); runs.unshift(run); store.set(LS_RUNS, runs.slice(0, 10));
     $('#aar').hidden = false; $('#aar').scrollTop = 0;
+    if (window.SimFX) SimFX.beam.sweep($('#aMain'), 900);
     $('#aar h1').setAttribute('tabindex', '-1'); $('#aar h1').focus({ preventScroll: true });
   }
   ['q1', 'q2', 'q3', 'q4'].forEach(id => $('#' + id).addEventListener('input', () => {
@@ -510,7 +534,7 @@
   }));
   function resultText() {
     const sc = scoreOf();
-    const L = [`[현장지휘 롤플레잉] ${META.title}`, `(${META.disclaimer})`, `모드: ${run.mode === 'learn' ? '학습' : '훈련'} · 별 ${sc.stars}/5 (${sc.word})`,
+    const L = [`[현장지휘 롤플레잉] ${META.title}`, `(${META.disclaimer})`, `모드: ${run.mode === 'learn' ? '학습' : '훈련'} · 종합 ${sc.word}(참고)`,
       `구조 ${st.rescued}/${META.victimsTotal} · 경과 ${st.min}분(가상) · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}% · 지연 ${sc.late}회`, `실제 소요 시간 ${mmss(realTime().vis)} · 판단에 쓴 시간 ${mmss(realTime().dec)} · 판단당 평균 ${mmss(realTime().avg)}`, '', '타임라인'];
     log.forEach(r => L.push(`${r.clock} ${r.stage} · ${r.title}: ${r.infoOf ? '정보 확인 — ' : ''}${r.label}${r.infoOf ? '' : ` [${r.grade}]`} (${r.sec}초)${r.reason ? ' — ' + r.reason : ''}`));
     const a = run.aar || {};
@@ -530,23 +554,28 @@
     const sc = scoreOf(), W = 1080, c = document.createElement('canvas'), lines = log.filter(r => !r.infoOf);
     const H = 420 + lines.length * 58 + 80; c.width = W; c.height = H;
     const g = c.getContext('2d'), F = '"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif';
-    g.fillStyle = '#090C14'; g.fillRect(0, 0, W, H);
-    g.fillStyle = '#FF8A4C'; g.font = `800 28px ${F}`; g.fillText('현장지휘 롤플레잉 · 강평', 60, 80);
-    g.fillStyle = '#EEF1F7'; g.font = `900 54px ${F}`; g.fillText(META.title, 60, 150);
-    g.fillStyle = '#FF8A4C'; g.font = `48px ${F}`; g.fillText('★'.repeat(sc.stars) + '☆'.repeat(5 - sc.stars), 60, 225);
-    g.fillStyle = '#EEF1F7'; g.font = `700 30px ${F}`; g.fillText(sc.word, 380, 220);
-    g.fillStyle = '#9AA4B8'; g.font = `500 26px ${F}`;
-    g.fillText(`구조 ${st.rescued}/${META.victimsTotal} · 경과 ${st.min}분(가상) · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}% · 실제 ${mmss(realTime().vis)}`, 60, 285);
+    /* 전술 HUD 색: 바탕 #0D0F12 · 노랑 #F5C400 하나 · 위험 #FF6B6B. 별점 없음 */
+    const Y = '#F5C400', T = '#F4F5F7', M = '#9AA1AA', L = 'rgba(255,255,255,.14)';
+    g.fillStyle = '#0D0F12'; g.fillRect(0, 0, W, H);
+    g.fillStyle = Y; g.fillRect(0, 0, W, 6);
+    g.fillStyle = M; g.font = `600 26px ${F}`; g.fillText('현장지휘 롤플레잉 · 사후 강평', 60, 76);
+    g.fillStyle = T; g.font = `700 54px ${F}`; g.fillText(META.title, 60, 146);
+    g.fillStyle = Y; g.font = `700 40px ${F}`; g.fillText(`구조 ${st.rescued} / ${META.victimsTotal}명`, 60, 218);
+    g.fillStyle = T; g.font = `700 30px ${F}`; g.fillText(sc.word, 460, 214);
+    g.fillStyle = M; g.font = `400 26px ${F}`;
+    g.fillText(`경과 ${st.min}분(가상) · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}% · 실제 ${mmss(realTime().vis)}`, 60, 285);
     g.fillText(META.disclaimer, 60, 330);
-    const col = { 권장: '#3CCB8B', 허용: '#F2C14E', 위험: '#FF6464', 지연: '#FF6464' };
+    g.fillStyle = L; g.fillRect(60, 360, W - 120, 1);
+    const col = { 권장: T, 허용: M, 위험: '#FF6B6B', 지연: '#FF6B6B' };
     lines.forEach((r, i) => {
       const y = 410 + i * 58;
-      g.fillStyle = '#FFB27F'; g.font = `800 26px ${F}`; g.fillText(r.clock, 60, y);
-      g.fillStyle = col[r.grade] || '#9AA4B8'; g.fillText(r.grade, 170, y);
-      g.fillStyle = '#EEF1F7'; g.font = `600 26px ${F}`;
+      g.fillStyle = M; g.font = `600 26px ${F}`; g.fillText(r.clock, 60, y);
+      g.fillStyle = col[r.grade] || M; g.font = `700 26px ${F}`; g.fillText(r.grade, 170, y);
+      g.fillStyle = T; g.font = `400 26px ${F}`;
       let t = `${r.title} — ${r.label}`; while (g.measureText(t).width > W - 330 && t.length > 4) t = t.slice(0, -2);
       if (t !== `${r.title} — ${r.label}`) t += '…';
       g.fillText(t, 260, y);
+      g.fillStyle = 'rgba(255,255,255,.07)'; g.fillRect(60, y + 20, W - 120, 1);
     });
     c.toBlob(b => {
       if (!b) { toast('이미지를 만들지 못했습니다'); return; }
@@ -564,7 +593,7 @@
   /* ---------- 시작 ---------- */
   function lastRunLine() {
     const r = store.get(LS_RUNS, [])[0]; if (!r || !r.score) return '';
-    return `지난 기록: ${new Date(r.at).toLocaleString('ko-KR')} · 별 ${r.score.stars}/5 (${r.score.word})${r.real ? ` · 실제 ${mmss(r.real.vis)}` : ''}`;
+    return `지난 기록: ${new Date(r.at).toLocaleString('ko-KR')} · ${r.score.word}${r.real ? ` · 실제 ${mmss(r.real.vis)}` : ''}`;
   }
   $('#btnStart').addEventListener('click', () => {
     if (PROBLEMS.length) return;
