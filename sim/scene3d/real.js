@@ -50,11 +50,13 @@
   const SC = (src, o) => Object.assign({ src: '../../assets/wargame/plate-' + src + '.jpg', w: 1536, h: 864, ai: false, wash: false, embers: 0, flames: [], glows: [], smoke: [], strobes: [], road: [] }, o);
   SCENES.command = SC('command', { tag: '지휘대 도착', sub: '47 AI(현장대응단장)가 지휘차에서 내려 건물을 본다', aria: '밤, 화재 건물 건너편에 지휘차가 서고 47 AI가 태블릿을 들고 건물을 본다. 건물 앞에서는 대원 두 명이 수관을 끌고 출입구로 달려간다.', smokeK: .7, embers: .5, flames: [[862, 395, 110, 90, .4], [780, 398, 70, 60, .3]], glows: [[790, 380, 240, 50]], smoke: [[850, 330], [780, 340]], strobes: [[219, 540, 'r'], [300, 535, 'b'], [1300, 450, 'r'], [1360, 450, 'b']] });
   SCENES.hydrant = SC('hydrant', { tag: '중요탱크 · 소화전 점령', sub: '탱크차를 소화전에 연결해 1선 펌프로 용수 보급', aria: '밤, 물탱크차 옆 소화전에 대원이 수관을 연결하고, 수관이 펌프차로 이어진다. 뒤로 3층에서 불길이 보인다.', smokeK: .5, flames: [[1100, 270, 90, 60, .3]], glows: [[1080, 260, 200, 40]], smoke: [[1080, 230]], strobes: [[690, 195, 'b'], [760, 200, 'r'], [1310, 365, 'r'], [1395, 362, 'b']], road: [[1150, 700, 'r'], [1350, 690, 'b']], roadSize: [300, 90] });
-  SCENES.aerial = SC('aerial', { tag: '굴절차 · 4층 구조', sub: '바스켓으로 4층 창가 2명 구조 · 아래에서 수막 방수', aria: '굴절사다리차 바스켓이 불난 3층 위 4층 창가에 붙어 요구조자를 옮겨 태우고, 아래에서 수막 방수를 한다.', smokeK: .8, embers: .6, flames: [[1010, 400, 150, 90, .45]], glows: [[1000, 385, 260, 50]], smoke: [[960, 330], [1060, 340]], strobes: [[60, 560, 'r'], [130, 560, 'b']], road: [[150, 820, 'r']], roadSize: [300, 90] });
+  SCENES.aerial = SC('aerial', { tag: '굴절차 · 4층 구조', sub: '바스켓으로 4층 창가 2명 구조 · 아래에서 수막 방수', aria: '굴절사다리차 바스켓이 불난 3층 위 4층 창가에 붙어 요구조자를 옮겨 태우고, 아래에서 수막 방수를 한다.', smokeK: .8, embers: .6, flames: [[1010, 400, 150, 90, .45]], glows: [[1000, 385, 260, 50]], smoke: [[960, 330], [1060, 340]], strobes: [[60, 560, 'r'], [130, 560, 'b']], road: [[150, 820, 'r']], roadSize: [300, 90], water: [{ a: [505, 650], c: [560, 470], b: [690, 440], w: 9, mist: [560, 420, 1000, 740] }] });
   SCENES.drone = SC('drone', { tag: '드론 · 후면(C면) 확인', sub: '생활안전대 드론으로 옥외계단 · 연기 확산 확인', aria: '드론이 건물 후면 옥외계단과 연기를 비추며 떠 있고, 아래 생활안전차 옆 대원이 조종기를 든다.', smokeK: .8, embers: .4, flames: [[790, 375, 160, 70, .4]], glows: [[780, 362, 260, 45]], smoke: [[760, 320], [840, 320]], strobes: [[50, 500, 'r'], [140, 495, 'b'], [1560 - 40, 470, 'r']], screens: [[1980 / 2, 660, 30, 20]] });
-  SCENES.ev = SC('ev', { tag: '전기차 화재', sub: '질식소화덮개 · 상방향관창 · 이동식 소화수조', aria: '건물 앞 전기차 아래에서 불꽃과 흰 연기. 대원들이 질식소화덮개를 덮고 차 아래로 관창을 겨누며, 옆에 이동식 소화수조가 있다.', smokeK: .6, embers: .5, flames: [[880, 375, 150, 70, .4], [930, 760, 140, 60, .7]], glows: [[860, 360, 260, 45]], smoke: [[860, 320], [960, 700]], strobes: [[80, 540, 'r'], [150, 535, 'b'], [1430, 550, 'r'], [1490, 548, 'b']], road: [[930, 820, 'r']], roadSize: [320, 80] });
+  SCENES.ev = SC('ev', { tag: '전기차 화재', sub: '질식소화덮개 · 상방향관창(차 아래 배터리 냉각)', aria: '건물 앞 전기차 아래에서 불꽃과 흰 연기. 대원들이 질식소화덮개를 덮고 차 아래로 관창을 겨눈다.', smokeK: .6, embers: .5, flames: [[880, 375, 150, 70, .4], [930, 760, 140, 60, .7]], glows: [[860, 360, 260, 45]], smoke: [[860, 320], [960, 700]], strobes: [[80, 540, 'r'], [150, 535, 'b'], [1430, 550, 'r'], [1490, 548, 'b']], road: [[930, 820, 'r']], roadSize: [320, 80], water: [{ a: [1100, 763], c: [1000, 755], b: [890, 768], w: 6 }] });
   SCENES.search = SC('search', { tag: '3층 실내 검색', sub: '수관 · 유도선을 따라 낮은 자세로 검색, 열화상 확인', aria: '연기 찬 3층 노래연습장 복도에서 대원 두 명이 수관을 따라 낮게 기며 열화상카메라로 방을 확인한다.', smokeK: .7, flames: [[1258, 420, 90, 110, .6]], glows: [[1258, 380, 160, 140]], smoke: [[1000, 150], [700, 120], [1250, 260]], screens: [[770, 660, 70, 55]] });
   SCENES.mayday = SC('mayday', { tag: '메이데이 · RIT 투입', sub: '폭발 뒤 3층 복도, 부상 대원에게 RIT 진입', aria: '폭발 직후 연기 찬 3층 복도에 다친 대원이 쓰러져 있고, 신속동료구조팀 세 명이 장비를 들고 달려간다.', smokeK: .7, embers: .4, flames: [[150, 300, 150, 140, .6]], glows: [[150, 250, 200, 160]], smoke: [[300, 200], [700, 150], [1100, 180]], strobes: [[1260, 80, 'r']] });
+  SCENES.droneview = SC('droneview', { tag: '드론 · 현장 전체', sub: '60m 상공 · 연기는 D면(오른쪽 6층) 쪽으로', aria: '드론으로 위에서 본 현장 전체: 3층에서 불길과 연기가 오른쪽 6층 건물 쪽으로 번지고, 굴절차 바스켓이 4층에 붙어 있다. 길에는 펌프차 · 탱크차 · 지휘차가 있다.', smokeK: .8, embers: .4, flames: [[800, 395, 220, 80, .45], [900, 398, 120, 60, .35]], glows: [[800, 380, 330, 50]], smoke: [[820, 340], [900, 330], [720, 345]], strobes: [[267, 607, 'b'], [573, 593, 'r'], [827, 591, 'b'], [1440, 547, 'r'], [1107, 720, 'b']] });
+  SCENES.dronerear = SC('dronerear', { tag: '드론 · 후면(C면)', sub: '옥외계단 · 3층 연기 · 1층 비상구 앞 적치물', aria: '드론으로 본 건물 후면: 지그재그 옥외계단, 3층 창에서 불빛과 짙은 연기, 1층 비상구 앞에 상자와 바구니가 쌓여 있다.', smokeK: .7, embers: .3, flames: [[610, 485, 280, 60, .4]], glows: [[610, 455, 320, 60]], smoke: [[507, 400], [693, 387], [600, 395]], strobes: [[1140, 440, 'b']] });
   SCENES.done = SC('done', { tag: '완진 · 새벽', sub: '재발화 점검 · 현장 보존 · 장비 정리', aria: '새벽, 3층 창이 그을린 건물에 흰 김만 조금 오르고, 대원들이 젖은 도로의 수관을 정리한다.', smokeK: .4, heat: 0, smoke: [[760, 375], [860, 372]], strobes: [[90, 540, 'r'], [1440, 545, 'b']] });
   SCENES.arrival = {
     src: '../../assets/wargame/plate-arrival.jpg', w: 1536, h: 864,
@@ -68,6 +70,7 @@
     strobes: [[42, 523, 'r'], [272, 520, 'r'], [312, 527, 'b'], [118, 524, 'b']], // 펌프차 경광등
     road: [[90, 790, 'r'], [255, 800, 'b']] // 젖은 도로의 반사
   };
+  SCENES.rescued = Object.assign({}, SCENES.arrival, { src: '../../assets/wargame/plate-arrival2.jpg' }); /* 4층 요구조자 구조 뒤 */
   const SCN = (window.SCENE || q.get('s') || 'arrival').replace(/[^a-z]/g, '');
   const PLATE = Object.assign({ ai: true, wash: true, smokeK: 1, heat: 1, lamp: null, embers: 1, shake: false, screens: [], rain: null, roadSize: [330, 150] }, SCENES[SCN] || SCENES.arrival);
   if (PLATE.tag) { /* 장면별 왼쪽 위 표시 · 화면 읽기 문구 */
@@ -148,11 +151,29 @@
       float n = fbm(vec3(uv.x * 3.2 + seed, uv.y * 2.3 - t * 1.9, seed + t * .25));
       float n2 = fbm(vec3(uv.x * 7. + seed * 2., uv.y * 5. - t * 3.1, seed));
       float w = 1. - pow(abs(uv.x - .5) * 2., 1.6);
-      float shape = w * 1.1 - uv.y * 1.25 + (n - .5) * 1.5 + (n2 - .5) * .6 - .05;
+      float n3 = vnoise(vec3(uv.x * 16. + seed, uv.y * 11. - t * 5.2, t * .7)); /* 잔 불꽃 혀 */
+      float breathe = .9 + .12 * sin(t * 2.3 + seed) + .06 * sin(t * 7.1 + seed * 2.);
+      float shape = (w * 1.1 - uv.y * 1.25 / breathe + (n - .5) * 1.5 + (n2 - .5) * .6 + (n3 - .5) * .32 - .05);
       float a = smoothstep(.0, .45, shape) * smoothstep(1., .55, uv.y + (n2 - .5) * .3);
       vec3 c = mix(vec3(.85, .12, .02), vec3(1., .5, .1), smoothstep(.02, .35, shape));
       c = mix(c, vec3(1., .9, .62), smoothstep(.32, .85, shape));
+      c += vec3(.25, .35, 1.) * smoothstep(.12, .0, uv.y) * smoothstep(.2, .6, shape) * .25; /* 밑동의 푸른 기운 */
       gl_FragColor = vec4(c * a * inten * (1.6 + 1.4 * smoothstep(.3, .9, shape)), 1.); }`;
+  /* 열기 아지랑이: 불길 위 사진을 노이즈로 살짝 흔들어 굴절 */
+  if (!RM) PLATE.flames.forEach((f, i) => {
+    const hx = f[0], hy = f[1] - f[3] - f[3] * .6, hw = f[2] * 1.4, hh = f[3] * 1.6;
+    const m = new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false,
+      uniforms: { time: { value: 0 }, map: { value: plateTex }, R: { value: new THREE.Vector4(hx - hw / 2, hy - hh / 2, hw, hh) }, S: { value: new THREE.Vector2(PLATE.w, PLATE.h) }, k: { value: f[4] } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      fragmentShader: `uniform float time, k; uniform sampler2D map; uniform vec4 R; uniform vec2 S; varying vec2 vUv; ${NOISE}
+        void main(){ vec2 px = vec2(R.x + vUv.x * R.z, R.y + (1. - vUv.y) * R.w);
+          float n = fbm(vec3(vUv * vec2(6., 4.) + vec2(0., -time * 1.6), time * .4)) - .5;
+          float m = smoothstep(.5, .15, abs(vUv.x - .5)) * smoothstep(.0, .35, vUv.y) * smoothstep(1., .55, vUv.y);
+          vec2 o = vec2(n * 5., n * 3.) * m * (.6 + k);
+          vec3 c = texture2D(map, vec2((px.x + o.x) / S.x, 1. - (px.y + o.y) / S.y)).rgb;
+          gl_FragColor = vec4(c, m * .9); }` });
+    const r = new THREE.Mesh(new THREE.PlaneGeometry(hw, hh), m); r.position.set(hx, Y(hy), 0); r.renderOrder = 2; P.add(r);
+  });
   PLATE.flames.forEach((f, i) => rect(addMat(flameFrag, { seed: { value: i * 11.3 + 1.7 }, inten: { value: f[4] } }), f[0], f[1] - f[3] / 2 + 6, f[2], f[3], 3));
 
   // 건물 앞면을 비추는 불빛(넓고 약하게 출렁임)
@@ -162,7 +183,7 @@
       gl_FragColor = vec4(vec3(1., .42, .12) * m * f * .16, 1.); }`), 820, 420, 1100, 760, 0);
 
   // 연기 입자(인스턴스) — 뒤에서 앞으로 정렬하지 않아도 되도록 밀도는 낮고 어두운 일반 블렌딩
-  const NS = MOBILE ? 70 : 130;
+  const NS = MOBILE ? 80 : 170;
   const sg = new THREE.InstancedBufferGeometry(); sg.copy(new THREE.PlaneGeometry(1, 1)); sg.instanceCount = NS;
   const iP = new Float32Array(NS * 4), iQ = new Float32Array(NS * 4); // iP: x, y, size, alpha · iQ: rot, seed, heat, age
   sg.setAttribute('iP', new THREE.InstancedBufferAttribute(iP, 4)); sg.setAttribute('iQ', new THREE.InstancedBufferAttribute(iQ, 4));
@@ -174,7 +195,8 @@
     fragmentShader: `uniform float time; varying vec2 vUv; varying vec4 vQ; varying float vA; ${NOISE}
       void main(){ vec2 p = vUv - .5; float r = length(p) * 2.;
         float n = fbm(vec3(p * 2.4 + vQ.y, time * .12 + vQ.y));
-        float d = smoothstep(1., .2, r + (n - .5) * .95) * (.45 + .7 * n);
+        float n2 = fbm(vec3(p * 6.5 - vQ.y, time * .25 + vQ.y * 2.)); /* 가는 소용돌이 · 가장자리 */
+        float d = smoothstep(1., .2, r + (n - .5) * .95 + (n2 - .5) * .35) * (.4 + .65 * n + .25 * (n2 - .5));
         float a = d * vA; if (a < .003) discard;
         vec3 col = mix(vec3(.012, .01, .009), vec3(.07, .062, .058), clamp(vQ.w * 1.2 + n * .35, 0., 1.));
         float under = clamp(.65 - vUv.y, 0., 1.);   // 아래쪽이 불빛을 받음
@@ -236,6 +258,30 @@
     void main(){ vec2 p = (vUv - .5) * 2.; float m = smoothstep(1., .3, max(abs(p.x), abs(p.y)));
       float f = .55 + .25 * sin(time * 2.3 + ${i}.0) + .2 * step(.97, fract(time * .4 + ${(i * .37).toFixed(2)}));
       gl_FragColor = vec4(vec3(.25, .65, 1.) * m * f * .55, 1.); }`), r[0], r[1], r[2], r[3], 5));
+  /* 방수: 관창에서 나가는 물줄기(포물선) · 흩어지는 물방울 · 물안개 */
+  (PLATE.water || []).forEach((w, wi) => {
+    const [a, c, b] = [w.a, w.c, w.b], W2 = w.w || 10, pad = 60;
+    const x0 = Math.min(a[0], b[0], c[0]) - pad, x1 = Math.max(a[0], b[0], c[0]) + pad, y0 = Math.min(a[1], b[1], c[1]) - pad, y1 = Math.max(a[1], b[1], c[1]) + pad;
+    rect(addMat(`uniform float time; varying vec2 vUv; ${NOISE}
+      const vec2 A = vec2(${a[0]}., ${a[1]}.), C = vec2(${c[0]}., ${c[1]}.), B = vec2(${b[0]}., ${b[1]}.);
+      vec2 bz(float t){ return mix(mix(A, C, t), mix(C, B, t), t); }
+      void main(){
+        vec2 p = vec2(${x0}. + vUv.x * ${x1 - x0}., ${y1}. - vUv.y * ${y1 - y0}.);
+        float best = 1e5, bt = 0.;
+        for (int i = 0; i <= 24; i++) { float t = float(i) / 24.; float d = length(p - bz(t)); if (d < best) { best = d; bt = t; } }
+        float wid = ${W2}. * (.35 + 1.6 * bt * bt);                       /* 멀수록 퍼짐 */
+        float core = exp(-pow(best / (wid * .45), 2.));
+        float drops = step(.72, vnoise(vec3(bt * 90. - time * 22., best * .35, ${wi}.))) * exp(-pow(best / wid, 2.));
+        float mist = fbm(vec3(p * .02 + vec2(-time * .6, time * .2), time * .3)) * exp(-pow(best / (wid * 2.4), 2.)) * smoothstep(.3, 1., bt);
+        float flick = .8 + .2 * vnoise(vec3(bt * 30. - time * 14., 0., ${wi}.));
+        vec3 col = vec3(.78, .88, 1.) * (core * .55 * flick + drops * .7) + vec3(.55, .65, .8) * mist * .35;
+        gl_FragColor = vec4(col, 1.); }`), (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0, 6);
+    if (w.mist) { const [mx0, my0, mx1, my1] = w.mist; rect(addMat(`uniform float time; varying vec2 vUv; ${NOISE}
+      void main(){ float n = fbm(vec3(vUv * vec2(5., 3.) + vec2(-time * .25, time * .5), time * .2));
+        float m = smoothstep(.0, .25, vUv.x) * smoothstep(1., .7, vUv.x) * smoothstep(.0, .3, vUv.y) * smoothstep(1., .75, vUv.y);
+        float rain = step(.86, vnoise(vec3(vUv.x * 160., vUv.y * 18. + time * 9., 3.))) * .5;
+        gl_FragColor = vec4(vec3(.7, .8, .95) * (n * .22 + rain * .25) * m, 1.); }`), (mx0 + mx1) / 2, (my0 + my1) / 2, mx1 - mx0, my1 - my0, 5); }
+  });
   /* 등 · 조명의 부드러운 빛(빛 번짐) */
   if (PLATE.lamp) rect(addMat(`uniform float time; varying vec2 vUv;
     void main(){ vec2 p = (vUv - .5) * 2.; float m = exp(-dot(p, p) * 3.5) * smoothstep(1., .55, length(p)); gl_FragColor = vec4(vec3(1., .86, .62) * m * (.5 + .03 * sin(time * 50.)), 1.); }`), PLATE.lamp[0], PLATE.lamp[1], PLATE.lamp[2], PLATE.lamp[3], 5);

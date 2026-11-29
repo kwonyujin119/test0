@@ -9,6 +9,7 @@
     arrive:    { bpm: 100, cut: 560, drone: .20, pulse: .55, siren: .03, pump: 0 },
     active:    { bpm: 116, cut: 760, drone: .24, pulse: .65, siren: 0,   pump: .09 },
     knockdown: { bpm: 88,  cut: 480, drone: .16, pulse: .4,  siren: 0,   pump: .05 },
+    emergency: { bpm: 156, cut: 1400, drone: .32, pulse: .95, siren: .06, pump: .1, alarm: true },
     meeting:   { bpm: 72,  cut: 360, drone: .12, pulse: .28, siren: 0,   pump: 0 },
     done:      { bpm: 0,   cut: 900, drone: .0,  pulse: 0,   siren: 0,   pump: 0, resolve: true }
   };
@@ -56,6 +57,11 @@
     document.addEventListener('visibilitychange', () => { if (!A.ctx) return; if (document.hidden) A.ctx.suspend(); else if (A.on) A.ctx.resume(); });
     return true;
   }
+  function beep(t, f) {
+    const ctx = A.ctx, o = ctx.createOscillator(), e = ctx.createGain(); o.type = 'square'; o.frequency.value = f;
+    e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.05, t + .01); e.gain.setValueAtTime(.05, t + .12); e.gain.linearRampToValueAtTime(0, t + .16);
+    o.connect(e); e.connect(A.music); o.start(t); o.stop(t + .18);
+  }
   function thump(t, f0, g) {
     const ctx = A.ctx, o = ctx.createOscillator(), e = ctx.createGain();
     o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(38, t + .18);
@@ -68,6 +74,7 @@
     const beat = 60 / bpm;
     while (A.next < A.ctx.currentTime + .2) {
       thump(A.next, 90, m.pulse * .7); thump(A.next + beat * .28, 70, m.pulse * .45);
+      if (m.alarm) { A.ab = (A.ab || 0) + 1; beep(A.next + beat * .5, A.ab % 2 ? 1180 : 880); } /* 긴급: 두 음 경보 */
       A.next += beat;
     }
   }
@@ -123,26 +130,36 @@
     get gain() { return A.master ? A.master.gain.value : null; }
   };
   /* 폭발음: 직접 합성(저작권 없음). 저음 쿵 + 터지는 잡음 + 잔해 · 울림 꼬리, 잠깐 다른 소리를 눌러 줌(덕킹) */
+  /* 폭발음: 직접 합성(저작권 없음). 아주 크게 — 1차 폭발 + 0.35초 뒤 2차, 땅울림, 잔해, 귀울림. 다른 소리를 4초 눌러 줌 */
   api.explosion = function () {
     if (!A.ctx || !A.on) return;
-    const c = A.ctx, t = c.currentTime, out = c.createGain(); out.gain.value = 1.15; out.connect(A.master);
-    const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 6; comp.connect(out);
-    // 1) 저음 쿵: 사인 90→28Hz
-    const o = c.createOscillator(), og = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(28, t + 1.4);
-    og.gain.setValueAtTime(0, t); og.gain.linearRampToValueAtTime(1.4, t + .015); og.gain.exponentialRampToValueAtTime(.001, t + 2.2); o.connect(og); og.connect(comp); o.start(t); o.stop(t + 2.3);
-    // 2) 터지는 잡음: 저역 통과 필터가 닫히며 꼬리
-    const n = c.createBufferSource(); n.buffer = A.noise; n.loop = true;
-    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(5200, t); lp.frequency.exponentialRampToValueAtTime(160, t + 3.2);
-    const ng = c.createGain(); ng.gain.setValueAtTime(0, t); ng.gain.linearRampToValueAtTime(1.1, t + .01); ng.gain.exponentialRampToValueAtTime(.35, t + .35); ng.gain.exponentialRampToValueAtTime(.001, t + 3.6);
-    n.connect(lp); lp.connect(ng); ng.connect(comp); n.start(t); n.stop(t + 3.7);
-    // 3) 잔해 · 유리 부서지는 딱딱 소리
-    for (let i = 0; i < 14; i++) {
-      const s = c.createBufferSource(); s.buffer = A.noise; const hp = c.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 1800 + Math.random() * 4500; hp.Q.value = 3;
-      const g = c.createGain(), at = t + .25 + Math.random() * 1.6; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.35 * Math.random() + .1, at + .004); g.gain.exponentialRampToValueAtTime(.001, at + .09 + Math.random() * .12);
-      s.connect(hp); hp.connect(g); g.connect(comp); s.start(at, Math.random()); s.stop(at + .25);
+    const c = A.ctx, t0 = c.currentTime;
+    const out = c.createGain(); out.gain.value = 3.2; /* 음량 설정과 상관없이 크게(제한기로 찢어지지 않게) */
+    const lim = c.createDynamicsCompressor(); lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .25;
+    out.connect(lim); lim.connect(c.destination);
+    const boom = (t, k) => {
+      const o = c.createOscillator(), og = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(26, t + 1.6);
+      og.gain.setValueAtTime(0, t); og.gain.linearRampToValueAtTime(1.6 * k, t + .008); og.gain.exponentialRampToValueAtTime(.001, t + 2.6); o.connect(og); og.connect(out); o.start(t); o.stop(t + 2.7);
+      const n = c.createBufferSource(); n.buffer = A.noise; n.loop = true;
+      const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(7000, t); lp.frequency.exponentialRampToValueAtTime(140, t + 3.5);
+      const ng = c.createGain(); ng.gain.setValueAtTime(0, t); ng.gain.linearRampToValueAtTime(1.3 * k, t + .006); ng.gain.exponentialRampToValueAtTime(.4 * k, t + .4); ng.gain.exponentialRampToValueAtTime(.001, t + 4);
+      n.connect(lp); lp.connect(ng); ng.connect(out); n.start(t); n.stop(t + 4.1);
+    };
+    boom(t0, 1); boom(t0 + .35, .7);
+    // 땅울림: 40Hz 길게
+    const r = c.createOscillator(), rg = c.createGain(); r.type = 'sine'; r.frequency.value = 40;
+    rg.gain.setValueAtTime(0, t0); rg.gain.linearRampToValueAtTime(.9, t0 + .1); rg.gain.exponentialRampToValueAtTime(.001, t0 + 5); r.connect(rg); rg.connect(out); r.start(t0); r.stop(t0 + 5.1);
+    // 잔해 · 유리
+    for (let i = 0; i < 24; i++) {
+      const s = c.createBufferSource(); s.buffer = A.noise; const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1500 + Math.random() * 6000; bp.Q.value = 3;
+      const g = c.createGain(), at = t0 + .3 + Math.random() * 2.2; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.5 * Math.random() + .15, at + .004); g.gain.exponentialRampToValueAtTime(.001, at + .08 + Math.random() * .15);
+      s.connect(bp); bp.connect(g); g.connect(out); s.start(at, Math.random()); s.stop(at + .3);
     }
-    // 4) 덕킹: 음악 · 효과를 3초 동안 눌렀다가 되돌림
-    [A.music, A.fx].forEach(g => { if (!g) return; const v = g.gain.value; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(v * .15, t + .02); g.gain.linearRampToValueAtTime(v, t + 3.2); });
+    // 귀울림(이명): 3.8kHz 사인이 천천히 사라짐
+    const ti = c.createOscillator(), tg = c.createGain(); ti.type = 'sine'; ti.frequency.value = 3800;
+    tg.gain.setValueAtTime(0, t0 + .2); tg.gain.linearRampToValueAtTime(.035, t0 + .5); tg.gain.exponentialRampToValueAtTime(.0005, t0 + 5.5); ti.connect(tg); tg.connect(c.destination); ti.start(t0 + .2); ti.stop(t0 + 5.6);
+    // 덕킹: 다른 소리를 4초 동안 거의 끔
+    [A.music, A.fx].forEach(g => { if (!g) return; const v = g.gain.value; g.gain.cancelScheduledValues(t0); g.gain.setValueAtTime(v * .05, t0 + .02); g.gain.linearRampToValueAtTime(v, t0 + 4.2); });
   };
   window.SimAudio = api;
 })();
