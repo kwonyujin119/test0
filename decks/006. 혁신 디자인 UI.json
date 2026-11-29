@@ -1925,7 +1925,7 @@
   },
   {
    "id": "ivd11",
-   "notes": "[1분 30초] 물방울 유리 렌즈 — backdrop-filter + SVG 변위 필터 · 손봄\n와! 움직이는 유리 렌즈 아래 글자가 굴절돼 보인다 (iOS 26 「리퀴드 글래스」 느낌)\n어떻게: 뒤 배경을 흐림 · 채도 · 변위 필터로 비틀고, 안쪽 빛 · 그림자를 겹친다\n우리 DPV 라면: 발표 화면 위 떠 있는 도구막대 · 타이머\n한계: 진짜 굴절(SVG 변위)은 크롬 계열만. 다른 곳은 흐림으로 대신\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 물방울 유리 렌즈 — backdrop-filter + SVG 변위 필터 · 손봄\n와! 움직이는 유리 렌즈 아래 글자가 굴절돼 보인다 (iOS 26 「리퀴드 글래스」 느낌)\n어떻게: 뒤 배경을 흐림 · 채도 · 변위 필터로 비틀고, 안쪽 빛 · 그림자를 겹친다\n우리 DPV 라면: 발표 화면 위 떠 있는 도구막대 · 타이머\n한계: 진짜 굴절(SVG 변위)은 크롬 계열만. 다른 곳은 흐림으로 대신",
    "elements": [
     {
      "id": "iv0096",
@@ -2179,8 +2179,8 @@
     },
     {
      "id": "iv0108",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -2199,8 +2199,8 @@
     },
     {
      "id": "iv0109",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -2263,8 +2263,8 @@
     },
     {
      "id": "iv0112",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -2283,8 +2283,8 @@
     },
     {
      "id": "iv0113",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -2347,8 +2347,8 @@
     },
     {
      "id": "iv0116",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -2367,8 +2367,8 @@
     },
     {
      "id": "iv0117",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -2438,7 +2438,7 @@
   },
   {
    "id": "ivd12",
-   "notes": "[1분 30초] 숨 쉬는 글꼴 — 가변 글꼴 font-variation-settings · 바로 가능\n와! 같은 글자가 가늘었다 굵었다 숨 쉬듯 바뀐다\n어떻게: Pretendard Variable 의 굵기 축(wght)을 애니메이션한다. 글꼴 파일 하나로 끝\n우리 DPV 라면: 표지 제목 · 강조 단어가 천천히 굵어짐\n한계: 너무 자주 쓰면 읽기 방해. 한 장에 한 곳만\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 숨 쉬는 글꼴 — 가변 글꼴 font-variation-settings · 바로 가능\n와! 같은 글자가 가늘었다 굵었다 숨 쉬듯 바뀐다\n어떻게: Pretendard Variable 의 굵기 축(wght)을 애니메이션한다. 글꼴 파일 하나로 끝\n우리 DPV 라면: 표지 제목 · 강조 단어가 천천히 굵어짐\n한계: 너무 자주 쓰면 읽기 방해. 한 장에 한 곳만",
    "elements": [
     {
      "id": "iv0120",
@@ -2692,8 +2692,8 @@
     },
     {
      "id": "iv0132",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -2712,8 +2712,8 @@
     },
     {
      "id": "iv0133",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -2776,8 +2776,8 @@
     },
     {
      "id": "iv0136",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -2796,8 +2796,8 @@
     },
     {
      "id": "iv0137",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -2860,8 +2860,8 @@
     },
     {
      "id": "iv0140",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -2880,8 +2880,8 @@
     },
     {
      "id": "iv0141",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -2951,7 +2951,7 @@
   },
   {
    "id": "ivd13",
-   "notes": "[1분 30초] 살아 있는 메시 그라데이션 — CSS radial-gradient + blur · 바로 가능\n와! 색 덩어리가 천천히 흐르는 배경 — 이미지 없이 코드로\n어떻게: 흐린 원 4개를 크게 흐리게 겹쳐 천천히 움직인다\n우리 DPV 라면: 표지 · 쉬는 시간 화면 배경\n한계: 큰 흐림은 저사양 노트북에서 느릴 수 있다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 살아 있는 메시 그라데이션 — CSS radial-gradient + blur · 바로 가능\n와! 색 덩어리가 천천히 흐르는 배경 — 이미지 없이 코드로\n어떻게: 흐린 원 4개를 크게 흐리게 겹쳐 천천히 움직인다\n우리 DPV 라면: 표지 · 쉬는 시간 화면 배경\n한계: 큰 흐림은 저사양 노트북에서 느릴 수 있다",
    "elements": [
     {
      "id": "iv0144",
@@ -3205,8 +3205,8 @@
     },
     {
      "id": "iv0156",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -3225,8 +3225,8 @@
     },
     {
      "id": "iv0157",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -3289,8 +3289,8 @@
     },
     {
      "id": "iv0160",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -3309,8 +3309,8 @@
     },
     {
      "id": "iv0161",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -3373,8 +3373,8 @@
     },
     {
      "id": "iv0164",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -3393,8 +3393,8 @@
     },
     {
      "id": "iv0165",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -3464,7 +3464,7 @@
   },
   {
    "id": "ivd14",
-   "notes": "[1분 30초] 글자 안에 영상 — background-clip: text · 바로 가능\n와! 글자 모양 안에서만 불꽃 · 영상이 흐른다\n어떻게: 배경 그림 · 그라데이션을 글자 모양으로 잘라 낸다\n우리 DPV 라면: 표지 큰 제목 안에 현장 사진 · 불꽃\n한계: 얇은 글꼴은 안이 안 보인다. 아주 굵게\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 글자 안에 영상 — background-clip: text · 바로 가능\n와! 글자 모양 안에서만 불꽃 · 영상이 흐른다\n어떻게: 배경 그림 · 그라데이션을 글자 모양으로 잘라 낸다\n우리 DPV 라면: 표지 큰 제목 안에 현장 사진 · 불꽃\n한계: 얇은 글꼴은 안이 안 보인다. 아주 굵게",
    "elements": [
     {
      "id": "iv0168",
@@ -3718,8 +3718,8 @@
     },
     {
      "id": "iv0180",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -3738,8 +3738,8 @@
     },
     {
      "id": "iv0181",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -3802,8 +3802,8 @@
     },
     {
      "id": "iv0184",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -3822,8 +3822,8 @@
     },
     {
      "id": "iv0185",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -3886,8 +3886,8 @@
     },
     {
      "id": "iv0188",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -3906,8 +3906,8 @@
     },
     {
      "id": "iv0189",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -3977,7 +3977,7 @@
   },
   {
    "id": "ivd15",
-   "notes": "[1분 30초] 모양이 변하는 도형 — clip-path polygon 애니메이션 · 바로 가능\n와! 마름모가 별이 되고 별이 네모가 된다\n어떻게: 점 개수가 같은 polygon 끼리는 CSS 가 사이를 이어 준다\n우리 DPV 라면: 단계 표시 · 장 전환 마스크\n한계: 점 개수가 다르면 뚝 끊긴다. 맞춰서 만든다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 모양이 변하는 도형 — clip-path polygon 애니메이션 · 바로 가능\n와! 마름모가 별이 되고 별이 네모가 된다\n어떻게: 점 개수가 같은 polygon 끼리는 CSS 가 사이를 이어 준다\n우리 DPV 라면: 단계 표시 · 장 전환 마스크\n한계: 점 개수가 다르면 뚝 끊긴다. 맞춰서 만든다",
    "elements": [
     {
      "id": "iv0192",
@@ -4231,8 +4231,8 @@
     },
     {
      "id": "iv0204",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -4251,8 +4251,8 @@
     },
     {
      "id": "iv0205",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -4315,8 +4315,8 @@
     },
     {
      "id": "iv0208",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -4335,8 +4335,8 @@
     },
     {
      "id": "iv0209",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -4399,8 +4399,8 @@
     },
     {
      "id": "iv0212",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -4419,8 +4419,8 @@
     },
     {
      "id": "iv0213",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -4490,7 +4490,7 @@
   },
   {
    "id": "ivd16",
-   "notes": "[1분 30초] 글자가 춤추는 제목 — 글자별 span + 지연 애니메이션 · 바로 가능\n와! 「출동 · 진압 · 구조」 글자가 파도처럼 하나씩 튄다\n어떻게: 글자마다 나누고 지연 시간을 조금씩 다르게 준다\n우리 DPV 라면: 장 제목 등장 · 퀴즈 정답 공개\n한계: 화면 읽기 프로그램용 원문을 따로 둔다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 글자가 춤추는 제목 — 글자별 span + 지연 애니메이션 · 바로 가능\n와! 「출동 · 진압 · 구조」 글자가 파도처럼 하나씩 튄다\n어떻게: 글자마다 나누고 지연 시간을 조금씩 다르게 준다\n우리 DPV 라면: 장 제목 등장 · 퀴즈 정답 공개\n한계: 화면 읽기 프로그램용 원문을 따로 둔다",
    "elements": [
     {
      "id": "iv0216",
@@ -4744,8 +4744,8 @@
     },
     {
      "id": "iv0228",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -4764,8 +4764,8 @@
     },
     {
      "id": "iv0229",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -4828,8 +4828,8 @@
     },
     {
      "id": "iv0232",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -4848,8 +4848,8 @@
     },
     {
      "id": "iv0233",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -4912,8 +4912,8 @@
     },
     {
      "id": "iv0236",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -4932,8 +4932,8 @@
     },
     {
      "id": "iv0237",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -5003,7 +5003,7 @@
   },
   {
    "id": "ivd17",
-   "notes": "[1분 30초] 끈적하게 붙는 물방울 — SVG feGaussianBlur + feColorMatrix · 손봄\n와! 동그라미가 떨어지면 늘어나고 붙으면 녹아 합쳐진다\n어떻게: 흐리게 한 뒤 투명도 대비를 확 올리면 가장자리가 끈적하게 붙는다\n우리 DPV 라면: 떠 있는 메뉴 버튼이 펼쳐질 때\n한계: 글자에 걸면 뭉개진다. 도형에만\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 끈적하게 붙는 물방울 — SVG feGaussianBlur + feColorMatrix · 손봄\n와! 동그라미가 떨어지면 늘어나고 붙으면 녹아 합쳐진다\n어떻게: 흐리게 한 뒤 투명도 대비를 확 올리면 가장자리가 끈적하게 붙는다\n우리 DPV 라면: 떠 있는 메뉴 버튼이 펼쳐질 때\n한계: 글자에 걸면 뭉개진다. 도형에만",
    "elements": [
     {
      "id": "iv0240",
@@ -5257,8 +5257,8 @@
     },
     {
      "id": "iv0252",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -5277,8 +5277,8 @@
     },
     {
      "id": "iv0253",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -5341,8 +5341,8 @@
     },
     {
      "id": "iv0256",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -5361,8 +5361,8 @@
     },
     {
      "id": "iv0257",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -5425,8 +5425,8 @@
     },
     {
      "id": "iv0260",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -5445,8 +5445,8 @@
     },
     {
      "id": "iv0261",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -5516,7 +5516,7 @@
   },
   {
    "id": "ivd18",
-   "notes": "[1분 30초] 필름 질감 노이즈 — SVG feTurbulence · 바로 가능\n와! 평평한 화면에 필름 같은 입자가 살짝 살아 움직인다\n어떻게: feTurbulence 노이즈를 회색으로 바꿔 반투명하게 덮는다\n우리 DPV 라면: 표지 · 사진 장에 덮어 고급스럽게\n한계: 프로젝터에서는 약하게 보인다. 진하게 시험\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 필름 질감 노이즈 — SVG feTurbulence · 바로 가능\n와! 평평한 화면에 필름 같은 입자가 살짝 살아 움직인다\n어떻게: feTurbulence 노이즈를 회색으로 바꿔 반투명하게 덮는다\n우리 DPV 라면: 표지 · 사진 장에 덮어 고급스럽게\n한계: 프로젝터에서는 약하게 보인다. 진하게 시험",
    "elements": [
     {
      "id": "iv0264",
@@ -5770,8 +5770,8 @@
     },
     {
      "id": "iv0276",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -5790,8 +5790,8 @@
     },
     {
      "id": "iv0277",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -5854,8 +5854,8 @@
     },
     {
      "id": "iv0280",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -5874,8 +5874,8 @@
     },
     {
      "id": "iv0281",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -5938,8 +5938,8 @@
     },
     {
      "id": "iv0284",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -5958,8 +5958,8 @@
     },
     {
      "id": "iv0285",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -6800,7 +6800,7 @@
   },
   {
    "id": "ivd21",
-   "notes": "[1분 30초] 1비트 디더링 — Canvas + 베이어 행렬 · 손봄\n와! 흑백 점만으로 명암이 생기는 옛 맥 · 게임보이 화면\n어떻게: 밝기를 4×4 기준표와 비교해 점을 찍을지 정한다\n우리 DPV 라면: 사진을 디더링해 인쇄용 표지 · 포스터\n한계: 움직이면 무겁다. 정지 그림에 우선\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 1비트 디더링 — Canvas + 베이어 행렬 · 손봄\n와! 흑백 점만으로 명암이 생기는 옛 맥 · 게임보이 화면\n어떻게: 밝기를 4×4 기준표와 비교해 점을 찍을지 정한다\n우리 DPV 라면: 사진을 디더링해 인쇄용 표지 · 포스터\n한계: 움직이면 무겁다. 정지 그림에 우선",
    "elements": [
     {
      "id": "iv0324",
@@ -7054,8 +7054,8 @@
     },
     {
      "id": "iv0336",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -7074,8 +7074,8 @@
     },
     {
      "id": "iv0337",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -7138,8 +7138,8 @@
     },
     {
      "id": "iv0340",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -7158,8 +7158,8 @@
     },
     {
      "id": "iv0341",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -7222,8 +7222,8 @@
     },
     {
      "id": "iv0344",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -7242,8 +7242,8 @@
     },
     {
      "id": "iv0345",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -7313,7 +7313,7 @@
   },
   {
    "id": "ivd22",
-   "notes": "[1분 30초] 문자로 그린 그림 — Canvas fillText · 손봄\n와! 물결 · 사진이 「.:-=+*#%@」 글자로만 그려진다\n어떻게: 칸마다 밝기를 재서 진한 글자 · 연한 글자로 바꾼다\n우리 DPV 라면: 쉬는 시간 화면 · 개발자 느낌 표지\n한계: 글자가 작아 프로젝터에서는 멀리 안 보인다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 문자로 그린 그림 — Canvas fillText · 손봄\n와! 물결 · 사진이 「.:-=+*#%@」 글자로만 그려진다\n어떻게: 칸마다 밝기를 재서 진한 글자 · 연한 글자로 바꾼다\n우리 DPV 라면: 쉬는 시간 화면 · 개발자 느낌 표지\n한계: 글자가 작아 프로젝터에서는 멀리 안 보인다",
    "elements": [
     {
      "id": "iv0348",
@@ -7567,8 +7567,8 @@
     },
     {
      "id": "iv0360",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -7587,8 +7587,8 @@
     },
     {
      "id": "iv0361",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -7651,8 +7651,8 @@
     },
     {
      "id": "iv0364",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -7671,8 +7671,8 @@
     },
     {
      "id": "iv0365",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -7735,8 +7735,8 @@
     },
     {
      "id": "iv0368",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -7755,8 +7755,8 @@
     },
     {
      "id": "iv0369",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -7826,7 +7826,7 @@
   },
   {
    "id": "ivd23",
-   "notes": "[1분 30초] 망점 인쇄 효과 — Canvas 원 크기 = 밝기 · 바로 가능\n와! 신문 · 만화처럼 점 크기로 그림이 보인다\n어떻게: 격자마다 밝기만큼 원 크기를 바꾼다\n우리 DPV 라면: 현장 사진을 망점으로 바꿔 표지\n한계: 사진 세부는 사라진다. 큰 형태만\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 망점 인쇄 효과 — Canvas 원 크기 = 밝기 · 바로 가능\n와! 신문 · 만화처럼 점 크기로 그림이 보인다\n어떻게: 격자마다 밝기만큼 원 크기를 바꾼다\n우리 DPV 라면: 현장 사진을 망점으로 바꿔 표지\n한계: 사진 세부는 사라진다. 큰 형태만",
    "elements": [
     {
      "id": "iv0372",
@@ -8080,8 +8080,8 @@
     },
     {
      "id": "iv0384",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -8100,8 +8100,8 @@
     },
     {
      "id": "iv0385",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -8164,8 +8164,8 @@
     },
     {
      "id": "iv0388",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -8184,8 +8184,8 @@
     },
     {
      "id": "iv0389",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -8248,8 +8248,8 @@
     },
     {
      "id": "iv0392",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -8268,8 +8268,8 @@
     },
     {
      "id": "iv0393",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -8339,7 +8339,7 @@
   },
   {
    "id": "ivd24",
-   "notes": "[1분 30초] 보로노이 세포 무늬 — Canvas 최근접 점 계산 · 도전\n와! 점들이 움직이며 세포 · 유리 조각 무늬가 계속 바뀐다\n어떻게: 화면 각 칸에서 가장 가까운 점을 찾아 색을 칠한다\n우리 DPV 라면: 관할 구역 · 출동 범위 개념 설명\n한계: 계산이 많다. 작게 그리거나 WebGL 로\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 보로노이 세포 무늬 — Canvas 최근접 점 계산 · 도전\n와! 점들이 움직이며 세포 · 유리 조각 무늬가 계속 바뀐다\n어떻게: 화면 각 칸에서 가장 가까운 점을 찾아 색을 칠한다\n우리 DPV 라면: 관할 구역 · 출동 범위 개념 설명\n한계: 계산이 많다. 작게 그리거나 WebGL 로",
    "elements": [
     {
      "id": "iv0396",
@@ -8593,8 +8593,8 @@
     },
     {
      "id": "iv0408",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -8613,8 +8613,8 @@
     },
     {
      "id": "iv0409",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -8677,8 +8677,8 @@
     },
     {
      "id": "iv0412",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -8697,8 +8697,8 @@
     },
     {
      "id": "iv0413",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -8761,8 +8761,8 @@
     },
     {
      "id": "iv0416",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -8781,8 +8781,8 @@
     },
     {
      "id": "iv0417",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -8852,7 +8852,7 @@
   },
   {
    "id": "ivd25",
-   "notes": "[1분 30초] 녹아 붙는 메타볼 — Canvas 메타볼 합 · 손봄\n와! 액체 방울이 서로 녹아 붙었다 떨어진다\n어떻게: 각 방울의 영향값을 더해 기준보다 크면 칠한다\n우리 DPV 라면: 로딩 화면 · 쉬는 시간 화면\n한계: 해상도를 낮춰야 부드럽다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 녹아 붙는 메타볼 — Canvas 메타볼 합 · 손봄\n와! 액체 방울이 서로 녹아 붙었다 떨어진다\n어떻게: 각 방울의 영향값을 더해 기준보다 크면 칠한다\n우리 DPV 라면: 로딩 화면 · 쉬는 시간 화면\n한계: 해상도를 낮춰야 부드럽다",
    "elements": [
     {
      "id": "iv0420",
@@ -9106,8 +9106,8 @@
     },
     {
      "id": "iv0432",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -9126,8 +9126,8 @@
     },
     {
      "id": "iv0433",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -9190,8 +9190,8 @@
     },
     {
      "id": "iv0436",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -9210,8 +9210,8 @@
     },
     {
      "id": "iv0437",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -9274,8 +9274,8 @@
     },
     {
      "id": "iv0440",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -9294,8 +9294,8 @@
     },
     {
      "id": "iv0441",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -9365,7 +9365,7 @@
   },
   {
    "id": "ivd26",
-   "notes": "[1분 30초] 입자가 모여 글자 — Canvas getImageData · 손봄\n와! 흩어진 점들이 날아와 「119」가 된다\n어떻게: 글자를 몰래 그려 점 위치를 뽑고, 무작위 점을 그리로 옮긴다\n우리 DPV 라면: 표지 · 마무리 장 등장\n한계: 점이 많으면 느리다. 수천 개까지\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 입자가 모여 글자 — Canvas getImageData · 손봄\n와! 흩어진 점들이 날아와 「119」가 된다\n어떻게: 글자를 몰래 그려 점 위치를 뽑고, 무작위 점을 그리로 옮긴다\n우리 DPV 라면: 표지 · 마무리 장 등장\n한계: 점이 많으면 느리다. 수천 개까지",
    "elements": [
     {
      "id": "iv0444",
@@ -9619,8 +9619,8 @@
     },
     {
      "id": "iv0456",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -9639,8 +9639,8 @@
     },
     {
      "id": "iv0457",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -9703,8 +9703,8 @@
     },
     {
      "id": "iv0460",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -9723,8 +9723,8 @@
     },
     {
      "id": "iv0461",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -9787,8 +9787,8 @@
     },
     {
      "id": "iv0464",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -9807,8 +9807,8 @@
     },
     {
      "id": "iv0465",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -9878,7 +9878,7 @@
   },
   {
    "id": "ivd27",
-   "notes": "[1분 30초] 등고선 지도 무늬 — Canvas 노이즈 등고선 · 손봄\n와! 지형도 같은 선이 천천히 흐른다\n어떻게: 노이즈 값이 정수에 가까운 곳만 점을 찍는다\n우리 DPV 라면: 산불 · 지형 교안 배경\n한계: 선이 점으로 보인다. 촘촘히 찍어야\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 등고선 지도 무늬 — Canvas 노이즈 등고선 · 손봄\n와! 지형도 같은 선이 천천히 흐른다\n어떻게: 노이즈 값이 정수에 가까운 곳만 점을 찍는다\n우리 DPV 라면: 산불 · 지형 교안 배경\n한계: 선이 점으로 보인다. 촘촘히 찍어야",
    "elements": [
     {
      "id": "iv0468",
@@ -10132,8 +10132,8 @@
     },
     {
      "id": "iv0480",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -10152,8 +10152,8 @@
     },
     {
      "id": "iv0481",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -10216,8 +10216,8 @@
     },
     {
      "id": "iv0484",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -10236,8 +10236,8 @@
     },
     {
      "id": "iv0485",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -10300,8 +10300,8 @@
     },
     {
      "id": "iv0488",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -10320,8 +10320,8 @@
     },
     {
      "id": "iv0489",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -10391,7 +10391,7 @@
   },
   {
    "id": "ivd28",
-   "notes": "[1분 30초] 바람 흐름 선 — Canvas 흐름장 + 잔상 · 손봄\n와! 수백 개 선이 바람처럼 흘러 붓 자국을 남긴다\n어떻게: 위치마다 방향을 정하고 점을 조금씩 옮기며 반투명으로 덮는다\n우리 DPV 라면: 연기 · 바람 방향 설명 배경\n한계: 배경으로만. 글자 뒤에 두면 산만\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 바람 흐름 선 — Canvas 흐름장 + 잔상 · 손봄\n와! 수백 개 선이 바람처럼 흘러 붓 자국을 남긴다\n어떻게: 위치마다 방향을 정하고 점을 조금씩 옮기며 반투명으로 덮는다\n우리 DPV 라면: 연기 · 바람 방향 설명 배경\n한계: 배경으로만. 글자 뒤에 두면 산만",
    "elements": [
     {
      "id": "iv0492",
@@ -10645,8 +10645,8 @@
     },
     {
      "id": "iv0504",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -10665,8 +10665,8 @@
     },
     {
      "id": "iv0505",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -10729,8 +10729,8 @@
     },
     {
      "id": "iv0508",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -10749,8 +10749,8 @@
     },
     {
      "id": "iv0509",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -10813,8 +10813,8 @@
     },
     {
      "id": "iv0512",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -10833,8 +10833,8 @@
     },
     {
      "id": "iv0513",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -11675,7 +11675,7 @@
   },
   {
    "id": "ivd31",
-   "notes": "[1분 30초] 공항 플립 보드 — CSS rotateX + 글자 교체 · 손봄\n와! 글자판이 「착착」 넘어가며 상태가 바뀐다\n어떻게: 칸마다 반쯤 돌릴 때 글자를 바꾸고 칸마다 시차를 준다\n우리 DPV 라면: 출동 상태판 · 퀴즈 정답 공개\n한계: 긴 문장은 산만. 짧은 단어만\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 공항 플립 보드 — CSS rotateX + 글자 교체 · 손봄\n와! 글자판이 「착착」 넘어가며 상태가 바뀐다\n어떻게: 칸마다 반쯤 돌릴 때 글자를 바꾸고 칸마다 시차를 준다\n우리 DPV 라면: 출동 상태판 · 퀴즈 정답 공개\n한계: 긴 문장은 산만. 짧은 단어만",
    "elements": [
     {
      "id": "iv0552",
@@ -11929,8 +11929,8 @@
     },
     {
      "id": "iv0564",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -11949,8 +11949,8 @@
     },
     {
      "id": "iv0565",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -12013,8 +12013,8 @@
     },
     {
      "id": "iv0568",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -12033,8 +12033,8 @@
     },
     {
      "id": "iv0569",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -12097,8 +12097,8 @@
     },
     {
      "id": "iv0572",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -12117,8 +12117,8 @@
     },
     {
      "id": "iv0573",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -12188,7 +12188,7 @@
   },
   {
    "id": "ivd32",
-   "notes": "[1분 30초] LED 전광판 — Canvas 점 격자 · 손봄\n와! 주황 LED 점으로 글자가 흘러간다\n어떻게: 글자를 몰래 그려 점마다 켜짐 · 꺼짐을 정한다\n우리 DPV 라면: 발표 화면 상단 공지 · 쉬는 시간 안내\n한계: 작은 글자는 안 읽힌다. 크게\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] LED 전광판 — Canvas 점 격자 · 손봄\n와! 주황 LED 점으로 글자가 흘러간다\n어떻게: 글자를 몰래 그려 점마다 켜짐 · 꺼짐을 정한다\n우리 DPV 라면: 발표 화면 상단 공지 · 쉬는 시간 안내\n한계: 작은 글자는 안 읽힌다. 크게",
    "elements": [
     {
      "id": "iv0576",
@@ -12442,8 +12442,8 @@
     },
     {
      "id": "iv0588",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -12462,8 +12462,8 @@
     },
     {
      "id": "iv0589",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -12526,8 +12526,8 @@
     },
     {
      "id": "iv0592",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -12546,8 +12546,8 @@
     },
     {
      "id": "iv0593",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -12610,8 +12610,8 @@
     },
     {
      "id": "iv0596",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -12630,8 +12630,8 @@
     },
     {
      "id": "iv0597",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -12701,7 +12701,7 @@
   },
   {
    "id": "ivd33",
-   "notes": "[1분 30초] 먹이 번지는 등장 — clip-path + SVG 변위 · 손봄\n와! 먹물이 번지듯 거친 가장자리로 그림이 퍼진다\n어떻게: 원 모양으로 드러내고 변위 필터로 가장자리를 거칠게\n우리 DPV 라면: 장 전환 · 사진 공개\n한계: 변위 필터는 기기에 따라 느리다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 먹이 번지는 등장 — clip-path + SVG 변위 · 손봄\n와! 먹물이 번지듯 거친 가장자리로 그림이 퍼진다\n어떻게: 원 모양으로 드러내고 변위 필터로 가장자리를 거칠게\n우리 DPV 라면: 장 전환 · 사진 공개\n한계: 변위 필터는 기기에 따라 느리다",
    "elements": [
     {
      "id": "iv0600",
@@ -12955,8 +12955,8 @@
     },
     {
      "id": "iv0612",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -12975,8 +12975,8 @@
     },
     {
      "id": "iv0613",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -13039,8 +13039,8 @@
     },
     {
      "id": "iv0616",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -13059,8 +13059,8 @@
     },
     {
      "id": "iv0617",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -13123,8 +13123,8 @@
     },
     {
      "id": "iv0620",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -13143,8 +13143,8 @@
     },
     {
      "id": "iv0621",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -13214,7 +13214,7 @@
   },
   {
    "id": "ivd34",
-   "notes": "[1분 30초] 종이 접기 펼침 — CSS 3D rotateY · 바로 가능\n와! 3단 접지가 펼쳐지며 내용이 나온다\n어떻게: 양쪽 면을 축을 기준으로 3D 회전한다\n우리 DPV 라면: 안전수칙 접지 · 단계 펼쳐 보기\n한계: 휴대폰 작은 화면에서는 2단으로\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 종이 접기 펼침 — CSS 3D rotateY · 바로 가능\n와! 3단 접지가 펼쳐지며 내용이 나온다\n어떻게: 양쪽 면을 축을 기준으로 3D 회전한다\n우리 DPV 라면: 안전수칙 접지 · 단계 펼쳐 보기\n한계: 휴대폰 작은 화면에서는 2단으로",
    "elements": [
     {
      "id": "iv0624",
@@ -13468,8 +13468,8 @@
     },
     {
      "id": "iv0636",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -13488,8 +13488,8 @@
     },
     {
      "id": "iv0637",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -13552,8 +13552,8 @@
     },
     {
      "id": "iv0640",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -13572,8 +13572,8 @@
     },
     {
      "id": "iv0641",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -13636,8 +13636,8 @@
     },
     {
      "id": "iv0644",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -13656,8 +13656,8 @@
     },
     {
      "id": "iv0645",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -13727,7 +13727,7 @@
   },
   {
    "id": "ivd35",
-   "notes": "[1분 30초] 빛 따라 움직이는 그림자 — text-shadow 여러 겹 계산 · 손봄\n와! 해가 움직이면 글자 긴 그림자 방향도 따라 돈다\n어떻게: 빛 위치에서 방향을 계산해 그림자를 15겹 쌓는다\n우리 DPV 라면: 표지 제목 · 시간 흐름 설명\n한계: 그림자 겹이 많으면 무겁다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 빛 따라 움직이는 그림자 — text-shadow 여러 겹 계산 · 손봄\n와! 해가 움직이면 글자 긴 그림자 방향도 따라 돈다\n어떻게: 빛 위치에서 방향을 계산해 그림자를 15겹 쌓는다\n우리 DPV 라면: 표지 제목 · 시간 흐름 설명\n한계: 그림자 겹이 많으면 무겁다",
    "elements": [
     {
      "id": "iv0648",
@@ -13981,8 +13981,8 @@
     },
     {
      "id": "iv0660",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -14001,8 +14001,8 @@
     },
     {
      "id": "iv0661",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -14065,8 +14065,8 @@
     },
     {
      "id": "iv0664",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -14085,8 +14085,8 @@
     },
     {
      "id": "iv0665",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -14149,8 +14149,8 @@
     },
     {
      "id": "iv0668",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -14169,8 +14169,8 @@
     },
     {
      "id": "iv0669",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -14240,7 +14240,7 @@
   },
   {
    "id": "ivd36",
-   "notes": "[1분 30초] 금속 각인 글자 — 그라데이션 글자 + 안쪽 그림자 · 바로 가능\n와! 금속판에 새긴 글자 위로 빛이 지나간다\n어떻게: 금속 그라데이션을 글자에 채우고 빛 띠를 지나가게\n우리 DPV 라면: 수료증 · 명판 · 표창\n한계: 작은 글자는 금속감이 안 산다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 금속 각인 글자 — 그라데이션 글자 + 안쪽 그림자 · 바로 가능\n와! 금속판에 새긴 글자 위로 빛이 지나간다\n어떻게: 금속 그라데이션을 글자에 채우고 빛 띠를 지나가게\n우리 DPV 라면: 수료증 · 명판 · 표창\n한계: 작은 글자는 금속감이 안 산다",
    "elements": [
     {
      "id": "iv0672",
@@ -14494,8 +14494,8 @@
     },
     {
      "id": "iv0684",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -14514,8 +14514,8 @@
     },
     {
      "id": "iv0685",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -14578,8 +14578,8 @@
     },
     {
      "id": "iv0688",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -14598,8 +14598,8 @@
     },
     {
      "id": "iv0689",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -14662,8 +14662,8 @@
     },
     {
      "id": "iv0692",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -14682,8 +14682,8 @@
     },
     {
      "id": "iv0693",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -14753,7 +14753,7 @@
   },
   {
    "id": "ivd37",
-   "notes": "[1분 30초] 홀로그램 카드 — 움직이는 그라데이션 + 3D 기울기 · 바로 가능\n와! 카드를 기울이면 무지개빛이 흐른다\n어떻게: 무지개 그라데이션 위치와 카드 기울기를 함께 바꾼다\n우리 DPV 라면: 수료증 · 배지 카드 (휴대폰 기울기 연동)\n한계: 진짜 홀로그램 반사는 아니다. 흉내\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 홀로그램 카드 — 움직이는 그라데이션 + 3D 기울기 · 바로 가능\n와! 카드를 기울이면 무지개빛이 흐른다\n어떻게: 무지개 그라데이션 위치와 카드 기울기를 함께 바꾼다\n우리 DPV 라면: 수료증 · 배지 카드 (휴대폰 기울기 연동)\n한계: 진짜 홀로그램 반사는 아니다. 흉내",
    "elements": [
     {
      "id": "iv0696",
@@ -15007,8 +15007,8 @@
     },
     {
      "id": "iv0708",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -15027,8 +15027,8 @@
     },
     {
      "id": "iv0709",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -15091,8 +15091,8 @@
     },
     {
      "id": "iv0712",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -15111,8 +15111,8 @@
     },
     {
      "id": "iv0713",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -15175,8 +15175,8 @@
     },
     {
      "id": "iv0716",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -15195,8 +15195,8 @@
     },
     {
      "id": "iv0717",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -15266,7 +15266,7 @@
   },
   {
    "id": "ivd38",
-   "notes": "[1분 30초] 옛날 모니터 화면 — 주사선 + 번짐 + 깜빡임 · 바로 가능\n와! 초록 글자가 깜빡이는 옛 지령 모니터\n어떻게: 줄무늬 덮개 · 글자 번짐 · 움직이는 빛 띠를 겹친다\n우리 DPV 라면: 「출동 지령」 연출 · 역사 단원\n한계: 깜빡임은 광과민 주의. 약하게\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 옛날 모니터 화면 — 주사선 + 번짐 + 깜빡임 · 바로 가능\n와! 초록 글자가 깜빡이는 옛 지령 모니터\n어떻게: 줄무늬 덮개 · 글자 번짐 · 움직이는 빛 띠를 겹친다\n우리 DPV 라면: 「출동 지령」 연출 · 역사 단원\n한계: 깜빡임은 광과민 주의. 약하게",
    "elements": [
     {
      "id": "iv0720",
@@ -15520,8 +15520,8 @@
     },
     {
      "id": "iv0732",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -15540,8 +15540,8 @@
     },
     {
      "id": "iv0733",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -15604,8 +15604,8 @@
     },
     {
      "id": "iv0736",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -15624,8 +15624,8 @@
     },
     {
      "id": "iv0737",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -15688,8 +15688,8 @@
     },
     {
      "id": "iv0740",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -15708,8 +15708,8 @@
     },
     {
      "id": "iv0741",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -16550,7 +16550,7 @@
   },
   {
    "id": "ivd41",
-   "notes": "[1분 30초] 네오 브루탈리즘 — 굵은 테두리 + 단색 그림자 · 바로 가능\n와! 두꺼운 검은 선 · 원색 · 각진 그림자. 누르면 「꾹」\n어떻게: 테두리 4px, 흐림 없는 그림자, 누를 때 그림자만큼 이동\n우리 DPV 라면: 퀴즈 · 실습 카드 · 버튼\n한계: 공문 · 결재 문서에는 안 맞다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 네오 브루탈리즘 — 굵은 테두리 + 단색 그림자 · 바로 가능\n와! 두꺼운 검은 선 · 원색 · 각진 그림자. 누르면 「꾹」\n어떻게: 테두리 4px, 흐림 없는 그림자, 누를 때 그림자만큼 이동\n우리 DPV 라면: 퀴즈 · 실습 카드 · 버튼\n한계: 공문 · 결재 문서에는 안 맞다",
    "elements": [
     {
      "id": "iv0780",
@@ -16804,8 +16804,8 @@
     },
     {
      "id": "iv0792",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -16824,8 +16824,8 @@
     },
     {
      "id": "iv0793",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -16888,8 +16888,8 @@
     },
     {
      "id": "iv0796",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -16908,8 +16908,8 @@
     },
     {
      "id": "iv0797",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -16972,8 +16972,8 @@
     },
     {
      "id": "iv0800",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -16992,8 +16992,8 @@
     },
     {
      "id": "iv0801",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -17063,7 +17063,7 @@
   },
   {
    "id": "ivd42",
-   "notes": "[1분 30초] 모양이 바뀌는 벤토 격자 — CSS grid 트랙 애니메이션 · 바로 가능\n와! 격자 칸 크기가 바뀌며 강조할 칸이 커진다\n어떻게: grid-template-columns 를 바꾸면 칸이 부드럽게 따라온다\n우리 DPV 라면: 요약 장에서 지금 말하는 칸만 크게\n한계: 격자 트랙 애니메이션은 최신 브라우저\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 모양이 바뀌는 벤토 격자 — CSS grid 트랙 애니메이션 · 바로 가능\n와! 격자 칸 크기가 바뀌며 강조할 칸이 커진다\n어떻게: grid-template-columns 를 바꾸면 칸이 부드럽게 따라온다\n우리 DPV 라면: 요약 장에서 지금 말하는 칸만 크게\n한계: 격자 트랙 애니메이션은 최신 브라우저",
    "elements": [
     {
      "id": "iv0804",
@@ -17317,8 +17317,8 @@
     },
     {
      "id": "iv0816",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -17337,8 +17337,8 @@
     },
     {
      "id": "iv0817",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -17401,8 +17401,8 @@
     },
     {
      "id": "iv0820",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -17421,8 +17421,8 @@
     },
     {
      "id": "iv0821",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -17485,8 +17485,8 @@
     },
     {
      "id": "iv0824",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -17505,8 +17505,8 @@
     },
     {
      "id": "iv0825",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -17576,7 +17576,7 @@
   },
   {
    "id": "ivd43",
-   "notes": "[1분 30초] 길 따라 흐르는 글자 — SVG textPath · 바로 가능\n와! 출동 경로 곡선을 따라 글자가 흘러간다\n어떻게: 곡선을 그리고 글자를 그 위에 얹어 시작점을 옮긴다\n우리 DPV 라면: 출동 경로 · 대피 동선 설명\n한계: 곡선이 급하면 글자가 겹친다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 길 따라 흐르는 글자 — SVG textPath · 바로 가능\n와! 출동 경로 곡선을 따라 글자가 흘러간다\n어떻게: 곡선을 그리고 글자를 그 위에 얹어 시작점을 옮긴다\n우리 DPV 라면: 출동 경로 · 대피 동선 설명\n한계: 곡선이 급하면 글자가 겹친다",
    "elements": [
     {
      "id": "iv0828",
@@ -17830,8 +17830,8 @@
     },
     {
      "id": "iv0840",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -17850,8 +17850,8 @@
     },
     {
      "id": "iv0841",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -17914,8 +17914,8 @@
     },
     {
      "id": "iv0844",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -17934,8 +17934,8 @@
     },
     {
      "id": "iv0845",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -17998,8 +17998,8 @@
     },
     {
      "id": "iv0848",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -18018,8 +18018,8 @@
     },
     {
      "id": "iv0849",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -18089,7 +18089,7 @@
   },
   {
    "id": "ivd44",
-   "notes": "[1분 30초] 돋보기 렌즈 — 원형 창 + 2배 복제 · 손봄\n와! 작은 법조문 위로 돋보기가 지나가며 크게 보인다\n어떻게: 같은 내용을 2배로 키워 원 안에서만 보이게 위치를 맞춘다\n우리 DPV 라면: 법령 · 도면의 작은 글씨 짚어 주기\n한계: 내용을 두 벌 그려야 한다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 돋보기 렌즈 — 원형 창 + 2배 복제 · 손봄\n와! 작은 법조문 위로 돋보기가 지나가며 크게 보인다\n어떻게: 같은 내용을 2배로 키워 원 안에서만 보이게 위치를 맞춘다\n우리 DPV 라면: 법령 · 도면의 작은 글씨 짚어 주기\n한계: 내용을 두 벌 그려야 한다",
    "elements": [
     {
      "id": "iv0852",
@@ -18343,8 +18343,8 @@
     },
     {
      "id": "iv0864",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -18363,8 +18363,8 @@
     },
     {
      "id": "iv0865",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -18427,8 +18427,8 @@
     },
     {
      "id": "iv0868",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -18447,8 +18447,8 @@
     },
     {
      "id": "iv0869",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -18511,8 +18511,8 @@
     },
     {
      "id": "iv0872",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -18531,8 +18531,8 @@
     },
     {
      "id": "iv0873",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -18602,7 +18602,7 @@
   },
   {
    "id": "ivd45",
-   "notes": "[1분 30초] 손전등 비추기 — clip-path circle 이동 · 바로 가능\n와! 어두운 화면에서 손전등 비춘 곳만 보인다\n어떻게: 원 모양 잘라내기 위치를 마우스 · 시간에 따라 옮긴다\n우리 DPV 라면: 농연 속 탐색 체험 · 숨은 위험 찾기\n한계: 휴대폰에서는 손가락 위치로\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 손전등 비추기 — clip-path circle 이동 · 바로 가능\n와! 어두운 화면에서 손전등 비춘 곳만 보인다\n어떻게: 원 모양 잘라내기 위치를 마우스 · 시간에 따라 옮긴다\n우리 DPV 라면: 농연 속 탐색 체험 · 숨은 위험 찾기\n한계: 휴대폰에서는 손가락 위치로",
    "elements": [
     {
      "id": "iv0876",
@@ -18856,8 +18856,8 @@
     },
     {
      "id": "iv0888",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -18876,8 +18876,8 @@
     },
     {
      "id": "iv0889",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -18940,8 +18940,8 @@
     },
     {
      "id": "iv0892",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -18960,8 +18960,8 @@
     },
     {
      "id": "iv0893",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -19024,8 +19024,8 @@
     },
     {
      "id": "iv0896",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -19044,8 +19044,8 @@
     },
     {
      "id": "iv0897",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -19115,7 +19115,7 @@
   },
   {
    "id": "ivd46",
-   "notes": "[1분 30초] 아이소메트릭 층 쌓기 — CSS rotateX + rotateZ + translateZ · 바로 가능\n와! 카드가 비스듬한 입체로 층층이 떠오른다\n어떻게: 평면을 비스듬히 눕히고 층마다 높이를 준다\n우리 DPV 라면: 건물 층별 · 지휘 체계 계층\n한계: 글자가 비스듬해 읽기 어렵다. 짧게\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 아이소메트릭 층 쌓기 — CSS rotateX + rotateZ + translateZ · 바로 가능\n와! 카드가 비스듬한 입체로 층층이 떠오른다\n어떻게: 평면을 비스듬히 눕히고 층마다 높이를 준다\n우리 DPV 라면: 건물 층별 · 지휘 체계 계층\n한계: 글자가 비스듬해 읽기 어렵다. 짧게",
    "elements": [
     {
      "id": "iv0900",
@@ -19369,8 +19369,8 @@
     },
     {
      "id": "iv0912",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -19389,8 +19389,8 @@
     },
     {
      "id": "iv0913",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -19453,8 +19453,8 @@
     },
     {
      "id": "iv0916",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -19473,8 +19473,8 @@
     },
     {
      "id": "iv0917",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -19537,8 +19537,8 @@
     },
     {
      "id": "iv0920",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -19557,8 +19557,8 @@
     },
     {
      "id": "iv0921",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -19628,7 +19628,7 @@
   },
   {
    "id": "ivd47",
-   "notes": "[1분 30초] 거대 타이포 포스터 — 화면을 넘치는 큰 글자 · 바로 가능\n와! 숫자 「119」가 화면 밖까지 넘쳐 포스터가 된다\n어떻게: 글자를 260px 이상으로 키워 일부러 잘리게 둔다\n우리 DPV 라면: 표지 · 장 구분 · 캠페인 화면\n한계: 내용 장에는 쓰지 않는다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 거대 타이포 포스터 — 화면을 넘치는 큰 글자 · 바로 가능\n와! 숫자 「119」가 화면 밖까지 넘쳐 포스터가 된다\n어떻게: 글자를 260px 이상으로 키워 일부러 잘리게 둔다\n우리 DPV 라면: 표지 · 장 구분 · 캠페인 화면\n한계: 내용 장에는 쓰지 않는다",
    "elements": [
     {
      "id": "iv0924",
@@ -19882,8 +19882,8 @@
     },
     {
      "id": "iv0936",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -19902,8 +19902,8 @@
     },
     {
      "id": "iv0937",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -19966,8 +19966,8 @@
     },
     {
      "id": "iv0940",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -19986,8 +19986,8 @@
     },
     {
      "id": "iv0941",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -20050,8 +20050,8 @@
     },
     {
      "id": "iv0944",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -20070,8 +20070,8 @@
     },
     {
      "id": "iv0945",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -20141,7 +20141,7 @@
   },
   {
    "id": "ivd48",
-   "notes": "[1분 30초] 글자가 그래프 — 글자 채움 높이 = 값 · 손봄\n와! 「화재 · 구조 · 구급」 글자가 값만큼 차오른다\n어떻게: 글자 안 채움 높이를 값(%)으로 정한다\n우리 DPV 라면: 통계 한 장 요약 · 표지\n한계: 정확한 비교는 막대 그래프로\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 글자가 그래프 — 글자 채움 높이 = 값 · 손봄\n와! 「화재 · 구조 · 구급」 글자가 값만큼 차오른다\n어떻게: 글자 안 채움 높이를 값(%)으로 정한다\n우리 DPV 라면: 통계 한 장 요약 · 표지\n한계: 정확한 비교는 막대 그래프로",
    "elements": [
     {
      "id": "iv0948",
@@ -20395,8 +20395,8 @@
     },
     {
      "id": "iv0960",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -20415,8 +20415,8 @@
     },
     {
      "id": "iv0961",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -20479,8 +20479,8 @@
     },
     {
      "id": "iv0964",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -20499,8 +20499,8 @@
     },
     {
      "id": "iv0965",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -20563,8 +20563,8 @@
     },
     {
      "id": "iv0968",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -20583,8 +20583,8 @@
     },
     {
      "id": "iv0969",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -21425,7 +21425,7 @@
   },
   {
    "id": "ivd51",
-   "notes": "[1분 30초] 진짜 같은 스위치 · 다이얼 — 여러 겹 그림자 · 그라데이션 · 바로 가능\n와! 돌리고 싶은 다이얼, 「딸깍」 할 것 같은 스위치\n어떻게: 빛 방향을 정해 위는 밝게, 아래는 어둡게 그림자를 쌓는다\n우리 DPV 라면: 장비 조작 실습 (밸브 · 압력 조절)\n한계: 평면 화면과 섞으면 어색하다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 진짜 같은 스위치 · 다이얼 — 여러 겹 그림자 · 그라데이션 · 바로 가능\n와! 돌리고 싶은 다이얼, 「딸깍」 할 것 같은 스위치\n어떻게: 빛 방향을 정해 위는 밝게, 아래는 어둡게 그림자를 쌓는다\n우리 DPV 라면: 장비 조작 실습 (밸브 · 압력 조절)\n한계: 평면 화면과 섞으면 어색하다",
    "elements": [
     {
      "id": "iv1008",
@@ -21679,8 +21679,8 @@
     },
     {
      "id": "iv1020",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -21699,8 +21699,8 @@
     },
     {
      "id": "iv1021",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -21763,8 +21763,8 @@
     },
     {
      "id": "iv1024",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -21783,8 +21783,8 @@
     },
     {
      "id": "iv1025",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -21847,8 +21847,8 @@
     },
     {
      "id": "iv1028",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -21867,8 +21867,8 @@
     },
     {
      "id": "iv1029",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -21938,7 +21938,7 @@
   },
   {
    "id": "ivd52",
-   "notes": "[1분 30초] Y2K 크롬 글자 — 금속 그라데이션 + 반짝이 · 바로 가능\n와! 2000년대 감성 크롬 글자에 별이 반짝\n어떻게: 흰 → 회색 → 짙은 회색 줄무늬를 글자에 채운다\n우리 DPV 라면: 청년 대상 홍보 · 행사 표지\n한계: 교육 내용 장에는 가볍게 보인다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] Y2K 크롬 글자 — 금속 그라데이션 + 반짝이 · 바로 가능\n와! 2000년대 감성 크롬 글자에 별이 반짝\n어떻게: 흰 → 회색 → 짙은 회색 줄무늬를 글자에 채운다\n우리 DPV 라면: 청년 대상 홍보 · 행사 표지\n한계: 교육 내용 장에는 가볍게 보인다",
    "elements": [
     {
      "id": "iv1032",
@@ -22192,8 +22192,8 @@
     },
     {
      "id": "iv1044",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -22212,8 +22212,8 @@
     },
     {
      "id": "iv1045",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -22276,8 +22276,8 @@
     },
     {
      "id": "iv1048",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -22296,8 +22296,8 @@
     },
     {
      "id": "iv1049",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -22360,8 +22360,8 @@
     },
     {
      "id": "iv1052",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -22380,8 +22380,8 @@
     },
     {
      "id": "iv1053",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -22451,7 +22451,7 @@
   },
   {
    "id": "ivd53",
-   "notes": "[1분 30초] 스위스 격자 디자인 — 12단 격자 + 빨강 하나 · 바로 가능\n와! 선 · 여백 · 빨강 하나로 끝나는 단정한 화면\n어떻게: 격자에 맞춰 왼쪽 정렬하고 색은 하나만\n우리 DPV 라면: 보고 · 통계 장의 기본 틀\n한계: 심심해 보일 수 있다. 큰 글자로\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 스위스 격자 디자인 — 12단 격자 + 빨강 하나 · 바로 가능\n와! 선 · 여백 · 빨강 하나로 끝나는 단정한 화면\n어떻게: 격자에 맞춰 왼쪽 정렬하고 색은 하나만\n우리 DPV 라면: 보고 · 통계 장의 기본 틀\n한계: 심심해 보일 수 있다. 큰 글자로",
    "elements": [
     {
      "id": "iv1056",
@@ -22705,8 +22705,8 @@
     },
     {
      "id": "iv1068",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -22725,8 +22725,8 @@
     },
     {
      "id": "iv1069",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -22789,8 +22789,8 @@
     },
     {
      "id": "iv1072",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -22809,8 +22809,8 @@
     },
     {
      "id": "iv1073",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -22873,8 +22873,8 @@
     },
     {
      "id": "iv1076",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -22893,8 +22893,8 @@
     },
     {
      "id": "iv1077",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -22964,7 +22964,7 @@
   },
   {
    "id": "ivd54",
-   "notes": "[1분 30초] 손으로 그린 화면 — SVG 변위로 선 흔들기 · 바로 가능\n와! 자로 그은 선 대신 손으로 그린 상자 · 버튼\n어떻게: 노이즈로 테두리를 살짝 비튼다\n우리 DPV 라면: 아이디어 · 토의 장, 초안 표시\n한계: 정식 문서처럼 안 보인다. 의도적으로만\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 손으로 그린 화면 — SVG 변위로 선 흔들기 · 바로 가능\n와! 자로 그은 선 대신 손으로 그린 상자 · 버튼\n어떻게: 노이즈로 테두리를 살짝 비튼다\n우리 DPV 라면: 아이디어 · 토의 장, 초안 표시\n한계: 정식 문서처럼 안 보인다. 의도적으로만",
    "elements": [
     {
      "id": "iv1080",
@@ -23218,8 +23218,8 @@
     },
     {
      "id": "iv1092",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -23238,8 +23238,8 @@
     },
     {
      "id": "iv1093",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -23302,8 +23302,8 @@
     },
     {
      "id": "iv1096",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -23322,8 +23322,8 @@
     },
     {
      "id": "iv1097",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -23386,8 +23386,8 @@
     },
     {
      "id": "iv1100",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -23406,8 +23406,8 @@
     },
     {
      "id": "iv1101",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -23477,7 +23477,7 @@
   },
   {
    "id": "ivd55",
-   "notes": "[1분 30초] 옛 컴퓨터 창 — 입체 테두리 · 계단 진행바 · 바로 가능\n와! 윈도 95 같은 창이 「저장 중」을 보여 준다\n어떻게: 밝은 위 · 왼쪽, 어두운 아래 · 오른쪽 테두리로 입체\n우리 DPV 라면: 쉬는 시간 · 퀴즈 연출\n한계: 특정 제품 모양을 그대로 따라 하진 않는다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 옛 컴퓨터 창 — 입체 테두리 · 계단 진행바 · 바로 가능\n와! 윈도 95 같은 창이 「저장 중」을 보여 준다\n어떻게: 밝은 위 · 왼쪽, 어두운 아래 · 오른쪽 테두리로 입체\n우리 DPV 라면: 쉬는 시간 · 퀴즈 연출\n한계: 특정 제품 모양을 그대로 따라 하진 않는다",
    "elements": [
     {
      "id": "iv1104",
@@ -23731,8 +23731,8 @@
     },
     {
      "id": "iv1116",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -23751,8 +23751,8 @@
     },
     {
      "id": "iv1117",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -23815,8 +23815,8 @@
     },
     {
      "id": "iv1120",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -23835,8 +23835,8 @@
     },
     {
      "id": "iv1121",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -23899,8 +23899,8 @@
     },
     {
      "id": "iv1124",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -23919,8 +23919,8 @@
     },
     {
      "id": "iv1125",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -23990,7 +23990,7 @@
   },
   {
    "id": "ivd56",
-   "notes": "[1분 30초] 전자잉크 화면 — 깜빡 반전 후 교체 · 바로 가능\n와! 검게 깜빡한 뒤 글이 바뀌는 전자책 화면\n어떻게: 내용을 바꿀 때 검은 덮개를 짧게 깜빡인다\n우리 DPV 라면: 점검표 · 체크리스트 장\n한계: 반복 깜빡임은 눈이 피곤. 바뀔 때만\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 전자잉크 화면 — 깜빡 반전 후 교체 · 바로 가능\n와! 검게 깜빡한 뒤 글이 바뀌는 전자책 화면\n어떻게: 내용을 바꿀 때 검은 덮개를 짧게 깜빡인다\n우리 DPV 라면: 점검표 · 체크리스트 장\n한계: 반복 깜빡임은 눈이 피곤. 바뀔 때만",
    "elements": [
     {
      "id": "iv1128",
@@ -24244,8 +24244,8 @@
     },
     {
      "id": "iv1140",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -24264,8 +24264,8 @@
     },
     {
      "id": "iv1141",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -24328,8 +24328,8 @@
     },
     {
      "id": "iv1144",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -24348,8 +24348,8 @@
     },
     {
      "id": "iv1145",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -24412,8 +24412,8 @@
     },
     {
      "id": "iv1148",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -24432,8 +24432,8 @@
     },
     {
      "id": "iv1149",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -24503,7 +24503,7 @@
   },
   {
    "id": "ivd57",
-   "notes": "[1분 30초] 청사진 도면 — 격자 배경 + 선 그리기 · 바로 가능\n와! 파란 도면 위에 선이 그려지며 평면도가 생긴다\n어떻게: 격자 배경에 SVG 선 길이를 0 → 끝까지 늘린다\n우리 DPV 라면: 건물 평면 · 소방시설 배치 설명\n한계: 실제 도면 대신 단순화한 그림만\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 청사진 도면 — 격자 배경 + 선 그리기 · 바로 가능\n와! 파란 도면 위에 선이 그려지며 평면도가 생긴다\n어떻게: 격자 배경에 SVG 선 길이를 0 → 끝까지 늘린다\n우리 DPV 라면: 건물 평면 · 소방시설 배치 설명\n한계: 실제 도면 대신 단순화한 그림만",
    "elements": [
     {
      "id": "iv1152",
@@ -24757,8 +24757,8 @@
     },
     {
      "id": "iv1164",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -24777,8 +24777,8 @@
     },
     {
      "id": "iv1165",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -24841,8 +24841,8 @@
     },
     {
      "id": "iv1168",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -24861,8 +24861,8 @@
     },
     {
      "id": "iv1169",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -24925,8 +24925,8 @@
     },
     {
      "id": "iv1172",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -24945,8 +24945,8 @@
     },
     {
      "id": "iv1173",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -25016,7 +25016,7 @@
   },
   {
    "id": "ivd58",
-   "notes": "[1분 30초] 시간 따라 바뀌는 테마 — 현재 시각 → 색 테마 · 바로 가능\n와! 아침 · 낮 · 저녁 · 밤에 따라 화면 색이 바뀐다\n어떻게: 시각을 읽어 색 변수를 바꾼다\n우리 DPV 라면: 야간 교육은 자동 어두운 화면\n한계: 색이 바뀌어도 대비는 지켜야\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 시간 따라 바뀌는 테마 — 현재 시각 → 색 테마 · 바로 가능\n와! 아침 · 낮 · 저녁 · 밤에 따라 화면 색이 바뀐다\n어떻게: 시각을 읽어 색 변수를 바꾼다\n우리 DPV 라면: 야간 교육은 자동 어두운 화면\n한계: 색이 바뀌어도 대비는 지켜야",
    "elements": [
     {
      "id": "iv1176",
@@ -25270,8 +25270,8 @@
     },
     {
      "id": "iv1188",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -25290,8 +25290,8 @@
     },
     {
      "id": "iv1189",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -25354,8 +25354,8 @@
     },
     {
      "id": "iv1192",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -25374,8 +25374,8 @@
     },
     {
      "id": "iv1193",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -25438,8 +25438,8 @@
     },
     {
      "id": "iv1196",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -25458,8 +25458,8 @@
     },
     {
      "id": "iv1197",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -29322,7 +29322,7 @@
   },
   {
    "id": "ive11",
-   "notes": "[1분 30초] 열화상 색 입히기 — Canvas getImageData · 그라데이션 맵 · 손봄\n와! 같은 흑백 장면이 경계선을 넘는 순간 열화상 카메라 화면이 된다\n어떻게: 픽셀 밝기(0~1)를 검정 → 보라 → 빨강 → 노랑 → 흰색 색 띠의 자리로 바꿔 칠한다\n우리 DPV 라면: 열화상 카메라 교육 · 「숨은 열원 찾기」 실습 화면\n한계: 진짜 온도가 아니다. 「가상 · 개념 화면」이라고 꼭 적는다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 열화상 색 입히기 — Canvas getImageData · 그라데이션 맵 · 손봄\n와! 같은 흑백 장면이 경계선을 넘는 순간 열화상 카메라 화면이 된다\n어떻게: 픽셀 밝기(0~1)를 검정 → 보라 → 빨강 → 노랑 → 흰색 색 띠의 자리로 바꿔 칠한다\n우리 DPV 라면: 열화상 카메라 교육 · 「숨은 열원 찾기」 실습 화면\n한계: 진짜 온도가 아니다. 「가상 · 개념 화면」이라고 꼭 적는다",
    "elements": [
     {
      "id": "ix0096",
@@ -29576,8 +29576,8 @@
     },
     {
      "id": "ix0108",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -29596,8 +29596,8 @@
     },
     {
      "id": "ix0109",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -29660,8 +29660,8 @@
     },
     {
      "id": "ix0112",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -29680,8 +29680,8 @@
     },
     {
      "id": "ix0113",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -29744,8 +29744,8 @@
     },
     {
      "id": "ix0116",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -29764,8 +29764,8 @@
     },
     {
      "id": "ix0117",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -29835,7 +29835,7 @@
   },
   {
    "id": "ive12",
-   "notes": "[1분 30초] 지나가면 반전되는 글자 — mix-blend-mode: difference · 바로 가능\n와! 주황 원이 글자 위를 지나가면 겹친 곳만 색이 저절로 뒤집힌다\n어떻게: 글자에 mix-blend-mode: difference 한 줄. 밝은 바탕에선 어둡게, 어두운 바탕에선 밝게\n우리 DPV 라면: 표지 제목 · 밝고 어두운 사진 위에 얹는 글자\n한계: 색이 계산으로 정해져 브랜드 색을 못 맞춘다. 장식용 글자에만\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 지나가면 반전되는 글자 — mix-blend-mode: difference · 바로 가능\n와! 주황 원이 글자 위를 지나가면 겹친 곳만 색이 저절로 뒤집힌다\n어떻게: 글자에 mix-blend-mode: difference 한 줄. 밝은 바탕에선 어둡게, 어두운 바탕에선 밝게\n우리 DPV 라면: 표지 제목 · 밝고 어두운 사진 위에 얹는 글자\n한계: 색이 계산으로 정해져 브랜드 색을 못 맞춘다. 장식용 글자에만",
    "elements": [
     {
      "id": "ix0120",
@@ -30089,8 +30089,8 @@
     },
     {
      "id": "ix0132",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -30109,8 +30109,8 @@
     },
     {
      "id": "ix0133",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -30173,8 +30173,8 @@
     },
     {
      "id": "ix0136",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -30193,8 +30193,8 @@
     },
     {
      "id": "ix0137",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -30257,8 +30257,8 @@
     },
     {
      "id": "ix0140",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -30277,8 +30277,8 @@
     },
     {
      "id": "ix0141",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -30348,7 +30348,7 @@
   },
   {
    "id": "ive13",
-   "notes": "[1분 30초] 미니어처 틸트시프트 — backdrop-filter: blur + mask-image · 손봄\n와! 위 · 아래만 흐리게 했을 뿐인데 진짜 도로가 장난감 마을처럼 보인다\n어떻게: 화면 전체에 흐림 막을 덮고, 마스크 그라데이션으로 가운데 띠만 뚫는다. 채도도 조금 올림\n우리 DPV 라면: 현장 사진 · 드론 사진을 「모형처럼」 보여 주는 표지\n한계: 흐림은 저사양 PC 에서 무겁다. 움직이는 장면엔 아껴서\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 미니어처 틸트시프트 — backdrop-filter: blur + mask-image · 손봄\n와! 위 · 아래만 흐리게 했을 뿐인데 진짜 도로가 장난감 마을처럼 보인다\n어떻게: 화면 전체에 흐림 막을 덮고, 마스크 그라데이션으로 가운데 띠만 뚫는다. 채도도 조금 올림\n우리 DPV 라면: 현장 사진 · 드론 사진을 「모형처럼」 보여 주는 표지\n한계: 흐림은 저사양 PC 에서 무겁다. 움직이는 장면엔 아껴서",
    "elements": [
     {
      "id": "ix0144",
@@ -30602,8 +30602,8 @@
     },
     {
      "id": "ix0156",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -30622,8 +30622,8 @@
     },
     {
      "id": "ix0157",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -30686,8 +30686,8 @@
     },
     {
      "id": "ix0160",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -30706,8 +30706,8 @@
     },
     {
      "id": "ix0161",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -30770,8 +30770,8 @@
     },
     {
      "id": "ix0164",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -30790,8 +30790,8 @@
     },
     {
      "id": "ix0165",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -30861,7 +30861,7 @@
   },
   {
    "id": "ive14",
-   "notes": "[1분 30초] 리소 인쇄 겹침 — mix-blend-mode: multiply · 색판 어긋남 · 바로 가능\n와! 분홍 · 파랑 · 노랑 판이 살짝 어긋나 겹친 인쇄물 같은 포스터\n어떻게: 색마다 층을 나눠 곱하기(multiply)로 겹치고, 층을 몇 px 씩 엇갈리게 흔든다\n우리 DPV 라면: 안전 캠페인 포스터 · 교육 홍보 장\n한계: 색이 섞여 어두워진다. 글자 대비를 꼭 확인\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 리소 인쇄 겹침 — mix-blend-mode: multiply · 색판 어긋남 · 바로 가능\n와! 분홍 · 파랑 · 노랑 판이 살짝 어긋나 겹친 인쇄물 같은 포스터\n어떻게: 색마다 층을 나눠 곱하기(multiply)로 겹치고, 층을 몇 px 씩 엇갈리게 흔든다\n우리 DPV 라면: 안전 캠페인 포스터 · 교육 홍보 장\n한계: 색이 섞여 어두워진다. 글자 대비를 꼭 확인",
    "elements": [
     {
      "id": "ix0168",
@@ -31115,8 +31115,8 @@
     },
     {
      "id": "ix0180",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -31135,8 +31135,8 @@
     },
     {
      "id": "ix0181",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -31199,8 +31199,8 @@
     },
     {
      "id": "ix0184",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -31219,8 +31219,8 @@
     },
     {
      "id": "ix0185",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -31283,8 +31283,8 @@
     },
     {
      "id": "ix0188",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -31303,8 +31303,8 @@
     },
     {
      "id": "ix0189",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -31374,7 +31374,7 @@
   },
   {
    "id": "ive15",
-   "notes": "[1분 30초] 바닥에 비친 반사 — -webkit-box-reflect · 바로 가능\n와! 카드가 떠오르면 바닥에 비친 모습도 같이 따라 움직인다\n어떻게: below 6px + 그라데이션 마스크 한 줄. 반사 그림을 따로 만들지 않는다\n우리 DPV 라면: 「소화기 · 소화전 · 비상구」 같은 고르기 카드 진열\n한계: 크롬 · 사파리 · 엣지만. Firefox 는 반사 없이 보임\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 바닥에 비친 반사 — -webkit-box-reflect · 바로 가능\n와! 카드가 떠오르면 바닥에 비친 모습도 같이 따라 움직인다\n어떻게: below 6px + 그라데이션 마스크 한 줄. 반사 그림을 따로 만들지 않는다\n우리 DPV 라면: 「소화기 · 소화전 · 비상구」 같은 고르기 카드 진열\n한계: 크롬 · 사파리 · 엣지만. Firefox 는 반사 없이 보임",
    "elements": [
     {
      "id": "ix0192",
@@ -31628,8 +31628,8 @@
     },
     {
      "id": "ix0204",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -31648,8 +31648,8 @@
     },
     {
      "id": "ix0205",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -31712,8 +31712,8 @@
     },
     {
      "id": "ix0208",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -31732,8 +31732,8 @@
     },
     {
      "id": "ix0209",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -31796,8 +31796,8 @@
     },
     {
      "id": "ix0212",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -31816,8 +31816,8 @@
     },
     {
      "id": "ix0213",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -31887,7 +31887,7 @@
   },
   {
    "id": "ive16",
-   "notes": "[1분 30초] 한 색에서 나오는 팔레트 — oklch() · color-mix(in oklch) · 바로 가능\n와! 기준색 하나만 바꾸면 9단계 팔레트 · 버튼 · 배지가 한꺼번에 바뀐다\n어떻게: 밝기(L) · 채도(C)는 고정 표로 두고 색 각도(h)만 바꾼다. 사람 눈 밝기에 맞는 색 공간\n우리 DPV 라면: 교안마다 「테마 색 하나」만 고르면 나머지 자동\n한계: 2023년 이후 브라우저만. 아주 진한 색은 화면 밖이라 잘린다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 한 색에서 나오는 팔레트 — oklch() · color-mix(in oklch) · 바로 가능\n와! 기준색 하나만 바꾸면 9단계 팔레트 · 버튼 · 배지가 한꺼번에 바뀐다\n어떻게: 밝기(L) · 채도(C)는 고정 표로 두고 색 각도(h)만 바꾼다. 사람 눈 밝기에 맞는 색 공간\n우리 DPV 라면: 교안마다 「테마 색 하나」만 고르면 나머지 자동\n한계: 2023년 이후 브라우저만. 아주 진한 색은 화면 밖이라 잘린다",
    "elements": [
     {
      "id": "ix0216",
@@ -32141,8 +32141,8 @@
     },
     {
      "id": "ix0228",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -32161,8 +32161,8 @@
     },
     {
      "id": "ix0229",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -32225,8 +32225,8 @@
     },
     {
      "id": "ix0232",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -32245,8 +32245,8 @@
     },
     {
      "id": "ix0233",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -32309,8 +32309,8 @@
     },
     {
      "id": "ix0236",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -32329,8 +32329,8 @@
     },
     {
      "id": "ix0237",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -32400,7 +32400,7 @@
   },
   {
    "id": "ive17",
-   "notes": "[1분 30초] 불 위 아지랑이 — SVG feTurbulence + feDisplacementMap · 손봄\n와! 불꽃 위 건물과 글자가 뜨거운 공기에 일렁인다\n어떻게: 잡음 무늬로 화면 픽셀을 조금씩 밀고, 잡음 주파수를 천천히 바꾼다\n우리 DPV 라면: 화재 사례 표지 · 「복사열」 설명 장\n한계: 계속 돌리면 CPU 를 쓴다. 글 읽는 장엔 쓰지 않는다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 불 위 아지랑이 — SVG feTurbulence + feDisplacementMap · 손봄\n와! 불꽃 위 건물과 글자가 뜨거운 공기에 일렁인다\n어떻게: 잡음 무늬로 화면 픽셀을 조금씩 밀고, 잡음 주파수를 천천히 바꾼다\n우리 DPV 라면: 화재 사례 표지 · 「복사열」 설명 장\n한계: 계속 돌리면 CPU 를 쓴다. 글 읽는 장엔 쓰지 않는다",
    "elements": [
     {
      "id": "ix0240",
@@ -32654,8 +32654,8 @@
     },
     {
      "id": "ix0252",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -32674,8 +32674,8 @@
     },
     {
      "id": "ix0253",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -32738,8 +32738,8 @@
     },
     {
      "id": "ix0256",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -32758,8 +32758,8 @@
     },
     {
      "id": "ix0257",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -32822,8 +32822,8 @@
     },
     {
      "id": "ix0260",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -32842,8 +32842,8 @@
     },
     {
      "id": "ix0261",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -32913,7 +32913,7 @@
   },
   {
    "id": "ive18",
-   "notes": "[1분 30초] 정전에 빛나는 축광 표지 — CSS box-shadow · 시간 감쇠 · 바로 가능\n와! 불이 꺼지면 피난 유도 표지와 계단 띠가 초록빛으로 떠올랐다 서서히 약해진다\n어떻게: 조명 상태에 따라 배경을 어둡게 하고, 표지 빛 크기를 시간에 따라 줄인다\n우리 DPV 라면: 피난 유도 · 축광 표지 교육, 「정전 상황」 퀴즈\n한계: 실제 휘도 · 지속 시간 값이 아니다. 개념 연출\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 정전에 빛나는 축광 표지 — CSS box-shadow · 시간 감쇠 · 바로 가능\n와! 불이 꺼지면 피난 유도 표지와 계단 띠가 초록빛으로 떠올랐다 서서히 약해진다\n어떻게: 조명 상태에 따라 배경을 어둡게 하고, 표지 빛 크기를 시간에 따라 줄인다\n우리 DPV 라면: 피난 유도 · 축광 표지 교육, 「정전 상황」 퀴즈\n한계: 실제 휘도 · 지속 시간 값이 아니다. 개념 연출",
    "elements": [
     {
      "id": "ix0264",
@@ -33167,8 +33167,8 @@
     },
     {
      "id": "ix0276",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -33187,8 +33187,8 @@
     },
     {
      "id": "ix0277",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -33251,8 +33251,8 @@
     },
     {
      "id": "ix0280",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -33271,8 +33271,8 @@
     },
     {
      "id": "ix0281",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -33335,8 +33335,8 @@
     },
     {
      "id": "ix0284",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -33355,8 +33355,8 @@
     },
     {
      "id": "ix0285",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -34197,7 +34197,7 @@
   },
   {
    "id": "ive21",
-   "notes": "[1분 30초] 넘어가는 책장 — preserve-3d + backface-visibility · 손봄\n와! 앞면 · 뒷면이 따로 있는 종이가 진짜 책처럼 넘어간다\n어떻게: 책장 한 장에 앞 · 뒤 두 면을 붙이고 왼쪽 끝을 축으로 rotateY 0 → -180°\n우리 DPV 라면: 교재 · 법령집 「다음 장」 전환, 목차 넘기기\n한계: 면이 많으면 무겁다. 넘기는 장은 한 장씩만\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 넘어가는 책장 — preserve-3d + backface-visibility · 손봄\n와! 앞면 · 뒷면이 따로 있는 종이가 진짜 책처럼 넘어간다\n어떻게: 책장 한 장에 앞 · 뒤 두 면을 붙이고 왼쪽 끝을 축으로 rotateY 0 → -180°\n우리 DPV 라면: 교재 · 법령집 「다음 장」 전환, 목차 넘기기\n한계: 면이 많으면 무겁다. 넘기는 장은 한 장씩만",
    "elements": [
     {
      "id": "ix0324",
@@ -34451,8 +34451,8 @@
     },
     {
      "id": "ix0336",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -34471,8 +34471,8 @@
     },
     {
      "id": "ix0337",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -34535,8 +34535,8 @@
     },
     {
      "id": "ix0340",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -34555,8 +34555,8 @@
     },
     {
      "id": "ix0341",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -34619,8 +34619,8 @@
     },
     {
      "id": "ix0344",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -34639,8 +34639,8 @@
     },
     {
      "id": "ix0345",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -34710,7 +34710,7 @@
   },
   {
    "id": "ive22",
-   "notes": "[1분 30초] 방화셔터 장 전환 — height 애니메이션 + 반복 그라데이션 · 바로 가능\n와! 금속 셔터가 내려왔다 올라가면 다음 단계 화면이 나타난다\n어떻게: 셔터 날개 14줄을 그라데이션으로 그리고, 덮개 높이를 0 → 100% → 0 으로\n우리 DPV 라면: 「1단계 → 2단계」 절차 장 전환, 방화구획 설명\n한계: 전환이 길면 답답하다. 1초 안쪽으로\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 방화셔터 장 전환 — height 애니메이션 + 반복 그라데이션 · 바로 가능\n와! 금속 셔터가 내려왔다 올라가면 다음 단계 화면이 나타난다\n어떻게: 셔터 날개 14줄을 그라데이션으로 그리고, 덮개 높이를 0 → 100% → 0 으로\n우리 DPV 라면: 「1단계 → 2단계」 절차 장 전환, 방화구획 설명\n한계: 전환이 길면 답답하다. 1초 안쪽으로",
    "elements": [
     {
      "id": "ix0348",
@@ -34964,8 +34964,8 @@
     },
     {
      "id": "ix0360",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -34984,8 +34984,8 @@
     },
     {
      "id": "ix0361",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -35048,8 +35048,8 @@
     },
     {
      "id": "ix0364",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -35068,8 +35068,8 @@
     },
     {
      "id": "ix0365",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -35132,8 +35132,8 @@
     },
     {
      "id": "ix0368",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -35152,8 +35152,8 @@
     },
     {
      "id": "ix0369",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -35223,7 +35223,7 @@
   },
   {
    "id": "ive23",
-   "notes": "[1분 30초] 종이 오려 겹친 풍경 — SVG path 층 + drop-shadow · 바로 가능\n와! 오린 색종이 산이 다섯 겹으로 겹쳐 깊이 있게 흔들린다\n어떻게: 물결 모양 산 5겹을 SVG 로 그리고 층마다 그림자 · 움직임 폭을 다르게 준다\n우리 DPV 라면: 산불 · 임야 화재 단원 표지, 쉬는 시간 화면\n한계: 층이 많으면 그림자 계산이 무겁다. 5겹 안팎\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 종이 오려 겹친 풍경 — SVG path 층 + drop-shadow · 바로 가능\n와! 오린 색종이 산이 다섯 겹으로 겹쳐 깊이 있게 흔들린다\n어떻게: 물결 모양 산 5겹을 SVG 로 그리고 층마다 그림자 · 움직임 폭을 다르게 준다\n우리 DPV 라면: 산불 · 임야 화재 단원 표지, 쉬는 시간 화면\n한계: 층이 많으면 그림자 계산이 무겁다. 5겹 안팎",
    "elements": [
     {
      "id": "ix0372",
@@ -35477,8 +35477,8 @@
     },
     {
      "id": "ix0384",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -35497,8 +35497,8 @@
     },
     {
      "id": "ix0385",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -35561,8 +35561,8 @@
     },
     {
      "id": "ix0388",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -35581,8 +35581,8 @@
     },
     {
      "id": "ix0389",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -35645,8 +35645,8 @@
     },
     {
      "id": "ix0392",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -35665,8 +35665,8 @@
     },
     {
      "id": "ix0393",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -35736,7 +35736,7 @@
   },
   {
    "id": "ive24",
-   "notes": "[1분 30초] 각도로 바뀌는 렌티큘러 — mask-image repeating-linear-gradient · 손봄\n와! 카드를 기울이면 줄무늬 사이로 두 그림이 바뀐다 (책받침 그림처럼)\n어떻게: 두 그림을 겹치고 위 그림의 줄무늬 마스크 굵기를 기울기에 맞춰 0 → 8px 로\n우리 DPV 라면: 「잘못된 행동 ↔ 바른 행동」 두 장면 비교\n한계: 사진이 줄무늬로 쪼개진다. 큰 글자 · 단순한 그림만\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 각도로 바뀌는 렌티큘러 — mask-image repeating-linear-gradient · 손봄\n와! 카드를 기울이면 줄무늬 사이로 두 그림이 바뀐다 (책받침 그림처럼)\n어떻게: 두 그림을 겹치고 위 그림의 줄무늬 마스크 굵기를 기울기에 맞춰 0 → 8px 로\n우리 DPV 라면: 「잘못된 행동 ↔ 바른 행동」 두 장면 비교\n한계: 사진이 줄무늬로 쪼개진다. 큰 글자 · 단순한 그림만",
    "elements": [
     {
      "id": "ix0396",
@@ -35990,8 +35990,8 @@
     },
     {
      "id": "ix0408",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -36010,8 +36010,8 @@
     },
     {
      "id": "ix0409",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -36074,8 +36074,8 @@
     },
     {
      "id": "ix0412",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -36094,8 +36094,8 @@
     },
     {
      "id": "ix0413",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -36158,8 +36158,8 @@
     },
     {
      "id": "ix0416",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -36178,8 +36178,8 @@
     },
     {
      "id": "ix0417",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -36249,7 +36249,7 @@
   },
   {
    "id": "ive25",
-   "notes": "[1분 30초] 떼어지는 스티커 · 테이프 — clip-path polygon + 접힌 모서리 SVG · 손봄\n와! 스티커 귀퉁이가 말려 올라가며 뒷면이 보인다\n어떻게: 떼는 만큼 모서리를 clip-path 로 잘라 내고, 접힌 삼각형을 대칭으로 계산해 그린다\n우리 DPV 라면: 「점검 완료」 배지, 메모 · 사진을 테이프로 붙인 장\n한계: 네모 스티커 기준 계산. 둥근 스티커는 더 복잡\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 떼어지는 스티커 · 테이프 — clip-path polygon + 접힌 모서리 SVG · 손봄\n와! 스티커 귀퉁이가 말려 올라가며 뒷면이 보인다\n어떻게: 떼는 만큼 모서리를 clip-path 로 잘라 내고, 접힌 삼각형을 대칭으로 계산해 그린다\n우리 DPV 라면: 「점검 완료」 배지, 메모 · 사진을 테이프로 붙인 장\n한계: 네모 스티커 기준 계산. 둥근 스티커는 더 복잡",
    "elements": [
     {
      "id": "ix0420",
@@ -36503,8 +36503,8 @@
     },
     {
      "id": "ix0432",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -36523,8 +36523,8 @@
     },
     {
      "id": "ix0433",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -36587,8 +36587,8 @@
     },
     {
      "id": "ix0436",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -36607,8 +36607,8 @@
     },
     {
      "id": "ix0437",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -36671,8 +36671,8 @@
     },
     {
      "id": "ix0440",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -36691,8 +36691,8 @@
     },
     {
      "id": "ix0441",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -36762,7 +36762,7 @@
   },
   {
    "id": "ive26",
-   "notes": "[1분 30초] 수놓은 와펜 패치 — 반복 그라데이션 실결 + SVG mask 점선 · 손봄\n와! 실결이 보이는 패치 가장자리에 바느질 점선이 한 땀씩 박힌다\n어떻게: 실결은 사선 반복 그라데이션, 바느질은 점선을 마스크로 조금씩 드러낸다\n우리 DPV 라면: 수료 배지 · 과정 엠블럼 · 이름표 장\n한계: 실제 소방 · 기관 마크를 그대로 쓰지 않는다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 수놓은 와펜 패치 — 반복 그라데이션 실결 + SVG mask 점선 · 손봄\n와! 실결이 보이는 패치 가장자리에 바느질 점선이 한 땀씩 박힌다\n어떻게: 실결은 사선 반복 그라데이션, 바느질은 점선을 마스크로 조금씩 드러낸다\n우리 DPV 라면: 수료 배지 · 과정 엠블럼 · 이름표 장\n한계: 실제 소방 · 기관 마크를 그대로 쓰지 않는다",
    "elements": [
     {
      "id": "ix0444",
@@ -37016,8 +37016,8 @@
     },
     {
      "id": "ix0456",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -37036,8 +37036,8 @@
     },
     {
      "id": "ix0457",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -37100,8 +37100,8 @@
     },
     {
      "id": "ix0460",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -37120,8 +37120,8 @@
     },
     {
      "id": "ix0461",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -37184,8 +37184,8 @@
     },
     {
      "id": "ix0464",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -37204,8 +37204,8 @@
     },
     {
      "id": "ix0465",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -37275,7 +37275,7 @@
   },
   {
    "id": "ive27",
-   "notes": "[1분 30초] 출력되는 감열지 지령서 — clip-path 톱니 + steps() 애니메이션 · 바로 가능\n와! 프린터 틈에서 출동 지령서가 한 줄씩 덜컥덜컥 나온다\n어떻게: 종이 아래 끝을 톱니 모양으로 자르고, 이동을 steps(34) 로 끊어서 움직인다\n우리 DPV 라면: 상황실 · 출동 지령 훈련, 사례 장 도입\n한계: 지령서 양식은 가상. 실제 양식 · 주소를 넣지 않는다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 출력되는 감열지 지령서 — clip-path 톱니 + steps() 애니메이션 · 바로 가능\n와! 프린터 틈에서 출동 지령서가 한 줄씩 덜컥덜컥 나온다\n어떻게: 종이 아래 끝을 톱니 모양으로 자르고, 이동을 steps(34) 로 끊어서 움직인다\n우리 DPV 라면: 상황실 · 출동 지령 훈련, 사례 장 도입\n한계: 지령서 양식은 가상. 실제 양식 · 주소를 넣지 않는다",
    "elements": [
     {
      "id": "ix0468",
@@ -37529,8 +37529,8 @@
     },
     {
      "id": "ix0480",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -37549,8 +37549,8 @@
     },
     {
      "id": "ix0481",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -37613,8 +37613,8 @@
     },
     {
      "id": "ix0484",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -37633,8 +37633,8 @@
     },
     {
      "id": "ix0485",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -37697,8 +37697,8 @@
     },
     {
      "id": "ix0488",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -37717,8 +37717,8 @@
     },
     {
      "id": "ix0489",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -37788,7 +37788,7 @@
   },
   {
    "id": "ive28",
-   "notes": "[1분 30초] 꾹 찍히는 결재 도장 — scale 착지 + multiply + 잡음 필터 · 바로 가능\n와! 「확인 · 결재 · 교육 이수」 도장이 차례로 꾹 찍히며 잉크 빠짐까지 보인다\n어떻게: 크게 → 살짝 작게 → 제자리로 착지시키고, 잡음 필터로 잉크가 덜 묻은 곳을 뚫는다\n우리 DPV 라면: 퀴즈 정답 「확인」, 수료 장, 결재 절차 설명\n한계: 실제 직인 · 서명처럼 보이면 안 된다. 교육용 표시만\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 꾹 찍히는 결재 도장 — scale 착지 + multiply + 잡음 필터 · 바로 가능\n와! 「확인 · 결재 · 교육 이수」 도장이 차례로 꾹 찍히며 잉크 빠짐까지 보인다\n어떻게: 크게 → 살짝 작게 → 제자리로 착지시키고, 잡음 필터로 잉크가 덜 묻은 곳을 뚫는다\n우리 DPV 라면: 퀴즈 정답 「확인」, 수료 장, 결재 절차 설명\n한계: 실제 직인 · 서명처럼 보이면 안 된다. 교육용 표시만",
    "elements": [
     {
      "id": "ix0492",
@@ -38042,8 +38042,8 @@
     },
     {
      "id": "ix0504",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -38062,8 +38062,8 @@
     },
     {
      "id": "ix0505",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -38126,8 +38126,8 @@
     },
     {
      "id": "ix0508",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -38146,8 +38146,8 @@
     },
     {
      "id": "ix0509",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -38210,8 +38210,8 @@
     },
     {
      "id": "ix0512",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -38230,8 +38230,8 @@
     },
     {
      "id": "ix0513",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -39072,7 +39072,7 @@
   },
   {
    "id": "ive31",
-   "notes": "[1분 30초] 자모가 조합되는 한글 — 유니코드 계산 0xAC00 + (초×21+중)×28+종 · 손봄\n와! 「ㅅ → 소 → 솝 → 소바 → 소방」 받침이 다음 글자로 넘어가는 순간이 보인다\n어떻게: 자모 입력 순서를 차례로 보여 주고, 글자 코드에서 초성 · 중성 · 종성을 거꾸로 계산해 적는다\n우리 DPV 라면: 한글 입력 · 문자 신고 · 「글자 하나가 데이터」 설명\n한계: 실제 입력기(IME)가 아니라 순서를 미리 적은 연출\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 자모가 조합되는 한글 — 유니코드 계산 0xAC00 + (초×21+중)×28+종 · 손봄\n와! 「ㅅ → 소 → 솝 → 소바 → 소방」 받침이 다음 글자로 넘어가는 순간이 보인다\n어떻게: 자모 입력 순서를 차례로 보여 주고, 글자 코드에서 초성 · 중성 · 종성을 거꾸로 계산해 적는다\n우리 DPV 라면: 한글 입력 · 문자 신고 · 「글자 하나가 데이터」 설명\n한계: 실제 입력기(IME)가 아니라 순서를 미리 적은 연출",
    "elements": [
     {
      "id": "ix0552",
@@ -39326,8 +39326,8 @@
     },
     {
      "id": "ix0564",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -39346,8 +39346,8 @@
     },
     {
      "id": "ix0565",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -39410,8 +39410,8 @@
     },
     {
      "id": "ix0568",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -39430,8 +39430,8 @@
     },
     {
      "id": "ix0569",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -39494,8 +39494,8 @@
     },
     {
      "id": "ix0572",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -39514,8 +39514,8 @@
     },
     {
      "id": "ix0573",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -39585,7 +39585,7 @@
   },
   {
    "id": "ive32",
-   "notes": "[1분 30초] 세로쓰기 현수막 — writing-mode: vertical-rl · text-combine-upright · 바로 가능\n와! 현수막처럼 세로로 흐르는 글 속에 「11 · 119」가 한 칸에 똑바로 선다\n어떻게: writing-mode 로 세로 줄을 만들고, 숫자 묶음은 text-combine-upright 로 세운다\n우리 DPV 라면: 불조심 강조의 달 현수막 · 표어 · 표지 옆 세로 띠\n한계: 긴 글은 읽기 어렵다. 표어 · 제목 한두 줄만\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 세로쓰기 현수막 — writing-mode: vertical-rl · text-combine-upright · 바로 가능\n와! 현수막처럼 세로로 흐르는 글 속에 「11 · 119」가 한 칸에 똑바로 선다\n어떻게: writing-mode 로 세로 줄을 만들고, 숫자 묶음은 text-combine-upright 로 세운다\n우리 DPV 라면: 불조심 강조의 달 현수막 · 표어 · 표지 옆 세로 띠\n한계: 긴 글은 읽기 어렵다. 표어 · 제목 한두 줄만",
    "elements": [
     {
      "id": "ix0576",
@@ -39839,8 +39839,8 @@
     },
     {
      "id": "ix0588",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -39859,8 +39859,8 @@
     },
     {
      "id": "ix0589",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -39923,8 +39923,8 @@
     },
     {
      "id": "ix0592",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -39943,8 +39943,8 @@
     },
     {
      "id": "ix0593",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -40007,8 +40007,8 @@
     },
     {
      "id": "ix0596",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -40027,8 +40027,8 @@
     },
     {
      "id": "ix0597",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -40098,7 +40098,7 @@
   },
   {
    "id": "ive33",
-   "notes": "[1분 30초] 윤곽선이 그려지는 글자 — SVG text + stroke-dasharray · 바로 가능\n와! 굵은 제목 윤곽이 펜으로 그리듯 그려진 뒤 색이 차오른다\n어떻게: 글자 윤곽에 점선 길이 900 을 주고 어긋남을 900 → 0 으로 줄인 뒤 채움을 켠다\n우리 DPV 라면: 표지 제목 등장, 장 구분 큰 글자\n한계: 글꼴이 늦게 오면 빈 화면. 글꼴을 미리 불러 둔다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 윤곽선이 그려지는 글자 — SVG text + stroke-dasharray · 바로 가능\n와! 굵은 제목 윤곽이 펜으로 그리듯 그려진 뒤 색이 차오른다\n어떻게: 글자 윤곽에 점선 길이 900 을 주고 어긋남을 900 → 0 으로 줄인 뒤 채움을 켠다\n우리 DPV 라면: 표지 제목 등장, 장 구분 큰 글자\n한계: 글꼴이 늦게 오면 빈 화면. 글꼴을 미리 불러 둔다",
    "elements": [
     {
      "id": "ix0600",
@@ -40352,8 +40352,8 @@
     },
     {
      "id": "ix0612",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -40372,8 +40372,8 @@
     },
     {
      "id": "ix0613",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -40436,8 +40436,8 @@
     },
     {
      "id": "ix0616",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -40456,8 +40456,8 @@
     },
     {
      "id": "ix0617",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -40520,8 +40520,8 @@
     },
     {
      "id": "ix0620",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -40540,8 +40540,8 @@
     },
     {
      "id": "ix0621",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -40611,7 +40611,7 @@
   },
   {
    "id": "ive34",
-   "notes": "[1분 30초] 겹겹 윤곽 메아리 글자 — -webkit-text-stroke · 복제 지연 · 바로 가능\n와! 주황 제목 뒤로 윤곽선 복제 6겹이 메아리처럼 퍼졌다 모인다\n어떻게: 같은 글자를 윤곽만 남겨 여러 벌 겹치고, 한 벌마다 조금씩 늦게 움직인다\n우리 DPV 라면: 장 구분 제목 · 「구조 · 출동」 강조 한 단어\n한계: 글자를 여러 벌 그려 화면 읽기 프로그램용 원문을 따로 둔다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 겹겹 윤곽 메아리 글자 — -webkit-text-stroke · 복제 지연 · 바로 가능\n와! 주황 제목 뒤로 윤곽선 복제 6겹이 메아리처럼 퍼졌다 모인다\n어떻게: 같은 글자를 윤곽만 남겨 여러 벌 겹치고, 한 벌마다 조금씩 늦게 움직인다\n우리 DPV 라면: 장 구분 제목 · 「구조 · 출동」 강조 한 단어\n한계: 글자를 여러 벌 그려 화면 읽기 프로그램용 원문을 따로 둔다",
    "elements": [
     {
      "id": "ix0624",
@@ -40865,8 +40865,8 @@
     },
     {
      "id": "ix0636",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -40885,8 +40885,8 @@
     },
     {
      "id": "ix0637",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -40949,8 +40949,8 @@
     },
     {
      "id": "ix0640",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -40969,8 +40969,8 @@
     },
     {
      "id": "ix0641",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -41033,8 +41033,8 @@
     },
     {
      "id": "ix0644",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -41053,8 +41053,8 @@
     },
     {
      "id": "ix0645",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -41124,7 +41124,7 @@
   },
   {
    "id": "ive35",
-   "notes": "[1분 30초] 글자가 곧 막대그래프 — transform: scaleY (글자별) · 바로 가능\n와! 「봄 · 여름 · 가을 · 겨울」 글자 높이가 화재 건수만큼 자란다\n어떻게: 글자마다 나눠 아래쪽을 축으로 값만큼 scaleY 로 늘린다\n우리 DPV 라면: 계절 · 요일별 통계 한 장 요약 (가상 표시)\n한계: 정확한 비교는 어렵다. 숫자를 꼭 같이 적는다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 글자가 곧 막대그래프 — transform: scaleY (글자별) · 바로 가능\n와! 「봄 · 여름 · 가을 · 겨울」 글자 높이가 화재 건수만큼 자란다\n어떻게: 글자마다 나눠 아래쪽을 축으로 값만큼 scaleY 로 늘린다\n우리 DPV 라면: 계절 · 요일별 통계 한 장 요약 (가상 표시)\n한계: 정확한 비교는 어렵다. 숫자를 꼭 같이 적는다",
    "elements": [
     {
      "id": "ix0648",
@@ -41378,8 +41378,8 @@
     },
     {
      "id": "ix0660",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -41398,8 +41398,8 @@
     },
     {
      "id": "ix0661",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -41462,8 +41462,8 @@
     },
     {
      "id": "ix0664",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -41482,8 +41482,8 @@
     },
     {
      "id": "ix0665",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -41546,8 +41546,8 @@
     },
     {
      "id": "ix0668",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -41566,8 +41566,8 @@
     },
     {
      "id": "ix0669",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -41637,7 +41637,7 @@
   },
   {
    "id": "ive36",
-   "notes": "[1분 30초] 균형 잡힌 줄바꿈 — text-wrap: balance · word-break: keep-all · 바로 가능\n와! 상자 폭이 바뀌어도 제목 줄 길이가 고르게 맞춰져 마지막 줄 외톨이 단어가 없다\n어떻게: 제목 · 카드 제목에 text-wrap: balance 한 줄. 한국어는 keep-all 로 낱말을 지킨다\n우리 DPV 라면: DPV 모든 제목 · 카드 제목에 기본값으로\n한계: 최신 브라우저만(크롬 114 · 사파리 17.5 · Firefox 121~). 긴 본문엔 안 걸림\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 균형 잡힌 줄바꿈 — text-wrap: balance · word-break: keep-all · 바로 가능\n와! 상자 폭이 바뀌어도 제목 줄 길이가 고르게 맞춰져 마지막 줄 외톨이 단어가 없다\n어떻게: 제목 · 카드 제목에 text-wrap: balance 한 줄. 한국어는 keep-all 로 낱말을 지킨다\n우리 DPV 라면: DPV 모든 제목 · 카드 제목에 기본값으로\n한계: 최신 브라우저만(크롬 114 · 사파리 17.5 · Firefox 121~). 긴 본문엔 안 걸림",
    "elements": [
     {
      "id": "ix0672",
@@ -41891,8 +41891,8 @@
     },
     {
      "id": "ix0684",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -41911,8 +41911,8 @@
     },
     {
      "id": "ix0685",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -41975,8 +41975,8 @@
     },
     {
      "id": "ix0688",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -41995,8 +41995,8 @@
     },
     {
      "id": "ix0689",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -42059,8 +42059,8 @@
     },
     {
      "id": "ix0692",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -42079,8 +42079,8 @@
     },
     {
      "id": "ix0693",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -42150,7 +42150,7 @@
   },
   {
    "id": "ive37",
-   "notes": "[1분 30초] 장식 첫 글자 — ::first-letter + initial-letter: 3 · 바로 가능\n와! 사례 문단 첫 글자가 정확히 세 줄 높이로 내려앉는 잡지 지면\n어떻게: 첫 글자에 initial-letter: 3 을 주면 줄 높이를 계산해 맞춰 준다\n우리 DPV 라면: 사례 읽기 · 판례 · 칼럼 장\n한계: Firefox 는 아직 미지원(보통 글자로 보임). 사파리는 -webkit-\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 장식 첫 글자 — ::first-letter + initial-letter: 3 · 바로 가능\n와! 사례 문단 첫 글자가 정확히 세 줄 높이로 내려앉는 잡지 지면\n어떻게: 첫 글자에 initial-letter: 3 을 주면 줄 높이를 계산해 맞춰 준다\n우리 DPV 라면: 사례 읽기 · 판례 · 칼럼 장\n한계: Firefox 는 아직 미지원(보통 글자로 보임). 사파리는 -webkit-",
    "elements": [
     {
      "id": "ix0696",
@@ -42404,8 +42404,8 @@
     },
     {
      "id": "ix0708",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -42424,8 +42424,8 @@
     },
     {
      "id": "ix0709",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -42488,8 +42488,8 @@
     },
     {
      "id": "ix0712",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -42508,8 +42508,8 @@
     },
     {
      "id": "ix0713",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -42572,8 +42572,8 @@
     },
     {
      "id": "ix0716",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -42592,8 +42592,8 @@
     },
     {
      "id": "ix0717",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -42663,7 +42663,7 @@
   },
   {
    "id": "ive38",
-   "notes": "[1분 30초] 멀어지는 자막 — perspective + rotateX + mask-image · 바로 가능\n와! 영화 오프닝처럼 노란 글이 바닥을 따라 멀리 흘러간다\n어떻게: 글 판을 뒤로 눕히고(rotateX) 위로 흘린다. 위쪽은 마스크로 사라지게\n우리 DPV 라면: 사례 소개 장 도입, 교육 과정 오프닝\n한계: 읽기 어렵다. 3~4줄 분위기용, 내용 설명엔 쓰지 않는다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 멀어지는 자막 — perspective + rotateX + mask-image · 바로 가능\n와! 영화 오프닝처럼 노란 글이 바닥을 따라 멀리 흘러간다\n어떻게: 글 판을 뒤로 눕히고(rotateX) 위로 흘린다. 위쪽은 마스크로 사라지게\n우리 DPV 라면: 사례 소개 장 도입, 교육 과정 오프닝\n한계: 읽기 어렵다. 3~4줄 분위기용, 내용 설명엔 쓰지 않는다",
    "elements": [
     {
      "id": "ix0720",
@@ -42917,8 +42917,8 @@
     },
     {
      "id": "ix0732",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -42937,8 +42937,8 @@
     },
     {
      "id": "ix0733",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -43001,8 +43001,8 @@
     },
     {
      "id": "ix0736",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -43021,8 +43021,8 @@
     },
     {
      "id": "ix0737",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -43085,8 +43085,8 @@
     },
     {
      "id": "ix0740",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -43105,8 +43105,8 @@
     },
     {
      "id": "ix0741",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -43947,7 +43947,7 @@
   },
   {
    "id": "ive41",
-   "notes": "[1분 30초] 끝없이 이어지는 트루셰 타일 — Canvas arc · 칸 무작위 회전 · 바로 가능\n와! 칸 하나를 돌릴 때마다 길이 새로 이어지며 무늬가 계속 바뀐다\n어떻게: 사분원 두 개가 든 칸을 깔고, 칸 하나씩 90° 돌려 부드럽게 맞춘다\n우리 DPV 라면: 쉬는 시간 · 대기 화면, 장 구분 배경\n한계: 무늬가 강하다. 글자 뒤에는 어둡게 깐다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 끝없이 이어지는 트루셰 타일 — Canvas arc · 칸 무작위 회전 · 바로 가능\n와! 칸 하나를 돌릴 때마다 길이 새로 이어지며 무늬가 계속 바뀐다\n어떻게: 사분원 두 개가 든 칸을 깔고, 칸 하나씩 90° 돌려 부드럽게 맞춘다\n우리 DPV 라면: 쉬는 시간 · 대기 화면, 장 구분 배경\n한계: 무늬가 강하다. 글자 뒤에는 어둡게 깐다",
    "elements": [
     {
      "id": "ix0780",
@@ -44201,8 +44201,8 @@
     },
     {
      "id": "ix0792",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -44221,8 +44221,8 @@
     },
     {
      "id": "ix0793",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -44285,8 +44285,8 @@
     },
     {
      "id": "ix0796",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -44305,8 +44305,8 @@
     },
     {
      "id": "ix0797",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -44369,8 +44369,8 @@
     },
     {
      "id": "ix0800",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -44389,8 +44389,8 @@
     },
     {
      "id": "ix0801",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -44460,7 +44460,7 @@
   },
   {
    "id": "ive42",
-   "notes": "[1분 30초] 모아레 물결 — SVG circle 동심원 두 벌 · 바로 가능\n와! 동심원 두 벌이 겹쳐 조금 움직였을 뿐인데 큰 물결이 생겼다 사라진다\n어떻게: 같은 간격 동심원 두 벌을 겹치고 한 벌만 천천히 옮긴다\n우리 DPV 라면: 「간섭 · 파동」 설명, 쉬는 시간 화면\n한계: 눈이 어지러울 수 있다. 짧게 · 작게\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 모아레 물결 — SVG circle 동심원 두 벌 · 바로 가능\n와! 동심원 두 벌이 겹쳐 조금 움직였을 뿐인데 큰 물결이 생겼다 사라진다\n어떻게: 같은 간격 동심원 두 벌을 겹치고 한 벌만 천천히 옮긴다\n우리 DPV 라면: 「간섭 · 파동」 설명, 쉬는 시간 화면\n한계: 눈이 어지러울 수 있다. 짧게 · 작게",
    "elements": [
     {
      "id": "ix0804",
@@ -44714,8 +44714,8 @@
     },
     {
      "id": "ix0816",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -44734,8 +44734,8 @@
     },
     {
      "id": "ix0817",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -44798,8 +44798,8 @@
     },
     {
      "id": "ix0820",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -44818,8 +44818,8 @@
     },
     {
      "id": "ix0821",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -44882,8 +44882,8 @@
     },
     {
      "id": "ix0824",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -44902,8 +44902,8 @@
     },
     {
      "id": "ix0825",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -44973,7 +44973,7 @@
   },
   {
    "id": "ive43",
-   "notes": "[1분 30초] 튀어나오는 체크무늬 (옵아트) — Canvas 꼭짓점 변형 · 손봄\n와! 흑백 체크 판 한 곳이 볼록 렌즈처럼 부풀어 화면이 튀어나온다\n어떻게: 격자 꼭짓점만 「가까울수록 밖으로」 밀어 다시 그린다\n우리 DPV 라면: 「여기를 보세요」 강조 · 장 전환 배경\n한계: 착시 효과라 오래 보면 어지럽다. 3초 안팎\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 튀어나오는 체크무늬 (옵아트) — Canvas 꼭짓점 변형 · 손봄\n와! 흑백 체크 판 한 곳이 볼록 렌즈처럼 부풀어 화면이 튀어나온다\n어떻게: 격자 꼭짓점만 「가까울수록 밖으로」 밀어 다시 그린다\n우리 DPV 라면: 「여기를 보세요」 강조 · 장 전환 배경\n한계: 착시 효과라 오래 보면 어지럽다. 3초 안팎",
    "elements": [
     {
      "id": "ix0828",
@@ -45227,8 +45227,8 @@
     },
     {
      "id": "ix0840",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -45247,8 +45247,8 @@
     },
     {
      "id": "ix0841",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -45311,8 +45311,8 @@
     },
     {
      "id": "ix0844",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -45331,8 +45331,8 @@
     },
     {
      "id": "ix0845",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -45395,8 +45395,8 @@
     },
     {
      "id": "ix0848",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -45415,8 +45415,8 @@
     },
     {
      "id": "ix0849",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -45486,7 +45486,7 @@
   },
   {
    "id": "ive44",
-   "notes": "[1분 30초] 바람에 흔들리는 프랙탈 나무 — Canvas 재귀 그리기 · 손봄\n와! 가지 하나를 둘로 나누는 규칙 9번으로 나무가 자라고 바람에 흔들린다\n어떻게: 같은 함수를 짧게 · 각도를 틀어 다시 부르는 재귀. 각도에 사인파를 더한다\n우리 DPV 라면: 산불 단원 표지, 「조직 · 지휘 체계」 가지 그림\n한계: 깊이 10 을 넘으면 급격히 느려진다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 바람에 흔들리는 프랙탈 나무 — Canvas 재귀 그리기 · 손봄\n와! 가지 하나를 둘로 나누는 규칙 9번으로 나무가 자라고 바람에 흔들린다\n어떻게: 같은 함수를 짧게 · 각도를 틀어 다시 부르는 재귀. 각도에 사인파를 더한다\n우리 DPV 라면: 산불 단원 표지, 「조직 · 지휘 체계」 가지 그림\n한계: 깊이 10 을 넘으면 급격히 느려진다",
    "elements": [
     {
      "id": "ix0852",
@@ -45740,8 +45740,8 @@
     },
     {
      "id": "ix0864",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -45760,8 +45760,8 @@
     },
     {
      "id": "ix0865",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -45824,8 +45824,8 @@
     },
     {
      "id": "ix0868",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -45844,8 +45844,8 @@
     },
     {
      "id": "ix0869",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -45908,8 +45908,8 @@
     },
     {
      "id": "ix0872",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -45928,8 +45928,8 @@
     },
     {
      "id": "ix0873",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -45999,7 +45999,7 @@
   },
   {
    "id": "ive45",
-   "notes": "[1분 30초] 불이 번지는 셀 자동자 — Canvas ImageData · 칸 규칙 · 손봄\n와! 바람 부는 쪽으로 불이 칸칸이 옮겨붙고, 탄 자리는 다시 번지지 않는다\n어떻게: 칸마다 나무 · 불 · 탄 자리 셋 중 하나. 옆 칸이 타면 확률로 옮겨붙고 바람 쪽 확률을 높인다\n우리 DPV 라면: 산불 확산 · 방화선 설명, 「빈 칸을 만들면 멈춘다」 실습\n한계: 개념 모형이다. 실제 산불 예측에 쓰지 않는다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 불이 번지는 셀 자동자 — Canvas ImageData · 칸 규칙 · 손봄\n와! 바람 부는 쪽으로 불이 칸칸이 옮겨붙고, 탄 자리는 다시 번지지 않는다\n어떻게: 칸마다 나무 · 불 · 탄 자리 셋 중 하나. 옆 칸이 타면 확률로 옮겨붙고 바람 쪽 확률을 높인다\n우리 DPV 라면: 산불 확산 · 방화선 설명, 「빈 칸을 만들면 멈춘다」 실습\n한계: 개념 모형이다. 실제 산불 예측에 쓰지 않는다",
    "elements": [
     {
      "id": "ix0876",
@@ -46253,8 +46253,8 @@
     },
     {
      "id": "ix0888",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -46273,8 +46273,8 @@
     },
     {
      "id": "ix0889",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -46337,8 +46337,8 @@
     },
     {
      "id": "ix0892",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -46357,8 +46357,8 @@
     },
     {
      "id": "ix0893",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -46421,8 +46421,8 @@
     },
     {
      "id": "ix0896",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -46441,8 +46441,8 @@
     },
     {
      "id": "ix0897",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -46512,7 +46512,7 @@
   },
   {
    "id": "ive46",
-   "notes": "[1분 30초] 길을 찾는 피난 미로 — Canvas · 깊이 우선 생성 + 너비 우선 탐색 · 손봄\n와! 미로가 스스로 만들어진 뒤, 「현재 위치 → 비상구」 가장 짧은 길이 그려진다\n어떻게: 막다른 곳까지 파고 돌아오며 미로를 만들고, 너비 우선 탐색으로 최단 길을 찾는다\n우리 DPV 라면: 피난 동선 · 「가장 가까운 출구」 개념 설명\n한계: 격자 미로다. 실제 건물 평면 계산이 아니다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 길을 찾는 피난 미로 — Canvas · 깊이 우선 생성 + 너비 우선 탐색 · 손봄\n와! 미로가 스스로 만들어진 뒤, 「현재 위치 → 비상구」 가장 짧은 길이 그려진다\n어떻게: 막다른 곳까지 파고 돌아오며 미로를 만들고, 너비 우선 탐색으로 최단 길을 찾는다\n우리 DPV 라면: 피난 동선 · 「가장 가까운 출구」 개념 설명\n한계: 격자 미로다. 실제 건물 평면 계산이 아니다",
    "elements": [
     {
      "id": "ix0900",
@@ -46766,8 +46766,8 @@
     },
     {
      "id": "ix0912",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -46786,8 +46786,8 @@
     },
     {
      "id": "ix0913",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -46850,8 +46850,8 @@
     },
     {
      "id": "ix0916",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -46870,8 +46870,8 @@
     },
     {
      "id": "ix0917",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -46934,8 +46934,8 @@
     },
     {
      "id": "ix0920",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -46954,8 +46954,8 @@
     },
     {
      "id": "ix0921",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -47025,7 +47025,7 @@
   },
   {
    "id": "ive47",
-   "notes": "[1분 30초] 픽셀 불꽃 — Canvas · Doom fire 알고리즘 · 바로 가능\n와! 픽셀 불꽃이 타오르다 「열 공급을 끊으면」 위에서부터 사그라든다\n어떻게: 맨 아래 줄에 열을 넣고, 칸마다 위 칸으로 옮기며 조금씩 식히고 옆으로 흔든다\n우리 DPV 라면: 「연소의 3요소 — 열을 빼면 꺼진다」 설명\n한계: 레트로 느낌이 강하다. 진지한 사례 장엔 맞지 않을 수 있다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 픽셀 불꽃 — Canvas · Doom fire 알고리즘 · 바로 가능\n와! 픽셀 불꽃이 타오르다 「열 공급을 끊으면」 위에서부터 사그라든다\n어떻게: 맨 아래 줄에 열을 넣고, 칸마다 위 칸으로 옮기며 조금씩 식히고 옆으로 흔든다\n우리 DPV 라면: 「연소의 3요소 — 열을 빼면 꺼진다」 설명\n한계: 레트로 느낌이 강하다. 진지한 사례 장엔 맞지 않을 수 있다",
    "elements": [
     {
      "id": "ix0924",
@@ -47279,8 +47279,8 @@
     },
     {
      "id": "ix0936",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -47299,8 +47299,8 @@
     },
     {
      "id": "ix0937",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -47363,8 +47363,8 @@
     },
     {
      "id": "ix0940",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -47383,8 +47383,8 @@
     },
     {
      "id": "ix0941",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -47447,8 +47447,8 @@
     },
     {
      "id": "ix0944",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -47467,8 +47467,8 @@
     },
     {
      "id": "ix0945",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -47538,7 +47538,7 @@
   },
   {
    "id": "ive48",
-   "notes": "[1분 30초] 내려오는 연기층 — Canvas 잡음 + 경계선 · 손봄\n와! 천장에 쌓인 연기층이 점점 내려오고 낮은 자세로 출입구에 간다\n어떻게: 천장부터 높이가 커지는 연기 띠를 잡음으로 일렁이게 그리고 경계선을 따라 표시한다\n우리 DPV 라면: 피난 교육 「낮은 자세」, 연기 확산 개념 설명\n한계: 개념도다. 실제 연기 유동 · 시간은 검증된 자료로\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 내려오는 연기층 — Canvas 잡음 + 경계선 · 손봄\n와! 천장에 쌓인 연기층이 점점 내려오고 낮은 자세로 출입구에 간다\n어떻게: 천장부터 높이가 커지는 연기 띠를 잡음으로 일렁이게 그리고 경계선을 따라 표시한다\n우리 DPV 라면: 피난 교육 「낮은 자세」, 연기 확산 개념 설명\n한계: 개념도다. 실제 연기 유동 · 시간은 검증된 자료로",
    "elements": [
     {
      "id": "ix0948",
@@ -47792,8 +47792,8 @@
     },
     {
      "id": "ix0960",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -47812,8 +47812,8 @@
     },
     {
      "id": "ix0961",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -47876,8 +47876,8 @@
     },
     {
      "id": "ix0964",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -47896,8 +47896,8 @@
     },
     {
      "id": "ix0965",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -47960,8 +47960,8 @@
     },
     {
      "id": "ix0968",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -47980,8 +47980,8 @@
     },
     {
      "id": "ix0969",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -48822,7 +48822,7 @@
   },
   {
    "id": "ive51",
-   "notes": "[1분 30초] 와플 차트 — CSS 칸 100개 · 지연 애니메이션 · 바로 가능\n와! 100칸이 원인별 색으로 차례로 채워져 비율이 바로 보인다\n어떻게: 10×10 칸에 값만큼 색을 칠하고, 칸마다 지연을 조금씩 준다\n우리 DPV 라면: 화재 원인 · 장소 비율 장 (출처 · 가상 표기)\n한계: 항목이 5개를 넘으면 색이 헷갈린다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 와플 차트 — CSS 칸 100개 · 지연 애니메이션 · 바로 가능\n와! 100칸이 원인별 색으로 차례로 채워져 비율이 바로 보인다\n어떻게: 10×10 칸에 값만큼 색을 칠하고, 칸마다 지연을 조금씩 준다\n우리 DPV 라면: 화재 원인 · 장소 비율 장 (출처 · 가상 표기)\n한계: 항목이 5개를 넘으면 색이 헷갈린다",
    "elements": [
     {
      "id": "ix1008",
@@ -49076,8 +49076,8 @@
     },
     {
      "id": "ix1020",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -49096,8 +49096,8 @@
     },
     {
      "id": "ix1021",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -49160,8 +49160,8 @@
     },
     {
      "id": "ix1024",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -49180,8 +49180,8 @@
     },
     {
      "id": "ix1025",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -49244,8 +49244,8 @@
     },
     {
      "id": "ix1028",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -49264,8 +49264,8 @@
     },
     {
      "id": "ix1029",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -49335,7 +49335,7 @@
   },
   {
    "id": "ive52",
-   "notes": "[1분 30초] 사람 그림 통계 (아이소타입) — SVG 아이콘 반복 · 바로 가능\n와! 「10명 중 4명 → 9명」 사람 그림이 하나씩 채워진다\n어떻게: 사람 아이콘 하나 = 1명으로 정하고 값만큼 색을 채운다\n우리 DPV 라면: 교육 전 · 후 비교, 수료 결과 장\n한계: 「그림 하나 = 몇 명」을 꼭 적는다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 사람 그림 통계 (아이소타입) — SVG 아이콘 반복 · 바로 가능\n와! 「10명 중 4명 → 9명」 사람 그림이 하나씩 채워진다\n어떻게: 사람 아이콘 하나 = 1명으로 정하고 값만큼 색을 채운다\n우리 DPV 라면: 교육 전 · 후 비교, 수료 결과 장\n한계: 「그림 하나 = 몇 명」을 꼭 적는다",
    "elements": [
     {
      "id": "ix1032",
@@ -49589,8 +49589,8 @@
     },
     {
      "id": "ix1044",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -49609,8 +49609,8 @@
     },
     {
      "id": "ix1045",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -49673,8 +49673,8 @@
     },
     {
      "id": "ix1048",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -49693,8 +49693,8 @@
     },
     {
      "id": "ix1049",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -49757,8 +49757,8 @@
     },
     {
      "id": "ix1052",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -49777,8 +49777,8 @@
     },
     {
      "id": "ix1053",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -49848,7 +49848,7 @@
   },
   {
    "id": "ive53",
-   "notes": "[1분 30초] 나이팅게일 장미 그림 — SVG path 호(A) · 제곱근 반지름 · 손봄\n와! 12달 조각이 차례로 피어나며 겨울 쪽이 한눈에 크다\n어떻게: 조각 넓이가 값에 비례하도록 반지름을 값의 제곱근으로 잡는다\n우리 DPV 라면: 월별 · 계절별 화재 경향 (가상 표기)\n한계: 정확한 비교는 막대가 낫다. 「경향」만 보여 줄 때\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 나이팅게일 장미 그림 — SVG path 호(A) · 제곱근 반지름 · 손봄\n와! 12달 조각이 차례로 피어나며 겨울 쪽이 한눈에 크다\n어떻게: 조각 넓이가 값에 비례하도록 반지름을 값의 제곱근으로 잡는다\n우리 DPV 라면: 월별 · 계절별 화재 경향 (가상 표기)\n한계: 정확한 비교는 막대가 낫다. 「경향」만 보여 줄 때",
    "elements": [
     {
      "id": "ix1056",
@@ -50102,8 +50102,8 @@
     },
     {
      "id": "ix1068",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -50122,8 +50122,8 @@
     },
     {
      "id": "ix1069",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -50186,8 +50186,8 @@
     },
     {
      "id": "ix1072",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -50206,8 +50206,8 @@
     },
     {
      "id": "ix1073",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -50270,8 +50270,8 @@
     },
     {
      "id": "ix1076",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -50290,8 +50290,8 @@
     },
     {
      "id": "ix1077",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -50361,7 +50361,7 @@
   },
   {
    "id": "ive54",
-   "notes": "[1분 30초] 흐름 띠 그림 (생키) — SVG 베지어 곡선 + 흐르는 점선 · 손봄\n와! 신고 유형이 어떤 결과로 흘러갔는지 굵은 띠가 이어지고 점이 흐른다\n어떻게: 띠 굵기 = 건수. 양쪽 쌓인 높이를 계산해 곡선으로 잇고 점선을 흘린다\n우리 DPV 라면: 신고 → 출동 → 결과 흐름, 예산 · 인력 흐름\n한계: 줄기가 10개를 넘으면 엉킨다\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 흐름 띠 그림 (생키) — SVG 베지어 곡선 + 흐르는 점선 · 손봄\n와! 신고 유형이 어떤 결과로 흘러갔는지 굵은 띠가 이어지고 점이 흐른다\n어떻게: 띠 굵기 = 건수. 양쪽 쌓인 높이를 계산해 곡선으로 잇고 점선을 흘린다\n우리 DPV 라면: 신고 → 출동 → 결과 흐름, 예산 · 인력 흐름\n한계: 줄기가 10개를 넘으면 엉킨다",
    "elements": [
     {
      "id": "ix1080",
@@ -50615,8 +50615,8 @@
     },
     {
      "id": "ix1092",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -50635,8 +50635,8 @@
     },
     {
      "id": "ix1093",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -50699,8 +50699,8 @@
     },
     {
      "id": "ix1096",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -50719,8 +50719,8 @@
     },
     {
      "id": "ix1097",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -50783,8 +50783,8 @@
     },
     {
      "id": "ix1100",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -50803,8 +50803,8 @@
     },
     {
      "id": "ix1101",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -50874,7 +50874,7 @@
   },
   {
    "id": "ive55",
-   "notes": "[1분 30초] 기울기 그래프 — SVG line + pathLength 그리기 · 바로 가능\n와! 두 시점 사이 선 기울기만 남겨 「A 센터만 크게 올랐다」가 바로 보인다\n어떻게: 왼쪽 · 오른쪽 세로축 두 개에 값을 찍고 선으로 잇는다. 강조 하나만 색\n우리 DPV 라면: 부서 · 센터별 전후 비교 (가상 표기)\n한계: 시점 두 개 비교에만. 추세는 꺾은선으로\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 기울기 그래프 — SVG line + pathLength 그리기 · 바로 가능\n와! 두 시점 사이 선 기울기만 남겨 「A 센터만 크게 올랐다」가 바로 보인다\n어떻게: 왼쪽 · 오른쪽 세로축 두 개에 값을 찍고 선으로 잇는다. 강조 하나만 색\n우리 DPV 라면: 부서 · 센터별 전후 비교 (가상 표기)\n한계: 시점 두 개 비교에만. 추세는 꺾은선으로",
    "elements": [
     {
      "id": "ix1104",
@@ -51128,8 +51128,8 @@
     },
     {
      "id": "ix1116",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -51148,8 +51148,8 @@
     },
     {
      "id": "ix1117",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -51212,8 +51212,8 @@
     },
     {
      "id": "ix1120",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -51232,8 +51232,8 @@
     },
     {
      "id": "ix1121",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -51296,8 +51296,8 @@
     },
     {
      "id": "ix1124",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -51316,8 +51316,8 @@
     },
     {
      "id": "ix1125",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -51387,7 +51387,7 @@
   },
   {
    "id": "ive56",
-   "notes": "[1분 30초] 벌떼 점 그림 — JS 겹침 피하기 배치 + div 점 · 손봄\n와! 출동 한 건이 점 하나로 떨어져 쌓이며 도착 시간 분포가 드러난다\n어떻게: 시간 순으로 점을 놓고, 겹치면 위 · 아래로 비켜 가장 가까운 빈자리에 둔다\n우리 DPV 라면: 도착 시간 · 대응 시간 분포 (가상 표기)\n한계: 점이 수백 개를 넘으면 겹친다. 그땐 막대로\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 벌떼 점 그림 — JS 겹침 피하기 배치 + div 점 · 손봄\n와! 출동 한 건이 점 하나로 떨어져 쌓이며 도착 시간 분포가 드러난다\n어떻게: 시간 순으로 점을 놓고, 겹치면 위 · 아래로 비켜 가장 가까운 빈자리에 둔다\n우리 DPV 라면: 도착 시간 · 대응 시간 분포 (가상 표기)\n한계: 점이 수백 개를 넘으면 겹친다. 그땐 막대로",
    "elements": [
     {
      "id": "ix1128",
@@ -51641,8 +51641,8 @@
     },
     {
      "id": "ix1140",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -51661,8 +51661,8 @@
     },
     {
      "id": "ix1141",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -51725,8 +51725,8 @@
     },
     {
      "id": "ix1144",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -51745,8 +51745,8 @@
     },
     {
      "id": "ix1145",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -51809,8 +51809,8 @@
     },
     {
      "id": "ix1148",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -51829,8 +51829,8 @@
     },
     {
      "id": "ix1149",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -51900,7 +51900,7 @@
   },
   {
    "id": "ive57",
-   "notes": "[1분 30초] 겹친 능선 (리지라인) — Canvas 경로 채우기 겹침 · 손봄\n와! 요일마다 시간대별 출동 분포가 산줄기처럼 겹쳐 그려진다\n어떻게: 줄마다 분포 곡선을 아래로 내려 그리고, 앞줄을 배경색으로 채워 뒷줄을 가린다\n우리 DPV 라면: 요일 × 시간대 출동 경향 (가상 표기)\n한계: 세로 크기 비교는 대략만. 정확한 값은 표로\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 겹친 능선 (리지라인) — Canvas 경로 채우기 겹침 · 손봄\n와! 요일마다 시간대별 출동 분포가 산줄기처럼 겹쳐 그려진다\n어떻게: 줄마다 분포 곡선을 아래로 내려 그리고, 앞줄을 배경색으로 채워 뒷줄을 가린다\n우리 DPV 라면: 요일 × 시간대 출동 경향 (가상 표기)\n한계: 세로 크기 비교는 대략만. 정확한 값은 표로",
    "elements": [
     {
      "id": "ix1152",
@@ -52154,8 +52154,8 @@
     },
     {
      "id": "ix1164",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -52174,8 +52174,8 @@
     },
     {
      "id": "ix1165",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -52238,8 +52238,8 @@
     },
     {
      "id": "ix1168",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -52258,8 +52258,8 @@
     },
     {
      "id": "ix1169",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -52322,8 +52322,8 @@
     },
     {
      "id": "ix1172",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -52342,8 +52342,8 @@
     },
     {
      "id": "ix1173",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -52413,7 +52413,7 @@
   },
   {
    "id": "ive58",
-   "notes": "[1분 30초] 원 채우기 (버블 묶음) — JS 밀어내기 계산 + div 원 · 손봄\n와! 출동 유형 원들이 서로 밀어내며 자리를 잡고, 넓이로 크기가 비교된다\n어떻게: 원 넓이 ∝ 값. 가운데로 당기고 겹친 원끼리 밀어내기를 몇 번 되풀이한다\n우리 DPV 라면: 출동 유형 · 민원 유형 구성 (가상 표기)\n한계: 작은 원은 글자가 안 들어간다. 범례를 따로\n(클릭할 때마다 오른쪽 카드: 어떻게 → 우리 DPV 라면 → 한계)",
+   "notes": "[1분 30초] 원 채우기 (버블 묶음) — JS 밀어내기 계산 + div 원 · 손봄\n와! 출동 유형 원들이 서로 밀어내며 자리를 잡고, 넓이로 크기가 비교된다\n어떻게: 원 넓이 ∝ 값. 가운데로 당기고 겹친 원끼리 밀어내기를 몇 번 되풀이한다\n우리 DPV 라면: 출동 유형 · 민원 유형 구성 (가상 표기)\n한계: 작은 원은 글자가 안 들어간다. 범례를 따로",
    "elements": [
     {
      "id": "ix1176",
@@ -52667,8 +52667,8 @@
     },
     {
      "id": "ix1188",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -52687,8 +52687,8 @@
     },
     {
      "id": "ix1189",
-     "step": 1,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -52751,8 +52751,8 @@
     },
     {
      "id": "ix1192",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -52771,8 +52771,8 @@
     },
     {
      "id": "ix1193",
-     "step": 2,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -52835,8 +52835,8 @@
     },
     {
      "id": "ix1196",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
@@ -52855,8 +52855,8 @@
     },
     {
      "id": "ix1197",
-     "step": 3,
-     "anim": "up",
+     "step": 0,
+     "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
