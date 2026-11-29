@@ -13,10 +13,18 @@
   let R;
   try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: STILL }); }
   catch (e) { document.getElementById('err').style.display = 'grid'; return; }
-  R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  /* 교안 안에서는 iframe 이 1920×1080 이고 슬라이드 전체가 축소됨 → 실제로 보이는 크기에 맞춰 해상도 · 단추 크기를 정함 */
+  const shown = () => { try { const fe = window.frameElement; if (fe) { const r = fe.getBoundingClientRect(); return Math.max(.15, Math.min(1, r.width / innerWidth)); } } catch (e) { } return 1; };
+  let SHOWN = shown();
+  const setPR = () => R.setPixelRatio(Math.max(.5, Math.min((devicePixelRatio || 1) * SHOWN, 1.5)));
+  setPR();
+  const uiScale = () => { const k = Math.min(2.6, Math.max(1, .82 / SHOWN)); const ui = document.querySelector('.ui'), tag = document.getElementById('tag');
+    if (k > 1.05) { ui.style.cssText = `left:50%;right:auto;width:${Math.round(innerWidth / k) - 24}px;transform:translateX(-50%) scale(${k})`; tag.style.cssText = `transform:scale(${k});max-width:${Math.round(innerWidth / k) - 40}px`; }
+    else { ui.style.cssText = ''; tag.style.cssText = ''; } };
+  uiScale();
   R.outputColorSpace = THREE.SRGBColorSpace;
   R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
-  const MOBILE = Math.min(innerWidth, innerHeight) < 600 || /Mobi|Android|iPhone/.test(navigator.userAgent);
+  const MOBILE = Math.min(innerWidth, innerHeight) * SHOWN < 600 || /Mobi|Android|iPhone/.test(navigator.userAgent);
 
   const S = new THREE.Scene();
   S.background = new THREE.Color(0x0B1222);
@@ -54,7 +62,7 @@
   box(260, .25, 4, M(0x3A404C), 0, .12, 22);                   // 건너편 보도
   [[-24, 5.3], [8, 5.3], [30, 23.5], [-30, 23.5]].forEach(([x, z]) => {
     cyl(.12, .14, 7, M(0x4A505C, { metalness: .5 }), x, 3.5, z);
-    const l = new THREE.PointLight(0xFFD9A0, 12, 18, 2); l.position.set(x, 7, z); S.add(l); street.push(l);
+    if (!MOBILE) { const l = new THREE.PointLight(0xFFD9A0, 12, 18, 2); l.position.set(x, 7, z); S.add(l); street.push(l); }
     sph(.35, M(0xFFE7BF, { emissive: 0xFFD9A0, emissiveIntensity: 2 }), x, 7, z);
   });
 
@@ -303,6 +311,7 @@
 
   /* 끌어서 돌리기 · 휠/두 손가락 확대 */
   const ptrs = new Map(); let pinch0 = 0;
+  addEventListener('pointerdown', e => { try { if (window.parent !== window) window.parent.dispatchEvent(new window.parent.PointerEvent('pointerdown', { pointerType: e.pointerType })); } catch (x) { } }, true); // 교안 메뉴 깨우기
   cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); tw = null; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
   cv.addEventListener('pointermove', e => {
     if (!ptrs.has(e.pointerId)) return; const pr = ptrs.get(e.pointerId); const dx = e.clientX - pr[0], dy = e.clientY - pr[1]; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
@@ -315,20 +324,22 @@
 
   /* 교안 안에 넣었을 때: 장 넘김 키는 교안으로 돌려줌(같은 사이트) */
   addEventListener('keydown', e => {
-    const NAV = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'PageDown', 'PageUp', ' ', 'Home', 'End', 'Escape', 'Enter', 'b', 'B', '.', 'f', 'F'];
-    if (window.parent === window || !NAV.includes(e.key)) return;
-    if (e.key === 'Enter' && document.activeElement && document.activeElement.tagName === 'BUTTON') return;
-    try { e.preventDefault(); document.activeElement && document.activeElement.blur(); window.parent.focus(); window.parent.document.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, code: e.code, bubbles: true, cancelable: true })); } catch (x) { }
+    const NAV = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'PageDown', 'PageUp', ' ', 'Home', 'End', 'Escape', 'Enter', 'b', 'B', '.', 'f', 'F', 'n', 'N', 'p', 'P', 'w', 'W'];
+    if (window.parent === window || !(NAV.includes(e.key) || /^[0-9]$/.test(e.key) || e.key === 'Backspace')) return;
+    if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.tagName === 'BUTTON') return; // 단추 누르기
+    let pd; try { pd = window.parent.document; } catch (x) { return; } // 다른 출처면 건드리지 않음
+    e.preventDefault(); document.activeElement && document.activeElement.blur(); window.parent.focus();
+    pd.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, code: e.code, bubbles: true, cancelable: true }));
   });
 
   /* ---------- 그리기 ---------- */
-  function resize() { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .9 ? 62 : 48; cam.updateProjectionMatrix(); kick(); }
+  function resize() { SHOWN = shown(); setPR(); uiScale(); const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .9 ? 62 : 48; cam.updateProjectionMatrix(); kick(); }
   addEventListener('resize', resize);
   const flashers = []; S.traverse(o => { if (o.userData && o.userData.flash) flashers.push(o); });
-  let last = performance.now(), T = 0, running = false;
+  let last = performance.now(), T = 0, running = false; const SPEED = RM ? .25 : 1;
   function frame(now) {
-    const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
-    if (tw) { tw.t = Math.min(1, tw.t + dt / 1.2); const k = tw.t < .5 ? 2 * tw.t * tw.t : 1 - Math.pow(-2 * tw.t + 2, 2) / 2; target.lerpVectors(tw.t0, tw.t1, k); const arc = Math.sin(Math.PI * k) * Math.min(1, Math.abs(tw.dth) / 1.2); sph0.radius = tw.s0.radius + (tw.s1.radius - tw.s0.radius) * k + arc * 14; sph0.phi = Math.max(.15, tw.s0.phi + (tw.s1.phi - tw.s0.phi) * k - arc * .75); /* 크게 돌 때는 위로 올라가 옆 건물을 지나치지 않게 */ sph0.theta = tw.th0 + tw.dth * k; if (tw.t >= 1) tw = null; }
+    const dt0 = Math.min(.05, (now - last) / 1000), dt = dt0 * SPEED; last = now; T += dt;
+    if (tw) { tw.t = Math.min(1, tw.t + dt0 / 1.2); const k = tw.t < .5 ? 2 * tw.t * tw.t : 1 - Math.pow(-2 * tw.t + 2, 2) / 2; target.lerpVectors(tw.t0, tw.t1, k); const arc = Math.sin(Math.PI * k) * Math.min(1, Math.abs(tw.dth) / 1.2); sph0.radius = tw.s0.radius + (tw.s1.radius - tw.s0.radius) * k + arc * 14; sph0.phi = Math.max(.15, tw.s0.phi + (tw.s1.phi - tw.s0.phi) * k - arc * .75); /* 크게 돌 때는 위로 올라가 옆 건물을 지나치지 않게 */ sph0.theta = tw.th0 + tw.dth * k; if (tw.t >= 1) tw = null; }
     applyCam(); animate(T, dt); R.render(S, cam);
     if (!STILL && !document.hidden) requestAnimationFrame(frame); else running = false;
   }
@@ -337,7 +348,7 @@
     fireLights.forEach((l, i) => l.intensity = 50 + Math.sin(t * 9 + i * 2) * 12 + Math.sin(t * 23 + i) * 8);
     sideL.intensity = 20 + Math.sin(t * 11) * 6;
     stepSmoke(dt);
-    flashers.forEach((o, i) => { o.material.emissiveIntensity = (Math.floor(t * 3 + i) % 2) ? 2.6 : .2; });
+    flashers.forEach((o, i) => { o.material.emissiveIntensity = RM ? 1.8 : ((Math.floor(t * 3 + i) % 2) ? 2.6 : .2); });
     waving.forEach((a, i) => a.rotation.z = -.4 - Math.abs(Math.sin(t * 4 + i)) * 1.1);
   }
   function kick() { if (STILL) { last = performance.now(); frame(last); return; } if (!running && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
