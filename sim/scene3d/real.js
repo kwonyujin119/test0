@@ -3,7 +3,7 @@
          ② 사진 좌표 위에 움직이는 불길 · 창 불빛 · 연기 · 불티 · 경광등 빛(셰이더)
          ③ 47 AI 뒷모습(SACHIL:47 앱 캐릭터, docs/47-ai.md) — 기존 47 AI 그림(assets/47ai)을 기준 그림으로 만든 투명 PNG
          ④ 빛 번짐(bloom) 후처리
-   ?still=1 움직임 없이 한 장면 · ?ui=0 이름표 숨김
+   ?still=1 움직임 없이 한 장면 · ?ui=0 이름표 숨김 · ?s=enroute 출동 중 · ?s=meeting 상황판단회의(enroute.html · meeting.html 이 정해 둠)
    배경 사진을 바꾸면 PLATE 의 좌표(사진 픽셀)만 새 사진에 맞춰 고친다. */
 (() => {
   const q = new URLSearchParams(location.search);
@@ -25,8 +25,24 @@
   const MOBILE = /Mobi|Android|iPhone|iPad/.test(navigator.userAgent) || Math.min(innerWidth, innerHeight) < 600;
   const prMax = MOBILE ? 1.25 : 1.6;
 
-  /* ---------- 배경 사진 좌표(1536×864 픽셀) ---------- */
-  const PLATE = {
+  /* ---------- 배경 사진 좌표(1536×864 픽셀) — 장면마다 하나(window.SCENE 또는 ?s=) ---------- */
+  const SCENES = {};
+  SCENES.enroute = { /* 출동 중: 펌프차 운전석 뒤에서 앞유리 너머 먼 화재(47 AI 는 사진 속 조수석) */
+    src: '../../assets/wargame/plate-enroute.jpg', w: 1536, h: 864, ai: false, wash: false, smokeK: .35, embers: 0, shake: true,
+    flames: [[736, 330, 34, 26, .5]], glows: [[736, 318, 60, 26]], smoke: [[742, 292], [730, 300]],
+    strobes: [[290, 44, 'r'], [1095, 92, 'b'], [1455, 58, 'r']],
+    road: [[600, 492, 'r'], [905, 494, 'b']], roadSize: [300, 60],
+    screens: [[1030, 615, 160, 120], [712, 615, 150, 95]], /* 태블릿 · 단말기 화면 */
+    rain: [150, 90, 1150, 500] /* 앞유리(47 AI 헬멧 앞은 제외) */
+  };
+  SCENES.meeting = { /* 상황판단회의: 지휘차 뒤 상황판, 초진 뒤 옅은 연기(47 AI 는 사진 속 단장) */
+    src: '../../assets/wargame/plate-meeting.jpg', w: 1536, h: 864, ai: false, wash: false, smokeK: .5, heat: 0, embers: 0,
+    flames: [], glows: [], smoke: [[1000, 250], [1090, 245], [940, 262]],
+    strobes: [[90, 214, 'r'], [190, 208, 'b'], [240, 208, 'b'], [1500, 392, 'r'], [1255, 392, 'b']],
+    road: [[1460, 640, 'r'], [1180, 560, 'b']], roadSize: [260, 90],
+    screens: [[530, 640, 150, 95]], lamp: [540, 228, 170, 60] /* 뒷문 조명 */
+  };
+  SCENES.arrival = {
     src: '../../assets/wargame/plate-arrival.jpg', w: 1536, h: 864,
     flames: [ // [x, 아래 y, 폭, 높이, 세기] — 창에서 밖으로 나오는 불길
       [862, 420, 120, 120, .42], [912, 420, 70, 85, .36], [700, 418, 62, 70, .3], [1010, 420, 62, 58, .28]
@@ -38,6 +54,8 @@
     strobes: [[42, 523, 'r'], [272, 520, 'r'], [312, 527, 'b'], [118, 524, 'b']], // 펌프차 경광등
     road: [[90, 790, 'r'], [255, 800, 'b']] // 젖은 도로의 반사
   };
+  const SCN = (window.SCENE || q.get('s') || 'arrival').replace(/[^a-z]/g, '');
+  const PLATE = Object.assign({ ai: true, wash: true, smokeK: 1, heat: 1, lamp: null, embers: 1, shake: false, screens: [], rain: null, roadSize: [330, 150] }, SCENES[SCN] || SCENES.arrival);
 
   /* ---------- 렌더 타깃 · 후처리(빛 번짐) ---------- */
   const HF = THREE.HalfFloatType;
@@ -120,7 +138,7 @@
   PLATE.flames.forEach((f, i) => rect(addMat(flameFrag, { seed: { value: i * 11.3 + 1.7 }, inten: { value: f[4] } }), f[0], f[1] - f[3] / 2 + 6, f[2], f[3], 3));
 
   // 건물 앞면을 비추는 불빛(넓고 약하게 출렁임)
-  const wash = rect(addMat(`uniform float time; varying vec2 vUv;
+  if (PLATE.wash) rect(addMat(`uniform float time; varying vec2 vUv;
     void main(){ vec2 p = (vUv - vec2(.5, .55)) * vec2(1., 1.6); float m = exp(-dot(p, p) * 4.5);
       float f = .7 + .2 * sin(time * 7.) + .1 * sin(time * 17. + 1.);
       gl_FragColor = vec4(vec3(1., .42, .12) * m * f * .16, 1.); }`), 820, 420, 1100, 760, 0);
@@ -149,33 +167,33 @@
   const rnd = Math.random;
   function spawn(p, warm) {
     const s = PLATE.smoke[(rnd() * PLATE.smoke.length) | 0];
-    p.x = s[0] + (rnd() - .5) * 60; p.y = s[1] + (rnd() - .5) * 14; p.vx = 4 + rnd() * 10; p.vy = -(16 + rnd() * 18);
-    p.life = 9 + rnd() * 7; p.age = warm ? rnd() : 0; p.s0 = 40 + rnd() * 50; p.rot = rnd() * 6.28; p.vr = (rnd() - .5) * .25; p.seed = rnd() * 50;
+    const K = PLATE.smokeK; p.x = s[0] + (rnd() - .5) * 60 * K; p.y = s[1] + (rnd() - .5) * 14 * K; p.vx = (4 + rnd() * 10) * K; p.vy = -(16 + rnd() * 18) * K;
+    p.life = 9 + rnd() * 7; p.age = warm ? rnd() : 0; p.s0 = (40 + rnd() * 50) * K; p.rot = rnd() * 6.28; p.vr = (rnd() - .5) * .25; p.seed = rnd() * 50;
   }
   for (let i = 0; i < NS; i++) { const p = {}; spawn(p, true); SP.push(p); }
   function stepSmoke(dt) {
     for (let i = 0; i < NS; i++) {
       const p = SP[i]; p.age += dt / p.life; if (p.age >= 1) spawn(p, false);
       const a = p.age, t = a * p.life;
-      const x = p.x + p.vx * t + 9 * t * t * .5 * .35 + Math.sin(t * .7 + p.seed) * 10; // 바람: 오른쪽으로 점점
-      const y = p.y + p.vy * t - 1.6 * t * t;                                         // 뜨거워 위로 가속
-      const size = p.s0 + a * 220;
+      const K = PLATE.smokeK, x = p.x + p.vx * t + 9 * t * t * .5 * .35 * K + Math.sin(t * .7 + p.seed) * 10 * K; // 바람: 오른쪽으로 점점
+      const y = p.y + p.vy * t - 1.6 * t * t * K;                                         // 뜨거워 위로 가속
+      const size = p.s0 + a * 220 * K;
       const alpha = Math.min(1, a / .08) * (1 - a) * (1 - a) * .42;
       iP.set([x, PLATE.h - y, size, alpha], i * 4);
-      iQ.set([p.rot + p.vr * t, p.seed, Math.max(0, 1 - a * 3.2), a], i * 4);
+      iQ.set([p.rot + p.vr * t, p.seed, Math.max(0, 1 - a * 3.2) * PLATE.heat, a], i * 4);
     }
     sg.attributes.iP.needsUpdate = true; sg.attributes.iQ.needsUpdate = true;
   }
 
   // 불티(작은 점) — 불길에서 튀어 오름
-  const NE = MOBILE ? 60 : 120, eP = new Float32Array(NE * 3), eA = new Float32Array(NE), EM = [];
+  const NE = Math.round((MOBILE ? 60 : 120) * PLATE.embers), eP = new Float32Array(NE * 3), eA = new Float32Array(NE), EM = [];
   const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.BufferAttribute(eP, 3)); eg.setAttribute('a', new THREE.BufferAttribute(eA, 1));
   const emberMat = new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending,
     uniforms: { px: { value: 1 } },
     vertexShader: 'attribute float a; varying float vA; uniform float px; void main(){ vA = a; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_PointSize = (2. + 3. * a) * px; }',
     fragmentShader: 'varying float vA; void main(){ vec2 p = gl_PointCoord - .5; float d = smoothstep(.5, 0., length(p)); gl_FragColor = vec4(vec3(1., .55, .18) * d * vA * 3.5, 1.); }' });
   const embers = new THREE.Points(eg, emberMat); embers.frustumCulled = false; embers.renderOrder = 5; P.add(embers);
-  function spawnE(e, warm) { const f = PLATE.flames[(rnd() * 3) | 0]; e.x = f[0] + (rnd() - .5) * f[2] * .8; e.y = f[1] - rnd() * f[3] * .6; e.vx = 10 + rnd() * 25; e.vy = -(40 + rnd() * 70); e.life = 1.5 + rnd() * 2.5; e.age = warm ? rnd() : 0; e.s = rnd() * 9; }
+  function spawnE(e, warm) { const f = PLATE.flames[(rnd() * Math.min(3, PLATE.flames.length)) | 0]; e.x = f[0] + (rnd() - .5) * f[2] * .8; e.y = f[1] - rnd() * f[3] * .6; e.vx = 10 + rnd() * 25; e.vy = -(40 + rnd() * 70); e.life = 1.5 + rnd() * 2.5; e.age = warm ? rnd() : 0; e.s = rnd() * 9; }
   for (let i = 0; i < NE; i++) { const e = {}; spawnE(e, true); EM.push(e); }
   function stepEmbers(dt, T) {
     for (let i = 0; i < NE; i++) {
@@ -194,12 +212,37 @@
       gl_FragColor = vec4(col * m * on * ${isRoad ? '.9' : '3.2'}, 1.); }`, { ph: { value: 0 }, col: { value: new THREE.Color() } });
   const strobes = [];
   PLATE.strobes.forEach(s => { const m = strobeMat(0, false); m.uniforms.col.value.set(s[2] === 'r' ? 0xff1a1a : 0x2a5cff); m.uniforms.ph.value = s[2] === 'r' ? 0 : .5; strobes.push(rect(m, s[0], s[1], 120, 120, 6)); });
-  PLATE.road.forEach(s => { const m = strobeMat(0, true); m.uniforms.col.value.set(s[2] === 'r' ? 0xff2020 : 0x2a5cff); m.uniforms.ph.value = s[2] === 'r' ? 0 : .5; strobes.push(rect(m, s[0], s[1], 330, 150, 2)); });
+  PLATE.road.forEach(s => { const m = strobeMat(0, true); m.uniforms.col.value.set(s[2] === 'r' ? 0xff2020 : 0x2a5cff); m.uniforms.ph.value = s[2] === 'r' ? 0 : .5; strobes.push(rect(m, s[0], s[1], PLATE.roadSize[0], PLATE.roadSize[1], 2)); });
+  /* 화면(태블릿 · 단말기) 깜박임 — 파랑 빛 */
+  PLATE.screens.forEach((r, i) => rect(addMat(`uniform float time; varying vec2 vUv;
+    void main(){ vec2 p = (vUv - .5) * 2.; float m = smoothstep(1., .3, max(abs(p.x), abs(p.y)));
+      float f = .55 + .25 * sin(time * 2.3 + ${i}.0) + .2 * step(.97, fract(time * .4 + ${(i * .37).toFixed(2)}));
+      gl_FragColor = vec4(vec3(.25, .65, 1.) * m * f * .55, 1.); }`), r[0], r[1], r[2], r[3], 5));
+  /* 등 · 조명의 부드러운 빛(빛 번짐) */
+  if (PLATE.lamp) rect(addMat(`uniform float time; varying vec2 vUv;
+    void main(){ vec2 p = (vUv - .5) * 2.; float m = exp(-dot(p, p) * 3.5) * smoothstep(1., .55, length(p)); gl_FragColor = vec4(vec3(1., .86, .62) * m * (.5 + .03 * sin(time * 50.)), 1.); }`), PLATE.lamp[0], PLATE.lamp[1], PLATE.lamp[2], PLATE.lamp[3], 5);
+  /* 앞유리 빗방울: 칸마다 하나를 흩어 놓고, 일부만 천천히 흘러내리며 거리 불빛을 받아 반짝임 */
+  if (PLATE.rain) {
+    const [x0, y0, x1, y1] = PLATE.rain;
+    rect(addMat(`uniform float time; varying vec2 vUv; ${NOISE}
+      void main(){ vec2 uv = vUv * vec2(${((x1 - x0) / 26).toFixed(1)}, ${((y1 - y0) / 26).toFixed(1)});
+        uv.x += hash3(vec3(floor(uv.y), 3., 3.)) * 7.;
+        vec2 c = floor(uv), f = fract(uv); float h = hash3(vec3(c, 1.)), h2 = hash3(vec3(c, 7.)), h3 = hash3(vec3(c, 13.));
+        float run = step(.9, h);
+        float fall = fract(h3 - time * (.05 + .08 * h2));
+        vec2 pos = vec2(.2 + .6 * h2, mix(.2 + .6 * h3, fall, run));
+        vec2 d = f - pos; float r = .05 + .07 * h3;
+        float drop = smoothstep(r, r * .3, length(d * vec2(1., .85))) * step(.62, h);
+        float trail = run * smoothstep(.025, .0, abs(d.x)) * step(d.y, 0.) * smoothstep(-.6, 0., d.y) * .35;
+        float glint = .45 + .55 * sin(time * 2.2 + h * 40.);
+        vec3 col = mix(vec3(.7, .78, .95), vec3(1., .55, .45), h2) * (drop * (.18 + .25 * glint) + trail * .18);
+        gl_FragColor = vec4(col, 1.); }`), (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0, 7);
+  }
 
   /* ---------- ③ 47 AI 뒷모습(기존 47 AI 그림을 기준으로 만든 3D 렌더 그림, 투명 배경) ---------- */
   const AIW = 414, AIH = 900; // assets/wargame/47ai-back.webp 크기
-  const aiTex = new THREE.TextureLoader().load('../../assets/wargame/47ai-back.webp', () => kick());
-  aiTex.colorSpace = THREE.SRGBColorSpace; aiTex.anisotropy = 4;
+  const aiTex = PLATE.ai ? new THREE.TextureLoader().load('../../assets/wargame/47ai-back.webp', () => kick()) : null;
+  if (aiTex) { aiTex.colorSpace = THREE.SRGBColorSpace; aiTex.anisotropy = 4; }
   const aiGeo = new THREE.PlaneGeometry(1, 1); aiGeo.translate(0, .5, 0); // 원점 = 발
   const aiMat = new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false,
     uniforms: { map: { value: aiTex }, time: { value: 0 }, fl: { value: 1 }, sc: { value: new THREE.Color(0xff2020) }, so: { value: 1 }, bc: { value: 1 } },
@@ -214,11 +257,11 @@
         c += vec3(1., .1, .06) * bk * bc * 6.;                   // 머리 위 경광등 깜박임(빛 번짐)
         gl_FragColor = vec4(c * t.a, t.a); }`,
     blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor });
-  const ai = new THREE.Mesh(aiGeo, aiMat); ai.renderOrder = 9; P.add(ai);
+  const ai = new THREE.Mesh(aiGeo, aiMat); ai.renderOrder = 9; ai.visible = PLATE.ai; P.add(ai);
   const aiSh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false,
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: 'varying vec2 vUv; void main(){ vec2 p = (vUv - .5) * 2.; gl_FragColor = vec4(0., 0., 0., .75 * exp(-dot(p, p) * 3.)); }' }));
-  aiSh.renderOrder = 8; P.add(aiSh);
+  aiSh.renderOrder = 8; aiSh.visible = PLATE.ai; P.add(aiSh);
 
   /* ---------- 화면 맞춤(사진은 cover) ---------- */
   let px = 1, fitK = 1;
@@ -231,7 +274,7 @@
     fitK = vh / PLATE.h;
     // 47 AI: 보이는 화면 가운데 아래, 길 위에 선다(세로 화면은 조금 작게)
     const portrait = asp < .9, h = vh * (portrait ? .30 : .44), w = h * AIW / AIH;
-    cv.setAttribute('aria-label', portrait ? '밤, 상가 건물 3층 창문에서 불길이 치솟고 검은 연기가 위로 피어오른다. 화면 가운데 아래에 47 AI가 등을 보이고 서서 화재 건물을 바라본다.' : ARIA);
+    if (PLATE.ai) cv.setAttribute('aria-label', portrait ? '밤, 상가 건물 3층 창문에서 불길이 치솟고 검은 연기가 위로 피어오른다. 화면 가운데 아래에 47 AI가 등을 보이고 서서 화재 건물을 바라본다.' : ARIA);
     const footY = pcam.bottom + vh * (portrait ? .07 : .035);
     ai.position.set(cx, footY, 1); ai.scale.set(w, h, 1); ai.userData.h = h;
     aiSh.position.set(cx, footY + h * .005, .5); aiSh.scale.set(w * 1.25, h * .07, 1);
@@ -265,8 +308,9 @@
     // 숨쉬는 듯 아주 작은 움직임 · 카메라 천천히 밀기
     if (ai.userData.h) ai.scale.y = ai.userData.h * (1 + Math.sin(t * 1.3) * .003);
     const push = RM ? 0 : (Math.sin(t * .05) * .5 + .5);
-    const k = 1 + push * .035; const cxp = (pcam.left + pcam.right) / 2, cyp = (pcam.top + pcam.bottom) / 2;
-    P.scale.set(k, k, 1); P.position.set(cxp * (1 - k), cyp * (1 - k), 0);
+    const k = 1 + push * .035 + (PLATE.shake ? .006 : 0); /* 흔들릴 때 가장자리가 드러나지 않게 살짝 확대 */ const cxp = (pcam.left + pcam.right) / 2, cyp = (pcam.top + pcam.bottom) / 2;
+    const sh = PLATE.shake && !RM ? [Math.sin(t * 13.1) * .8 + Math.sin(t * 29.7) * .5, Math.sin(t * 17.3) * 1.1 + Math.sin(t * 41.9) * .4] : [0, 0]; /* 달리는 차의 잔떨림 */
+    P.scale.set(k, k, 1); P.position.set(cxp * (1 - k) + sh[0], cyp * (1 - k) + sh[1], 0);
   }
   function draw(t) {
     // ① ② ③ 사진 + 효과 + 47 AI → 빛 번짐 합성

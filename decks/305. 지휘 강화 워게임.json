@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-11-29T00:00:00.000Z",
- "modified": "2026-11-29T01:54:33.308Z",
+ "modified": "2026-11-29T03:20:00.000Z",
  "footer": {
   "text": "지휘 강화 워게임 · 가상 현장",
   "num": true,
@@ -185,6 +185,52 @@
       "bold": false,
       "lineHeight": 1.3
      }
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  },
+  {
+   "id": "wgs0a",
+   "notes": "[2분] 출동 중 — 펌프차 안. 47 AI(선착 진압대장)가 조수석에서 태블릿으로 경로를 보며 멀리 오르는 연기를 본다.\n질문: ① 도착까지 4분, 상황실에 무엇을 요청할까? (요구조자 수 · 위치, 신고자 연락처, 층별 용도 · 계단) ② 출동로 장애요소는 누구에게 알릴까? ③ RIT는 지금 정해 둘까?\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음). 장 넘김: → · Space.",
+   "elements": [
+    {
+     "id": "wg0301",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/wargame/scene-enroute.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "wg0302",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/enroute.html",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "muted": true,
+     "loop": true,
+     "po": true
     }
    ],
    "bg": {
@@ -913,8 +959,54 @@
    "decor": "none"
   },
   {
+   "id": "wgs0m",
+   "notes": "[3분] 상황판단회의 — 초진 뒤 지휘차 뒷문 상황판 앞. 47 AI(단장)가 층별 단위지휘관 보고를 받는다.\n질문: ① 단위지휘관에게 무엇을 차례로 물을까? (화점 진압 · 잔불, 1 · 2차 인명 검색, 대원 인원 이상 유무) ② 「3층 7 · 8번 방 2차 검색 미완료」 보고가 오면 완진을 선언할까? ③ 회의에서 정할 남은 일은? (재발화 · 구조물 · CO, 자원 유지 · 해제, 언론 · 가족 창구)\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
+   "elements": [
+    {
+     "id": "wg0401",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/wargame/scene-meeting.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "wg0402",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/meeting.html",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "muted": true,
+     "loop": true,
+     "po": true
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  },
+  {
    "id": "wgs04",
-   "notes": "[25분] 롤플레잉 — 교육생이 직접 지휘합니다. 처음에는 선착대(선착 진압대장), 지휘대 도착 뒤에는 지휘대(현장대응단장) 역할입니다. 역할이 바뀔 때 카드가 뜹니다.\n판단: 상황실 정보 요청 · 장애요소 전파 · RIT 선지정 → 최초 상황판단 → 지휘권 선언 · 전략(공격) · 방면(A~D) · 선착대 · 지휘대 임무 부여 · 추가 요청 → 현장 활동 → 상황판단회의.\n휴대폰으로 하려면 오른쪽 위 링크를 엽니다(주소: kwonyujin119.github.io/test0/sim/command/). 슬라이드 안에서 하는 동안 숫자 키는 선택지를 고르고, 장을 넘기려면 롤플레잉 바깥을 한 번 클릭합니다.\n끝나면 강평의 「결과 복사(교관 제출)」로 결과를 받습니다.",
+   "notes": "[25~35분] 롤플레잉 — 교육생이 직접 지휘합니다. 출동지령서를 보고 출동하며, 처음에는 선착대(선착 진압대장), 지휘대 도착 뒤에는 지휘대(현장대응단장)입니다. 역할이 바뀔 때 카드가 뜹니다.\n판단 27개: 출동 중(상황실 정보 요청 · 출동로 장애요소 전파 · 지원 요청 · RIT 선지정) → 도착(최초 상황판단 · 인명 검색 · 진입 조 · 도어 엔트리) → 지휘대(지휘권 선언 · 전략 · 방면 A~D · 선착대 · 지휘대 임무 · 추가 출동 · 유관기관) → 후착대 · 특수차량(후착대 임무 · 굴절 · 소형사다리차(18m) 활용 · 생활안전대 드론 운용) → 현장 활동(층별 단위지휘관 · 통로 검색 · 배연 · 전기차 화재 · 폭발 대원 부상 → RIT) → 초진 · 상황판단회의(단위지휘관 이상 유무 보고 · 완진 / 검색 종료 판단) → 완진.\n한 판이 25분을 넘을 수 있습니다. 휴대폰으로 하려면 왼쪽 아래 링크(kwonyujin119.github.io/test0/sim/command/). 슬라이드 안에서는 숫자 키가 선택지를 고르고, 장을 넘기려면 롤플레잉 바깥을 한 번 클릭합니다.\n끝나면 강평의 「결과 복사(교관 제출)」로 결과를 받습니다.",
    "elements": [
     {
      "id": "wg0201",

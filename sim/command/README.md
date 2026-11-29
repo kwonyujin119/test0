@@ -12,12 +12,13 @@
 
 | 파일 | 맡은 단계 |
 |---|---|
-| `00-meta.json` | 시나리오 정보 · 상태 변수 정의 · 초기 상태 · 3D 사물 배치(objects) · 파일 순서 |
+| `00-meta.json` | 출동지령서(`dispatch`: 시작할 때 보여 주고 「출동」을 누르면 시작) ·  시나리오 정보 · 상태 변수 정의 · 초기 상태 · 3D 사물 배치(objects) · 파일 순서 |
 | `10-dispatch.json` | ① 출동 중 |
-| `20-arrival.json` | ② 현장 도착(선착대: 최초 상황판단 · 인명 검색 · 진입 조) |
+| `20-arrival.json` | ② 현장 도착(선착대: 최초 상황판단 · 인명 검색 · 진입 조 · 도어 엔트리) |
 | `25-command.json` | ③ 지휘대 도착 · 지휘권(지휘권 선언 · 전략 · 방면 A~D · 선착대 · 지휘대 임무 · 추가 요청) — 역할이 지휘대로 바뀜 |
-| `30-operations.json` | ④ 현장 활동(화재진압 · 인명구조) |
-| `40-control-to-extinguish.json` | ⑤ 초진 ⑥ 상황판단회의(지휘차 앞 회의 그림) ⑦ 완진 |
+| `27-reinforce.json` | ④ 후착대 · 특수차량 도착(후착대 임무, 굴절 · 소형사다리차(18m) 활용, 생활안전대 드론 운용 지시) |
+| `30-operations.json` | ⑤ 현장 활동(층별 단위지휘관, 인명구조, 배연, 전기차 화재, 폭발 · 대원 부상 → RIT) |
+| `40-control-to-extinguish.json` | ⑥ 초진 ⑦ 상황판단회의(층별 단위지휘관 이상 유무 보고 · 지휘차 앞 회의 그림) ⑧ 완진 |
 
 한 사람(세션)이 한 파일만 고친다. 다른 단계 파일은 건드리지 않는다.
 
@@ -73,7 +74,7 @@
 지금은 가벼운 2D SVG 로 그린다. 스토리 완성도가 잡히면 **같은 `window.SimScene` API** 를 가진 3D 렌더러로 바꿔 끼운다(시나리오 · app.js 는 그대로).
 - API: `init(el, META, {reduced})` · `setView({cam, show, focus})` · `setFire(0~1)` · `setMood(이름)` · `enable(켜기)` · `pause(멈춤)` · `ok` · `OBJECTS` · `CAMS`
 - 사물 등록표 `OBJECTS`: 종류 → `(opts, ctx) => { svg: 'SVG 조각', focus?: [dx, dy] }`. 원점은 사물 바닥 가운데. 종류: `road` `neighbors` `building` `engine`(소방차) `firefighter`(실루엣 자리표시) `hydrant` `ladder` `smoke` `fire`. 디자인은 함수만 바꿔 끼운다.
-- 배치(사물 이름 → 종류 · 위치 `at:[x,y,z]`)는 `00-meta.json` 의 `objects`. 2D 에서는 가로 = 700 − z·30, 세로 = 760 − y·30, 앞뒤 순서 = x. 종류에 `cmdcar`(현장지휘차) · `huddle`(상황판단회의 무리)도 있다.
+- 배치(사물 이름 → 종류 · 위치 `at:[x,y,z]`)는 `00-meta.json` 의 `objects`. 2D 에서는 가로 = 700 − z·30, 세로 = 760 − y·30, 앞뒤 순서 = x. 종류에 `cmdcar`(현장지휘차) · `huddle`(상황판단회의 무리) · `ev` · `evfire`(전기차 · 화재) · `aerial`(굴절사다리차) · `ladder18`(소형사다리차 18m) · `safety`(생활안전차) · `drone` 도 있다. 카메라 `wide` 는 건물 오른쪽 특수차량까지 넓게 본다.
 - 카메라 `CAMS`(drive · arrive · close · knockdown · meeting · done) = 화면 가운데와 보이는 높이. 바뀔 때만 짧게 보간하고 상시 루프는 없다. 연기 · 불빛은 `fire` 값과 CSS 애니메이션. reduced-motion · 강평 · 간소 모드에서는 움직임을 멈춘다.
 
 ## 모드 · 기록
