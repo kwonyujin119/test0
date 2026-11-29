@@ -59,7 +59,7 @@ body.lite #cv{display:none} body.lite #liteBg{display:block}
 #liteBg .bld i{position:absolute;left:10%;right:10%;height:9%;top:46%;background:rgba(229,72,77,var(--glow,.25))}
 #view::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.6),transparent 18%,transparent 55%,rgba(0,0,0,.6))}
 
-/* 상단 상태 줄: 단계 · 경과 · 판단 · 요구조자 */
+/* 상단 상태 줄: 단계 · 경과 · 판단 · 구조대상자 */
 #hud{position:fixed;left:0;right:0;top:0;z-index:5;padding:max(10px,env(safe-area-inset-top)) 40px 0;pointer-events:none}
 #hud > *{pointer-events:auto}
 .tb{display:flex;align-items:flex-end;gap:34px;min-height:52px}
@@ -400,7 +400,7 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:8px
   .ti > span{font-size:12px}
   .tb .ibtn{flex:none;margin-left:0}
   #gauges{position:static;width:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px;background:none;padding:0}
-  .gh{font-size:12px;margin-bottom:3px} .gh b{font-size:14px}
+  .gh{font-size:11px;gap:4px;letter-spacing:-.02em;margin-bottom:3px} .gh b{font-size:13px} .gh b small{font-size:10px}
   .seg20{gap:1px} .seg20 i{height:6px}
   #card{left:0;right:0;bottom:0;width:auto;max-height:calc(100% - 118px - max(0px, env(safe-area-inset-top) - 8px));--cut:18px}
   #card .cin{padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
@@ -447,8 +447,8 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:8px
   #hud{padding-top:max(6px,env(safe-area-inset-top))}
   .tb{min-height:44px;gap:16px;align-items:center}
   .ti > b{font-size:16px} .ti > b small{display:none}
-  #gauges{left:auto;right:calc(var(--gut) + 56px);top:max(6px,env(safe-area-inset-top));width:min(330px,40%);grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:6px 10px}
-  .gh{font-size:12px;margin-bottom:2px} .gh b{font-size:14px}
+  #gauges{left:auto;right:calc(var(--gut) + 56px);top:max(6px,env(safe-area-inset-top));width:min(360px,43%);grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;padding:6px 10px}
+  .gh{font-size:11px;gap:4px;letter-spacing:-.02em;margin-bottom:2px} .gh b{font-size:13px} .gh b small{font-size:10px}
   .seg20{gap:1px} .seg20 i{height:4px}
   #card{max-height:calc(100% - 66px - env(safe-area-inset-top));bottom:6px;left:auto;right:8px;width:min(460px,60%)}
   #card h2{font-size:20px} #tsec{font-size:28px}
@@ -470,7 +470,7 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:8px
     <button type="button" class="ti prog" id="btnProg" aria-haspopup="dialog" aria-expanded="false" aria-controls="progPanel" disabled><span>단계 <em id="progNo">0/8</em> <em id="roleTag"></em></span><b id="stageName">출동 중</b><i class="pbar" id="progBar" aria-hidden="true"></i></button>
     <div class="ti"><span>경과</span><b id="clock">0분</b></div>
     <div class="ti"><span>판단</span><b id="judge">0 / 0</b></div>
-    <div class="ti y"><span>요구조자</span><b id="vict">확인 중</b></div>
+    <div class="ti y"><span>구조대상자</span><b id="vict">확인 중</b></div>
     <div id="chips" hidden></div><div id="comm" class="comm" aria-hidden="true" hidden></div>
     <button class="ibtn" id="btnSet" aria-label="설정" aria-expanded="false" aria-controls="setPanel">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><rect x="14" y="5" width="4" height="4"/><rect x="8" y="15" width="4" height="4"/></svg>
@@ -479,7 +479,7 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:8px
   <div id="gauges" role="group" aria-label="현장 상태">
     <div class="g" id="gF" data-th="60" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="화세"><div class="gh"><span>화세</span><b>0</b></div><div class="seg20" aria-hidden="true"></div></div>
     <div class="g" id="gR" data-th="50" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="대원 위험"><div class="gh"><span>대원 위험</span><b>0</b></div><div class="seg20" aria-hidden="true"></div></div>
-    <div class="g" id="gV" data-th="60" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="요구조자 위험"><div class="gh"><span>요구조자 위험</span><b>0</b></div><div class="seg20" aria-hidden="true"></div></div>
+    <div class="g" id="gV" data-th="60" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="구조대상자 위험"><div class="gh"><span>구조대상자 위험</span><b>0</b></div><div class="seg20" aria-hidden="true"></div></div>
   </div>
 </header>
 

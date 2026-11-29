@@ -15,7 +15,7 @@
     let k = (v.point && POINT[v.point]) || STAGE[v.stage] || 'arrival';
     if (v.point === 'r3b' && (v.flags || []).includes('drone_read')) k = 'dronerear'; /* 판독 지시 뒤에는 후면(C면) 영상 */
     if (!HAVE.includes(k)) k = FALLBACK[k] || 'arrival';
-    if (k === 'arrival' && (v.flags || []).includes('aerial_use')) k = 'rescued'; /* 굴절차로 구조한 뒤에는 요구조자 없는 장면 */
+    if (k === 'arrival' && (v.flags || []).includes('aerial_use')) k = 'rescued'; /* 굴절차로 구조한 뒤에는 구조대상자 없는 장면 */
     if (!HAVE.includes(k)) k = 'arrival';
     return k;
   }
