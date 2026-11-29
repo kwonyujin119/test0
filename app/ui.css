@@ -1477,12 +1477,15 @@ body > .app-nav { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .ws-hero img { transition: none; } }
 
-/* ---------- 커서 스포트라이트 (common.js CursorSpot) — 마우스를 따라다니는 은은한 빛. 클릭을 막지 않음 ---------- */
-#dpvSpot { --spot: color-mix(in srgb, var(--ws-dot, #5b8de0) 16%, transparent); position: fixed; left: 0; top: 0; width: 520px; height: 520px; margin: -260px 0 0 -260px;
-  border-radius: 50%; pointer-events: none; z-index: 2147483000; opacity: 0; transition: opacity .35s ease, width .2s, height .2s, margin .2s; will-change: transform;
-  background: radial-gradient(closest-side, var(--spot), transparent 70%); }
+/* ---------- 커서 포인트 (common.js CursorSpot) — 마우스 끝을 따라다니는 작은 빛점. 클릭을 막지 않음 ----------
+   작게 모인 빛: 가운데는 거의 비치게(누를 곳을 가리지 않게) + 얇은 빛 테 + 바로 둘레만 번지는 빛. 작업장 색(--ws-dot) */
+#dpvSpot { --c: var(--ws-dot, #5b8de0); position: fixed; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px;
+  border-radius: 50%; pointer-events: none; z-index: 2147483000; opacity: 0; will-change: transform;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 22%, transparent) 0 34%, transparent 36%);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 75%, transparent), 0 0 10px 2px color-mix(in srgb, var(--c) 45%, transparent);
+  transition: opacity .25s ease, width .15s, height .15s, margin .15s, box-shadow .15s; }
 #dpvSpot.show { opacity: 1; }
-#dpvSpot.press { width: 440px; height: 440px; margin: -220px 0 0 -220px; }
-:root[data-theme=dark] #dpvSpot { --spot: color-mix(in srgb, var(--ws-dot, #8fb4ff) 14%, rgba(255,255,255,.05)); }
+#dpvSpot.press { width: 12px; height: 12px; margin: -6px 0 0 -6px; box-shadow: 0 0 0 2px var(--c), 0 0 14px 4px color-mix(in srgb, var(--c) 60%, transparent); }
+:root[data-theme=dark] #dpvSpot { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 85%, white), 0 0 12px 3px color-mix(in srgb, var(--c) 55%, transparent); }
 @media (prefers-reduced-motion: reduce) { #dpvSpot { display: none; } }
 @media print { #dpvSpot { display: none; } }
