@@ -151,6 +151,7 @@
         if (policy === '지연') { apply(st, flags, p.timeoutEffect, meta); path.push(p.id + ':지연'); }
         else {
           const want = policy === '권장' ? (a, b) => RANK[a.grade] - RANK[b.grade] : (a, b) => RANK[b.grade] - RANK[a.grade];
+          if (policy === '권장' && p.info) { const e = { min: p.info.min || 0 }; if (p.info.flag) e.flag = p.info.flag; apply(st, flags, e, meta); } /* 권장 경로는 관계자 정보 확인도 한다 */
           const c = p.choices.slice().sort(want)[0];
           apply(st, flags, c.effect, meta);
           const ri = list(c.resultIf).find(r => ok(r, flags)); if (ri) apply(st, flags, ri.effect, meta);
