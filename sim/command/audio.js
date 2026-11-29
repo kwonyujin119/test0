@@ -122,5 +122,27 @@
     get musicGain() { return A.music ? A.music.gain.value : null; },
     get gain() { return A.master ? A.master.gain.value : null; }
   };
+  /* 폭발음: 직접 합성(저작권 없음). 저음 쿵 + 터지는 잡음 + 잔해 · 울림 꼬리, 잠깐 다른 소리를 눌러 줌(덕킹) */
+  api.explosion = function () {
+    if (!A.ctx || !A.on) return;
+    const c = A.ctx, t = c.currentTime, out = c.createGain(); out.gain.value = 1.15; out.connect(A.master);
+    const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 6; comp.connect(out);
+    // 1) 저음 쿵: 사인 90→28Hz
+    const o = c.createOscillator(), og = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(28, t + 1.4);
+    og.gain.setValueAtTime(0, t); og.gain.linearRampToValueAtTime(1.4, t + .015); og.gain.exponentialRampToValueAtTime(.001, t + 2.2); o.connect(og); og.connect(comp); o.start(t); o.stop(t + 2.3);
+    // 2) 터지는 잡음: 저역 통과 필터가 닫히며 꼬리
+    const n = c.createBufferSource(); n.buffer = A.noise; n.loop = true;
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(5200, t); lp.frequency.exponentialRampToValueAtTime(160, t + 3.2);
+    const ng = c.createGain(); ng.gain.setValueAtTime(0, t); ng.gain.linearRampToValueAtTime(1.1, t + .01); ng.gain.exponentialRampToValueAtTime(.35, t + .35); ng.gain.exponentialRampToValueAtTime(.001, t + 3.6);
+    n.connect(lp); lp.connect(ng); ng.connect(comp); n.start(t); n.stop(t + 3.7);
+    // 3) 잔해 · 유리 부서지는 딱딱 소리
+    for (let i = 0; i < 14; i++) {
+      const s = c.createBufferSource(); s.buffer = A.noise; const hp = c.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 1800 + Math.random() * 4500; hp.Q.value = 3;
+      const g = c.createGain(), at = t + .25 + Math.random() * 1.6; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.35 * Math.random() + .1, at + .004); g.gain.exponentialRampToValueAtTime(.001, at + .09 + Math.random() * .12);
+      s.connect(hp); hp.connect(g); g.connect(comp); s.start(at, Math.random()); s.stop(at + .25);
+    }
+    // 4) 덕킹: 음악 · 효과를 3초 동안 눌렀다가 되돌림
+    [A.music, A.fx].forEach(g => { if (!g) return; const v = g.gain.value; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(v * .15, t + .02); g.gain.linearRampToValueAtTime(v, t + 3.2); });
+  };
   window.SimAudio = api;
 })();

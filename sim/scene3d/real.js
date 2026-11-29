@@ -34,7 +34,10 @@
     strobes: [[290, 44, 'r'], [1095, 92, 'b'], [1455, 58, 'r']],
     road: [[600, 492, 'r'], [905, 494, 'b']], roadSize: [300, 60],
     screens: [[1030, 615, 160, 120], [712, 615, 150, 95]], /* 태블릿 · 단말기 화면 */
-    rain: [150, 90, 1150, 500] /* 앞유리(47 AI 헬멧 앞은 제외) */
+    rain: [150, 90, 1150, 500], /* 앞유리(47 AI 헬멧 앞은 제외) */
+    /* 달리는 연출: 소실점(도로 끝 · 화재 현장), 앞유리 영역, 헬멧(가림), 가로등 줄 · 차선 */
+    drive: { vp: [735, 345], win: [[160, 92], [1362, 92], [1250, 120], [1180, 230], [1170, 470], [1000, 492], [700, 482], [400, 478], [235, 470], [175, 300]],
+      helmet: [1335, 300, 178], lamps: [[300, 40], [1130, 40], [180, 250], [1190, 300]], lanes: [[560, 486], [690, 486], [805, 488], [965, 486]], push: .05 }
   };
   SCENES.meeting = { /* 상황판단회의: 지휘차 뒤 상황판, 초진 뒤 옅은 연기(47 AI 는 사진 속 단장) */
     src: '../../assets/wargame/plate-meeting.jpg', w: 1536, h: 864, ai: false, wash: false, smokeK: .5, heat: 0, embers: 0,
@@ -236,6 +239,50 @@
   /* 등 · 조명의 부드러운 빛(빛 번짐) */
   if (PLATE.lamp) rect(addMat(`uniform float time; varying vec2 vUv;
     void main(){ vec2 p = (vUv - .5) * 2.; float m = exp(-dot(p, p) * 3.5) * smoothstep(1., .55, length(p)); gl_FragColor = vec4(vec3(1., .86, .62) * m * (.5 + .03 * sin(time * 50.)), 1.); }`), PLATE.lamp[0], PLATE.lamp[1], PLATE.lamp[2], PLATE.lamp[3], 5);
+  /* 달리는 연출(출동 중): 소실점에서 퍼지는 속도선 · 지나가는 가로등 · 다가오는 차선 · 현장 불빛 맥동. 앞유리 영역 안에만 */
+  if (PLATE.drive) {
+    const dv = PLATE.drive, MW = 384, MH = 216, mc = document.createElement('canvas'); mc.width = MW; mc.height = MH;
+    const mg = mc.getContext('2d'), sx = MW / PLATE.w, sy = MH / PLATE.h;
+    mg.fillStyle = '#000'; mg.fillRect(0, 0, MW, MH); mg.filter = 'blur(3px)'; mg.fillStyle = '#fff'; mg.beginPath();
+    dv.win.forEach(([x, y], i) => i ? mg.lineTo(x * sx, y * sy) : mg.moveTo(x * sx, y * sy)); mg.closePath(); mg.fill();
+    if (dv.helmet) { mg.fillStyle = '#000'; mg.beginPath(); mg.arc(dv.helmet[0] * sx, dv.helmet[1] * sy, dv.helmet[2] * sx, 0, 7); mg.fill(); }
+    const maskTex = new THREE.CanvasTexture(mc);
+    rect(addMat(`uniform float time; uniform sampler2D mask; varying vec2 vUv; ${NOISE}
+      const vec2 VP = vec2(${dv.vp[0].toFixed(1)}, ${dv.vp[1].toFixed(1)});
+      const vec2 SZ = vec2(${PLATE.w}.0, ${PLATE.h}.0);
+      float seg(vec2 p, vec2 a, vec2 b){ vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0., 1.); return length(pa - ba * h); }
+      void main(){
+        float m = texture2D(mask, vUv).r; if (m < .01) discard;
+        vec2 p = vec2(vUv.x, 1. - vUv.y) * SZ, d = p - VP; float r = length(d), a = atan(d.y, d.x);
+        vec3 col = vec3(0.);
+        // 1) 속도선: 소실점에서 바깥으로 흐르는 가는 빛줄기(가장자리일수록 강함)
+        float ang = (a + 3.1416) * 70.; float id = floor(ang), fr = fract(ang);
+        float h = hash3(vec3(id, 3., 7.));
+        float flow = fract(log(r + 1.) * 1.9 - time * (1.1 + h) + h * 9.);
+        float streak = step(.8, h) * smoothstep(.5, .0, abs(fr - .5)) * smoothstep(.0, .25, flow) * smoothstep(1., .55, flow);
+        col += vec3(.75, .85, 1.) * streak * smoothstep(140., 560., r) * .12 * (.4 + .6 * smoothstep(-.2, .6, d.y / max(r, 1.)));
+        // 2) 지나가는 가로등: 양쪽 가로등 줄을 따라 커지며 다가와 뒤로 꼬리
+        vec2 LP[4]; ${dv.lamps.map((q, i) => `LP[${i}] = vec2(${q[0].toFixed(1)}, ${q[1].toFixed(1)});`).join(' ')}
+        for (int i = 0; i < 4; i++) for (int k = 0; k < 3; k++) {
+          float u = fract(time * .32 + float(k) / 3. + float(i) * .17);
+          float e = pow(u, 2.3); vec2 dir = LP[i] - VP; vec2 pos = VP + dir * e, tail = VP + dir * max(0., e - .06 - .1 * e);
+          float w = 1.2 + 9. * e; float g = exp(-pow(seg(p, tail, pos) / w, 2.)) * smoothstep(0., .15, u) * smoothstep(1., .85, u);
+          col += vec3(1., .72, .38) * g * (.45 + .9 * e);
+        }
+        // 3) 다가오는 차선: 젖은 노면 위 반사 점선(원근: 1/(1-t))
+        vec2 LN[4]; ${dv.lanes.map((q, i) => `LN[${i}] = vec2(${q[0].toFixed(1)}, ${q[1].toFixed(1)});`).join(' ')}
+        for (int i = 0; i < 4; i++) {
+          vec2 ba = LN[i] - VP; float t = clamp(dot(d, ba) / dot(ba, ba), 0., 1.); float pd = length(d - ba * t);
+          float w = .6 + 5. * t; float dash = step(.55, fract(.55 / (1.04 - t) - time * 2.2 + float(i) * .3));
+          col += vec3(.85, .9, 1.) * exp(-pow(pd / w, 2.)) * dash * smoothstep(.04, .2, t) * .55;
+        }
+        // 4) 현장 불빛 맥동 · 아지랑이 빛(도로 끝)
+        float fl = .55 + .25 * sin(time * 6.3) + .2 * fbm(vec3(time * 1.7, 0., 0.));
+        col += vec3(1., .45, .12) * exp(-dot(d, d) / (2. * 55. * 55.)) * fl * .55;
+        col += vec3(1., .3, .08) * exp(-pow(d.y + 10., 2.) / 900.) * exp(-pow(d.x / 260., 2.)) * .08 * fl; // 노면에 비친 불빛
+        gl_FragColor = vec4(col * m, 1.);
+      }`, { mask: { value: maskTex } }), PLATE.w / 2, PLATE.h / 2, PLATE.w, PLATE.h, 4);
+  }
   /* 앞유리 빗방울: 칸마다 하나를 흩어 놓고, 일부만 천천히 흘러내리며 거리 불빛을 받아 반짝임 */
   if (PLATE.rain) {
     const [x0, y0, x1, y1] = PLATE.rain;
@@ -322,8 +369,9 @@
     aiMat.uniforms.bc.value = RM ? .6 : (Math.sin(t * 5) > 0 ? 1 : .1);
     // 숨쉬는 듯 아주 작은 움직임 · 카메라 천천히 밀기
     if (ai.userData.h) ai.scale.y = ai.userData.h * (1 + Math.sin(t * 1.3) * .003);
-    const push = RM ? 0 : (Math.sin(t * .05) * .5 + .5);
-    const k = 1 + push * .035 + (PLATE.shake ? .006 : 0); /* 흔들릴 때 가장자리가 드러나지 않게 살짝 확대 */ const cxp = (pcam.left + pcam.right) / 2, cyp = (pcam.top + pcam.bottom) / 2;
+    const push = RM ? 0 : PLATE.drive ? (Math.sin(t * .09) * .5 + .5) : (Math.sin(t * .05) * .5 + .5);
+    const k = 1 + push * (PLATE.drive ? PLATE.drive.push : .035) + (PLATE.shake ? .006 : 0); /* 흔들릴 때 가장자리가 드러나지 않게 살짝 확대 */
+    const cxp = PLATE.drive ? PLATE.drive.vp[0] : (pcam.left + pcam.right) / 2, cyp = PLATE.drive ? Y(PLATE.drive.vp[1]) : (pcam.top + pcam.bottom) / 2; /* 달릴 때는 도로 끝(현장) 쪽으로 다가감 */
     const sh = PLATE.shake && !RM ? [Math.sin(t * 13.1) * .8 + Math.sin(t * 29.7) * .5, Math.sin(t * 17.3) * 1.1 + Math.sin(t * 41.9) * .4] : [0, 0]; /* 달리는 차의 잔떨림 */
     P.scale.set(k, k, 1); P.position.set(cxp * (1 - k) + sh[0], cyp * (1 - k) + sh[1], 0);
   }
