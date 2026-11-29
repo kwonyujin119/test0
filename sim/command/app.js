@@ -165,6 +165,25 @@
     $('#bnNo').textContent = (i + 1) + '단계'; $('#bnName').textContent = s.name;
     $('#banner').classList.add('on'); await wait(1600); $('#banner').classList.remove('on'); await wait(300);
   }
+  /* 출동지령서: 시작할 때 한 번. 확인을 누르면 출동한다 */
+  function orderDoc() {
+    const o = META.dispatch; if (!o) return Promise.resolve();
+    return new Promise(res => {
+      const box = $('#order');
+      $('#odTitle').textContent = o.title || '출동지령서'; $('#odNo').textContent = (o.no || '') + (o.received ? ` · 접수 ${o.received} · 지령 ${o.dispatched || ''}` : '');
+      const rows = [['사고 종류', o.type], ['발생 장소', o.address], ['대상물', o.target], ['신고 내용', o.report], ['요구조자', o.victims]].filter(r => r[1]);
+      $('#odList').innerHTML = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+      $('#odUnits').innerHTML = (o.units || []).map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('');
+      $('#odNote').textContent = o.note || ''; $('#odNote').hidden = !o.note;
+      ['#hud', '#view'].forEach(q => { const el = $(q); if (el) el.inert = true; });
+      box.hidden = false; box.scrollTop = 0; SimAudio.radio(); say((o.title || '출동지령서') + '. 확인을 누르면 출동합니다');
+      const go = $('#odGo'); go.focus({ preventScroll: true });
+      const key = e => { if (e.key === 'Tab') { e.preventDefault(); go.focus({ preventScroll: true }); } };
+      const close = () => { box.hidden = true; go.onclick = null; document.removeEventListener('keydown', key, true); ['#hud', '#view'].forEach(q => { const el = $(q); if (el) el.inert = false; }); res(); };
+      go.onclick = close; document.addEventListener('keydown', key, true);
+      if (FAST) setTimeout(close, 150);
+    });
+  }
   /* 역할 카드: 단계에 card 가 있으면 확인을 누를 때까지 기다린다(선착대 → 지휘대 전환을 강조) */
   function roleCard(s) {
     if (!s.card) return Promise.resolve();
@@ -220,6 +239,7 @@
       const t0 = vnow(); let penalty = 0, raf = 0, lastSec = -1, finished = false, infoUsed = false, said10 = false, said5 = false;
       const startMin = st.min;
       const order = shuffle(p.choices); /* 판마다 표시 순서를 섞음. 기록은 choice id */
+      card.dataset.kind = p.kind || '';
       $('#cKind').textContent = p.kind || '상황'; $('#cKind').className = 'kind k-' + (p.kind || '');
       $('#cStage').textContent = (si + 1) + '단계 · ' + stage.name;
       $('#cTitle').textContent = p.title; $('#sit').textContent = text;
@@ -317,6 +337,7 @@
   let started = false, inAAR = false, copied = true;
   async function play() {
     reset(); hud(); inAAR = false; SimScene.enable(!set.lite);
+    await orderDoc();
     for (let i = 0; i < STAGES.length; i++) {
       const s = STAGES[i];
       (s.enter || []).forEach(x => { if (ok(x)) apply(x.effect); });

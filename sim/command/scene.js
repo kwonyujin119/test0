@@ -103,6 +103,41 @@
         <rect x="-30" y="-60" width="58" height="20" fill="#e8e4d6"/><path d="M-26 -52 h22 M2 -52 h20 M-26 -46 h40" stroke="#4a5670" stroke-width="2"/>
         ${P.map(([x, c, l]) => man(x, c, l)).join('')}`, focus: [10, -60] };
     },
+    ev() { /* 건물 앞 전기차(승용, 앞이 오른쪽) */
+      return { svg: `<g><path d="M-62 -14 V-30 Q-60 -40 -46 -42 L-26 -60 Q-20 -64 -10 -64 H24 Q34 -64 40 -58 L56 -42 Q66 -40 66 -30 V-14Z" fill="#cfd6e0"/>
+        <path d="M-22 -56 L-8 -60 H10 V-44 H-34Z M16 -60 H26 Q32 -60 36 -56 L48 -44 H16Z" fill="#33445c"/><rect x="-62" y="-26" width="128" height="4" fill="#3ccb8b"/>
+        <circle cx="-36" cy="-12" r="12" fill="#111"/><circle cx="-36" cy="-12" r="5" fill="#666"/><circle cx="40" cy="-12" r="12" fill="#111"/><circle cx="40" cy="-12" r="5" fill="#666"/></g>`, focus: [0, -40] };
+    },
+    evfire() { /* 전기차 아래 불꽃 · 흰 연기(배터리) */
+      let f = ''; for (let i = 0; i < 4; i++) f += `<path class="fl" style="--d:${(-i * .29).toFixed(2)}s" d="M${-40 + i * 26} -6 q-8 -22 0 -40 q8 18 2 26 q10 -8 8 -24 q12 18 0 38Z" fill="url(#gFlame)"/>`;
+      return { svg: `<ellipse class="glow" cx="0" cy="-10" rx="110" ry="40" fill="url(#gGlow)"/>${f}<g class="smk evs">${[0, 1, 2, 3, 4].map(i => `<circle class="pf" cx="${-30 + i * 15}" cy="-40" r="22" fill="#d9dde3" opacity=".5" style="--d:${(-i * 1.7).toFixed(2)}s;--dx:${40 + i * 12}px"/>`).join('')}</g>` };
+    },
+    aerial() { /* 굴절사다리차: 붐을 들어 바스켓을 건물 쪽(왼쪽 위)으로 */
+      return { svg: `<g><rect x="-110" y="-80" width="230" height="64" rx="5" fill="#c81e1e"/><path d="M120 -74 H150 Q162 -74 164 -60 V-16 H120Z" fill="#d82626"/><rect x="130" y="-68" width="26" height="20" rx="3" fill="#8fb4d8"/>
+        <rect x="-110" y="-40" width="274" height="6" fill="#f2f2f2"/><circle cx="-70" cy="-14" r="15" fill="#111"/><circle cx="20" cy="-14" r="15" fill="#111"/><circle cx="130" cy="-14" r="15" fill="#111"/>
+        <rect x="-30" y="-98" width="40" height="20" fill="#9aa0a8"/>
+        <path d="M-10 -92 L-120 -260 L-260 -330" stroke="#d6dbe2" stroke-width="14" fill="none" stroke-linejoin="round"/><circle cx="-120" cy="-260" r="10" fill="#8a9099"/>
+        <rect x="-300" y="-352" width="60" height="34" rx="3" fill="#e8ecf1" stroke="#9aa0a8" stroke-width="3"/>
+        <rect class="lr" x="132" y="-84" width="14" height="7" rx="2" fill="#ff3030"/><rect class="lb" x="148" y="-84" width="14" height="7" rx="2" fill="#3060ff"/></g>`, focus: [-200, -260] };
+    },
+    ladder18() { /* 소형사다리차(18m): 작은 차에 사다리를 비스듬히 */
+      let r = ''; for (let k = 1; k < 12; k++) r += `<line x1="${-k * 17}" y1="${-96 - k * 17}" x2="${-k * 17 + 14}" y2="${-96 - k * 17 + 10}" stroke="#c9ced6" stroke-width="3"/>`;
+      return { svg: `<g><rect x="-80" y="-70" width="170" height="54" rx="5" fill="#c81e1e"/><path d="M90 -64 H112 Q122 -64 124 -52 V-16 H90Z" fill="#d82626"/><rect x="96" y="-58" width="22" height="18" rx="3" fill="#8fb4d8"/>
+        <circle cx="-50" cy="-14" r="13" fill="#111"/><circle cx="90" cy="-14" r="13" fill="#111"/>
+        <path d="M0 -76 L-200 -290 M14 -66 L-186 -280" stroke="#c9ced6" stroke-width="5"/>${r}</g>`, focus: [-80, -180] };
+    },
+    safety() { /* 생활안전차(승합, 노랑 띠) */
+      return { svg: `<g><rect x="-110" y="-96" width="220" height="80" rx="10" fill="#f1f3f6"/><rect x="-110" y="-52" width="220" height="12" fill="#f2c200"/>
+        <rect x="60" y="-88" width="44" height="26" rx="4" fill="#7fa6cc"/><rect class="lr" x="-20" y="-106" width="20" height="8" rx="2" fill="#ff3030"/><rect class="lb" x="2" y="-106" width="20" height="8" rx="2" fill="#3060ff"/>
+        <text x="-20" y="-64" font-size="18" font-weight="900" fill="#1b2230" text-anchor="middle">생활안전</text>
+        <circle cx="-70" cy="-14" r="15" fill="#111"/><circle cx="70" cy="-14" r="15" fill="#111"/></g>`, focus: [0, -60] };
+    },
+    drone() { /* 드론(쿼드콥터) + 열화상 시야 */
+      return { svg: `<g class="drn"><path d="M0 0 L-160 260 L160 260Z" fill="#6fb2ff" opacity=".08"/><rect x="-16" y="-8" width="32" height="14" rx="4" fill="#20262f"/>
+        <path d="M-16 -2 L-36 -14 M16 -2 L36 -14 M-16 6 L-36 16 M16 6 L36 16" stroke="#20262f" stroke-width="4"/>
+        ${[[-36, -14], [36, -14], [-36, 16], [36, 16]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="16" ry="3" fill="#aab4c3" opacity=".7"/>`).join('')}
+        <circle cx="0" cy="8" r="4" fill="#ff3030"/></g>`, focus: [0, 60] };
+    },
     fire() {
       let fl = '';
       for (let i = 0; i < 5; i++) fl += `<path class="fl" style="--d:${(-i * .37).toFixed(2)}s" d="M${-184 + i * 92} 10 q-14 -36 0 -64 q14 28 4 40 q16 -12 12 -38 q20 30 0 62Z" fill="url(#gFlame)"/>`;
@@ -116,6 +151,7 @@
     arrive: { cx: 760, cy: 500, h: 760 },
     close: { cx: 700, cy: 500, h: 400 },
     knockdown: { cx: 740, cy: 510, h: 580 },
+    wide: { cx: 1000, cy: 470, h: 900 }, /* 후착대 · 특수차량(건물 오른쪽) */
     meeting: { cx: 330, cy: 560, h: 620, pcy: 640 }, /* 지휘차 뒤 상황판 앞 회의(건물 왼쪽) */
     done: { cx: 760, cy: 500, h: 760 }
   };
@@ -129,6 +165,8 @@
   .sim2d .fl{opacity:var(--fire);transform-box:fill-box;transform-origin:bottom;transform:scaleY(calc(.3 + var(--fire)));animation:simFlame .9s ease-in-out infinite alternate;animation-delay:var(--d)}
   .sim2d .fw{opacity:calc(.25 + var(--fire) * .75)}
   .sim2d .lr{animation:simBlink .5s steps(1) infinite} .sim2d .lb{animation:simBlink .5s steps(1) infinite reverse}
+  .sim2d .drn{animation:simHover 2.4s ease-in-out infinite alternate}
+  @keyframes simHover{from{transform:translateY(0)}to{transform:translateY(-10px)}}
   .sim2d.driving .nb{animation:simScroll 6s linear infinite} .sim2d.driving .lane{animation:simLane .6s linear infinite}
   .sim2d.driving .eng{animation:simBob .4s ease-in-out infinite alternate}
   .sim2d.still *{animation-play-state:paused!important}
