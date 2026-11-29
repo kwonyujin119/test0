@@ -239,7 +239,8 @@
     if (point && point.scene && point.scene.show) v.show.push(...point.scene.show);
     v.focus = point && point.scene ? point.scene.focus : null;
     curView = v;
-    v.dep = flags && (flags.has('aerial_use') || flags.has('reinforce')); /* 3D 출동대 전개는 후착대 · 특수차량 임무를 준 뒤에만 */
+    v.dep = flags && (flags.has('aerial_use') || flags.has('reinforce'));
+    v.ai = stage.role === '지휘대'; v.v4 = !(flags && flags.has('aerial_use')); /* 3D 출동대 전개는 후착대 · 특수차량 임무를 준 뒤에만 */
     if (G && G.ok) G.setView(v);
   }
   /* 무전 교신: 보기를 고르면 나(선착대장 · 지휘대장)와 받는 쪽(point.to)이 주고받는다. 보기에 say · reply 를 쓰면 그 문장, 없으면 보기 문장으로 만든다 */
@@ -248,13 +249,15 @@
     const me = ME(stage), face = p.kind === '회의';
     let to = p.to || '상황실'; if (/단위지휘관/.test(to) && !flags.has('floor_cmd')) to = p.toNoFloor || '각 대장'; /* 단위지휘관을 정하지 않았으면 */
     const body = String(c.say || c.label).replace(/^무전:\s*/, '').replace(/^「|」$/g, '');
-    const send = face ? `「${body}」` : `「${to}, ${me}. ${body}. 이상.」`;
+    const send = c.say ? `「${body}」` : face ? `「${body}」` : `「${to}, ${me}. ${body}. 이상.」`;
+    if (c.replies && c.replies.length) return [{ who: me + ' (나)', me: true, text: send, ch: face ? '발언' : '송신' }].concat(c.replies.map(r => Object.assign({}, r, { text: `「${r.text}」`, ch: face ? '발언' : '수신' })));
     /* 정해 둔 응답(p.ack)은 권장 답일 때만 — 다른 답에 「지휘권 이양」 같은 응답이 붙지 않게 */
-    const reply = c.reply || (c.grade === '권장' && p.ack) || (to === '상황실' ? '「상황실 수신.」' : `「${to} 수신.」`);
+    const reply = c.reply || (c.grade === '권장' && p.ack) || (face ? '「알겠습니다.」' : to === '상황실' ? '「상황실 수신.」' : `「${to} 수신.」`);
     const m = /^([^「:]+):\s*(「[\s\S]*)$/.exec(reply); /* 「받는 이: 「…」」 형식이면 받는 이를 바꿈(예: 선착대장 · 안전팀장) */
-    return [{ who: me + ' (나)', me: true, text: send }, { who: m ? m[1].trim() : to, text: m ? m[2] : reply }];
+    return [{ who: me + ' (나)', me: true, text: send, ch: face ? '발언' : '송신' }, { who: m ? m[1].trim() : to, text: m ? m[2] : reply, ch: face ? '발언' : '수신' }];
   }
   async function radioPlay(lines) {
+    if (window.SimFX) return SimFX.radio($('#radio'), lines, slackMul(), hl);
     const box = $('#radio'); box.innerHTML = ''; box.hidden = false;
     for (const l of lines) {
       const d = document.createElement('div'); d.className = 'rb' + (l.me ? ' me' : '');
@@ -378,7 +381,13 @@
   let started = false, inAAR = false, copied = true;
   async function play() {
     reset(); hud(); inAAR = false; if (G) G.enable(!set.lite);
+    if (window.SimFX) { SimFX.comm.build(META.phases); SimFX.comm.set('recv'); }
     await orderDoc();
+    if (window.SimFX && META.dispatch) {
+      await SimFX.flash('출동 지령 접수', { sub: META.dispatch.no || '' });
+      await SimFX.map(META.dispatch.map);
+      SimFX.comm.set('go'); await SimFX.flash('출동!', { tone: 'red', sub: (META.dispatch.map || {}).stationName || '' });
+    }
     for (let i = 0; i < STAGES.length; i++) {
       const s = STAGES[i];
       (s.enter || []).forEach(x => { if (ok(x)) apply(x.effect); });
@@ -387,16 +396,19 @@
       SimAudio.setMood(s.mood || 'calm');
       if (G) G.setMood(s.mood);
       view(s, null);
-      await banner(i, s);
+      if (window.SimFX) { SimFX.comm.set(s.id); SimFX.warp.set(s.id === 'dispatch' && !set.lite); await SimFX.flash(s.status || s.name, { sub: `${i + 1}단계${s.role ? ' · ' + s.role : ''}` }); }
+      else await banner(i, s);
       await roleCard(s);
       await captions(s.intro || []);
       for (const p of s.points) {
         if (!ok(p.when)) continue;
         view(s, p);
+        if (window.SimFX && p.fx) await (p.fx === 'alarm' ? SimFX.alarm(p.fxText || p.title, p.fxSub) : p.fx === 'hazard' ? SimFX.hazard(p.fxText || p.title, p.fxSub) : SimFX.flash(p.fxText || p.title, { sub: p.fxSub, tone: 'blue', hold: 700 }));
         await ask(s, i, p);
         await wait(250);
       }
     }
+    if (window.SimFX) SimFX.warp.set(false);
     SimAudio.setMood('done');
     SimAudio.fadeOut(6, 4);
     showAAR();

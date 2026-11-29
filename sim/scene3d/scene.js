@@ -185,9 +185,9 @@
   DEP.visible = q.get('dep') === '1';
 
   /* ---------- 요구조자(4층 창가) ---------- */
-  const waving = [];
+  const waving = [], people = [];
   [-W / 2 + 2.2 + 2 * (W - 4.4) / 5, -W / 2 + 2.2 + 3 * (W - 4.4) / 5].forEach((x, i) => {
-    const g = new THREE.Group(); g.position.set(x, 3 * FH + 1.2, DP / 2 + .25); S.add(g);
+    const g = new THREE.Group(); g.position.set(x, 3 * FH + 1.2, DP / 2 + .25); S.add(g); people.push(g);
     box(.5, .7, .3, M(i ? 0x2F6FD6 : 0xE2E2E2), 0, .35, 0, g); sph(.18, M(0xE0B892), 0, .9, 0, g);
     const arm = box(.1, .6, .1, M(0xE0B892), .32, .75, 0, g); arm.geometry.translate(0, .3, 0); arm.position.y = .55; waving.push(arm);
   });
@@ -348,6 +348,8 @@
     if (m.sim === 'fire') FIRE = Math.max(0, Math.min(1, +m.k || 0));
     if (m.sim === 'dep') { DEP.visible = !!m.on; bD.setAttribute('aria-pressed', String(DEP.visible)); }
     if (m.sim === 'pause') PAUSED = !!m.on;
+    if (m.sim === 'ai') { AI.visible = ring.visible = !!m.on; }                 /* 47 AI(지휘대장)는 지휘대 단계부터 */
+    if (m.sim === 'v4') people.forEach(g => { g.visible = !!m.on; });        /* 4층 창가 2명: 구조되면 사라짐 */
     kick();
   });
   function frame(now) {

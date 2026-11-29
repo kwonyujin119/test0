@@ -39,6 +39,8 @@
     post({ sim: 'view', v: view });
     if (v.dep) S.dep = true; /* 한 번 전개하면 다시 접지 않음 */
     post({ sim: 'dep', on: !!S.dep });
+    if (v.ai != null) post({ sim: 'ai', on: !!v.ai });
+    if (v.v4 != null) post({ sim: 'v4', on: !!v.v4 });
   }
   function setFire(k) { if (S.ok) post({ sim: 'fire', k: Math.round(k * 50) / 50 }); }
   function pause(b) { if (S.ok) post({ sim: 'pause', on: !!b }); }
