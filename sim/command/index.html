@@ -450,9 +450,23 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:8px
   #gauges{left:auto;right:calc(var(--gut) + 56px);top:max(6px,env(safe-area-inset-top));width:min(360px,43%);grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;padding:6px 10px}
   .gh{font-size:11px;gap:4px;letter-spacing:-.02em;margin-bottom:2px} .gh b{font-size:13px} .gh b small{font-size:10px}
   .seg20{gap:1px} .seg20 i{height:4px}
-  #card{max-height:calc(100% - 66px - env(safe-area-inset-top));bottom:6px;left:auto;right:8px;width:min(460px,60%)}
-  #card h2{font-size:20px} #tsec{font-size:28px}
-  #caption{right:calc(60% + 16px);bottom:8px}
+  /* 상단 줄도 반투명(태블릿과 같은 떠 있는 느낌) */
+  #hud{background:rgba(13,15,18,.5);padding-bottom:4px}
+  /* 판단 카드: 오른쪽에 떠 있는 좁은 판 · 글과 여백을 줄여 보기 3~4개가 스크롤 없이 들어가게 */
+  #card{max-height:calc(100% - 60px - env(safe-area-inset-top));bottom:max(6px,env(safe-area-inset-bottom));left:auto;right:max(8px,env(safe-area-inset-right));width:min(440px,54%)}
+  #card .cin{padding:10px 14px 12px}
+  #card h2{font-size:17px;margin:4px 0 3px} #tsec{font-size:24px}
+  #sit{font-size:13px;line-height:1.45;margin:0 0 8px}
+  .choices{margin:0 -14px}
+  .ch{min-height:44px;padding:7px 14px;gap:10px;font-size:14px;line-height:1.35}
+  .ch .n{width:24px;height:24px;font-size:12px}
+  #card .rb{grid-template-columns:38px minmax(0,96px) minmax(0,1fr);column-gap:8px;padding:6px 0;font-size:13px}
+  #card .rb .tx,#card .rh,#card .rb .rtm{font-size:13px}
+  /* 무전 자막: 왼쪽 아래에 넓게, 시각 · 보낸 이는 윗줄 · 글은 아랫줄(좁은 칸에서 글이 잘게 끊기지 않게) */
+  #caption{left:max(8px,env(safe-area-inset-left));right:auto;bottom:max(8px,env(safe-area-inset-bottom));width:min(560px,calc(100% - 16px))}
+  body:has(#card:not([hidden])) #caption{width:calc(100% - min(440px,54%) - 28px)}
+  #caption .ln{grid-template-columns:auto minmax(0,1fr);gap:0 8px;width:auto;max-width:none;padding:7px 12px;font-size:14px;line-height:1.45}
+  #caption #capText{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
