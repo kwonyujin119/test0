@@ -43,6 +43,16 @@
     road: [[1460, 640, 'r'], [1180, 560, 'b']], roadSize: [260, 90],
     screens: [[530, 640, 150, 95]], lamp: [540, 228, 170, 60] /* 뒷문 조명 */
   };
+  /* 롤플레잉 장면(AI 생성 사진 · 글자 없음). 효과 좌표는 사진 픽셀(1536×864) */
+  const SC = (src, o) => Object.assign({ src: '../../assets/wargame/plate-' + src + '.jpg', w: 1536, h: 864, ai: false, wash: false, embers: 0, flames: [], glows: [], smoke: [], strobes: [], road: [] }, o);
+  SCENES.command = SC('command', { smokeK: .7, embers: .5, flames: [[862, 395, 110, 90, .4], [780, 398, 70, 60, .3]], glows: [[790, 380, 240, 50]], smoke: [[850, 330], [780, 340]], strobes: [[219, 540, 'r'], [300, 535, 'b'], [1300, 450, 'r'], [1360, 450, 'b']] });
+  SCENES.hydrant = SC('hydrant', { smokeK: .5, flames: [[1100, 270, 90, 60, .3]], glows: [[1080, 260, 200, 40]], smoke: [[1080, 230]], strobes: [[690, 195, 'b'], [760, 200, 'r'], [1310, 365, 'r'], [1395, 362, 'b']], road: [[1150, 700, 'r'], [1350, 690, 'b']], roadSize: [300, 90] });
+  SCENES.aerial = SC('aerial', { smokeK: .8, embers: .6, flames: [[1010, 400, 150, 90, .45]], glows: [[1000, 385, 260, 50]], smoke: [[960, 330], [1060, 340]], strobes: [[60, 560, 'r'], [130, 560, 'b']], road: [[150, 820, 'r']], roadSize: [300, 90] });
+  SCENES.drone = SC('drone', { smokeK: .8, embers: .4, flames: [[790, 375, 160, 70, .4]], glows: [[780, 362, 260, 45]], smoke: [[760, 320], [840, 320]], strobes: [[50, 500, 'r'], [140, 495, 'b'], [1560 - 40, 470, 'r']], screens: [[1980 / 2, 660, 30, 20]] });
+  SCENES.ev = SC('ev', { smokeK: .6, embers: .5, flames: [[880, 375, 150, 70, .4], [930, 760, 140, 60, .7]], glows: [[860, 360, 260, 45]], smoke: [[860, 320], [960, 700]], strobes: [[80, 540, 'r'], [150, 535, 'b'], [1430, 550, 'r'], [1490, 548, 'b']], road: [[930, 820, 'r']], roadSize: [320, 80] });
+  SCENES.search = SC('search', { smokeK: .7, flames: [[1258, 420, 90, 110, .6]], glows: [[1258, 380, 160, 140]], smoke: [[1000, 150], [700, 120], [1250, 260]], screens: [[770, 660, 70, 55]] });
+  SCENES.mayday = SC('mayday', { smokeK: .7, embers: .4, flames: [[150, 300, 150, 140, .6]], glows: [[150, 250, 200, 160]], smoke: [[300, 200], [700, 150], [1100, 180]], strobes: [[1260, 80, 'r']] });
+  SCENES.done = SC('done', { smokeK: .4, heat: 0, smoke: [[760, 375], [860, 372]], strobes: [[90, 540, 'r'], [1440, 545, 'b']] });
   SCENES.arrival = {
     src: '../../assets/wargame/plate-arrival.jpg', w: 1536, h: 864,
     flames: [ // [x, 아래 y, 폭, 높이, 세기] — 창에서 밖으로 나오는 불길
