@@ -39,11 +39,16 @@ b,strong{font-weight:700}
 /* 테두리 빛(fx.js beam): 깎은 모서리를 따라가는 SVG 선. stroke-dashoffset 만 바뀜 */
 .panel > svg.bm{position:absolute;left:0;top:0;margin:0;border:0;max-height:none;pointer-events:none;z-index:3;display:none;overflow:visible}
 .panel > svg.bm.on{display:block}
-.bm path{fill:none;stroke:var(--y);stroke-linejoin:miter}
-.bm .bm-t{stroke-width:2;stroke-dasharray:1000 1000;opacity:.9}
-.bm .bm-h{stroke-width:3;stroke-dasharray:28 2000;stroke:#FFE580}
-.bm.low path{stroke:var(--bad)} .bm.low .bm-h{stroke:var(--bad2)}
-.bm.mute path{stroke:rgba(244,245,247,.55)} .bm.mute .bm-h{stroke:var(--tx)}
+.bm path{fill:none;stroke:var(--y);stroke-linejoin:miter;display:none}
+/* 들어올 때 한 바퀴(sweep): 꼬리가 자라며 테두리를 그림 */
+.bm.sweep .bm-t{display:inline;stroke-width:2;stroke-dasharray:1000 1000;opacity:.9}
+/* 카드가 열린 동안 계속 도는 빛(loop): 밝은 머리 + 옅어지는 꼬리(둘레 13%). 주기 1000 = 경로 길이라 모서리를 넘어 이어짐 */
+.bm.loop .bm-a,.bm.loop .bm-b,.bm.loop .bm-h{display:inline}
+.bm .bm-a{stroke-width:2;stroke-dasharray:130 870;opacity:.28}
+.bm .bm-b{stroke-width:2.5;stroke-dasharray:70 930;opacity:.55}
+.bm .bm-h{stroke-width:3.5;stroke-dasharray:22 978;stroke:#FFF0A6}
+.bm.low path{stroke:var(--bad)} .bm.low .bm-h{stroke:#FFB3B3}
+.bm.mute path{stroke:rgba(244,245,247,.6)} .bm.mute .bm-h{stroke:#fff}
 
 /* 장면 */
 #view{position:fixed;inset:0;z-index:0}
@@ -73,16 +78,44 @@ body.lite #cv{display:none} body.lite #liteBg{display:block}
 .ibtn svg{width:20px;height:20px}
 #chips,#comm{display:none!important}
 /* 왼쪽 20칸 계기 */
-#gauges{position:absolute;left:40px;top:calc(max(10px,env(safe-area-inset-top)) + 74px);width:300px;display:grid;gap:14px;background:var(--pn);padding:12px 14px}
+/* 진행 단추(상단 줄 첫 칸): 「단계 3/8 · 역할」 + 단계 이름 + 단계 막대. 누르면 단계 판 */
+.ti.prog{background:none;border:0;padding:0 4px 0 0;text-align:left;color:inherit;min-height:44px;cursor:pointer;align-content:center}
+.ti.prog:disabled{cursor:default}
+.ti.prog > b::after{content:" ▾";font-size:12px;color:var(--mu)}
+.ti.prog:disabled > b::after{content:""}
+@media (hover:hover){ .ti.prog:not(:disabled):hover > b{text-decoration:underline;text-decoration-color:var(--ln);text-underline-offset:4px} }
+#progNo{font-style:normal;color:var(--tx);font-weight:600}
+.pbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;height:3px;margin-top:3px;max-width:140px}
+.pbar i{background:rgba(255,255,255,.2)} .pbar i.d{background:var(--tx)} .pbar i.c{background:var(--y)}
+#progPanel{position:fixed;left:40px;top:calc(68px + env(safe-area-inset-top));z-index:9;width:min(380px,calc(100% - 2*var(--gut)));max-height:calc(100% - 90px);overflow:auto;padding:12px 16px 14px;animation:popIn .18s var(--ease)}
+.pp-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.pp-hd b{font-size:16px}
+#progList{list-style:none;margin:0;padding:0;border-top:1px solid var(--ln)}
+.pp-st{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 4px;border:0;border-bottom:1px solid var(--ln);background:transparent;text-align:left;color:var(--tx)}
+.pp-st .n{flex:none;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--ln);font-size:14px;font-weight:700;color:var(--mu)}
+.pp-st .pp-t{flex:1;min-width:0;display:grid}
+.pp-st .pp-t b{font-size:16px;font-weight:600} .pp-st .pp-t small{font-size:12px;color:var(--mu)}
+.pp-st em{font-style:normal;font-size:12px;color:var(--mu);white-space:nowrap}
+.pp-st.done .n{background:rgba(255,255,255,.14);color:var(--tx)}
+.pp-st.cur{background:var(--yt)} .pp-st.cur .n{background:var(--y);border-color:var(--y);color:var(--y-ink)} .pp-st.cur em{color:var(--y)}
+@media (hover:hover){ .pp-st:hover{background:rgba(255,255,255,.05)} }
+.pp-st:focus-visible{outline-offset:-2px}
+#progPanel{background:var(--pn-s)} /* 뒤 카드 글이 비치지 않게 불투명 */
+#progConfirm{position:sticky;bottom:-14px;margin-top:12px;padding:12px;border:1px solid var(--ln);border-left:2px solid var(--y);background:var(--pn-s)} /* 확인 칸은 판 아래에 붙음(휴대폰 시트에서도 보임) */
+#progConfirm p{margin:0 0 4px;font-size:14px}
+#progConfirm .row{margin-top:10px}
+/* 계기: 장면을 덜 가리도록 작고 반투명(흐림 없음). 밝은 불길 위에서도 읽히게 옅은 글자 그림자 */
+#gauges{position:absolute;left:40px;top:calc(max(10px,env(safe-area-inset-top)) + 72px);width:208px;display:grid;gap:8px;background:rgba(13,15,18,.55);padding:8px 10px}
+#hud{text-shadow:0 1px 2px rgba(0,0,0,.7)}
 .gh b small{font-size:12px;font-weight:400;color:var(--mu);margin-left:1px}
 .g{min-width:0}
-.gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:var(--mu);margin-bottom:6px;white-space:nowrap}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:#C3C8CF;margin-bottom:3px;white-space:nowrap}
 .gh span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .gh b{flex:none}
-.gh b{color:var(--tx);font-size:16px}
+.gh b{color:var(--tx);font-size:14px}
 .g.hot .gh b{color:var(--bad2)}
 .seg20{display:grid;grid-template-columns:repeat(20,1fr);gap:2px}
-.seg20 i{height:10px;background:rgba(255,255,255,.12);transition:background-color .2s var(--ease)}
+.seg20 i{height:6px;background:rgba(255,255,255,.18);transition:background-color .2s var(--ease)}
 .seg20 i.f{background:var(--tx)} .seg20 i.f.r{background:var(--bad)}
 
 /* 무전 자막(도입 무전): 시각 │ 보낸 이 │ 글 */
@@ -96,7 +129,8 @@ body.lite #cv{display:none} body.lite #liteBg{display:block}
 /* 판단 카드 */
 #card{position:fixed;z-index:7;right:40px;bottom:calc(40px + env(safe-area-inset-bottom));width:clamp(480px,42vw,680px);max-height:calc(100% - 140px);display:flex;flex-direction:column;
   animation:cardIn .2s var(--ease)}
-#card .cin{overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;padding:18px 24px 20px}
+#card{background:rgba(13,15,18,.72)} /* 반투명 카드: 장면이 비침. 글은 옅은 그림자로 읽힘 */
+#card .cin{text-shadow:0 1px 2px rgba(0,0,0,.6);overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;padding:18px 24px 20px}
 @keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .ctop{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mu);min-height:28px}
 .clbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -259,7 +293,9 @@ ul.tight{margin:0;padding-left:18px} ul.tight li{margin:2px 0}
 .tlt td.gr,.grade{white-space:nowrap}
 .tlt td.sec{color:var(--mu);white-space:nowrap;text-align:right}
 .tlt td .why{display:block;font-size:12px;color:var(--mu)}
-.tlt tr.inf td{color:var(--mu)}
+.tlt tr.inf td,.tlt tr.skip td{color:var(--mu)}
+.tlt tr.skip td{opacity:.7}
+.grade.g-건너뜀{color:var(--mu);font-weight:400}
 details.rv{border-top:1px solid var(--ln);padding:8px 0}
 details.rv:first-of-type{border-top:0}
 details.rv summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;font-weight:600;list-style:none}
@@ -339,19 +375,21 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:8px
 /* 강평: 1000px 이하는 한 단(표가 좁아져 글자가 세로로 쌓이지 않게) */
 @media (max-width:1000px){ .aar-main{grid-template-columns:1fr} }
 /* PC 넓은 화면 */
-@media (max-width:1100px) and (min-width:601px){ #gauges{width:240px} }
+@media (max-width:1100px) and (min-width:601px){ #gauges{width:184px} }
 /* 태블릿 · 좁은 PC: 카드 가운데 아래 */
 @media (max-width:899px){
   #hud{padding-left:var(--gut);padding-right:var(--gut)}
   .tb{gap:20px}
-  #gauges{left:var(--gut);width:220px;top:calc(max(10px,env(safe-area-inset-top)) + 64px)}
+  #gauges{left:var(--gut);width:184px;top:calc(max(10px,env(safe-area-inset-top)) + 64px)}
   #card{right:var(--gut);left:var(--gut);bottom:calc(var(--gut) + env(safe-area-inset-bottom));width:auto;max-height:calc(100% - 200px)}
   #caption{left:var(--gut);right:var(--gut);bottom:calc(var(--gut) + env(safe-area-inset-bottom))}
   #setPanel{right:var(--gut)}
 }
 /* 휴대폰(≤600): 계기는 상단 줄로 접고, 카드는 아래 시트 */
 @media (max-width:600px){
-  #hud{padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:var(--pn);border-bottom:1px solid var(--ln)}
+  #progPanel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:75%;padding-bottom:calc(14px + env(safe-area-inset-bottom));--cut:18px}
+  .pbar{max-width:none}
+  #hud{padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:rgba(13,15,18,.65);border-bottom:1px solid var(--ln)} /* 반투명 상단 줄 */
   .tb{gap:12px;min-height:44px;align-items:center}
   .ti{flex:1 1 0}
   .ti:first-child{flex:1.6 1 0}
@@ -427,7 +465,7 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:8px
 
 <header id="hud" hidden>
   <div class="tb">
-    <div class="ti"><span>단계 <em id="roleTag"></em></span><b id="stageName">출동 중</b></div>
+    <button type="button" class="ti prog" id="btnProg" aria-haspopup="dialog" aria-expanded="false" aria-controls="progPanel" disabled><span>단계 <em id="progNo">0/8</em> <em id="roleTag"></em></span><b id="stageName">출동 중</b><i class="pbar" id="progBar" aria-hidden="true"></i></button>
     <div class="ti"><span>경과</span><b id="clock">0분</b></div>
     <div class="ti"><span>판단</span><b id="judge">0 / 0</b></div>
     <div class="ti y"><span>요구조자</span><b id="vict">확인 중</b></div>
@@ -444,6 +482,15 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:8px
 </header>
 
 <div id="setPanel" class="panel" hidden><div class="sets" data-sets></div></div>
+<section id="progPanel" class="panel" role="dialog" aria-modal="false" aria-labelledby="progTitle" hidden>
+  <div class="pp-hd"><b id="progTitle">진행 단계</b><button type="button" class="ibtn" id="progClose" aria-label="단계 판 닫기">닫기</button></div>
+  <ol id="progList"></ol>
+  <div id="progConfirm" role="alertdialog" aria-labelledby="pcWhere" aria-describedby="pcMsg" hidden>
+    <p><b id="pcWhere"></b>(으)로 이동</p>
+    <p class="small" id="pcMsg">이 단계로 이동하면 건너뛴 판단은 권장 답으로 자동 처리되고, 강평에 '건너뜀'으로 표시되며 점수에서 제외됩니다.</p>
+    <div class="row"><button type="button" class="btn" id="pcNo">취소</button><button type="button" class="btn pri grow" id="pcYes">이 단계로 이동</button></div>
+  </div>
+</section>
 
 <div id="fxFlash" class="fx-flash" aria-hidden="true"><small id="fxFlashSub"></small><strong id="fxFlashMain"></strong></div>
 <section id="fxMap" role="dialog" aria-modal="true" aria-label="출동 경로 지도" hidden></section>
