@@ -5,7 +5,8 @@
       "flagsMayRead": [
         "early_support",
         "knows_inside",
-        "rit"
+        "rit",
+        "rit_pre"
       ]
     },
     "sets": [
@@ -37,7 +38,8 @@
           "crew2",
           "ladder1",
           "smoke",
-          "fire"
+          "fire",
+          "cmdcar"
         ],
         "if": [
           {
@@ -163,7 +165,7 @@
           "id": "p7",
           "kind": "관측",
           "title": "연기가 위층으로 번진다",
-          "text": "4층 창가에 사무실 사람 2명이 보인다. 계단으로 연기가 올라간다. 배연은?",
+          "text": "4층 창가에 고시원 사람 2명이 보인다. 계단으로 연기가 올라간다. 배연은?",
           "timeout": 25,
           "choices": [
             {
@@ -231,7 +233,7 @@
           "choices": [
             {
               "id": "a",
-              "label": "긴급 상황 선언: 무전 통제, 위치 확인, 대기조 투입",
+              "label": "긴급 상황 선언: 무전 통제, 위치 확인, RIT 투입",
               "grade": "권장",
               "effect": {
                 "risk": -20
@@ -239,8 +241,11 @@
               "result": "대기조가 수관을 따라 들어가 대원을 데리고 나왔다.",
               "resultIf": [
                 {
-                  "notFlag": "rit",
-                  "text": "대기조가 없어 다른 대원을 빼서 보냈다. 시간이 더 걸렸다.",
+                  "notFlag": [
+                    "rit",
+                    "rit_pre"
+                  ],
+                  "text": "RIT가 정해지지 않아 남은 대원을 급히 모은다. 투입이 늦어졌다.",
                   "effect": {
                     "risk": 10,
                     "min": 1
@@ -286,7 +291,8 @@
             "focus": "crew1"
           }
         }
-      ]
+      ],
+      "role": "지휘대"
     }
   ]
 }

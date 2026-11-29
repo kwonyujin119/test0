@@ -3,7 +3,8 @@
   "contract": {
     "requires": {
       "flagsMayRead": [
-        "bad_vent"
+        "bad_vent",
+        "defensive"
       ]
     },
     "sets": [
@@ -35,7 +36,8 @@
           "crew2",
           "ladder1",
           "smoke",
-          "fire"
+          "fire",
+          "cmdcar"
         ]
       },
       "mood": "knockdown",
@@ -52,6 +54,12 @@
             "fire": 10,
             "min": 4
           }
+        },
+        {
+          "flag": "defensive",
+          "effect": {
+            "danger": 15
+          }
         }
       ],
       "intro": [
@@ -63,6 +71,11 @@
           "who": "진입조",
           "text": "불길이 세졌던 탓에 시간이 더 걸렸다.",
           "flag": "bad_vent"
+        },
+        {
+          "who": "진입조",
+          "text": "방어 전략이라 3층 안 검색이 늦었다. 늦게 발견된 사람이 있다.",
+          "flag": "defensive"
         }
       ],
       "points": [
@@ -121,7 +134,8 @@
             "focus": "building"
           }
         }
-      ]
+      ],
+      "role": "지휘대"
     },
     {
       "id": "meeting",
@@ -140,8 +154,11 @@
           "crew3",
           "ladder1",
           "smoke",
-          "fire"
-        ]
+          "fire",
+          "cmdcar",
+          "huddle"
+        ],
+        "focus": "huddle"
       },
       "mood": "meeting",
       "enter": [
@@ -155,7 +172,7 @@
       "intro": [
         {
           "who": "지휘소",
-          "text": "상위 지휘관 도착. 지휘권을 넘겨받고 지휘소에서 회의를 연다."
+          "text": "지휘차 뒤 상황판 앞에 진압 · 구조 · 구급대장과 안전팀장 · 화재조사가 모였다. 상황판단회의를 연다."
         },
         {
           "who": "지휘소",
@@ -214,7 +231,7 @@
           "basis": "상황판단회의의 법적 근거 · 구성 · 시점은 원문 확인 필요.",
           "verify": true,
           "scene": {
-            "focus": "engine1"
+            "focus": "huddle"
           }
         },
         {
@@ -267,10 +284,11 @@
           "basis": "언론 대응 창구 · 범위는 기관 지침 확인 필요.",
           "verify": true,
           "scene": {
-            "focus": "crew3"
+            "focus": "huddle"
           }
         }
-      ]
+      ],
+      "role": "지휘대"
     },
     {
       "id": "done",
@@ -288,7 +306,8 @@
           "crew2",
           "crew3",
           "ladder1",
-          "smoke"
+          "smoke",
+          "cmdcar"
         ]
       },
       "mood": "done",
@@ -355,7 +374,8 @@
             "focus": "building"
           }
         }
-      ]
+      ],
+      "role": "지휘대"
     }
   ]
 }

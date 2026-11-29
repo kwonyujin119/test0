@@ -92,6 +92,8 @@
         const ws = `${fname} › ${s.id || '(id 없음)'}`;
         if (!s.id) err(ws, '단계 id 없음'); else if (stageIds.has(s.id)) err(ws, `단계 id "${s.id}" 중복`); else stageIds.add(s.id);
         if (!s.name) err(ws, 'name 없음');
+        if (s.role != null && !['선착대', '지휘대'].includes(s.role)) err(ws, `role "${s.role}" — 선착대 · 지휘대 중 하나`);
+        if (s.card != null && (!s.card.title || !Array.isArray(s.card.lines) || !s.card.lines.length)) err(ws, 'card 는 title 과 lines(문장 배열)가 필요');
         if (moods && !moods.has(s.mood)) err(ws, `없는 mood "${s.mood}"`);
         const sc = s.scene || {};
         if (cams && !cams.has(sc.cam)) err(ws, `없는 cam "${sc.cam}"`);

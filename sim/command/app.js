@@ -165,6 +165,21 @@
     $('#bnNo').textContent = (i + 1) + '단계'; $('#bnName').textContent = s.name;
     $('#banner').classList.add('on'); await wait(1600); $('#banner').classList.remove('on'); await wait(300);
   }
+  /* 역할 카드: 단계에 card 가 있으면 확인을 누를 때까지 기다린다(선착대 → 지휘대 전환을 강조) */
+  function roleCard(s) {
+    if (!s.card) return Promise.resolve();
+    return new Promise(res => {
+      const box = $('#roleCard'), c = s.card;
+      box.dataset.r = s.role || ''; $('#rcTag').textContent = c.tag || '내 역할'; $('#rcTitle').textContent = c.title;
+      $('#rcLines').innerHTML = (c.lines || []).map(t => `<li>${esc(t)}</li>`).join('');
+      box.hidden = false; SimAudio.radio(); say(c.title);
+      const ok = $('#rcOk'); ok.focus({ preventScroll: true });
+      const close = () => { box.hidden = true; ok.onclick = null; document.removeEventListener('keydown', key, true); res(); };
+      const key = e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); close(); } };
+      ok.onclick = close; document.addEventListener('keydown', key, true);
+      if (FAST) setTimeout(close, 150);
+    });
+  }
   async function captions(lines) {
     const cap = $('#caption');
     for (const l of lines.filter(ok)) {
@@ -242,7 +257,7 @@
           apply(p.timeoutEffect); resText = '결정 지연 — ' + (p.timeoutResult || '시간이 지났다.'); grade = '지연';
         }
         apply({ min: 1 });
-        const rec = { stage: stage.name, si, id: p.id, title: p.title, text, choice: c ? c.id : null, label: c ? c.label : '(결정 지연)', grade, sec: secTaken, at: startMin, clock: clock(startMin), info: infoUsed, reason: '', order: order.map(x => x.id) };
+        const rec = { stage: (stage.role ? '[' + stage.role + '] ' : '') + stage.name, si, id: p.id, title: p.title, text, choice: c ? c.id : null, label: c ? c.label : '(결정 지연)', grade, sec: secTaken, at: startMin, clock: clock(startMin), info: infoUsed, reason: '', order: order.map(x => x.id) };
         log.push(rec);
         box.hidden = true; $('#tbar').hidden = true; $('#tsec').hidden = true;
         $('#result').textContent = resText; $('#result').classList.toggle('late', late);
@@ -296,10 +311,12 @@
       const s = STAGES[i];
       (s.enter || []).forEach(x => { if (ok(x)) apply(x.effect); });
       chips(i); $('#stageName').textContent = s.name;
+      $('#roleTag').textContent = s.role || ''; $('#roleTag').dataset.r = s.role || '';
       SimAudio.setMood(s.mood || 'calm');
       SimScene.setMood(s.mood);
       view(s, null);
       await banner(i, s);
+      await roleCard(s);
       await captions(s.intro || []);
       for (const p of s.points) {
         if (!ok(p.when)) continue;

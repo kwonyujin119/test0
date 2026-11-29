@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-11-29T00:00:00.000Z",
- "modified": "2026-11-29T00:00:00.000Z",
+ "modified": "2026-11-29T01:10:00.000Z",
  "footer": {
   "text": "지휘 강화 워게임 · 가상 현장",
   "num": true,
@@ -185,6 +185,52 @@
       "bold": false,
       "lineHeight": 1.3
      }
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  },
+  {
+   "id": "wgs1b",
+   "notes": "[2분] 현장 도착 — 실감 장면. 47 AI 가 길 건너 지휘 위치에서 건물을 봅니다(움직이는 불길 · 연기 · 경광등).\n질문: ① 이 장면에서 바로 보이는 구조대상자는? (4층 창가 2명) ② 화재 지점은? (3층, 연기는 위층과 오른쪽으로) ③ 첫 무전에 무엇을 담을까? — 구조대상자 유무 · 화재 대상물 · 화재 지점.\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음). 3D 장 넘김: → · Space.",
+   "elements": [
+    {
+     "id": "wg0101",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/wargame/scene-real.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "wg0102",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/real.html",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "muted": true,
+     "loop": true,
+     "po": true
     }
    ],
    "bg": {
@@ -857,6 +903,73 @@
       "color": "#E8ECF4",
       "bold": false,
       "lineHeight": 1.6
+     }
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  },
+  {
+   "id": "wgs04",
+   "notes": "[25분] 롤플레잉 — 교육생이 직접 지휘합니다. 처음에는 선착대(선착 진압대장), 지휘대 도착 뒤에는 지휘대(현장대응단장) 역할입니다. 역할이 바뀔 때 카드가 뜹니다.\n판단: 상황실 정보 요청 · 장애요소 전파 · RIT 선지정 → 최초 상황판단 → 지휘권 선언 · 전략(공격) · 방면(A~D) · 선착대 · 지휘대 임무 부여 · 추가 요청 → 현장 활동 → 상황판단회의.\n휴대폰으로 하려면 오른쪽 위 링크를 엽니다(주소: kwonyujin119.github.io/test0/sim/command/). 슬라이드 안에서 하는 동안 숫자 키는 선택지를 고르고, 장을 넘기려면 롤플레잉 바깥을 한 번 클릭합니다.\n끝나면 강평의 「결과 복사(교관 제출)」로 결과를 받습니다.",
+   "elements": [
+    {
+     "id": "wg0201",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/wargame/roleplay-start.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "wg0202",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/sim/command/",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "muted": true,
+     "loop": true,
+     "po": true
+    },
+    {
+     "id": "wg0203",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1380,
+     "y": 14,
+     "w": 520,
+     "h": 46,
+     "role": "text",
+     "html": "<a href=\"https://kwonyujin119.github.io/test0/sim/command/\" target=\"_blank\" rel=\"noopener\" style=\"color:#FF8A4C\">롤플레잉 새 창으로 열기 ↗</a>",
+     "style": {
+      "fontSize": 24,
+      "color": "#FF8A4C",
+      "bold": true,
+      "lineHeight": 1.3,
+      "align": "right"
      }
     }
    ],
