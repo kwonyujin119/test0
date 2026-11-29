@@ -311,6 +311,7 @@
 
   /* 끌어서 돌리기 · 휠/두 손가락 확대 */
   const ptrs = new Map(); let pinch0 = 0;
+  let mvT = 0; addEventListener('pointermove', e => { const now = performance.now(); if (now - mvT < 150 || window.parent === window) return; mvT = now; try { const r = window.frameElement.getBoundingClientRect(), k = r.width / innerWidth; window.parent.dispatchEvent(new window.parent.PointerEvent('pointermove', { pointerType: e.pointerType, clientX: r.left + e.clientX * k, clientY: r.top + e.clientY * k })); } catch (x) { } }, true); // 교안 조작 막대 깨우기(마우스 움직임)
   addEventListener('pointerdown', e => { try { if (window.parent !== window) window.parent.dispatchEvent(new window.parent.PointerEvent('pointerdown', { pointerType: e.pointerType })); } catch (x) { } }, true); // 교안 메뉴 깨우기
   cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); tw = null; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
   cv.addEventListener('pointermove', e => {
