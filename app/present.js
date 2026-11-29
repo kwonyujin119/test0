@@ -669,7 +669,8 @@ if (!window.EMBEDDED_DECK && !document.querySelector('link[href$="pres-fx.css"]'
   }
   /* 조작 막대: 이전 · 위치 · 다음 | 구역 | 펜 · 레이저 · 검은 화면 · 토의 타이머 | 시간 */
   const dock = $('pfDock');
-  dock.innerHTML = `<button class="pf-b" data-d="prev" title="이전 (←)" aria-label="이전">${icon('chevL', 18)}</button>
+  dock.innerHTML = `<button class="pf-grip" type="button" title="끌어서 옮기기 · 두 번 누르면 원래 자리 · 방향키로도 옮김" aria-label="조작 막대 옮기기 (방향키로 옮기고 Home 으로 원래 자리)"><i></i><i></i><i></i><i></i><i></i><i></i></button>
+    <button class="pf-b" data-d="prev" title="이전 (←)" aria-label="이전">${icon('chevL', 18)}</button>
     <div class="pf-pos"><b id="pfNo">1</b><span>/ ${N}</span><em id="pfStep"></em></div>
     <button class="pf-b" data-d="next" title="다음 (→ · Space)" aria-label="다음">${icon('chevR', 18)}</button>
     ${NUMBERED.length ? `<span class="pf-sep"></span><div class="pf-secs">${SEGS.map((g, j) => g.num ? `<button class="pf-sec" data-seg="${j}" title="${esc(segLabel(g))} — 이 구역으로" aria-label="${esc(segLabel(g))}"><b>${esc(g.no)}</b><span class="t">${esc(g.title)}</span></button>` : '').join('')}</div>` : ''}
@@ -682,6 +683,45 @@ if (!window.EMBEDDED_DECK && !document.querySelector('link[href$="pres-fx.css"]'
     </div>
     <span class="pf-sep"></span>
     <button class="pf-time" id="pfTime" data-d="time" title="지난 시간 · 남은 시간 (누르거나 T: 화면 오른쪽 아래에도 표시)"></button>`;
+  /* 조작 막대 옮기기: 손잡이를 끌거나(마우스 · 터치) 방향키로 옮기고, 두 번 누르거나 Home 으로 원래 자리(아래 가운데).
+     자리는 화면 비율로 이 기기에 기억(pres:dockpos) — 3D · 웹 화면처럼 아래쪽에 단추가 있는 장에서 겹치지 않게 */
+  (() => {
+    const grip = dock.querySelector('.pf-grip'); if (!grip) return;
+    const KEY = 'pres:dockpos';
+    let pos = null; try { pos = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { pos = null; }
+    const place = () => {
+      if (!pos) { dock.style.left = dock.style.top = dock.style.bottom = ''; dock.classList.remove('moved'); return; }
+      const w = dock.offsetWidth || 300, h = dock.offsetHeight || 44, W = innerWidth, H = innerHeight;
+      const cx = Math.min(W - w / 2 - 8, Math.max(w / 2 + 8, pos.x * W)), top = Math.min(H - h - 8, Math.max(8, pos.y * H));
+      dock.style.left = cx + 'px'; dock.style.top = top + 'px'; dock.style.bottom = 'auto'; dock.classList.add('moved');
+    };
+    const save = () => { try { if (pos) localStorage.setItem(KEY, JSON.stringify(pos)); else localStorage.removeItem(KEY); } catch (e) { } };
+    const reset = () => { pos = null; save(); place(); hud('조작 막대 원래 자리'); };
+    let drag = null;
+    grip.addEventListener('pointerdown', (ev) => {
+      ev.preventDefault(); ev.stopPropagation(); grip.setPointerCapture(ev.pointerId);
+      const r = dock.getBoundingClientRect(); drag = { id: ev.pointerId, dx: ev.clientX - (r.left + r.width / 2), dy: ev.clientY - r.top, moved: false };
+      dock.classList.add('dragging');
+    });
+    grip.addEventListener('pointermove', (ev) => {
+      if (!drag || ev.pointerId !== drag.id) return;
+      const cx = ev.clientX - drag.dx, top = ev.clientY - drag.dy;
+      if (!drag.moved && Math.abs(cx - (dock.getBoundingClientRect().left + dock.offsetWidth / 2)) + Math.abs(top - dock.getBoundingClientRect().top) < 4) return;
+      drag.moved = true; pos = { x: cx / innerWidth, y: top / innerHeight }; place();
+    });
+    const end = (ev) => { if (!drag || ev.pointerId !== drag.id) return; dock.classList.remove('dragging'); if (drag.moved) save(); drag = null; };
+    grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+    grip.addEventListener('dblclick', (ev) => { ev.preventDefault(); ev.stopPropagation(); reset(); });
+    grip.addEventListener('keydown', (ev) => {
+      const k = ev.key, st0 = ev.shiftKey ? 60 : 16;
+      if (k === 'Home' || k === 'Escape') { ev.preventDefault(); ev.stopPropagation(); if (k === 'Home') reset(); else grip.blur(); return; }
+      const d = { ArrowLeft: [-st0, 0], ArrowRight: [st0, 0], ArrowUp: [0, -st0], ArrowDown: [0, st0] }[k]; if (!d) return;
+      ev.preventDefault(); ev.stopPropagation();
+      const r = dock.getBoundingClientRect(); pos = { x: (r.left + r.width / 2 + d[0]) / innerWidth, y: (r.top + d[1]) / innerHeight }; place(); save();
+    });
+    addEventListener('resize', place);
+    place();
+  })();
   function fxHud() {
     if (!dock.firstChild) return;
     const ms = maxStep(slideOf(st.idx)), k = segOf(st.idx);

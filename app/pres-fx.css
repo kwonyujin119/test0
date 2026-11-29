@@ -40,6 +40,11 @@ body.pf.pf-awake:not(.pf-dock-off) .pnum:not(.keep) { opacity: 0; } /* 조작 �
 .pf-pos span { font-size: 13px; color: rgba(238,238,240,.62); }
 .pf-pos em { font-style: normal; font-size: 12px; color: #fde68a; margin-left: 2px; }
 .pf-pos em:empty { display: none; }
+.pf-grip { display: inline-grid; grid-template-columns: repeat(2, 3px); gap: 3px; align-content: center; justify-content: center; width: 18px; height: 36px; flex: none; padding: 0; margin-right: 2px; border: 0; border-radius: 8px; background: transparent; cursor: grab; touch-action: none; }
+.pf-grip i { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,.45); }
+.pf-grip:hover { background: rgba(255,255,255,.08); } .pf-grip:hover i { background: rgba(255,255,255,.8); }
+.pf-grip:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.pf-dock.dragging { transition: opacity .2s ease; } .pf-dock.dragging .pf-grip { cursor: grabbing; }
 .pf-sep { width: 1px; height: 20px; margin: 0 4px; background: rgba(255,255,255,.14); flex: none; }
 .pf-secs { display: flex; align-items: center; gap: 3px; min-width: 0; }
 .pf-sec { display: inline-flex; align-items: center; gap: 6px; height: 28px; min-width: 32px; padding: 0 9px; border: 0; border-radius: 999px; background: rgba(255,255,255,.07); color: rgba(238,238,240,.6); font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; transition: background-color .15s, color .15s; }
@@ -144,6 +149,7 @@ body.hide-cursor .pf-cd { cursor: none; }
   .pf-wide { display: none !important; }
   .pf-dock { bottom: max(12px, env(safe-area-inset-bottom)); }
   .pf-b { width: 44px; height: 44px; }
+  .pf-grip { width: 28px; height: 44px; }
   .pf-sec { height: 36px; }
   .pf-time { height: 44px; padding: 0 8px; }
   .pf-cue { left: 12px; bottom: 16px; }
