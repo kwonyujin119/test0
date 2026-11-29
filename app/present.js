@@ -590,7 +590,7 @@ if (!window.EMBEDDED_DECK && !document.querySelector('link[href$="pres-fx.css"]'
   let touchX = null, touchY = null, multiTouch = false;
   document.addEventListener('touchstart', (ev) => { if (st.pen) return; multiTouch = ev.touches.length > 1; touchX = ev.touches[0].clientX; touchY = ev.touches[0].clientY; }, { passive: true });
   document.addEventListener('touchend', (ev) => {
-    if (multiTouch || anyOverlayOpen() || st.blank || (ev.target.closest && ev.target.closest('video'))) { touchX = null; return; } // 두 손가락·목록 화면·동영상 조작은 넘기지 않음
+    if (multiTouch || anyOverlayOpen() || st.blank || (ev.target.closest && ev.target.closest('video, .pf-dock'))) { touchX = null; return; } // 두 손가락·목록 화면·동영상 조작은 넘기지 않음
     if (touchX == null || st.pen) return; const dx = ev.changedTouches[0].clientX - touchX, dy = ev.changedTouches[0].clientY - touchY; touchX = null;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { ev.preventDefault(); dx < 0 ? next() : prev(); }
   });
@@ -683,17 +683,22 @@ if (!window.EMBEDDED_DECK && !document.querySelector('link[href$="pres-fx.css"]'
     </div>
     <span class="pf-sep"></span>
     <button class="pf-time" id="pfTime" data-d="time" title="지난 시간 · 남은 시간 (누르거나 T: 화면 오른쪽 아래에도 표시)"></button>`;
+  let dockPlace = () => { };
   /* 조작 막대 옮기기: 손잡이를 끌거나(마우스 · 터치) 방향키로 옮기고, 두 번 누르거나 Home 으로 원래 자리(아래 가운데).
      자리는 화면 비율로 이 기기에 기억(pres:dockpos) — 3D · 웹 화면처럼 아래쪽에 단추가 있는 장에서 겹치지 않게 */
   (() => {
     const grip = dock.querySelector('.pf-grip'); if (!grip) return;
-    const KEY = 'pres:dockpos';
-    let pos = null; try { pos = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { pos = null; }
+    const KEY = 'pres:dockpos:' + name; // 교안마다 따로 기억
+    const ok = (o) => o && isFinite(o.x) && isFinite(o.y) ? o : null;
+    let pos = null; try { pos = ok(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) { pos = null; }
+    /* 직접 옮기지 않은 교안: 아래쪽을 웹 화면(3D 등)이 차지한 장에서는 막대가 저절로 위로 비켜 남 */
+    const bottomBusy = () => { try { return (slideOf(st.idx).elements || []).some(e => e.type === 'embed' && e.po && (e.y || 0) + (e.h || 0) >= 1000 && (e.w || 0) >= 1200); } catch (e) { return false; } };
     const place = () => {
-      if (!pos) { dock.style.left = dock.style.top = dock.style.bottom = ''; dock.classList.remove('moved'); return; }
+      const p = pos || (bottomBusy() ? { x: .5, y: .08 } : null);
+      if (!p) { dock.style.left = dock.style.top = dock.style.bottom = ''; dock.classList.remove('moved'); document.body.classList.remove('pf-dock-moved'); return; }
       const w = dock.offsetWidth || 300, h = dock.offsetHeight || 44, W = innerWidth, H = innerHeight;
-      const cx = Math.min(W - w / 2 - 8, Math.max(w / 2 + 8, pos.x * W)), top = Math.min(H - h - 8, Math.max(8, pos.y * H));
-      dock.style.left = cx + 'px'; dock.style.top = top + 'px'; dock.style.bottom = 'auto'; dock.classList.add('moved');
+      const cx = Math.min(W - w / 2 - 8, Math.max(w / 2 + 8, p.x * W)), top = Math.min(H - h - 8, Math.max(8, p.y * H));
+      dock.style.left = cx + 'px'; dock.style.top = top + 'px'; dock.style.bottom = 'auto'; dock.classList.add('moved'); document.body.classList.add('pf-dock-moved');
     };
     const save = () => { try { if (pos) localStorage.setItem(KEY, JSON.stringify(pos)); else localStorage.removeItem(KEY); } catch (e) { } };
     const reset = () => { pos = null; save(); place(); hud('조작 막대 원래 자리'); };
@@ -709,21 +714,23 @@ if (!window.EMBEDDED_DECK && !document.querySelector('link[href$="pres-fx.css"]'
       if (!drag.moved && Math.abs(cx - (dock.getBoundingClientRect().left + dock.offsetWidth / 2)) + Math.abs(top - dock.getBoundingClientRect().top) < 4) return;
       drag.moved = true; pos = { x: cx / innerWidth, y: top / innerHeight }; place();
     });
-    const end = (ev) => { if (!drag || ev.pointerId !== drag.id) return; dock.classList.remove('dragging'); if (drag.moved) save(); drag = null; };
+    const end = (ev) => { if (!drag || ev.pointerId !== drag.id) return; dock.classList.remove('dragging'); if (drag.moved) save(); drag = null; if (ev.pointerType !== 'keyboard') grip.blur(); }; // 끈 뒤 초점을 풀어 → · Space 가 장 넘김으로 가게
     grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
     grip.addEventListener('dblclick', (ev) => { ev.preventDefault(); ev.stopPropagation(); reset(); });
     grip.addEventListener('keydown', (ev) => {
       const k = ev.key, st0 = ev.shiftKey ? 60 : 16;
+      if (k === ' ' || k === 'Enter') { ev.preventDefault(); ev.stopPropagation(); return; }
       if (k === 'Home' || k === 'Escape') { ev.preventDefault(); ev.stopPropagation(); if (k === 'Home') reset(); else grip.blur(); return; }
       const d = { ArrowLeft: [-st0, 0], ArrowRight: [st0, 0], ArrowUp: [0, -st0], ArrowDown: [0, st0] }[k]; if (!d) return;
       ev.preventDefault(); ev.stopPropagation();
       const r = dock.getBoundingClientRect(); pos = { x: (r.left + r.width / 2 + d[0]) / innerWidth, y: (r.top + d[1]) / innerHeight }; place(); save();
     });
     addEventListener('resize', place);
-    place();
+    dockPlace = place; place();
   })();
   function fxHud() {
     if (!dock.firstChild) return;
+    dockPlace(); // 장이 바뀌거나 막대가 다시 보일 때 자리 다시 맞춤
     const ms = maxStep(slideOf(st.idx)), k = segOf(st.idx);
     $('pfNo').textContent = st.idx + 1;
     $('pfStep').textContent = ms ? `${st.step}/${ms}` : '';

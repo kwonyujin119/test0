@@ -69,8 +69,8 @@ body.pf.pf-awake:not(.pf-dock-off) .pnum:not(.keep) { opacity: 0; } /* 조작 �
 .pf-cue b { display: inline-grid; place-items: center; min-width: 34px; height: 28px; padding: 0 8px; border-radius: 8px; background: var(--pf-acc); color: #1d1007; font-size: 14px; font-variant-numeric: tabular-nums; }
 .pf-cue span { font-size: 17px; font-weight: 700; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pf-cue em { font-style: normal; font-size: 12px; color: rgba(238,238,240,.62); white-space: nowrap; }
-body.pf-awake .pf-cue { transform: translateY(-60px); } /* 조작 막대와 겹치지 않게 */
-body.pf-awake .pf-cue:not(.show) { transform: translateY(-52px); }
+body.pf-awake:not(.pf-dock-moved) .pf-cue { transform: translateY(-60px); } /* 조작 막대와 겹치지 않게 */
+body.pf-awake:not(.pf-dock-moved) .pf-cue:not(.show) { transform: translateY(-52px); }
 
 /* 콜드 오픈: 검은 화면 → 첫 클릭에 0.9초 동안 걷힘 */
 .pf-cold { position: fixed; inset: 0; z-index: 43; background: #000; display: flex; align-items: flex-end; justify-content: center; padding: 0 20px max(8vh, 40px); cursor: pointer; transition: opacity .9s ease; }
