@@ -9,10 +9,11 @@
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (q.get('ui') === '0') document.body.classList.add('noui');
   const cv = document.getElementById('c');
-  if (!window.THREE) { document.getElementById('err').style.display = 'grid'; return; }
+  const toParent = m => { try { if (window.parent !== window) window.parent.postMessage(m, location.origin); } catch (e) { } };
+  if (!window.THREE) { document.getElementById('err').style.display = 'grid'; toParent({ sim: 'fail' }); return; }
   let R;
   try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: STILL }); }
-  catch (e) { document.getElementById('err').style.display = 'grid'; return; }
+  catch (e) { document.getElementById('err').style.display = 'grid'; toParent({ sim: 'fail' }); return; }
   /* 교안 안에서는 iframe 이 1920×1080 이고 슬라이드 전체가 축소됨 → 실제로 보이는 크기에 맞춰 해상도 · 단추 크기를 정함 */
   const shown = () => { try { const fe = window.frameElement; if (fe) { const r = fe.getBoundingClientRect(); return Math.max(.15, Math.min(1, r.width / innerWidth)); } } catch (e) { } return 1; };
   let SHOWN = shown();
@@ -292,7 +293,7 @@
   let tw = null, view = 'cmd';
   const vname = document.getElementById('vname');
   function go(k, instant) {
-    const v = V[k]; if (!v) return; view = k; vname.textContent = v.name; aiLabel.visible = k !== 'cmd' && k !== 'front'; floorLabels.visible = !['rear', 'cmd', 'front'].includes(k); /* 앞면은 벽 간판으로 충분 */
+    const v = V[k]; if (!v) return; view = k; vname.textContent = v.name; aiLabel.visible = q.get('ailabel') !== '0' && k !== 'cmd' && k !== 'front'; floorLabels.visible = !['rear', 'cmd', 'front'].includes(k); /* 앞면은 벽 간판으로 충분 */
     document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === k)));
     const t1 = new THREE.Vector3(...v.tgt), s1 = new THREE.Spherical().setFromVector3(new THREE.Vector3(...v.pos).sub(t1));
     if (instant || RM || STILL) { target.copy(t1); sph0.copy(s1); tw = null; return; }
@@ -343,7 +344,7 @@
   addEventListener('message', e => {
     if (e.origin !== location.origin || !e.data || !e.data.sim) return;
     const m = e.data;
-    if (m.sim === 'view' && V[m.v] && m.v !== view) go(m.v);
+    if (m.sim === 'view' && Object.prototype.hasOwnProperty.call(V, m.v) && m.v !== view) go(m.v, PAUSED);
     if (m.sim === 'fire') FIRE = Math.max(0, Math.min(1, +m.k || 0));
     if (m.sim === 'dep') { DEP.visible = !!m.on; bD.setAttribute('aria-pressed', String(DEP.visible)); }
     if (m.sim === 'pause') PAUSED = !!m.on;
@@ -370,4 +371,5 @@
     for (let i = 0; i < 90; i++) { T += 1 / 15; stepSmoke(1 / 15); }
     resize(); animate(T, 0); applyCam(); R.render(S, cam); window.__ready = true;
   } else { resize(); window.__ready = true; }
+  toParent({ sim: 'ready' });
 })();

@@ -17,11 +17,15 @@
     if (!S.ready) { S.q = S.q.filter(x => x.sim !== m.sim); S.q.push(m); return; }
     try { S.f.contentWindow.postMessage(m, location.origin); } catch (e) { /* */ }
   }
+  function fail() { if (!S.ok) return; S.ok = false; try { S.f.remove(); } catch (e) { } if (S.onfail) S.onfail(); }
   function init(el, meta, o) {
     if (!webgl()) return false;
     try {
       const f = document.createElement('iframe');
-      f.src = '../scene3d/index.html?ui=0&view=top' + (o && o.reduced ? '&rm=1' : '');
+      f.src = '../scene3d/index.html?ui=0&ailabel=0&view=top';
+      S.onfail = o && o.onfail; S.dep = false;
+      addEventListener('message', e => { if (e.source !== f.contentWindow) return; if (e.data && e.data.sim === 'ready') S.alive = true; if (e.data && e.data.sim === 'fail') fail(); });
+      setTimeout(() => { if (!S.alive) fail(); }, 8000);
       f.title = '3D 현장'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
       f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:#070A12';
       f.addEventListener('load', () => { S.ready = true; const q = S.q; S.q = []; S.last = {}; q.forEach(post); });
@@ -33,7 +37,8 @@
     if (!S.ok) return;
     const view = (v.focus && FOCUS[v.focus]) || CAM[v.cam] || 'cmd';
     post({ sim: 'view', v: view });
-    post({ sim: 'dep', on: (v.show || []).includes('engine2') });
+    if (v.dep) S.dep = true; /* 한 번 전개하면 다시 접지 않음 */
+    post({ sim: 'dep', on: !!S.dep });
   }
   function setFire(k) { if (S.ok) post({ sim: 'fire', k: Math.round(k * 50) / 50 }); }
   function pause(b) { if (S.ok) post({ sim: 'pause', on: !!b }); }
