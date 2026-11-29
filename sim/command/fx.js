@@ -120,7 +120,7 @@
   };
 
   /* ---------- 경보 · 위험 표시 ---------- */
-  function alarm(text, sub) { document.body.classList.remove('fx-alarm'); void document.body.offsetWidth; document.body.classList.add('fx-alarm'); setTimeout(() => document.body.classList.remove('fx-alarm'), 2600); return flash(text, { tone: 'red', sub, hold: 1100 }); }
+  function alarm(text, sub) { if (window.SimAudio && SimAudio.explosion) SimAudio.explosion(); document.body.classList.remove('fx-alarm'); void document.body.offsetWidth; document.body.classList.add('fx-alarm'); setTimeout(() => document.body.classList.remove('fx-alarm'), 2600); return flash(text, { tone: 'red', sub, hold: 1100 }); }
   function hazard(text, sub) { document.body.classList.add('fx-hazard'); setTimeout(() => document.body.classList.remove('fx-hazard'), 4000); return flash(text, { tone: 'amber', sub, hold: 1000 }); }
 
   /* ---------- 무전: 송신 · 수신 말풍선(음성파형 · 하이퍼텍스트 · 글리치), 레이더 스캔 ---------- */

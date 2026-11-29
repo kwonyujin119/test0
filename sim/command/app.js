@@ -401,7 +401,7 @@
       SimAudio.setMood(s.mood || 'calm');
       if (G) G.setMood(s.mood);
       view(s, null);
-      if (window.SimFX) { SimFX.comm.set(s.id); SimFX.warp.set(s.id === 'dispatch' && !set.lite); await SimFX.flash(s.status || s.name, { sub: `${i + 1}단계${s.role ? ' · ' + s.role : ''}` }); }
+      if (window.SimFX) { SimFX.comm.set(s.id); SimFX.warp.set(s.id === 'dispatch' && !set.lite && !(window.SimPhoto && G === SimPhoto)); /* 실사 장면은 장면 안의 달리는 연출을 씀 */ await SimFX.flash(s.status || s.name, { sub: `${i + 1}단계${s.role ? ' · ' + s.role : ''}` }); }
       else await banner(i, s);
       await roleCard(s);
       await captions(s.intro || []);
