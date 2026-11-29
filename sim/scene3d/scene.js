@@ -277,7 +277,7 @@
     sp.scale.set(6.4, 1.2, 1); sp.position.set(-W / 2 - 5.6, f * FH + 1.9, DP / 2); sp.renderOrder = 10; floorLabels.add(sp);
   }
   const lbl = (t, x, y, z, bg, dt) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: textTex(t, { w: 520, h: 110, bg: bg || 'rgba(14,19,30,.85)', size: 50 }), depthTest: !!dt, transparent: true })); sp.scale.set(4.7, 1, 1); sp.position.set(x, y, z); sp.renderOrder = 10; labels.add(sp); return sp; };
-  lbl('요구조자 2명', -1, 3 * FH + 3.4, DP / 2 + .5, 'rgba(217,58,58,.95)', true);
+  const victimLbl = lbl('요구조자 2명', -1, 3 * FH + 3.4, DP / 2 + .5, 'rgba(217,58,58,.95)', true);
   lbl('후면 비상구 · 옥외계단', 5, 4.4, -DP / 2 - 2.6, 'rgba(14,138,74,.95)', true);
   lbl('인접 건물 · 간격 1.4m', -19, 14, 3, 'rgba(14,19,30,.85)', true);
   const aiLabel = lbl('47 AI · 현장지휘소', CP.x, 3.9, CP.z, 'rgba(15,140,150,.95)', true);
@@ -428,7 +428,7 @@
       if (F.has('reinforce')) once('dep', () => { DEP.visible = true; DEP.position.x = -45; tween(3, k => { DEP.position.x = -45 * (1 - ease(k)); }); });
       if (['reinforce', 'active', 'knockdown', 'meeting', 'done'].includes(st)) once('safe', () => slideIn(SAFE, 'x', 70, 2.6));
       if (F.has('aerial_use')) once('aerial', () => {
-        slideIn(AE, 'x', 60, 2.4, () => { AEG.visible = true; tween(3.2, k => boomTo(lerp3(T0, T1, ease(k))), () => tween(1.4, () => { }, () => { people.forEach(g => g.visible = false); tween(2.2, k => boomTo(lerp3(T1, Tm, ease(k)))); })); });
+        slideIn(AE, 'x', 60, 2.4, () => { AEG.visible = true; tween(3.2, k => boomTo(lerp3(T0, T1, ease(k))), () => tween(1.4, () => { }, () => { people.forEach(g => g.visible = false); victimLbl.visible = false; tween(2.2, k => boomTo(lerp3(T1, Tm, ease(k)))); })); });
         slideIn(L18, 'x', 70, 2.8, () => { LDG.visible = true; tween(3, k => { const z = .05 + (ldl - .05) * ease(k); ladderMesh.scale.z = z; ladderMesh.position.z = z / 2; }); });
       });
       if (F.has('drone')) once('drone', () => { DR.visible = true; droneMode = 1; droneT = 0; });

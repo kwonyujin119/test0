@@ -8,7 +8,8 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('lite');
   const FAST = new URLSearchParams(location.search).get('fast') === '1';
-  const sleep = ms => new Promise(r => setTimeout(r, FAST ? Math.min(ms, 60) : ms));
+  /* 연출 대기: 보이는 시간 기준(탭을 숨기면 멈춤) */
+  const sleep = ms => new Promise(r => { let left = FAST ? Math.min(ms, 60) : ms, t0 = performance.now(); const tick = () => { const now = performance.now(); if (!document.hidden) left -= now - t0; t0 = now; if (left <= 0) r(); else setTimeout(tick, Math.min(100, left)); }; tick(); });
   const GLYPH = '!<>-_\\/[]{}=+*^?#ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ0123456789';
 
   /* ---------- 텍스트 스크램블: 글자가 무작위 기호에서 제자리로 맞춰짐 ---------- */
