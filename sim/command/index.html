@@ -231,7 +231,7 @@ details.rv[open] summary::before{content:"–"}
 #card .after .result{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-left:3px solid var(--kc);border-radius:12px}
 #card .after .result.late{border-left-color:var(--bad)}
 #card .learn{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px}
-@media (max-width:899px){ /* 휴대폰: 바텀시트 */
+@media (max-width:899px) and (min-height:501px){ /* 휴대폰 세로 · 태블릿: 바텀시트(가로 휴대폰은 위쪽 「가로 휴대폰」 규칙 그대로) */
   #card{left:0;right:0;bottom:0;transform:none;width:auto;border-radius:22px 22px 0 0;padding-top:22px;padding-bottom:calc(16px + env(safe-area-inset-bottom));animation-name:sheet}
   #card::after{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:rgba(255,255,255,.25)}
   @keyframes sheet{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
@@ -294,7 +294,7 @@ details.rv[open] summary::before{content:"–"}
 <div id="setPanel" hidden><div class="sets" data-sets></div></div>
 
 <div id="banner" aria-hidden="true"><small id="bnNo">1단계</small><strong id="bnName">출동 중</strong></div>
-<section id="order" role="dialog" aria-modal="true" aria-labelledby="odTitle" hidden><div class="od">
+<section id="order" role="dialog" aria-modal="true" aria-labelledby="odTitle" aria-describedby="odList odUnits odNote" hidden><div class="od">
   <header><small>119 종합상황실</small><h2 id="odTitle">출동지령서</h2><span class="no" id="odNo"></span></header>
   <span class="stamp" aria-hidden="true">출동</span>
   <dl id="odList"></dl><div class="units" id="odUnits"></div><p class="note" id="odNote"></p>

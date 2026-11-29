@@ -178,8 +178,9 @@
       ['#hud', '#view'].forEach(q => { const el = $(q); if (el) el.inert = true; });
       box.hidden = false; box.scrollTop = 0; SimAudio.radio(); say((o.title || '출동지령서') + '. 확인을 누르면 출동합니다');
       const go = $('#odGo'); go.focus({ preventScroll: true });
-      const key = e => { if (e.key === 'Tab') { e.preventDefault(); go.focus({ preventScroll: true }); } };
-      const close = () => { box.hidden = true; go.onclick = null; document.removeEventListener('keydown', key, true); ['#hud', '#view'].forEach(q => { const el = $(q); if (el) el.inert = false; }); res(); };
+      const key = e => { if (e.key === 'Tab') { e.preventDefault(); go.focus({ preventScroll: true }); } else if (e.key === 'Escape') { e.preventDefault(); close(); } };
+      let closed = false;
+      const close = () => { if (closed) return; closed = true; box.hidden = true; go.onclick = null; document.removeEventListener('keydown', key, true); ['#hud', '#view'].forEach(q => { const el = $(q); if (el) el.inert = false; }); res(); };
       go.onclick = close; document.addEventListener('keydown', key, true);
       if (FAST) setTimeout(close, 150);
     });
@@ -370,8 +371,14 @@
     return { k, stars: Math.max(1, Math.round(k * 5)), word: k >= .8 ? '안정적' : k >= .55 ? '보완 필요' : '다시 훈련 권장', n: ds.length, late: ds.filter(r => r.grade === '지연').length };
   }
   function outcome() {
-    const v = st.danger >= 70 ? '요구조자 다수가 연기를 많이 마셨다. 생명이 위험한 사람이 있다.' : st.danger >= 40 ? '일부 요구조자가 연기 흡입으로 병원에 이송됐다.' : '구조된 사람들은 의식이 있는 상태로 이송됐다.';
-    const r = st.risk >= 60 ? '대원 중 다친 사람이 나왔다.' : st.risk >= 35 ? '대원 몇 명이 탈진 · 경상을 입었다.' : '대원은 모두 무사하다.';
+    /* 표지로 이야기 사실을 반영: late_found = 늦게 찾은 의식 없는 요구조자, crew_injured = 폭발로 대원 1명 부상(시나리오에서 반드시 일어남) */
+    let v = st.danger >= 70 ? '요구조자 다수가 연기를 많이 마셨다. 생명이 위험한 사람이 있다.' : st.danger >= 40 ? '일부 요구조자가 연기 흡입으로 병원에 이송됐다.' : '구조된 사람들은 대부분 의식이 있는 상태로 이송됐다.';
+    if (flags.has('late_found')) v += ' 2차 검색에서 늦게 찾은 1명은 의식이 없어 응급 이송됐다.';
+    if (st.rescued < META.victimsTotal) v += ` 찾지 못한 사람이 ${META.victimsTotal - st.rescued}명 남았다.`;
+    const hurt = flags.has('crew_injured');
+    const r = st.risk >= 60 ? (hurt ? '폭발로 다친 대원 말고도 다친 대원이 더 나왔다.' : '대원 중 다친 사람이 나왔다.')
+      : st.risk >= 35 ? (hurt ? '폭발로 대원 1명이 다쳐 이송됐고, 몇 명이 탈진 · 경상을 입었다.' : '대원 몇 명이 탈진 · 경상을 입었다.')
+      : (hurt ? '폭발로 다친 대원 1명은 RIT가 구해 이송했다. 나머지 대원은 무사하다.' : '대원은 모두 무사하다.');
     return v + ' ' + r;
   }
   function showAAR() {

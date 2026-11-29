@@ -3,17 +3,20 @@
   "contract": {
     "requires": {
       "flagsMayRead": [
+        "aerial_use",
         "defensive",
         "drone",
         "early_support",
         "knows_inside",
         "rit",
+        "rit_lost",
         "rit_pre"
       ]
     },
     "sets": [
       "bad_vent",
       "coord_vent",
+      "crew_injured",
       "ev_gear",
       "ev_ok",
       "floor_cmd"
@@ -275,7 +278,7 @@
             },
             {
               "id": "c",
-              "label": "배연은 미루고 4층 사람들에게 창가 대기 · 문 닫기 안내",
+              "label": "배연은 미루고 4 · 5층에 창가 대기 · 문 닫기 안내",
               "grade": "허용",
               "effect": {
                 "danger": 3
@@ -295,7 +298,13 @@
           "verify": true,
           "scene": {
             "focus": "building"
-          }
+          },
+          "variants": [
+            {
+              "flag": "aerial_use",
+              "text": "4층 창가 2명은 내려왔다. 계단으로 연기가 4 · 5층으로 올라간다. 복도와 방에 남은 사람이 있을 수 있다. 배연은?"
+            }
+          ]
         },
         {
           "id": "e1",
@@ -384,15 +393,26 @@
           "choices": [
             {
               "id": "a",
-              "label": "긴급상황(메이데이) 선언 → 무전 통제 → 인원 · 위치 확인 → RIT 투입 → 구급대 대기 · 전략 다시 판단",
+              "label": "메이데이 수신 → 긴급 무전 통제 → 인원 · 위치 확인 → RIT 투입 → 구급 대기 · 전략 다시 판단",
               "grade": "권장",
               "effect": {
-                "risk": -20
+                "risk": -20,
+                "flag": [
+                  "crew_injured"
+                ]
               },
               "result": "무전이 조용해지고 위치가 확인됐다. RIT가 들어가 부상 대원을 데리고 나왔다. 구급대가 바로 이송한다.",
               "why": "대원 사고 때는 무전을 비우고 위치 · 인원을 확인한 뒤 미리 정해 둔 RIT를 넣는다. 그다음 전략(공격 유지 · 방어 전환)을 다시 판단한다.",
               "basis": "교관 지정 항목(2026-11-29) · 원문 확인 필요",
               "resultIf": [
+                {
+                  "flag": "rit_lost",
+                  "text": "RIT로 남겨 둔 대가 없다. 진입 중인 대원을 빼서 급히 구출조를 꾸린다. 투입이 늦어졌다.",
+                  "effect": {
+                    "risk": 12,
+                    "min": 1
+                  }
+                },
                 {
                   "notFlag": [
                     "rit",
@@ -412,7 +432,10 @@
               "grade": "위험",
               "effect": {
                 "risk": 15,
-                "rescue": 0
+                "rescue": 0,
+                "flag": [
+                  "crew_injured"
+                ]
               },
               "result": "구하러 간 대원도 열기에 갇혔다. 위험이 두 배가 됐다.",
               "why": "준비 안 된 대원이 즉흥으로 구조하면 사고가 늘어난다.",
@@ -424,7 +447,10 @@
               "grade": "위험",
               "effect": {
                 "risk": 20,
-                "danger": 10
+                "danger": 10,
+                "flag": [
+                  "crew_injured"
+                ]
               },
               "result": "모두 나왔는데 부상 대원만 안에 남았다.",
               "why": "위치 확인 없는 전원 철수는 부상 대원을 놓친다.",
@@ -435,7 +461,10 @@
               "label": "RIT만 들여보내고 무전 통제 · 인원 확인은 하지 않는다",
               "grade": "허용",
               "effect": {
-                "risk": 5
+                "risk": 5,
+                "flag": [
+                  "crew_injured"
+                ]
               },
               "result": "RIT가 들어갔지만 무전이 엉켜 위치를 찾는 데 시간이 걸렸다.",
               "why": "무전 통제와 인원 확인이 없으면 RIT가 위치를 찾는 데 시간을 쓴다.",
@@ -443,10 +472,11 @@
             }
           ],
           "timeoutEffect": {
-            "risk": 20
+            "risk": 20,
+            "flag": "crew_injured"
           },
           "timeoutResult": "부상 대원이 연기 속에 남아 있다.",
-          "review": "대원 사고: 긴급상황 선언 → 무전 통제 → 인원 · 위치 확인 → RIT 투입 → 구급 대기 → 전략 재평가.",
+          "review": "대원 사고: 진입조의 메이데이를 받으면 → 긴급 무전 통제 → 인원 · 위치 확인 → RIT 투입 → 구급 대기 → 전략 재평가(예비 RIT 재지정은 교관 검수 필요).",
           "basis": "교관 지정 항목(2026-11-29) · 원문 확인 필요",
           "verify": true,
           "scene": {

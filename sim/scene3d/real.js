@@ -308,7 +308,7 @@
     // 숨쉬는 듯 아주 작은 움직임 · 카메라 천천히 밀기
     if (ai.userData.h) ai.scale.y = ai.userData.h * (1 + Math.sin(t * 1.3) * .003);
     const push = RM ? 0 : (Math.sin(t * .05) * .5 + .5);
-    const k = 1 + push * .035; const cxp = (pcam.left + pcam.right) / 2, cyp = (pcam.top + pcam.bottom) / 2;
+    const k = 1 + push * .035 + (PLATE.shake ? .006 : 0); /* 흔들릴 때 가장자리가 드러나지 않게 살짝 확대 */ const cxp = (pcam.left + pcam.right) / 2, cyp = (pcam.top + pcam.bottom) / 2;
     const sh = PLATE.shake && !RM ? [Math.sin(t * 13.1) * .8 + Math.sin(t * 29.7) * .5, Math.sin(t * 17.3) * 1.1 + Math.sin(t * 41.9) * .4] : [0, 0]; /* 달리는 차의 잔떨림 */
     P.scale.set(k, k, 1); P.position.set(cxp * (1 - k) + sh[0], cyp * (1 - k) + sh[1], 0);
   }
