@@ -306,6 +306,52 @@
    "decor": "none"
   },
   {
+   "id": "wgsxdoor",
+   "notes": "[2분] 도어 엔트리 — 3층 노래연습장 출입문, 위틈으로 검은 연기. 문 옆 낮은 자세 → 문 온도 확인(열화상) → 관창 준비(짧게 방수) → 조금 열어 상태 확인 → 문 통제(끈 · 쐐기)하며 진입. 정면에서 활짝 열지 않는다.\n질문: ① 왜 문 정면이 아니라 옆에 앉을까? ② 문을 한 번에 활짝 열면 무엇이 일어날 수 있을까?\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
+   "elements": [
+    {
+     "id": "wgidoor",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/wargame/scene-door.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "wgedoor",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/real.html?s=door",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "muted": true,
+     "loop": true,
+     "po": true
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  },
+  {
    "id": "wgsxcommand",
    "notes": "[2분] 지휘대 도착 — 47 AI(현장대응단장)가 지휘차에서 내려 건물을 봅니다.\n질문: ① 선착대장에게 무엇을 보고받을까? ② 지휘권 선언 무전에 무엇을 담을까? (지휘권 선언 · 현장지휘소 위치)\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
    "elements": [
@@ -843,6 +889,52 @@
      "w": 1920,
      "h": 1080,
      "url": "https://kwonyujin119.github.io/test0/sim/scene3d/real.html?s=command",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "muted": true,
+     "loop": true,
+     "po": true
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  },
+  {
+   "id": "wgsxknockdown",
+   "notes": "[1분] 초진 — 3층 주 불길을 잡았다. 흰 연기 · 수증기만 남았다. 초진 보고 · 잔화 정리와 함께 층마다 2차 검색을 시작한다. 붕괴 위험으로 철수했다면 위험 구역은 계속 진입 금지.\n질문: ① 불길이 안 보이면 완진으로 보고해도 될까? ② 2차 검색은 어디부터 볼까?\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
+   "elements": [
+    {
+     "id": "wgiknockdown",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/wargame/scene-knockdown.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "wgeknockdown",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/real.html?s=knockdown",
      "radius": 0,
      "shadow": false,
      "autoplay": true,
