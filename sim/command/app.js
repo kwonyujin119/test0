@@ -173,9 +173,19 @@
       box.dataset.r = s.role || ''; $('#rcTag').textContent = c.tag || '내 역할'; $('#rcTitle').textContent = c.title;
       $('#rcLines').innerHTML = (c.lines || []).map(t => `<li>${esc(t)}</li>`).join('');
       box.hidden = false; SimAudio.radio(); say(c.title);
-      const ok = $('#rcOk'); ok.focus({ preventScroll: true });
-      const close = () => { box.hidden = true; ok.onclick = null; document.removeEventListener('keydown', key, true); res(); };
-      const key = e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); close(); } };
+      const prev = document.activeElement, ok = $('#rcOk'); ok.focus({ preventScroll: true });
+      ['#hud', '#view', '#setPanel'].forEach(q => { const el = $(q); if (el) el.inert = true; }); /* 카드가 열린 동안 뒤쪽은 막음 */
+      const close = () => {
+        box.hidden = true; ok.onclick = null; document.removeEventListener('keydown', key, true);
+        ['#hud', '#view', '#setPanel'].forEach(q => { const el = $(q); if (el) el.inert = false; });
+        if (prev && prev !== document.body && document.contains(prev)) prev.focus({ preventScroll: true });
+        res();
+      };
+      const key = e => {
+        if (!box.contains(e.target) && e.target !== document.body) return; /* 카드 밖(설정 등)의 키는 건드리지 않음 */
+        if (e.key === 'Tab') { e.preventDefault(); ok.focus({ preventScroll: true }); return; } /* 단추가 하나뿐이라 포커스를 가둠 */
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+      };
       ok.onclick = close; document.addEventListener('keydown', key, true);
       if (FAST) setTimeout(close, 150);
     });
@@ -287,7 +297,7 @@
           const eff = { min: p.info.min || 0 }; if (p.info.flag) eff.flag = p.info.flag;
           apply(eff);
           $('#reveal').innerHTML = `<b>확인한 정보</b>${esc(p.info.reveal)}`; $('#reveal').hidden = false;
-          log.push({ stage: stage.name, si, id: p.id + '-info', title: '정보 확인', text: p.info.label, label: p.info.label, grade: '확인', sec: Math.round((vnow() - t0) / 100) / 10, at: st.min, clock: clock(st.min), info: true, reason: '', infoOf: p.id });
+          log.push({ stage: (stage.role ? '[' + stage.role + '] ' : '') + stage.name, si, id: p.id + '-info', title: '정보 확인', text: p.info.label, label: p.info.label, grade: '확인', sec: Math.round((vnow() - t0) / 100) / 10, at: st.min, clock: clock(st.min), info: true, reason: '', infoOf: p.id });
           b.remove(); const f = box.querySelector('button'); if (f) f.focus({ preventScroll: true });
           return;
         }

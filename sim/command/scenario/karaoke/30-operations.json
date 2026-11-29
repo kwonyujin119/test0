@@ -3,6 +3,7 @@
   "contract": {
     "requires": {
       "flagsMayRead": [
+        "defensive",
         "early_support",
         "knows_inside",
         "rit",
@@ -75,7 +76,13 @@
       "intro": [
         {
           "who": "진입조",
-          "text": "3층 진입. 시야 거의 없음. 열기 강함."
+          "text": "3층 진입. 시야 거의 없음. 열기 강함.",
+          "notFlag": "defensive"
+        },
+        {
+          "who": "진압대",
+          "text": "방어 전략이라 밖에서 방수 중. 3층 안은 검색하지 못했다. 단장 지시로 진입조를 다시 꾸려 들어간다.",
+          "flag": "defensive"
         },
         {
           "who": "상황실",

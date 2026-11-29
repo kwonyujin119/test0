@@ -214,7 +214,7 @@ details.rv[open] summary::before{content:"–"}
 <header id="hud" hidden>
   <div class="hrow">
     <strong id="stageName">출동 중</strong>
-    <span id="roleTag" aria-label="내 역할"></span>
+    <span id="roleTag"></span>
     <div id="chips"></div>
     <span id="clock">22:14</span>
     <button class="ibtn" id="btnSet" aria-label="설정" aria-expanded="false" aria-controls="setPanel">
@@ -256,7 +256,7 @@ details.rv[open] summary::before{content:"–"}
     <div class="eyebrow">현장지휘 의사결정 롤플레잉</div>
     <h1 id="sTitle">상가 건물 노래연습장 화재</h1>
     <p class="lead" id="sRole"></p>
-    <a class="plink" href="../../present.html?deck=305.%20%EC%A7%80%ED%9C%98%20%EA%B0%95%ED%99%94%20%EC%9B%8C%EA%B2%8C%EC%9E%84" target="_top">교안 305 · 지휘 강화 워게임(Pres)으로 보기 ↗</a>
+    <a class="plink" href="../../present.html?deck=305.%20%EC%A7%80%ED%9C%98%20%EA%B0%95%ED%99%94%20%EC%9B%8C%EA%B2%8C%EC%9E%84" target="_blank" rel="noopener" id="pLink">교안 305 · 지휘 강화 워게임(Pres)으로 보기 ↗</a>
     <div class="box warn">
       <p><strong id="sDisc">교육용 가상 훈련 · 실제 SOP 와 다를 수 있음 · 교관 검수 전 초안</strong></p>
       <p id="sSource" style="margin-top:6px"></p>
@@ -317,5 +317,6 @@ details.rv[open] summary::before{content:"–"}
 <script src="audio.js" defer></script>
 <script src="scene.js" defer></script>
 <script src="app.js" defer></script>
+<script>try { if (window.top !== window) document.getElementById('pLink').hidden = true; } catch (e) { } /* 교안 안에서 열리면 교안 링크 숨김 */</script>
 </body>
 </html>

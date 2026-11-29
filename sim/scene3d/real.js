@@ -10,7 +10,7 @@
   const STILL = q.get('still') === '1';
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (q.get('ui') === '0') document.body.classList.add('noui');
-  const cv = document.getElementById('c'), veil = document.getElementById('veil');
+  const cv = document.getElementById('c'), ARIA = cv.getAttribute('aria-label'), veil = document.getElementById('veil');
   const fail = () => { document.getElementById('err').style.display = 'grid'; veil.classList.add('off'); };
   if (!window.THREE) return fail();
   let R;
@@ -42,7 +42,7 @@
   /* ---------- 렌더 타깃 · 후처리(빛 번짐) ---------- */
   const HF = THREE.HalfFloatType;
   const mkRT = (w, h, s, dep) => new THREE.WebGLRenderTarget(w, h, { type: HF, samples: s || 0, depthBuffer: !!dep });
-  let W = 2, H = 2, rtMain = mkRT(2, 2, MOBILE ? 0 : 4, true), rtA = [], rtB = [];
+  let W = 2, H = 2, rtMain = mkRT(2, 2, 0, false) /* 사진 · 평면뿐이라 MSAA · 깊이 버퍼 없이(메모리 절약) */, rtA = [], rtB = [];
   const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quadScene = new THREE.Scene();
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; quadScene.add(quad);
   const VQ = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }';
@@ -206,7 +206,7 @@
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: `uniform sampler2D map; uniform float fl, so, bc; uniform vec3 sc; varying vec2 vUv;
       void main(){ vec4 t = texture2D(map, vUv); if (t.a < .01) discard;
-        vec3 lin = pow(t.rgb, vec3(2.2));                       // sRGB → 선형
+        vec3 lin = pow(t.rgb, vec3(2.2));                       // 텍스처는 이미 선형 — 한 번 더 제곱해 밤 장면 대비를 낮춤(눈으로 맞춘 값)
         vec3 c = lin * (.78 + .14 * fl);                         // 밤 장면 밝기 + 불빛 출렁임
         c += vec3(1., .4, .1) * lin * .25 * fl * smoothstep(.3, 1., vUv.y); // 앞(불)에서 오는 주황빛이 어깨 · 헬멧에
         c += sc * lin * so * .55 * smoothstep(.45, .0, vUv.x);  // 왼쪽 펌프차 경광등(빨강 · 파랑)
@@ -231,6 +231,7 @@
     fitK = vh / PLATE.h;
     // 47 AI: 보이는 화면 가운데 아래, 길 위에 선다(세로 화면은 조금 작게)
     const portrait = asp < .9, h = vh * (portrait ? .30 : .44), w = h * AIW / AIH;
+    cv.setAttribute('aria-label', portrait ? '밤, 상가 건물 3층 창문에서 불길이 치솟고 검은 연기가 위로 피어오른다. 화면 가운데 아래에 47 AI가 등을 보이고 서서 화재 건물을 바라본다.' : ARIA);
     const footY = pcam.bottom + vh * (portrait ? .07 : .035);
     ai.position.set(cx, footY, 1); ai.scale.set(w, h, 1); ai.userData.h = h;
     aiSh.position.set(cx, footY + h * .005, .5); aiSh.scale.set(w * 1.25, h * .07, 1);
@@ -288,11 +289,14 @@
   function kick() { if (!started) return; if (STILL) { animate(T, 0); draw(T); return; } if (!running && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
   addEventListener('resize', resize);
   document.addEventListener('visibilitychange', kick);
+  /* 교안 안: 교안이 iframe(1920)을 축소해 보여 주므로 부모 창 크기가 바뀌어도 여기엔 resize 가 오지 않음 → 보이는 크기를 가끔 다시 잼 */
+  if (window.frameElement) { let lastS = shown(); setInterval(() => { const s = shown(); if (Math.abs(s - lastS) > .05) { lastS = s; resize(); } }, 1500); }
 
   /* 교안 안에 넣었을 때: 장 넘김 키는 교안으로 돌려줌(같은 사이트) · 누르면 교안 메뉴 깨우기 */
   addEventListener('pointerdown', e => { try { if (window.parent !== window) window.parent.dispatchEvent(new window.parent.PointerEvent('pointerdown', { pointerType: e.pointerType })); } catch (x) { } }, true);
   addEventListener('keydown', e => {
     const NAV = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'PageDown', 'PageUp', ' ', 'Home', 'End', 'Escape', 'Enter', 'b', 'B', '.', 'f', 'F', 'n', 'N', 'p', 'P', 'w', 'W'];
+    if (e.ctrlKey || e.metaKey || e.altKey) return; // 단축키(Ctrl+P 등)는 넘기지 않음
     if (window.parent === window || !(NAV.includes(e.key) || /^[0-9]$/.test(e.key) || e.key === 'Backspace')) return;
     let pd; try { pd = window.parent.document; } catch (x) { return; }
     e.preventDefault(); window.parent.focus();
