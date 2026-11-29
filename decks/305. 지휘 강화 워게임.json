@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-11-29T00:00:00.000Z",
- "modified": "2026-11-29T03:20:00.000Z",
+ "modified": "2026-11-29T03:31:12.339Z",
  "footer": {
   "text": "지휘 강화 워게임 · 가상 현장",
   "num": true,
@@ -286,11 +286,11 @@
    "decor": "none"
   },
   {
-   "id": "wgs02",
-   "notes": "[5분] 3D 현장 — 아래 단추로 지휘소 · 전면 · 좌측 · 후면 · 우측 · 위에서 시점을 바꾸고, 끌어서 돌려 봅니다(휠 · 두 손가락 확대).\n지휘소에서는 한 면만 보입니다. 나머지 면(후면 비상구 · 좌측 인접 건물 1.4m · 우측 6층 건물 붙음)은 선착대 · 정보조사 보고로 받는다는 점을 시점 단추로 함께 확인합니다.\n처음 장면은 선착대(펌프차 1) 도착 직후입니다. 교육생이 배치를 정한 뒤 「출동대 전개 보기」로 예시 배치(펌프차 2 · 고가사다리차 · 수관 · 진입 대원)를 보여 주고 비교합니다 — 예시이지 정답이 아닙니다.\n질문: ① 지금 가장 먼저 확인할 정보는? ② 요구조자 2명(4층 창가)과 3층 화재 중 무엇부터? ③ 연기가 바람을 타고 어디로 번지나?\n3D 를 누른 뒤에도 → · Space 로 장이 넘어갑니다(안 넘어가면 3D 바깥을 한 번 클릭).",
+   "id": "wgs0m",
+   "notes": "[3분] 상황판단회의 — 초진 뒤 지휘차 뒷문 상황판 앞. 47 AI(단장)가 층별 단위지휘관 보고를 받는다.\n질문: ① 단위지휘관에게 무엇을 차례로 물을까? (화점 진압 · 잔불, 1 · 2차 인명 검색, 대원 인원 이상 유무) ② 「3층 7 · 8번 방 2차 검색 미완료」 보고가 오면 완진을 선언할까? ③ 회의에서 정할 남은 일은? (재발화 · 구조물 · CO, 자원 유지 · 해제, 언론 · 가족 창구)\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
    "elements": [
     {
-     "id": "wg0009",
+     "id": "wg0401",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -300,13 +300,13 @@
      "y": 0,
      "w": 1920,
      "h": 1080,
-     "src": "assets/wargame/scene-cmd.jpg",
+     "src": "assets/wargame/scene-meeting.jpg",
      "fit": "cover",
      "radius": 0,
      "shadow": false
     },
     {
-     "id": "wg0010",
+     "id": "wg0402",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -316,7 +316,7 @@
      "y": 0,
      "w": 1920,
      "h": 1080,
-     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/index.html?view=cmd",
+     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/meeting.html",
      "radius": 0,
      "shadow": false,
      "autoplay": true,
@@ -950,52 +950,6 @@
       "bold": false,
       "lineHeight": 1.6
      }
-    }
-   ],
-   "bg": {
-    "color": "#090C14"
-   },
-   "transition": "fade",
-   "decor": "none"
-  },
-  {
-   "id": "wgs0m",
-   "notes": "[3분] 상황판단회의 — 초진 뒤 지휘차 뒷문 상황판 앞. 47 AI(단장)가 층별 단위지휘관 보고를 받는다.\n질문: ① 단위지휘관에게 무엇을 차례로 물을까? (화점 진압 · 잔불, 1 · 2차 인명 검색, 대원 인원 이상 유무) ② 「3층 7 · 8번 방 2차 검색 미완료」 보고가 오면 완진을 선언할까? ③ 회의에서 정할 남은 일은? (재발화 · 구조물 · CO, 자원 유지 · 해제, 언론 · 가족 창구)\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
-   "elements": [
-    {
-     "id": "wg0401",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "image",
-     "x": 0,
-     "y": 0,
-     "w": 1920,
-     "h": 1080,
-     "src": "assets/wargame/scene-meeting.jpg",
-     "fit": "cover",
-     "radius": 0,
-     "shadow": false
-    },
-    {
-     "id": "wg0402",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "embed",
-     "x": 0,
-     "y": 0,
-     "w": 1920,
-     "h": 1080,
-     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/meeting.html",
-     "radius": 0,
-     "shadow": false,
-     "autoplay": true,
-     "muted": true,
-     "loop": true,
-     "po": true
     }
    ],
    "bg": {
