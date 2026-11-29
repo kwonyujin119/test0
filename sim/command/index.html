@@ -268,16 +268,118 @@ details.rv[open] summary::before{content:"–"}
 #order .note{font-size:12.5px;color:#5a4a2a;background:#efe6cc;border-radius:4px;padding:6px 10px;margin:0 0 12px}
 #order .btn{width:100%;background:#c8211b;border-color:#c8211b;color:#fff}
 @media (prefers-reduced-motion:reduce){#order .od,#order .stamp,#caption em::before{animation:none}}
+
+/* 무전 교신 말풍선 · 중요 단어 하이라이트 */
+#card .radio{display:grid;gap:8px;margin:0 0 12px}
+#card .rb{max-width:88%;padding:8px 12px;border-radius:14px 14px 14px 4px;background:rgba(111,178,255,.10);border:1px solid rgba(111,178,255,.28);font-size:14.5px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+#card .rb.me{justify-self:end;border-radius:14px 14px 4px 14px;background:color-mix(in srgb,var(--kc) 16%,transparent);border-color:color-mix(in srgb,var(--kc) 45%,transparent)}
+#card .rb.on{opacity:1;transform:none}
+#card .rb b{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--info);margin-bottom:2px}
+#card .rb.me b{color:var(--kc);justify-content:flex-end}
+#card .rb b::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+mark.kw{background:none;color:inherit;font-weight:800;box-shadow:inset 0 -.42em 0 rgba(255,184,77,.28);border-radius:2px;padding:0 1px}
+body.is3d #view::after{background:linear-gradient(180deg,rgba(9,12,20,.45),transparent 22%,transparent 55%,rgba(9,12,20,.6))}
+@media (prefers-reduced-motion:reduce){#card .rb{transition:none}}
+.sum .wide{grid-column:1/-1} .sum .wide em{display:block;font-style:normal;font-size:12px;color:var(--mu);margin-top:2px}
+
+/* ===== 몰입 효과(fx.js) ===== */
+#fxWarp{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s;pointer-events:none;mix-blend-mode:screen}
+#fxWarp.on{opacity:.9}
+/* 통신 로더 */
+.comm{flex:1;min-width:0;display:flex;align-items:center;gap:10px;overflow:hidden}
+.cm-track{flex:1;min-width:0;display:flex;align-items:center}
+.cm-node{position:relative;flex:none;display:grid;place-items:center}
+.cm-node i{width:9px;height:9px;border-radius:50%;background:#2a3450;border:1px solid #3a4870;display:block}
+.cm-node b{position:absolute;top:13px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--mu2);white-space:nowrap;font-weight:600;display:none}
+.cm-node.done i{background:#7a5a46;border-color:#a8775a}
+.cm-node.now i{background:var(--ac);border-color:#ffd2b5;box-shadow:0 0 0 4px rgba(255,138,76,.22),0 0 14px var(--ac);animation:cmPulse 1.2s infinite}
+.cm-node.now b{display:block;color:var(--ac2)}
+.cm-link{flex:1;height:2px;background:#232c44;position:relative;overflow:hidden;min-width:6px}
+.cm-link.done{background:#7a5a46}
+.cm-link.now em{position:absolute;inset:0;background:linear-gradient(90deg,transparent,#9fd0ff,transparent);width:40%;animation:cmFlow 1s linear infinite}
+.cm-now b{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cm-now{display:none;min-width:0;overflow:hidden;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--ac2);white-space:nowrap;font-family:ui-monospace,Menlo,monospace}
+.cm-sig{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.cm-sig i{width:3px;background:var(--info);border-radius:1px;animation:cmSig 1s infinite ease-in-out}
+.cm-sig i:nth-child(1){height:4px}.cm-sig i:nth-child(2){height:7px;animation-delay:.15s}.cm-sig i:nth-child(3){height:10px;animation-delay:.3s}.cm-sig i:nth-child(4){height:12px;animation-delay:.45s}
+@keyframes cmPulse{50%{box-shadow:0 0 0 7px rgba(255,138,76,0),0 0 18px var(--ac)}}
+@keyframes cmFlow{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@keyframes cmSig{50%{opacity:.25}}
+@media (max-width:1199px){.cm-track{display:none}.cm-now{display:inline-flex}}
+#hud .hrow{padding-bottom:10px}
+/* 상황 표시(텍스트 스크램블) */
+.fx-flash{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.98);z-index:8;text-align:center;pointer-events:none;opacity:0;transition:opacity .3s,transform .3s}
+.fx-flash.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.fx-flash strong{display:block;font-family:ui-monospace,"Pretendard Variable",monospace;font-size:clamp(30px,7.5vw,64px);font-weight:900;letter-spacing:.04em;color:#fff;text-shadow:0 0 18px rgba(255,138,76,.7),0 4px 40px rgba(0,0,0,.8);white-space:nowrap}
+.fx-flash small{display:block;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--ac2);margin-bottom:4px}
+.fx-flash.t-red strong{color:#ffdede;text-shadow:0 0 22px rgba(255,60,60,.9),0 4px 40px rgba(0,0,0,.8)} .fx-flash.t-red small{color:#ff8a8a}
+.fx-flash.t-amber strong{color:#fff2cc;text-shadow:0 0 22px rgba(255,190,40,.9),0 4px 40px rgba(0,0,0,.8)} .fx-flash.t-amber small{color:#ffd27a}
+#banner{display:none}
+/* 경보 · 위험 */
+body.fx-alarm::after{content:"";position:fixed;inset:0;z-index:7;pointer-events:none;box-shadow:inset 0 0 120px 30px rgba(255,30,30,.55);animation:alarm .5s 5 alternate}
+body.fx-alarm #view{animation:shake .5s 2}
+@keyframes alarm{from{opacity:.2}to{opacity:1}}
+@keyframes shake{25%{transform:translate(-6px,3px)}50%{transform:translate(5px,-4px)}75%{transform:translate(-3px,-2px)}}
+body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:10px;z-index:7;pointer-events:none;background:repeating-linear-gradient(45deg,#ffb300 0 14px,#1a1406 14px 28px);animation:hz 1s linear infinite;box-shadow:0 0 30px rgba(255,180,0,.6)}
+@keyframes hz{to{background-position:28px 0}}
+/* 지도 */
+#fxMap{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;overflow:auto;background:rgba(5,7,12,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#fxMap[hidden]{display:none}
+.mp-card{width:min(860px,100%);background:linear-gradient(165deg,rgba(24,32,50,.95),rgba(9,12,20,.97));border:1px solid rgba(111,178,255,.35);border-radius:18px;padding:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.3)}
+.mp-head small{display:block;font-size:12px;color:var(--info);font-weight:800;letter-spacing:.06em}
+.mp-head b{display:block;font-size:20px;font-family:ui-monospace,"Pretendard Variable",monospace;margin:2px 0 8px}
+.mp-card svg{width:100%;height:auto;max-height:calc(100dvh - 230px);display:block;margin:0 auto;border-radius:12px;border:1px solid #1d2a44}
+.mp-card .sea{fill:#0a1220} .mp-card .bk{fill:#14213a;stroke:#1d2f52} .mp-card .st{stroke:#22365a;stroke-width:6}
+.mp-card .rt-bg{fill:none;stroke:rgba(255,138,76,.18);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.mp-card .rt{fill:none;stroke:#FF8A4C;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:route 1.6s .3s ease-out forwards;filter:drop-shadow(0 0 6px #ff8a4c)}
+@keyframes route{to{stroke-dashoffset:0}}
+.mp-card .stn{fill:#c81e1e;stroke:#fff;stroke-width:2} .mp-card .stt{fill:#fff;font-size:9px;font-weight:900}
+.mp-card .lbl{fill:#cfe3ff;font-size:14px;font-weight:700;paint-order:stroke;stroke:#0a1220;stroke-width:4} .mp-card .lbl.hot{fill:#ffd2b5}
+.mp-card .pin{fill:#ff3b30;stroke:#fff;stroke-width:2;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.mp-card .pulse{fill:none;stroke:#ff3b30;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:ping 2s infinite ease-out}
+.mp-card .p2{animation-delay:.66s}.mp-card .p3{animation-delay:1.33s}
+@keyframes ping{from{transform:scale(.6);opacity:.95}to{transform:scale(5);opacity:0}}
+.mp-card .ob{fill:#ffb300} .mp-card .obt{fill:#1a1406;font-weight:900;font-size:13px} .mp-card .obl{fill:#ffd27a;font-size:12px;font-weight:700;paint-order:stroke;stroke:#0a1220;stroke-width:3}
+.mp-foot{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:10px 2px;font-size:14px;color:var(--mu)} .mp-foot b{color:#fff}
+.mp-st{margin-left:auto;font-family:ui-monospace,monospace;color:#ffd27a} .mp-st.ok{color:var(--good)}
+.mp-card .btn{width:100%;background:#c8211b;border-color:#c8211b;color:#fff}
+/* 무전 말풍선 v2: 음성파형 · 하이퍼텍스트 · 글리치 */
+#card .rb{font-family:ui-monospace,"Pretendard Variable",monospace;letter-spacing:-.01em;position:relative;overflow:hidden}
+#card .rb::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+#card .rh{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+#card .rh b{font-size:11.5px;color:var(--info);font-weight:800;margin:0;white-space:nowrap}
+#card .rb.me .rh{flex-direction:row-reverse} #card .rb.me .rh b{color:var(--kc)}
+#card .rh .chn{font-size:10px;font-weight:800;letter-spacing:.08em;padding:0 6px;border-radius:4px;background:rgba(255,255,255,.08);color:var(--mu)}
+#card .rh .wv{width:60px;height:14px;color:var(--info);margin-left:auto} #card .rb.me .rh .wv{color:var(--kc);margin-left:0;margin-right:auto}
+#card .rb .tx{display:block;font-size:14px;line-height:1.45}
+#card .rb.glitch.on{animation:glitch .38s steps(2) 1}
+@keyframes glitch{0%{clip-path:inset(0 0 60% 0);transform:translateX(-3px);text-shadow:2px 0 #ff3b6b,-2px 0 #3bd5ff}40%{clip-path:inset(40% 0 20% 0);transform:translateX(3px)}80%{clip-path:inset(10% 0 50% 0);transform:translateX(-1px)}100%{clip-path:inset(0);transform:none;text-shadow:none}}
+#card .rb.done .wv{opacity:.45}
+/* 레이더 스캔 */
+#card .fx-radar{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;background:rgba(60,203,139,.07);border:1px solid rgba(60,203,139,.35);opacity:0;transition:opacity .25s}
+#card .fx-radar.on{opacity:1}
+.fx-radar .rd{position:relative;width:64px;height:64px;border-radius:50%;flex:none;background:radial-gradient(circle,rgba(60,203,139,.18) 0 2px,transparent 3px),repeating-radial-gradient(circle,transparent 0 10px,rgba(60,203,139,.3) 10px 11px);border:1px solid rgba(60,203,139,.6);overflow:hidden}
+.fx-radar .sw{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(60,203,139,.55),transparent 70deg);animation:sweep 1s linear infinite}
+.fx-radar .bl{position:absolute;left:66%;top:30%;width:8px;height:8px;border-radius:50%;background:#7dffb8;box-shadow:0 0 10px #7dffb8;opacity:0}
+.fx-radar.hit .bl{opacity:1;animation:blip .6s 3}
+.fx-radar .rl small{display:block;font:800 10px ui-monospace,monospace;letter-spacing:.14em;color:#7dffb8}
+.fx-radar .rl strong{display:block;font-size:14px}
+.fx-radar .rl em{display:block;font-style:normal;font:700 13px ui-monospace,monospace;color:#9fe8c4}
+.fx-radar.hit .rl em{color:#7dffb8;text-shadow:0 0 8px rgba(125,255,184,.6)}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@keyframes blip{50%{transform:scale(1.8);opacity:.5}}
+@media (prefers-reduced-motion:reduce){.cm-node.now i,.cm-link.now em,.cm-sig i,.mp-card .pulse,.fx-radar .sw,body.fx-alarm::after,body.fx-alarm #view,body.fx-hazard::after,#card .rb.glitch.on{animation:none}.mp-card .rt{stroke-dashoffset:0;animation:none}}
 </style>
 </head>
 <body>
-<div id="view" aria-hidden="true"><div id="cv"></div><div id="liteBg"><div class="bld"><i></i></div></div></div>
+<div id="view" aria-hidden="true"><div id="cv"></div><canvas id="fxWarp"></canvas><div id="liteBg"><div class="bld"><i></i></div></div></div>
 
 <header id="hud" hidden>
   <div class="hrow">
     <strong id="stageName">출동 중</strong>
     <span id="roleTag"></span>
-    <div id="chips"></div>
+    <div id="chips" hidden></div>
+    <div id="comm" class="comm" aria-hidden="true"></div>
     <span id="clock">22:14</span>
     <button class="ibtn" id="btnSet" aria-label="설정" aria-expanded="false" aria-controls="setPanel">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
@@ -293,12 +395,14 @@ details.rv[open] summary::before{content:"–"}
 
 <div id="setPanel" hidden><div class="sets" data-sets></div></div>
 
+<div id="fxFlash" class="fx-flash" aria-hidden="true"><small id="fxFlashSub"></small><strong id="fxFlashMain"></strong></div>
+<section id="fxMap" role="dialog" aria-modal="true" aria-label="출동 경로 지도" hidden></section>
 <div id="banner" aria-hidden="true"><small id="bnNo">1단계</small><strong id="bnName">출동 중</strong></div>
 <section id="order" role="dialog" aria-modal="true" aria-labelledby="odTitle" aria-describedby="odList odUnits odNote" hidden><div class="od">
   <header><small>119 종합상황실</small><h2 id="odTitle">출동지령서</h2><span class="no" id="odNo"></span></header>
   <span class="stamp" aria-hidden="true">출동</span>
   <dl id="odList"></dl><div class="units" id="odUnits"></div><p class="note" id="odNote"></p>
-  <button class="btn pri big" id="odGo">확인 — 출동</button></div></section>
+  <button class="btn pri big" id="odGo">확인 — 출동 경로 보기</button></div></section>
 <div id="roleCard" role="dialog" aria-modal="true" aria-labelledby="rcTitle" hidden><div class="rc"><small id="rcTag">내 역할</small><h2 id="rcTitle"></h2><ul id="rcLines"></ul><button class="btn pri big" id="rcOk">확인 — 계속</button></div></div>
 <div id="caption" aria-live="polite"><div><em id="capWho">상황실</em><span id="capText"></span></div></div>
 
@@ -309,6 +413,7 @@ details.rv[open] summary::before{content:"–"}
   <p id="sit"></p>
   <div class="reveal" id="reveal" hidden></div>
   <div class="choices" id="choices"></div>
+  <div class="radio" id="radio" aria-live="polite" hidden></div>
   <div class="after" id="after" hidden>
     <p class="result" id="result"></p>
     <div class="learn" id="learn" hidden></div>
@@ -383,6 +488,9 @@ details.rv[open] summary::before{content:"–"}
 <script src="core.js" defer></script>
 <script src="audio.js" defer></script>
 <script src="scene.js" defer></script>
+<script src="scene3d-bridge.js" defer></script>
+<script src="photo-bridge.js" defer></script>
+<script src="fx.js" defer></script>
 <script src="app.js" defer></script>
 <script>try { if (window.top !== window) document.getElementById('pLink').hidden = true; } catch (e) { } /* 교안 안에서 열리면 교안 링크 숨김 */</script>
 </body>

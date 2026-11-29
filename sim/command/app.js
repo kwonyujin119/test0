@@ -7,6 +7,10 @@
   const Q = new URLSearchParams(location.search);
   const FAST = Q.get('fast') === '1';
   const FAST_LIMIT = Math.max(1, Math.min(60, Number(Q.get('limit')) || 3)); /* ?fast=1&limit=초 */
+  /* 배경: 기본은 실사 장면(photo), ?bg=3d 는 상자 3D 현장, ?bg=2d(또는 ?2d=1)는 2D 그림 */
+  const BG = Q.get('2d') === '1' ? '2d' : (Q.get('bg') || 'photo');
+  const USE3D = BG === '3d';
+  let G = null; /* 지금 쓰는 그림(Sim3D 또는 SimScene) */
   const SC = (Q.get('s') || 'karaoke').replace(/[^a-z0-9_-]/gi, '');
   const BASE = 'scenario/' + SC + '/';
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,6 +18,11 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const VERIFY = '교관 검수 필요';
+  /* 절차의 중요 단어 하이라이트: 00-meta.json keywords. 정답 단서가 되지 않게 모든 보기에 똑같이 칠한다 */
+  let KW = null;
+  const hl = t => { const h = esc(t); return KW ? h.replace(KW, '<mark class="kw">$&</mark>') : h; };
+  /* 보기: 보기마다 정해 둔 절차 핵심어(kw) 2개만 칠함 → 보기끼리 칠한 수가 같아 정답 단서가 되지 않음 */
+  const hlc = c => { let h = esc(c.label); (c.kw || []).map(esc).sort((a, b) => b.length - a.length).forEach(w => { const i = h.indexOf(w); if (i >= 0 && !/<mark[^>]*>[^<]*$/.test(h.slice(0, i))) h = h.slice(0, i) + '<mark class="kw">' + w + '</mark>' + h.slice(i + w.length); }); return h; };
   /* 근거 문장: 「교관 검수 필요」만 있으면 꼬리표만, 문장 안에 있으면 문장 + 꼬리표 */
   const basisHtml = b => {
     const t = String(b || VERIFY).trim(), tag = '<span class="vtag">교관 검수 필요</span>';
@@ -55,6 +64,8 @@
       try { return await r.json(); } catch (e) { throw new Error(f + ' JSON 문법 오류: ' + e.message); }
     };
     META = SimCore.normalize(await get('00-meta.json'));
+    const kws = (META.keywords || []).filter(Boolean).map(k => esc(k)).sort((a, b) => b.length - a.length);
+    if (kws.length) KW = new RegExp(kws.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
     const res = await Promise.allSettled((META.files || []).map(get));
     const parts = res.map(r => r.status === 'fulfilled' ? r.value : null);
     res.forEach(r => { if (r.status === 'rejected') PROBLEMS.push(r.reason.message); });
@@ -67,7 +78,7 @@
   /* ---------- 상태 ---------- */
   let st, flags, log, run;
   function reset() {
-    st = SimCore.initState(META); flags = new Set(); log = []; run = { at: Date.now(), mode: set.mode, aar: {} }; copied = true;
+    st = SimCore.initState(META); flags = new Set(); log = []; run = { at: Date.now(), mode: set.mode, aar: {}, v0: vnow() }; copied = true;
   }
   const ok = o => SimCore.ok(o, flags);
   function apply(e) { SimCore.apply(st, flags, e, META); hud(); }
@@ -92,7 +103,7 @@
     gauge('#gR', st.risk + '%', st.risk, st.risk >= 50);
     gauge('#gT', st.min + '분', st.min / 1.2, false);
     $('#clock').textContent = clock(st.min) + ' · 경과 ' + st.min + '분';
-    SimScene.setFire(st.fire / 100);
+    if (G) G.setFire(st.fire / 100);
     document.documentElement.style.setProperty('--glow', (st.fire / 100 * .6).toFixed(2));
   }
   function chips(i) {
@@ -133,12 +144,18 @@
   function applyLite() {
     if (!set.lite && !sceneTried && started) {
       sceneTried = true;
-      sceneOn = SimScene.init($('#cv'), META, { reduced: REDUCED });
+      const R3 = BG === 'photo' && window.SimPhoto ? SimPhoto : (USE3D && window.Sim3D ? Sim3D : null);
+      if (R3 && R3.init($('#cv'), META, { reduced: REDUCED, onfail: () => { /* 3D 를 못 띄우면 2D 로 */
+        document.body.classList.remove('is3d'); G = SimScene.init($('#cv'), META, { reduced: REDUCED }) ? SimScene : null;
+        if (G) { if (curView) G.setView(curView); if (st) G.setFire(st.fire / 100); G.enable(!set.lite && !inAAR); } toast('장면을 띄울 수 없어 2D 그림으로 진행합니다'); } })) { G = R3; sceneOn = true; document.body.classList.add('is3d'); }
+      else { sceneOn = SimScene.init($('#cv'), META, { reduced: REDUCED }); if (sceneOn) G = SimScene; }
+      if (G && st) G.setFire(st.fire / 100);
       if (!sceneOn) { set.lite = true; syncSets(); toast('그림을 켤 수 없어 간소 모드로 진행합니다'); }
-      else if (curView) SimScene.setView(curView);
+      else if (curView) G.setView(curView);
     }
     document.body.classList.toggle('lite', set.lite);
-    SimScene.enable(!set.lite && !inAAR);
+    if (set.lite && window.SimFX) SimFX.warp.set(false);
+    if (G) G.enable(!set.lite && !inAAR);
   }
   function closeSet(focusBtn) {
     const p = $('#setPanel'); if (p.hidden) return;
@@ -176,7 +193,7 @@
       $('#odUnits').innerHTML = (o.units || []).map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('');
       $('#odNote').textContent = o.note || ''; $('#odNote').hidden = !o.note;
       ['#hud', '#view'].forEach(q => { const el = $(q); if (el) el.inert = true; });
-      box.hidden = false; box.scrollTop = 0; SimAudio.radio(); say((o.title || '출동지령서') + '. 확인을 누르면 출동합니다');
+      box.hidden = false; box.scrollTop = 0; SimAudio.radio(); say((o.title || '출동지령서') + '. 확인을 누르면 출동 경로 지도로 넘어갑니다');
       const go = $('#odGo'); go.focus({ preventScroll: true });
       const key = e => { if (e.key === 'Tab') { e.preventDefault(); go.focus({ preventScroll: true }); } else if (e.key === 'Escape') { e.preventDefault(); close(); } };
       let closed = false;
@@ -226,7 +243,32 @@
     if (point && point.scene && point.scene.show) v.show.push(...point.scene.show);
     v.focus = point && point.scene ? point.scene.focus : null;
     curView = v;
-    if (SimScene.ok) SimScene.setView(v);
+    v.dep = flags && (flags.has('aerial_use') || flags.has('reinforce'));
+    v.ai = stage.role === '지휘대'; v.stage = stage.id; v.point = point ? point.id : ''; v.flags = flags ? [...flags] : []; v.v4 = !(flags && flags.has('aerial_use')); /* 3D 출동대 전개는 후착대 · 특수차량 임무를 준 뒤에만 */
+    if (G && G.ok) G.setView(v);
+  }
+  /* 무전 교신: 보기를 고르면 나(선착대장 · 지휘대장)와 받는 쪽(point.to)이 주고받는다. 보기에 say · reply 를 쓰면 그 문장, 없으면 보기 문장으로 만든다 */
+  const ME = s => s.role === '지휘대' ? '지휘대장' : '선착대장';
+  function radioLines(stage, p, c) {
+    const me = ME(stage), face = p.kind === '회의';
+    let to = p.to || '상황실'; if (/단위지휘관/.test(to) && !flags.has('floor_cmd')) to = p.toNoFloor || '각 대장'; /* 단위지휘관을 정하지 않았으면 */
+    const body = String(c.say || c.label).replace(/^무전:\s*/, '').replace(/^「|」$/g, '');
+    const send = c.say ? `「${body}」` : face ? `「${body}」` : `「${to}, ${me}. ${body}. 이상.」`;
+    if (c.replies && c.replies.length) return [{ who: me + ' (나)', me: true, text: send, ch: face ? '발언' : '송신' }].concat(c.replies.map(r => Object.assign({}, r, { text: `「${r.text}」`, ch: face ? '발언' : '수신' })));
+    /* 정해 둔 응답(p.ack)은 권장 답일 때만 — 다른 답에 「지휘권 이양」 같은 응답이 붙지 않게 */
+    const reply = c.reply || (c.grade === '권장' && p.ack) || (face ? '「알겠습니다.」' : to === '상황실' ? '「상황실 수신.」' : `「${to} 수신.」`);
+    const m = /^([^「:]+):\s*(「[\s\S]*)$/.exec(reply); /* 「받는 이: 「…」」 형식이면 받는 이를 바꿈(예: 선착대장 · 안전팀장) */
+    return [{ who: me + ' (나)', me: true, text: send, ch: face ? '발언' : '송신' }, { who: m ? m[1].trim() : to, text: m ? m[2] : reply, ch: face ? '발언' : '수신' }];
+  }
+  async function radioPlay(lines) {
+    if (window.SimFX) return SimFX.radio($('#radio'), lines, slackMul(), hl);
+    const box = $('#radio'); box.innerHTML = ''; box.hidden = false;
+    for (const l of lines) {
+      const d = document.createElement('div'); d.className = 'rb' + (l.me ? ' me' : '');
+      d.innerHTML = `<b>${esc(l.who)}</b><span>${hl(l.text)}</span>`; box.appendChild(d);
+      SimAudio.radio(); requestAnimationFrame(() => d.classList.add('on'));
+      await wait(Math.max(900, l.text.length * 38) * slackMul());
+    }
   }
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -244,9 +286,9 @@
       $('#cKind').textContent = p.kind || '상황'; $('#cKind').className = 'kind k-' + (p.kind || '');
       $('#cStage').textContent = (si + 1) + '단계 · ' + stage.name;
       $('#cTitle').textContent = p.title; $('#sit').textContent = text;
-      $('#reveal').hidden = true; $('#after').hidden = true; $('#learn').hidden = true; $('#reason').value = '';
+      $('#radio').hidden = true; $('#radio').innerHTML = ''; $('#reveal').hidden = true; $('#after').hidden = true; $('#learn').hidden = true; $('#reason').value = '';
       $('#tbar').hidden = noLimit; $('#tsec').hidden = noLimit;
-      const opts = order.map((c, i) => `<button type="button" class="ch" data-c="${esc(c.id)}"><span class="n">${i + 1}</span><span>${esc(c.label)}</span></button>`);
+      const opts = order.map((c, i) => `<button type="button" class="ch" data-c="${esc(c.id)}"><span class="n">${i + 1}</span><span>${hlc(c)}</span></button>`);
       if (p.info) opts.push(`<button type="button" class="ch info" data-info="1"><span class="n">?</span><span>${esc(p.info.label)}<small>정보 확인 · 시간 ${p.info.cost}초 소모</small></span></button>`);
       box.innerHTML = opts.join(''); box.hidden = false;
       card.hidden = false;
@@ -288,9 +330,14 @@
           apply(p.timeoutEffect); resText = '결정 지연 — ' + (p.timeoutResult || '시간이 지났다.'); grade = '지연';
         }
         apply({ min: 1 });
+        view(stage, p); /* 고른 결과(표지)를 3D 연출에 바로 반영 — 무전이 오가는 동안 차량 · 장비가 움직임 */
         const rec = { stage: (stage.role ? '[' + stage.role + '] ' : '') + stage.name, si, id: p.id, title: p.title, text, choice: c ? c.id : null, label: c ? c.label : '(결정 지연)', grade, sec: secTaken, at: startMin, clock: clock(startMin), info: infoUsed, reason: '', order: order.map(x => x.id) };
         log.push(rec);
         box.hidden = true; $('#tbar').hidden = true; $('#tsec').hidden = true;
+        if (c && !p.noRadio && !c.noRadio) { const ls = radioLines(stage, p, c); rec.radio = ls.map(l => l.who + ': ' + l.text); radioPlay(ls).then(reveal); }
+        else reveal();
+        function reveal() {
+        if (card.hidden) return;
         $('#result').textContent = resText; $('#result').classList.toggle('late', late);
         if (set.mode === 'learn') {
           const why = c ? c.why : '정해진 시간 안의 결정도 지휘의 일부다. 늦은 결정은 상황을 키운다.';
@@ -300,7 +347,7 @@
           $('#learn').hidden = false;
         }
         $('#after').hidden = false;
-        $('#btnNext').focus({ preventScroll: true }); /* 휴대폰 키보드가 저절로 뜨지 않게 이유 칸은 자동 포커스하지 않음 */
+        $('#btnNext').scrollIntoView({ block: 'nearest' }); $('#btnNext').focus({ preventScroll: true }); /* 휴대폰 키보드가 저절로 뜨지 않게 이유 칸은 자동 포커스하지 않음 */
         say(late ? '결정 지연' : '결정했습니다');
         const next = skip => { rec.reason = skip ? '' : $('#reason').value.trim(); card.hidden = true; done(rec); };
         $('#btnNext').onclick = () => next(false);
@@ -309,6 +356,7 @@
           if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return; /* 한글 조합 중 Enter 무시 */
           e.preventDefault(); next(false);
         };
+        }
       }
       box.onclick = e => {
         const b = e.target.closest('button'); if (!b || finished) return;
@@ -337,32 +385,52 @@
   /* ---------- 진행 ---------- */
   let started = false, inAAR = false, copied = true;
   async function play() {
-    reset(); hud(); inAAR = false; SimScene.enable(!set.lite);
+    reset(); hud(); inAAR = false; if (G) G.enable(!set.lite);
+    if (window.SimFX) { SimFX.comm.build(META.phases); SimFX.comm.set('recv'); }
     await orderDoc();
+    if (window.SimFX && META.dispatch) {
+      await SimFX.flash('출동 지령 접수', { sub: META.dispatch.no || '' });
+      await SimFX.map(META.dispatch.map);
+      SimFX.comm.set('go'); await SimFX.flash('출동!', { tone: 'red', sub: (META.dispatch.map || {}).stationName || '' });
+    }
     for (let i = 0; i < STAGES.length; i++) {
       const s = STAGES[i];
       (s.enter || []).forEach(x => { if (ok(x)) apply(x.effect); });
       chips(i); $('#stageName').textContent = s.name;
       $('#roleTag').textContent = s.role || ''; $('#roleTag').dataset.r = s.role || '';
       SimAudio.setMood(s.mood || 'calm');
-      SimScene.setMood(s.mood);
+      if (G) G.setMood(s.mood);
       view(s, null);
-      await banner(i, s);
+      if (window.SimFX) { SimFX.comm.set(s.id); SimFX.warp.set(s.id === 'dispatch' && !set.lite); await SimFX.flash(s.status || s.name, { sub: `${i + 1}단계${s.role ? ' · ' + s.role : ''}` }); }
+      else await banner(i, s);
       await roleCard(s);
       await captions(s.intro || []);
       for (const p of s.points) {
         if (!ok(p.when)) continue;
         view(s, p);
+        if (window.SimFX && p.fx) await (p.fx === 'alarm' ? SimFX.alarm(p.fxText || p.title, p.fxSub) : p.fx === 'hazard' ? SimFX.hazard(p.fxText || p.title, p.fxSub) : SimFX.flash(p.fxText || p.title, { sub: p.fxSub, tone: 'blue', hold: 700 }));
         await ask(s, i, p);
         await wait(250);
       }
     }
+    if (window.SimFX) SimFX.warp.set(false);
     SimAudio.setMood('done');
     SimAudio.fadeOut(6, 4);
     showAAR();
   }
 
   /* ---------- 강평 ---------- */
+  /* 실제 소요 시간: 시작 ~ 강평. 보이는 시간(숨긴 탭 빼고)과 숨긴 시간을 나눠 잰다 */
+  const mmss = ms => { const t = Math.max(0, Math.round(ms / 1000)); return (t >= 60 ? Math.floor(t / 60) + '분 ' : '') + (t % 60) + '초'; };
+  function realTime() {
+    if (!run) return null;
+    if (!run.real) {
+      const vis = vnow() - run.v0, all = Date.now() - run.at, dec = log.filter(r => !r.infoOf).reduce((a, r) => a + (r.sec || 0), 0) * 1000;
+      const n = log.filter(r => !r.infoOf).length;
+      run.real = { vis, hid: Math.max(0, all - vis), dec, avg: n ? dec / n : 0 };
+    }
+    return run.real;
+  }
   function scoreOf() {
     const ds = log.filter(r => !r.infoOf), gs = META.gradeScore || {};
     const max = ds.length * Math.max(...Object.values(gs), 1);
@@ -382,8 +450,8 @@
     return v + ' ' + r;
   }
   function showAAR() {
-    const sc = scoreOf(); run.score = sc;
-    inAAR = true; SimScene.pause(true);
+    const sc = scoreOf(); run.score = sc; const rt = realTime();
+    inAAR = true; if (G) G.pause(true);
     $('#card').hidden = true; $('#hud').hidden = true; $('#setPanel').hidden = true; $('#caption').classList.remove('on');
     $('#aDisc').textContent = META.disclaimer;
     $('#aSum').innerHTML = `
@@ -393,9 +461,10 @@
       <p style="margin:0 0 10px">${esc(outcome())}</p>
       <div class="sum">
         <div><b>구조 인원</b><strong>${st.rescued} / ${META.victimsTotal}명</strong></div>
-        <div><b>경과 시간</b><strong>${st.min}분 (${clock(st.min)})</strong></div>
+        <div><b>경과 시간(가상)</b><strong>${st.min}분 (${clock(st.min)})</strong></div>
         <div><b>요구조자 위험 · 대원 위험</b><strong>${st.danger}% · ${st.risk}%</strong></div>
         <div><b>결정 지연</b><strong>${sc.late}회 / ${sc.n}회</strong></div>
+        <div class="wide"><b>실제 소요 시간</b><strong>${mmss(rt.vis)}</strong><em>판단에 쓴 시간 ${mmss(rt.dec)} · 판단당 평균 ${mmss(rt.avg)}${rt.hid > 5000 ? ` · 화면을 떠나 있던 시간 ${mmss(rt.hid)}(빼고 셈)` : ''}</em></div>
       </div>`;
     $('#aTl').innerHTML = log.map(r => `<li><time>${esc(r.clock)}</time><div>
         <div class="q">${esc(r.stage)} · ${esc(r.title)}</div>
@@ -426,7 +495,7 @@
   function resultText() {
     const sc = scoreOf();
     const L = [`[현장지휘 롤플레잉] ${META.title}`, `(${META.disclaimer})`, `모드: ${run.mode === 'learn' ? '학습' : '훈련'} · 별 ${sc.stars}/5 (${sc.word})`,
-      `구조 ${st.rescued}/${META.victimsTotal} · 경과 ${st.min}분 · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}% · 지연 ${sc.late}회`, '', '타임라인'];
+      `구조 ${st.rescued}/${META.victimsTotal} · 경과 ${st.min}분(가상) · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}% · 지연 ${sc.late}회`, `실제 소요 시간 ${mmss(realTime().vis)} · 판단에 쓴 시간 ${mmss(realTime().dec)} · 판단당 평균 ${mmss(realTime().avg)}`, '', '타임라인'];
     log.forEach(r => L.push(`${r.clock} ${r.stage} · ${r.title}: ${r.infoOf ? '정보 확인 — ' : ''}${r.label}${r.infoOf ? '' : ` [${r.grade}]`} (${r.sec}초)${r.reason ? ' — ' + r.reason : ''}`));
     const a = run.aar || {};
     L.push('', 'AAR', '1. 계획: ' + (a.q1 || ''), '2. 실제: ' + (a.q2 || ''), '3. 차이 이유: ' + (a.q3 || ''), '4. 다음에: ' + (a.q4 || ''));
@@ -451,7 +520,7 @@
     g.fillStyle = '#FF8A4C'; g.font = `48px ${F}`; g.fillText('★'.repeat(sc.stars) + '☆'.repeat(5 - sc.stars), 60, 225);
     g.fillStyle = '#EEF1F7'; g.font = `700 30px ${F}`; g.fillText(sc.word, 380, 220);
     g.fillStyle = '#9AA4B8'; g.font = `500 26px ${F}`;
-    g.fillText(`구조 ${st.rescued}/${META.victimsTotal} · 경과 ${st.min}분 · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}%`, 60, 285);
+    g.fillText(`구조 ${st.rescued}/${META.victimsTotal} · 경과 ${st.min}분(가상) · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}% · 실제 ${mmss(realTime().vis)}`, 60, 285);
     g.fillText(META.disclaimer, 60, 330);
     const col = { 권장: '#3CCB8B', 허용: '#F2C14E', 위험: '#FF6464', 지연: '#FF6464' };
     lines.forEach((r, i) => {
@@ -479,7 +548,7 @@
   /* ---------- 시작 ---------- */
   function lastRunLine() {
     const r = store.get(LS_RUNS, [])[0]; if (!r || !r.score) return '';
-    return `지난 기록: ${new Date(r.at).toLocaleString('ko-KR')} · 별 ${r.score.stars}/5 (${r.score.word})`;
+    return `지난 기록: ${new Date(r.at).toLocaleString('ko-KR')} · 별 ${r.score.stars}/5 (${r.score.word})${r.real ? ` · 실제 ${mmss(r.real.vis)}` : ''}`;
   }
   $('#btnStart').addEventListener('click', () => {
     if (PROBLEMS.length) return;
