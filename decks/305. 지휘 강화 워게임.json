@@ -766,6 +766,98 @@
    "decor": "none"
   },
   {
+   "id": "wgsxcollapse",
+   "notes": "[2분] 붕괴 위험 · 전원 철수 — RIT가 부상 대원을 데리고 나오는 중 추가 폭발, B면 외벽 균열 · 3층 바닥 처짐. 전원 즉시 철수(RIT는 부상 대원과 함께 탈출) → 인원 확인 → 붕괴 위험 구역 설정 · 출입 통제.\n질문: ① RIT가 구출을 거의 끝냈다면 마치게 둘까, 함께 철수시킬까? ② 철수 뒤 인원 확인을 빼면 무엇을 놓칠까?\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
+   "elements": [
+    {
+     "id": "wgicollapse",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/wargame/scene-collapse.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "wgecollapse",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/real.html?s=collapse",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "muted": true,
+     "loop": true,
+     "po": true
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  },
+  {
+   "id": "wgsxreassign",
+   "notes": "[2분] 임무 재지정 — 전원 탈출 · 인원 이상 없음, 부상 대원 이송. 3층은 진입 금지. 방어 전략 전환(붕괴 위험 구역 밖 외부 방수로 연소 확대 차단) · 예비 RIT 재지정 → 초진으로.\n질문: ① 붕괴 징후가 잠잠해 보이면 다시 들어가도 될까? ② 이미 RIT를 투입했다면 다음 대원 사고에는 누가 들어갈까?\n외부 방수는 내부에 대원 · 구조대상자가 없음을 확인한 뒤에만 한다.\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
+   "elements": [
+    {
+     "id": "wgireassign",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/wargame/scene-command.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "wgereassign",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/sim/scene3d/real.html?s=command",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "muted": true,
+     "loop": true,
+     "po": true
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  },
+  {
    "id": "wgs0m",
    "notes": "[3분] 상황판단회의 — 초진 뒤 지휘차 뒷문 상황판 앞. 47 AI(단장)가 층별 단위지휘관 보고를 받는다.\n질문: ① 단위지휘관에게 무엇을 차례로 물을까? (화점 진압 · 잔불, 1 · 2차 인명 검색, 대원 인원 이상 유무) ② 「3층 7 · 8번 방 2차 검색 미완료」 보고가 오면 완진을 선언할까? ③ 회의에서 정할 남은 일은? (재발화 · 구조물 · CO, 자원 유지 · 해제, 언론 · 가족 창구)\n배경 사진은 AI 로 만든 가상 장면입니다(글자 없음).",
    "elements": [
