@@ -91,7 +91,7 @@
     return String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
   }
 
-  /* ---------- 계기판: 상단 줄(단계 · 경과 · 판단 · 요구조자) + 왼쪽 20칸 계기(문턱을 넘은 칸은 빨강) ---------- */
+  /* ---------- 계기판: 상단 줄(단계 · 경과 · 판단 · 구조대상자) + 왼쪽 20칸 계기(문턱을 넘은 칸은 빨강) ---------- */
   const SEGS = 20;
   function gauge(id, name, pct) {
     const g = $(id), th = Number(g.dataset.th) || 60, v = Math.max(0, Math.min(100, Math.round(pct)));
@@ -108,7 +108,7 @@
   function hud() {
     if (!st) return;
     const known = flags.has(META.victimsHiddenUntil);
-    gauge('#gF', '화세', st.fire); gauge('#gR', '대원 위험', st.risk); gauge('#gV', '요구조자 위험', st.danger);
+    gauge('#gF', '화세', st.fire); gauge('#gR', '대원 위험', st.risk); gauge('#gV', '구조대상자 위험', st.danger);
     $('#vict').textContent = known ? `${st.rescued} / ${META.victimsTotal}명` : (st.rescued ? `구조 ${st.rescued}명` : '확인 중');
     $('#judge').textContent = decided() + ' / ' + totalPoints();
     $('#clock').innerHTML = st.min + '분<small>' + clock(st.min) + '</small>';
@@ -200,7 +200,7 @@
       $('#odTitle').textContent = o.title || '출동지령서'; $('#odNo').textContent = '119 종합상황실' + (o.no ? ' · ' + o.no : '');
       $('#odTime').innerHTML = o.dispatched ? `지령<b>${esc(o.dispatched)}</b>${o.received ? '접수 ' + esc(o.received) : ''}` : '';
       /* 두 칸 격자: 작은 흐린 이름 + 내용. 출동대 · 주의는 한 줄 전체 */
-      const rows = [['사고 종류', o.type], ['발생 장소', o.address], ['대상물', o.target], ['요구조자', o.victims, 'y'], ['신고 내용', o.report]].filter(r => r[1]);
+      const rows = [['사고 종류', o.type], ['발생 장소', o.address], ['대상물', o.target], ['구조대상자', o.victims, 'y'], ['신고 내용', o.report]].filter(r => r[1]);
       let cells = rows.map(([k, v, c], i) => `<div class="cell${i === rows.length - 1 && rows.length % 2 ? ' w' : ''}"><small>${esc(k)}</small><span class="${c || ''}">${esc(v)}</span></div>`).join('');
       if ((o.units || []).length) cells += `<div class="cell w" id="odUnits"><small>출동대</small><div class="un">${o.units.map(([k, v]) => `<b>${esc(k)}</b><span>${esc(v)}</span>`).join('')}</div></div>`;
       if (o.note) cells += `<div class="cell w" id="odNote"><small>주의</small>${esc(o.note)}</div>`;
@@ -663,8 +663,8 @@
     return { k, stars: none ? null : Math.max(1, Math.round(k * 5)), word: none ? '평가 없음(직접 한 판단 없음)' : k >= .8 ? '안정적' : k >= .55 ? '보완 필요' : '다시 훈련 권장', n: ds.length, late: ds.filter(r => r.grade === '지연').length, skipped: log.filter(r => r.skipped).length };
   }
   function outcome() {
-    /* 표지로 이야기 사실을 반영: late_found = 늦게 찾은 의식 없는 요구조자, crew_injured = 폭발로 대원 1명 부상(시나리오에서 반드시 일어남) */
-    let v = st.danger >= 70 ? '요구조자 다수가 연기를 많이 마셨다. 생명이 위험한 사람이 있다.' : st.danger >= 40 ? '일부 요구조자가 연기 흡입으로 병원에 이송됐다.' : '구조된 사람들은 대부분 의식이 있는 상태로 이송됐다.';
+    /* 표지로 이야기 사실을 반영: late_found = 늦게 찾은 의식 없는 구조대상자, crew_injured = 폭발로 대원 1명 부상(시나리오에서 반드시 일어남) */
+    let v = st.danger >= 70 ? '구조대상자 다수가 연기를 많이 마셨다. 생명이 위험한 사람이 있다.' : st.danger >= 40 ? '일부 구조대상자가 연기 흡입으로 병원에 이송됐다.' : '구조된 사람들은 대부분 의식이 있는 상태로 이송됐다.';
     if (flags.has('late_found')) v += ' 2차 검색에서 늦게 찾은 1명은 의식이 없어 응급 이송됐다.';
     if (st.rescued < META.victimsTotal) v += ` 찾지 못한 사람이 ${META.victimsTotal - st.rescued}명 남았다.`;
     const hurt = flags.has('crew_injured');
@@ -692,7 +692,7 @@
         <div class="wd"><span>실제 소요 시간</span><b>${clk(rt.vis)}</b><em>판단에 쓴 시간 ${mmss(rt.dec)} · 판단당 평균 ${mmss(rt.avg)}${rt.hid > 5000 ? ` · 화면을 떠나 있거나 멈춘 시간 ${mmss(rt.hid)}(빼고 셈)` : ''}</em></div>
         <div class="wd"><span>판단 ${ds.length} · ${D.filter(d => d[1] || d[0] !== '지연').map(d => d[0] + ' ' + d[1]).join(' · ')}</span>
           <div class="dist" role="img" aria-label="${D.map(d => d[0] + ' ' + d[1]).join(', ')}">${D.filter(d => d[1]).map(d => `<i class="${d[2]}" style="flex:${d[1]}"></i>`).join('')}</div>${sc.skipped ? `<em>건너뛴 판단 ${sc.skipped}개(점수 제외)</em>` : ''}</div>
-        <div class="wd"><span>종합 · 참고용${sc.n ? ` (직접 한 판단 ${sc.n}개 기준)` : ''}</span><b class="s">${esc(sc.word)}</b><em>가상 경과(훈련 속 시간) ${st.min}분 · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}%. 아래 타임라인과 검토 포인트가 본 내용입니다.</em></div>
+        <div class="wd"><span>종합 · 참고용${sc.n ? ` (직접 한 판단 ${sc.n}개 기준)` : ''}</span><b class="s">${esc(sc.word)}</b><em>가상 경과(훈련 속 시간) ${st.min}분 · 구조대상자 위험 ${st.danger}% · 대원 위험 ${st.risk}%. 아래 타임라인과 검토 포인트가 본 내용입니다.</em></div>
       </div>
       ${sc.skipped ? `<p class="oc">건너뛴 판단 ${sc.skipped}개는 권장 답으로 자동 처리한 결과가 포함됨</p>` : ''}
       <p class="oc">${esc(outcome())}</p>`;
@@ -725,7 +725,7 @@
   function resultText() {
     const sc = scoreOf();
     const L = [`[현장지휘 롤플레잉] ${META.title}`, `(${META.disclaimer})`, `모드: ${run.mode === 'learn' ? '학습' : '훈련'} · 종합 ${sc.word}(참고${sc.n ? `, 직접 한 판단 ${sc.n}개 기준` : ''})${sc.skipped ? ` · 건너뛴 판단 ${sc.skipped}개(점수 제외)` : ''}`,
-      `구조 ${st.rescued}/${META.victimsTotal} · 경과 ${st.min}분(가상) · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}% · 지연 ${sc.late}회`, `실제 소요 시간 ${mmss(realTime().vis)} · 판단에 쓴 시간 ${mmss(realTime().dec)} · 판단당 평균 ${mmss(realTime().avg)}`, '', '타임라인'];
+      `구조 ${st.rescued}/${META.victimsTotal} · 경과 ${st.min}분(가상) · 구조대상자 위험 ${st.danger}% · 대원 위험 ${st.risk}% · 지연 ${sc.late}회`, `실제 소요 시간 ${mmss(realTime().vis)} · 판단에 쓴 시간 ${mmss(realTime().dec)} · 판단당 평균 ${mmss(realTime().avg)}`, '', '타임라인'];
     log.forEach(r => L.push(r.skipped ? `${r.clock} ${r.stage} · ${r.title}: (자동 처리) ${r.label} [건너뜀]`
       : `${r.clock} ${r.stage} · ${r.title}: ${r.infoOf ? '정보 확인 — ' : ''}${r.label}${r.infoOf ? '' : ` [${r.grade}]`} (${r.sec}초)${r.reason ? ' — ' + r.reason : ''}`));
     const a = run.aar || {};
@@ -754,7 +754,7 @@
     g.fillStyle = Y; g.font = `700 40px ${F}`; g.fillText(`구조 ${st.rescued} / ${META.victimsTotal}명`, 60, 218);
     g.fillStyle = T; g.font = `700 30px ${F}`; g.fillText(sc.word, 460, 214);
     g.fillStyle = M; g.font = `400 26px ${F}`;
-    g.fillText(`경과 ${st.min}분(가상) · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}% · 실제 ${mmss(realTime().vis)}`, 60, 285);
+    g.fillText(`경과 ${st.min}분(가상) · 구조대상자 위험 ${st.danger}% · 대원 위험 ${st.risk}% · 실제 ${mmss(realTime().vis)}`, 60, 285);
     g.fillText(META.disclaimer, 60, 330);
     g.fillStyle = L; g.fillRect(60, 360, W - 120, 1);
     const col = { 권장: T, 허용: M, 위험: '#FF6B6B', 지연: '#FF6B6B', 건너뜀: 'rgba(154,161,170,.6)' };

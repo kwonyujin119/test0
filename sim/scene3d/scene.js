@@ -144,7 +144,7 @@
   const toDEP = () => { const add = S.children.slice(mark); add.forEach(o => DEP.add(o)); mark = S.children.length; };
   engine(5, 16.5, -Math.PI / 2, '펌프차 2', false);
   engine(-1.5, 11.5, Math.PI / 2, '고가사다리차', false);
-  { // 사다리: 바람 위쪽(왼쪽)에서 4층 요구조자 창으로
+  { // 사다리: 바람 위쪽(왼쪽)에서 4층 구조대상자 창으로
     const lg = new THREE.Group(); lg.position.set(-3.2, 3.3, 11.5); S.add(lg); ladderDEP = lg;
     const tgt = new THREE.Vector3(-1.9, 3 * 3.6 + 1.3, 7.6); const L = lg.position.distanceTo(tgt);
     const lr = M(0xD0D4DA, { metalness: .6, roughness: .35 }); box(.9, .35, L, lr, 0, 0, L / 2, lg); box(1.1, .5, .9, lr, 0, 0, L - .2, lg);
@@ -186,7 +186,7 @@
   mark = S.children.length; crew(6.6, 8.2, Math.PI); crew(7.9, 8.4, Math.PI); crew(-3.4, 9.2, Math.PI); toDEP();
   DEP.visible = q.get('dep') === '1';
 
-  /* ---------- 요구조자(4층 창가) ---------- */
+  /* ---------- 구조대상자(4층 창가) ---------- */
   const waving = [], people = [];
   [-W / 2 + 2.2 + 2 * (W - 4.4) / 5, -W / 2 + 2.2 + 3 * (W - 4.4) / 5].forEach((x, i) => {
     const g = new THREE.Group(); g.position.set(x, 3 * FH + 1.2, DP / 2 + .25); S.add(g); people.push(g);
@@ -277,7 +277,7 @@
     sp.scale.set(6.4, 1.2, 1); sp.position.set(-W / 2 - 5.6, f * FH + 1.9, DP / 2); sp.renderOrder = 10; floorLabels.add(sp);
   }
   const lbl = (t, x, y, z, bg, dt) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: textTex(t, { w: 520, h: 110, bg: bg || 'rgba(14,19,30,.85)', size: 50 }), depthTest: !!dt, transparent: true })); sp.scale.set(4.7, 1, 1); sp.position.set(x, y, z); sp.renderOrder = 10; labels.add(sp); return sp; };
-  const victimLbl = lbl('요구조자 2명', -1, 3 * FH + 3.4, DP / 2 + .5, 'rgba(217,58,58,.95)', true);
+  const victimLbl = lbl('구조대상자 2명', -1, 3 * FH + 3.4, DP / 2 + .5, 'rgba(217,58,58,.95)', true);
   lbl('후면 비상구 · 옥외계단', 5, 4.4, -DP / 2 - 2.6, 'rgba(14,138,74,.95)', true);
   lbl('인접 건물 · 간격 1.4m', -19, 14, 3, 'rgba(14,19,30,.85)', true);
   const aiLabel = lbl('47 AI · 현장지휘소', CP.x, 3.9, CP.z, 'rgba(15,140,150,.95)', true);

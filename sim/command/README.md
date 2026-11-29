@@ -30,12 +30,12 @@
 |---|---|---|---|
 | `min` | 경과 시간(신고 뒤 가상 분) | 0~240 | 결정마다 +1 자동. 시각 = `clockStart` + min |
 | `fire` | 화재 확대도 | 0~100 % | 3D 연기 · 불빛 세기도 이 값 |
-| `danger` | 요구조자 위험 | 0~100 % | 강평 결과 문구에 쓰임 |
+| `danger` | 구조대상자 위험 | 0~100 % | 강평 결과 문구에 쓰임 |
 | `risk` | 대원 위험 | 0~100 % | 강평 결과 문구에 쓰임 |
 | `rescued` | 구조 인원 | 0~`victimsTotal` | effect 에서는 `rescue` 로 쓴다. 최댓값은 `victimsTotal` 에서 파생(meta 에 max 를 따로 쓰지 않음) |
 | `flags` | 표지(분기용 이름 모음) | — | effect 의 `"flag": "이름"`(또는 이름 배열)으로 켠다. 끄는 기능 없음 |
 
-- 요구조자 총원은 `victimsHiddenUntil` 표지(`knows_inside`)가 켜지기 전까지 계기판에 「확인 중」.
+- 구조대상자 총원은 `victimsHiddenUntil` 표지(`knows_inside`)가 켜지기 전까지 계기판에 「확인 중」.
 - **조건 형식**: `flag` · `notFlag` 는 이름 하나 또는 이름 배열(배열이면 모두 켜짐 / 모두 꺼짐).
 - **진입 조건**: 단계 파일은 앞 파일이 넘긴 상태를 그대로 받는다. 앞 파일 표지를 읽으면 `contract.requires.flagsMayRead` 에 적는다. 어디서도 만들지 않은 표지를 읽으면(when · variants · enter · intro · resultIf · scene.if) 검사 오류.
 - **종료 시 넘기는 상태**: `contract.hands` = `min, fire, danger, risk, rescued, flags` 전부. 새로 켜는 표지는 `contract.sets` 에 적는다(빠지면 검사 오류).
