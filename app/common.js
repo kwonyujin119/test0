@@ -242,6 +242,38 @@ const UiTheme = {
 };
 if (typeof document !== 'undefined' && document.body) { fillIcons(document); UiTheme.init(); }
 
+/* ---------- 커서 스포트라이트 — DPV 창 안에서 마우스를 따라다니는 은은한 빛 ----------
+   · 마우스(정밀 포인터)가 있는 기기에서만. 휴대폰 · 태블릿 터치, 움직임 줄이기 설정이면 켜지지 않음
+   · 발표 화면(present.html)은 청중 화면이라 빼고, 발표에는 기존 레이저 포인터를 씀
+   · 클릭 · 글자 선택을 막지 않음(pointer-events: none), 화면 색을 바꾸지 않을 만큼 옅게. 작업장 색(--ws-dot)이 있으면 그 색
+   · 끄기/켜기: 명령 찾기(Ctrl+K) → '커서 스포트라이트' 또는 localStorage 'dpv:spot' = '0' */
+const CursorSpot = {
+  KEY: 'dpv:spot', el: null, x: -999, y: -999, raf: 0,
+  on() { try { return localStorage.getItem(this.KEY) !== '0'; } catch (e) { return true; } },
+  ok() {
+    const page = (location.pathname.split('/').pop() || 'index.html');
+    return page !== 'present.html' && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  },
+  set(v) { try { localStorage.setItem(this.KEY, v ? '1' : '0'); } catch (e) { } v ? this.start() : this.stop(); },
+  start() {
+    if (this.el || !this.ok() || !this.on()) return;
+    const el = this.el = document.createElement('div'); el.id = 'dpvSpot'; el.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(el);
+    this._mv = (e) => { if (e.pointerType && e.pointerType !== 'mouse') return; this.x = e.clientX; this.y = e.clientY; el.classList.add('show'); if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; el.style.transform = `translate3d(${this.x}px, ${this.y}px, 0)`; }); };
+    this._out = (e) => { if (!e.relatedTarget) el.classList.remove('show'); };
+    this._down = () => { el.classList.add('press'); }; this._up = () => { el.classList.remove('press'); };
+    addEventListener('pointermove', this._mv, { passive: true }); document.addEventListener('mouseout', this._out);
+    addEventListener('pointerdown', this._down, { passive: true }); addEventListener('pointerup', this._up, { passive: true });
+    addEventListener('blur', this._out);
+  },
+  stop() {
+    if (!this.el) return; this.el.remove(); this.el = null;
+    removeEventListener('pointermove', this._mv); document.removeEventListener('mouseout', this._out);
+    removeEventListener('pointerdown', this._down); removeEventListener('pointerup', this._up); removeEventListener('blur', this._out);
+  },
+};
+if (typeof document !== 'undefined' && document.body) { CursorSpot.start(); window.CursorSpot = CursorSpot; }
+
 /* ---------- 모델 생성 ---------- */
 function newDeck(title) {
   const d = { title: title || '새 교안', theme: 'clean', created: new Date().toISOString(), slides: [] };

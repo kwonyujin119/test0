@@ -1476,3 +1476,13 @@ body > .app-nav { display: none; }
   .ws-hero .wh-t span { font-size: var(--fs-xs); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .ws-hero img { transition: none; } }
+
+/* ---------- 커서 스포트라이트 (common.js CursorSpot) — 마우스를 따라다니는 은은한 빛. 클릭을 막지 않음 ---------- */
+#dpvSpot { --spot: color-mix(in srgb, var(--ws-dot, #5b8de0) 16%, transparent); position: fixed; left: 0; top: 0; width: 520px; height: 520px; margin: -260px 0 0 -260px;
+  border-radius: 50%; pointer-events: none; z-index: 2147483000; opacity: 0; transition: opacity .35s ease, width .2s, height .2s, margin .2s; will-change: transform;
+  background: radial-gradient(closest-side, var(--spot), transparent 70%); }
+#dpvSpot.show { opacity: 1; }
+#dpvSpot.press { width: 440px; height: 440px; margin: -220px 0 0 -220px; }
+:root[data-theme=dark] #dpvSpot { --spot: color-mix(in srgb, var(--ws-dot, #8fb4ff) 14%, rgba(255,255,255,.05)); }
+@media (prefers-reduced-motion: reduce) { #dpvSpot { display: none; } }
+@media print { #dpvSpot { display: none; } }
