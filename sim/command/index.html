@@ -73,6 +73,9 @@ body.lite #cv{display:none} body.lite #liteBg{display:block}
 #roleTag:empty{display:none}
 #roleTag::before{content:"· "}
 .tb .ibtn{margin-left:auto}
+.tb #btnSet{margin-left:8px}
+#btnFs .fs-out{display:none} #btnFs.on .fs-in{display:none} #btnFs.on .fs-out{display:inline}
+.no-fs #btnFs,.no-fs .fs-only{display:none!important}
 .ibtn{min-width:44px;height:44px;border:1px solid var(--ln);background:var(--pn);display:inline-grid;place-items:center;padding:0 10px;font-size:14px;font-weight:600;transition:border-color .15s var(--ease)}
 .ibtn:hover{border-color:var(--y)}
 .ibtn svg{width:20px;height:20px}
@@ -399,6 +402,7 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:8px
   .ti > b small{display:none}
   .ti > span{font-size:12px}
   .tb .ibtn{flex:none;margin-left:0}
+  #btnFs{display:none} /* 세로 휴대폰은 칸이 좁아 설정 판에서만 켜고 끔 */
   #gauges{position:static;width:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px;background:none;padding:0}
   .gh{font-size:11px;gap:4px;letter-spacing:-.02em;margin-bottom:3px} .gh b{font-size:13px} .gh b small{font-size:10px}
   .seg20{gap:1px} .seg20 i{height:6px}
@@ -447,7 +451,7 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:8px
   #hud{padding-top:max(6px,env(safe-area-inset-top))}
   .tb{min-height:44px;gap:16px;align-items:center}
   .ti > b{font-size:16px} .ti > b small{display:none}
-  #gauges{left:auto;right:calc(var(--gut) + 56px);top:max(6px,env(safe-area-inset-top));width:min(360px,43%);grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;padding:6px 10px}
+  #gauges{left:auto;right:160px;top:max(6px,env(safe-area-inset-top));width:min(360px,43%);grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;padding:6px 10px}
   .gh{font-size:11px;gap:4px;letter-spacing:-.02em;margin-bottom:2px} .gh b{font-size:13px} .gh b small{font-size:10px}
   .seg20{gap:1px} .seg20 i{height:4px}
   /* 상단 줄도 반투명(태블릿과 같은 떠 있는 느낌) */
@@ -486,6 +490,9 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:8px
     <div class="ti"><span>판단</span><b id="judge">0 / 0</b></div>
     <div class="ti y"><span>구조대상자</span><b id="vict">확인 중</b></div>
     <div id="chips" hidden></div><div id="comm" class="comm" aria-hidden="true" hidden></div>
+    <button class="ibtn" id="btnFs" aria-label="전체화면 (F)" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path class="fs-in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fs-out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+    </button>
     <button class="ibtn" id="btnSet" aria-label="설정" aria-expanded="false" aria-controls="setPanel">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><rect x="14" y="5" width="4" height="4"/><rect x="8" y="15" width="4" height="4"/></svg>
     </button>
