@@ -252,7 +252,8 @@
   function radioLines(stage, p, c) {
     const me = ME(stage), face = p.kind === '회의';
     let to = p.to || '상황실'; if (/단위지휘관/.test(to) && !flags.has('floor_cmd')) to = p.toNoFloor || '각 대장'; /* 단위지휘관을 정하지 않았으면 */
-    const body = String(c.say || c.label).replace(/^무전:\s*/, '').replace(/^「|」$/g, '');
+    const tok = t => String(t).replace(/\{clock\}/g, clock(st.min)).replace(/\{rescued\}/g, st.rescued).replace(/\{injured\}/g, flags.has('crew_injured') ? 1 : 0); /* 최종 보고 숫자 */
+    const body = tok(c.say || c.label).replace(/^무전:\s*/, '').replace(/^「|」$/g, '');
     const send = c.say ? `「${body}」` : face ? `「${body}」` : `「${to}, ${me}. ${body}. 이상.」`;
     if (c.replies && c.replies.length) return [{ who: me + ' (나)', me: true, text: send, ch: face ? '발언' : '송신' }].concat(c.replies.map(r => Object.assign({}, r, { text: `「${r.text}」`, ch: face ? '발언' : '수신' })));
     /* 정해 둔 응답(p.ack)은 권장 답일 때만 — 다른 답에 「지휘권 이양」 같은 응답이 붙지 않게 */
@@ -408,6 +409,7 @@
       for (const p of s.points) {
         if (!ok(p.when)) continue;
         view(s, p);
+        if (p.fx === 'alarm') SimAudio.setMood('emergency'); /* 메이데이: 긴급 배경음(초진 단계에서 원래대로) */
         if (window.SimFX && p.fx) await (p.fx === 'alarm' ? SimFX.alarm(p.fxText || p.title, p.fxSub) : p.fx === 'hazard' ? SimFX.hazard(p.fxText || p.title, p.fxSub) : SimFX.flash(p.fxText || p.title, { sub: p.fxSub, tone: 'blue', hold: 700 }));
         await ask(s, i, p);
         await wait(250);

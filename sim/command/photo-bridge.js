@@ -5,15 +5,17 @@
    ■ STAGE: 단계 id → 장면, POINT: 판단 id → 장면(그 판단 동안만). 없는 장면이면 FALLBACK 으로. */
 (function () {
   'use strict';
-  const HAVE = ['enroute', 'arrival', 'meeting', 'command', 'hydrant', 'aerial', 'drone', 'ev', 'search', 'mayday', 'done'];
+  const HAVE = ['enroute', 'arrival', 'meeting', 'command', 'hydrant', 'aerial', 'drone', 'ev', 'search', 'mayday', 'done', 'droneview', 'dronerear', 'rescued'];
   const STAGE = { dispatch: 'enroute', arrive: 'arrival', command: 'command', reinforce: 'aerial', active: 'search', knockdown: 'arrival', meeting: 'meeting', done: 'done' };
-  const POINT = { c4: 'hydrant', r1: 'hydrant', r2: 'aerial', r3: 'drone', u1: 'search', p6: 'search', p7: 'arrival', e1: 'ev', p8: 'mayday', p9: 'arrival', m1: 'meeting', p10: 'meeting', p11: 'meeting', p12: 'done' };
+  const POINT = { c4: 'hydrant', r1: 'hydrant', r2: 'aerial', r3: 'drone', r3b: 'droneview', u1: 'search', p6: 'search', p7: 'arrival', e1: 'ev', p8: 'mayday', p9: 'arrival', m1: 'meeting', p10: 'meeting', p11: 'meeting', p12: 'done' };
   const FALLBACK = { command: 'arrival', hydrant: 'arrival', aerial: 'arrival', drone: 'arrival', ev: 'arrival', search: 'arrival', mayday: 'arrival', done: 'arrival' };
   const S = { ok: false, el: null, cur: '', f: null, onfail: null, alive: false };
   function webgl() { try { const c = document.createElement('canvas'); const g = c.getContext('webgl2') || c.getContext('webgl'); const ok = !!g; const l = g && g.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); return ok; } catch (e) { return false; } }
   function pick(v) {
     let k = (v.point && POINT[v.point]) || STAGE[v.stage] || 'arrival';
+    if (v.point === 'r3b' && (v.flags || []).includes('drone_read')) k = 'dronerear'; /* 판독 지시 뒤에는 후면(C면) 영상 */
     if (!HAVE.includes(k)) k = FALLBACK[k] || 'arrival';
+    if (k === 'arrival' && (v.flags || []).includes('aerial_use')) k = 'rescued'; /* 굴절차로 구조한 뒤에는 요구조자 없는 장면 */
     if (!HAVE.includes(k)) k = 'arrival';
     return k;
   }
