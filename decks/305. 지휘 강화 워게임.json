@@ -25,7 +25,7 @@
  "slides": [
   {
    "id": "wgs01",
-   "notes": "[1분] 고정지휘: 현장지휘소에서 전체를 보고 판단합니다. 다음 장의 3D 현장에서 47 AI 가 지휘소에 서서 화재 건물을 봅니다.",
+   "notes": "[1분] 고정지휘: 현장지휘소에서 전체를 보고 판단합니다. 다음 장의 3D 현장에서 47 AI 가 지휘소에 서서 화재 건물을 봅니다.\n표지의 「▶ 롤플레잉 시작」을 누르면 새 창으로 롤플레잉이 열립니다(휴대폰도 같은 주소).",
    "elements": [
     {
      "id": "wg0001",
@@ -184,6 +184,26 @@
       "color": "#9AA3B2",
       "bold": false,
       "lineHeight": 1.3
+     }
+    },
+    {
+     "id": "wg0009s",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 790,
+     "w": 640,
+     "h": 110,
+     "role": "text",
+     "html": "<a href=\"https://kwonyujin119.github.io/test0/sim/command/\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#FF8A4C;color:#1A0C04;text-decoration:none;font-weight:900;padding:18px 40px;border-radius:999px;box-shadow:0 10px 30px rgba(255,138,76,.45)\">▶ 롤플레잉 시작</a>",
+     "style": {
+      "fontSize": 40,
+      "color": "#1A0C04",
+      "bold": true,
+      "lineHeight": 1.2
      }
     }
    ],
