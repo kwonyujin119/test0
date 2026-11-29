@@ -137,7 +137,8 @@
           "verify": true,
           "scene": {
             "focus": "building"
-          }
+          },
+          "to": "상황실"
         }
       ],
       "role": "지휘대"
@@ -274,7 +275,9 @@
           "verify": true,
           "scene": {
             "focus": "huddle"
-          }
+          },
+          "to": "단위지휘관",
+          "ack": "「단위지휘관 알겠습니다.」"
         },
         {
           "id": "p10",
@@ -328,7 +331,9 @@
           "verify": true,
           "scene": {
             "focus": "huddle"
-          }
+          },
+          "to": "회의 참석자",
+          "ack": "「알겠습니다.」"
         },
         {
           "id": "p11",
@@ -381,7 +386,8 @@
           "verify": true,
           "scene": {
             "focus": "huddle"
-          }
+          },
+          "noRadio": true
         }
       ],
       "role": "지휘대"
@@ -472,7 +478,8 @@
           "verify": true,
           "scene": {
             "focus": "building"
-          }
+          },
+          "to": "상황실"
         }
       ],
       "role": "지휘대"

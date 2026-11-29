@@ -338,21 +338,33 @@
   addEventListener('resize', resize);
   const flashers = []; S.traverse(o => { if (o.userData && o.userData.flash) flashers.push(o); });
   let last = performance.now(), T = 0, running = false; const SPEED = RM ? .25 : 1;
+  /* 롤플레잉 배경으로 쓸 때(같은 사이트 부모만): {sim:'view', v} · {sim:'fire', k:0~1} · {sim:'dep', on} · {sim:'pause', on} */
+  let FIRE = 1, PAUSED = false;
+  addEventListener('message', e => {
+    if (e.origin !== location.origin || !e.data || !e.data.sim) return;
+    const m = e.data;
+    if (m.sim === 'view' && V[m.v] && m.v !== view) go(m.v);
+    if (m.sim === 'fire') FIRE = Math.max(0, Math.min(1, +m.k || 0));
+    if (m.sim === 'dep') { DEP.visible = !!m.on; bD.setAttribute('aria-pressed', String(DEP.visible)); }
+    if (m.sim === 'pause') PAUSED = !!m.on;
+    kick();
+  });
   function frame(now) {
     const dt0 = Math.min(.05, (now - last) / 1000), dt = dt0 * SPEED; last = now; T += dt;
     if (tw) { tw.t = Math.min(1, tw.t + dt0 / 1.2); const k = tw.t < .5 ? 2 * tw.t * tw.t : 1 - Math.pow(-2 * tw.t + 2, 2) / 2; target.lerpVectors(tw.t0, tw.t1, k); const arc = Math.sin(Math.PI * k) * Math.min(1, Math.abs(tw.dth) / 1.2); sph0.radius = tw.s0.radius + (tw.s1.radius - tw.s0.radius) * k + arc * 14; sph0.phi = Math.max(.15, tw.s0.phi + (tw.s1.phi - tw.s0.phi) * k - arc * .75); /* 크게 돌 때는 위로 올라가 옆 건물을 지나치지 않게 */ sph0.theta = tw.th0 + tw.dth * k; if (tw.t >= 1) tw = null; }
     applyCam(); animate(T, dt); R.render(S, cam);
-    if (!STILL && !document.hidden) requestAnimationFrame(frame); else running = false;
+    if (!STILL && !document.hidden && !PAUSED) requestAnimationFrame(frame); else running = false;
   }
   function animate(t, dt) {
-    for (const f of flames) { const u = f.userData; const k = (t * u.sp + u.ph) % 1; f.position.set(u.base.x + Math.sin(t * 3 + u.ph) * .25, u.base.y + k * 2.6, u.base.z + k * .6); const s = (1 - k) * 2.2 + .6; f.scale.set(s, s * 1.3, 1); f.material.opacity = (1 - k) * .95; }
-    fireLights.forEach((l, i) => l.intensity = 50 + Math.sin(t * 9 + i * 2) * 12 + Math.sin(t * 23 + i) * 8);
-    sideL.intensity = 20 + Math.sin(t * 11) * 6;
+    for (const f of flames) { const u = f.userData; const k = (t * u.sp + u.ph) % 1; f.position.set(u.base.x + Math.sin(t * 3 + u.ph) * .25, u.base.y + k * 2.6, u.base.z + k * .6); const s = (1 - k) * 2.2 + .6; f.scale.set(s, s * 1.3, 1); f.material.opacity = (1 - k) * .95 * FIRE; }
+    fireLights.forEach((l, i) => l.intensity = (50 + Math.sin(t * 9 + i * 2) * 12 + Math.sin(t * 23 + i) * 8) * FIRE);
+    sideL.intensity = (20 + Math.sin(t * 11) * 6) * FIRE;
+    sMat.opacity = .55 * (.2 + .8 * FIRE); smoke.visible = FIRE > .02;
     stepSmoke(dt);
     flashers.forEach((o, i) => { o.material.emissiveIntensity = RM ? 1.8 : ((Math.floor(t * 3 + i) % 2) ? 2.6 : .2); });
     waving.forEach((a, i) => a.rotation.z = -.4 - Math.abs(Math.sin(t * 4 + i)) * 1.1);
   }
-  function kick() { if (STILL) { last = performance.now(); frame(last); return; } if (!running && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
+  function kick() { if (PAUSED && !STILL) { if (!running) { running = true; requestAnimationFrame(t => { last = t; frame(t); }); } return; } if (STILL) { last = performance.now(); frame(last); return; } if (!running && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
   document.addEventListener('visibilitychange', kick);
   if (STILL) { // 연기가 자리 잡은 장면을 한 번 계산
     for (let i = 0; i < 90; i++) { T += 1 / 15; stepSmoke(1 / 15); }

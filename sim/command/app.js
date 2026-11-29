@@ -7,6 +7,8 @@
   const Q = new URLSearchParams(location.search);
   const FAST = Q.get('fast') === '1';
   const FAST_LIMIT = Math.max(1, Math.min(60, Number(Q.get('limit')) || 3)); /* ?fast=1&limit=초 */
+  const USE3D = Q.get('2d') !== '1'; /* 기본은 3D 현장 배경, ?2d=1 이면 2D 그림 */
+  let G = null; /* 지금 쓰는 그림(Sim3D 또는 SimScene) */
   const SC = (Q.get('s') || 'karaoke').replace(/[^a-z0-9_-]/gi, '');
   const BASE = 'scenario/' + SC + '/';
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,6 +16,9 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const VERIFY = '교관 검수 필요';
+  /* 절차의 중요 단어 하이라이트: 00-meta.json keywords. 정답 단서가 되지 않게 모든 보기에 똑같이 칠한다 */
+  let KW = null;
+  const hl = t => { const h = esc(t); return KW ? h.replace(KW, '<mark class="kw">$&</mark>') : h; };
   /* 근거 문장: 「교관 검수 필요」만 있으면 꼬리표만, 문장 안에 있으면 문장 + 꼬리표 */
   const basisHtml = b => {
     const t = String(b || VERIFY).trim(), tag = '<span class="vtag">교관 검수 필요</span>';
@@ -55,6 +60,8 @@
       try { return await r.json(); } catch (e) { throw new Error(f + ' JSON 문법 오류: ' + e.message); }
     };
     META = SimCore.normalize(await get('00-meta.json'));
+    const kws = (META.keywords || []).filter(Boolean).map(k => esc(k)).sort((a, b) => b.length - a.length);
+    if (kws.length) KW = new RegExp(kws.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
     const res = await Promise.allSettled((META.files || []).map(get));
     const parts = res.map(r => r.status === 'fulfilled' ? r.value : null);
     res.forEach(r => { if (r.status === 'rejected') PROBLEMS.push(r.reason.message); });
@@ -92,7 +99,7 @@
     gauge('#gR', st.risk + '%', st.risk, st.risk >= 50);
     gauge('#gT', st.min + '분', st.min / 1.2, false);
     $('#clock').textContent = clock(st.min) + ' · 경과 ' + st.min + '분';
-    SimScene.setFire(st.fire / 100);
+    if (G) G.setFire(st.fire / 100);
     document.documentElement.style.setProperty('--glow', (st.fire / 100 * .6).toFixed(2));
   }
   function chips(i) {
@@ -133,12 +140,14 @@
   function applyLite() {
     if (!set.lite && !sceneTried && started) {
       sceneTried = true;
-      sceneOn = SimScene.init($('#cv'), META, { reduced: REDUCED });
+      if (USE3D && window.Sim3D && Sim3D.init($('#cv'), META, { reduced: REDUCED })) { G = Sim3D; sceneOn = true; document.body.classList.add('is3d'); }
+      else { sceneOn = SimScene.init($('#cv'), META, { reduced: REDUCED }); if (sceneOn) G = SimScene; }
+      if (G && st) G.setFire(st.fire / 100);
       if (!sceneOn) { set.lite = true; syncSets(); toast('그림을 켤 수 없어 간소 모드로 진행합니다'); }
-      else if (curView) SimScene.setView(curView);
+      else if (curView) G.setView(curView);
     }
     document.body.classList.toggle('lite', set.lite);
-    SimScene.enable(!set.lite && !inAAR);
+    if (G) G.enable(!set.lite && !inAAR);
   }
   function closeSet(focusBtn) {
     const p = $('#setPanel'); if (p.hidden) return;
@@ -226,7 +235,27 @@
     if (point && point.scene && point.scene.show) v.show.push(...point.scene.show);
     v.focus = point && point.scene ? point.scene.focus : null;
     curView = v;
-    if (SimScene.ok) SimScene.setView(v);
+    if (G && G.ok) G.setView(v);
+  }
+  /* 무전 교신: 보기를 고르면 나(선착대장 · 지휘대장)와 받는 쪽(point.to)이 주고받는다. 보기에 say · reply 를 쓰면 그 문장, 없으면 보기 문장으로 만든다 */
+  const ME = s => s.role === '지휘대' ? '지휘대장' : '선착대장';
+  function radioLines(stage, p, c) {
+    const me = ME(stage), to = p.to || '상황실', face = p.kind === '회의';
+    const body = String(c.say || c.label).replace(/^무전:\s*/, '').replace(/^「|」$/g, '');
+    const send = face ? `「${body}」` : `「${to}, ${me}. ${body}. 이상.」`;
+    /* 정해 둔 응답(p.ack)은 권장 답일 때만 — 다른 답에 「지휘권 이양」 같은 응답이 붙지 않게 */
+    const reply = c.reply || (c.grade === '권장' && p.ack) || (to === '상황실' ? '「상황실 수신.」' : `「${to} 수신.」`);
+    const m = /^([^「:]+):\s*(「[\s\S]*)$/.exec(reply); /* 「받는 이: 「…」」 형식이면 받는 이를 바꿈(예: 선착대장 · 안전팀장) */
+    return [{ who: me + ' (나)', me: true, text: send }, { who: m ? m[1].trim() : to, text: m ? m[2] : reply }];
+  }
+  async function radioPlay(lines) {
+    const box = $('#radio'); box.innerHTML = ''; box.hidden = false;
+    for (const l of lines) {
+      const d = document.createElement('div'); d.className = 'rb' + (l.me ? ' me' : '');
+      d.innerHTML = `<b>${esc(l.who)}</b><span>${hl(l.text)}</span>`; box.appendChild(d);
+      SimAudio.radio(); requestAnimationFrame(() => d.classList.add('on'));
+      await wait(Math.max(900, l.text.length * 38) * slackMul());
+    }
   }
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -244,9 +273,9 @@
       $('#cKind').textContent = p.kind || '상황'; $('#cKind').className = 'kind k-' + (p.kind || '');
       $('#cStage').textContent = (si + 1) + '단계 · ' + stage.name;
       $('#cTitle').textContent = p.title; $('#sit').textContent = text;
-      $('#reveal').hidden = true; $('#after').hidden = true; $('#learn').hidden = true; $('#reason').value = '';
+      $('#radio').hidden = true; $('#radio').innerHTML = ''; $('#reveal').hidden = true; $('#after').hidden = true; $('#learn').hidden = true; $('#reason').value = '';
       $('#tbar').hidden = noLimit; $('#tsec').hidden = noLimit;
-      const opts = order.map((c, i) => `<button type="button" class="ch" data-c="${esc(c.id)}"><span class="n">${i + 1}</span><span>${esc(c.label)}</span></button>`);
+      const opts = order.map((c, i) => `<button type="button" class="ch" data-c="${esc(c.id)}"><span class="n">${i + 1}</span><span>${hl(c.label)}</span></button>`);
       if (p.info) opts.push(`<button type="button" class="ch info" data-info="1"><span class="n">?</span><span>${esc(p.info.label)}<small>정보 확인 · 시간 ${p.info.cost}초 소모</small></span></button>`);
       box.innerHTML = opts.join(''); box.hidden = false;
       card.hidden = false;
@@ -291,6 +320,10 @@
         const rec = { stage: (stage.role ? '[' + stage.role + '] ' : '') + stage.name, si, id: p.id, title: p.title, text, choice: c ? c.id : null, label: c ? c.label : '(결정 지연)', grade, sec: secTaken, at: startMin, clock: clock(startMin), info: infoUsed, reason: '', order: order.map(x => x.id) };
         log.push(rec);
         box.hidden = true; $('#tbar').hidden = true; $('#tsec').hidden = true;
+        if (c && !p.noRadio && !c.noRadio) { const ls = radioLines(stage, p, c); rec.radio = ls.map(l => l.who + ': ' + l.text); radioPlay(ls).then(reveal); }
+        else reveal();
+        function reveal() {
+        if (card.hidden) return;
         $('#result').textContent = resText; $('#result').classList.toggle('late', late);
         if (set.mode === 'learn') {
           const why = c ? c.why : '정해진 시간 안의 결정도 지휘의 일부다. 늦은 결정은 상황을 키운다.';
@@ -309,6 +342,7 @@
           if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return; /* 한글 조합 중 Enter 무시 */
           e.preventDefault(); next(false);
         };
+        }
       }
       box.onclick = e => {
         const b = e.target.closest('button'); if (!b || finished) return;
@@ -337,7 +371,7 @@
   /* ---------- 진행 ---------- */
   let started = false, inAAR = false, copied = true;
   async function play() {
-    reset(); hud(); inAAR = false; SimScene.enable(!set.lite);
+    reset(); hud(); inAAR = false; if (G) G.enable(!set.lite);
     await orderDoc();
     for (let i = 0; i < STAGES.length; i++) {
       const s = STAGES[i];
@@ -345,7 +379,7 @@
       chips(i); $('#stageName').textContent = s.name;
       $('#roleTag').textContent = s.role || ''; $('#roleTag').dataset.r = s.role || '';
       SimAudio.setMood(s.mood || 'calm');
-      SimScene.setMood(s.mood);
+      if (G) G.setMood(s.mood);
       view(s, null);
       await banner(i, s);
       await roleCard(s);
@@ -383,7 +417,7 @@
   }
   function showAAR() {
     const sc = scoreOf(); run.score = sc;
-    inAAR = true; SimScene.pause(true);
+    inAAR = true; if (G) G.pause(true);
     $('#card').hidden = true; $('#hud').hidden = true; $('#setPanel').hidden = true; $('#caption').classList.remove('on');
     $('#aDisc').textContent = META.disclaimer;
     $('#aSum').innerHTML = `
