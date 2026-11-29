@@ -94,10 +94,10 @@
     if (g._v === v) return; g._v = v;
     const segs = g.querySelector('.seg20');
     if (!segs.children.length) segs.innerHTML = '<i></i>'.repeat(SEGS);
-    const fill = Math.round(v / (100 / SEGS)), red = Math.floor(th / (100 / SEGS)); /* 문턱 칸 다음부터 빨강 */
+    const fill = Math.round(v / (100 / SEGS)), red = th / (100 / SEGS) - 1; /* 숫자가 빨강이 되는 순간(값 ≥ 문턱) 그 칸부터 빨강 */
     [...segs.children].forEach((s, i) => { s.classList.toggle('f', i < fill); s.classList.toggle('r', i >= red); });
-    g.querySelector('.gh b').textContent = v; g.classList.toggle('hot', v >= th);
-    g.setAttribute('aria-label', `${name} ${v}%${v >= th ? ' 위험' : ''}`);
+    g.querySelector('.gh b').innerHTML = v + '<small>%</small>'; g.classList.toggle('hot', v >= th);
+    g.setAttribute('aria-valuenow', v); g.setAttribute('aria-valuetext', `${v}%${v >= th ? ' 위험' : ''}`); g.setAttribute('aria-label', name);
   }
   const decided = () => (log || []).filter(r => !r.infoOf).length;
   const totalPoints = () => STAGES.reduce((a, s) => a + s.points.filter(p => !p.when || ok(p.when)).length, 0);
@@ -492,21 +492,23 @@
     /* 왼쪽: 핵심 수치(구조 · 대원 부상 · 실제 소요 시간 · 등급 분포 막대). 오른쪽: 타임라인 표. 별점은 보이지 않음(점수 자료는 그대로 저장) */
     const ds = log.filter(r => !r.infoOf), cnt = g => ds.filter(r => r.grade === g).length;
     const D = [['권장', cnt('권장'), 'd1'], ['허용', cnt('허용'), 'd2'], ['위험', cnt('위험'), 'd3'], ['지연', cnt('지연'), 'd4']];
-    const hurt = flags.has('crew_injured') ? 1 : 0, hurtTxt = hurt + (st.risk >= 60 ? '+' : '') + '명';
+    /* 대원 부상: 메이데이 폭발 부상(crew_injured)은 시나리오에서 반드시 일어남 → 크게 빨강으로 쓰지 않음. 대원 위험 60% 이상일 때만 추가 부상 가능으로 빨강 */
+    const hurt = flags.has('crew_injured') ? 1 : 0, more = st.risk >= 60;
+    const hurtB = more ? `<b class="r">${hurt ? '1명 이상' : '부상 가능'}</b><em>대원 위험 60% 이상: 추가 부상 가능</em>` : `<b>${hurt}명</b>${hurt ? '<em>폭발 사고(시나리오 고정) · RIT 구출</em>' : ''}`;
     $('#aKick').textContent = '사후 강평 (AAR) · ' + META.title;
     $('#aar h1').textContent = '완진 ' + clock(st.min);
     $('#aSum').innerHTML = `<div class="kpi">
         <div><span>구조</span><b class="${st.rescued >= META.victimsTotal ? 'y' : 'r'}">${st.rescued} / ${META.victimsTotal}명</b></div>
-        <div><span>대원 부상</span><b class="${hurt ? 'r' : ''}">${hurtTxt}</b></div>
+        <div><span>대원 부상</span>${hurtB}</div>
         <div class="wd"><span>실제 소요 시간</span><b>${clk(rt.vis)}</b><em>판단에 쓴 시간 ${mmss(rt.dec)} · 판단당 평균 ${mmss(rt.avg)}${rt.hid > 5000 ? ` · 화면을 떠나 있던 시간 ${mmss(rt.hid)}(빼고 셈)` : ''}</em></div>
         <div class="wd"><span>판단 ${ds.length} · ${D.filter(d => d[1] || d[0] !== '지연').map(d => d[0] + ' ' + d[1]).join(' · ')}</span>
           <div class="dist" role="img" aria-label="${D.map(d => d[0] + ' ' + d[1]).join(', ')}">${D.filter(d => d[1]).map(d => `<i class="${d[2]}" style="flex:${d[1]}"></i>`).join('')}</div></div>
-        <div class="wd"><span>종합 · 참고용</span><b class="s">${esc(sc.word)}</b><em>가상 경과 ${st.min}분 · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}%. 아래 타임라인과 검토 포인트가 본 내용입니다.</em></div>
+        <div class="wd"><span>종합 · 참고용</span><b class="s">${esc(sc.word)}</b><em>가상 경과(훈련 속 시간) ${st.min}분 · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}%. 아래 타임라인과 검토 포인트가 본 내용입니다.</em></div>
       </div>
       <p class="oc">${esc(outcome())}</p>`;
     $('#aTl').innerHTML = log.map(r => `<tr class="${r.infoOf ? 'inf' : ''}"><td class="tm">${esc(r.clock)}</td><td class="st">${esc(r.stage)}</td><td class="q">${esc(r.title)}</td>
         <td class="a">${r.infoOf ? '정보 확인: ' : ''}${esc(r.label)}${r.reason ? `<span class="why">이유: ${esc(r.reason)}</span>` : ''}</td>
-        <td class="gr">${r.infoOf ? '' : `<span class="grade g-${esc(r.grade)}">${esc(r.grade)}</span>`}</td><td class="sec">${r.sec}초</td></tr>`).join('');
+        <td class="gr">${r.infoOf ? '' : `<span class="grade g-${esc(r.grade)}">${esc(r.grade)}</span>`}</td></tr>`).join('');
     const pts = {}; STAGES.forEach(s => s.points.forEach(p => pts[p.id] = p));
     $('#aRv').innerHTML = log.filter(r => !r.infoOf).map(r => {
       const p = pts[r.id];
@@ -564,7 +566,7 @@
     g.fillText(`경과 ${st.min}분(가상) · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}% · 실제 ${mmss(realTime().vis)}`, 60, 285);
     g.fillText(META.disclaimer, 60, 330);
     g.fillStyle = L; g.fillRect(60, 360, W - 120, 1);
-    const col = { 권장: T, 허용: Y, 위험: '#FF6B6B', 지연: '#FF6B6B' };
+    const col = { 권장: T, 허용: M, 위험: '#FF6B6B', 지연: '#FF6B6B' };
     lines.forEach((r, i) => {
       const y = 410 + i * 58;
       g.fillStyle = M; g.font = `600 26px ${F}`; g.fillText(r.clock, 60, y);

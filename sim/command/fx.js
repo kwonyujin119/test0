@@ -208,7 +208,8 @@
       return b;
     },
     set(panel, k, tone) {
-      if (!panel || RM()) return;
+      if (!panel) return;
+      if (RM()) { this.off(panel); return; } /* 움직임 줄이기 · 간소 모드로 바꾸면 빛을 바로 끔 */
       const b = this.get(panel);
       if (!b.on) { b.on = true; b.fit(); b.svg.classList.add('on'); panel.classList.add('bm-live'); }
       tone = tone || '';
