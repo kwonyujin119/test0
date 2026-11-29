@@ -130,6 +130,10 @@
             list(ch.resultIf).forEach(r => { read(wc + ' resultIf', r); later.push(...checkEffect(wc + ' resultIf', r.effect)); });
           });
           sets(wp, later);
+          /* 정답 단서: 권장 보기가 혼자 가장 길거나, 길이 차이가 1.5배를 넘으면 경고 */
+          const lens = pt.choices.map(c => [...String(c.label || '')].length), rec = pt.choices.find(c => c.grade === '권장');
+          if (rec) { const rl = [...rec.label].length, mx = Math.max(...lens); if (rl === mx && lens.filter(x => x === mx).length === 1) warn(wp, `권장 보기가 가장 긴 문장(${rl}자) — 정답 단서가 됨`); }
+          if (Math.max(...lens) > Math.min(...lens) * 1.5) warn(wp, `보기 길이 차이가 큼(${Math.min(...lens)}~${Math.max(...lens)}자)`);
         });
       });
     });

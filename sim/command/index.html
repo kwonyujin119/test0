@@ -389,6 +389,13 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:10p
 #card .rb .ai i{font:800 9.5px ui-monospace,monospace;font-style:normal;letter-spacing:.12em;color:#0b1406;background:var(--rc);border-radius:3px;padding:1px 5px}
 #card .rb .ai span{font:700 11px ui-monospace,"Pretendard Variable",monospace;color:var(--rc);border:1px solid color-mix(in srgb,var(--rc) 50%,transparent);border-radius:4px;padding:0 6px}
 @media (prefers-reduced-motion:reduce){#card .rb.typing .tx::after,#card .rb.typing::before{animation:none}}
+.predict{--k:1;display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;margin:2px 0 10px;padding:12px;border:1px solid var(--line2);border-radius:4px;background:rgba(255,255,255,.03)}
+.predict .prRing{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ac) calc(var(--k) * 360deg),rgba(255,255,255,.08) 0);position:relative}
+.predict .prRing::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--panel2)}
+.predict .prRing b{position:relative;z-index:1;font-size:18px;font-variant-numeric:tabular-nums}
+.predict .prTx strong{display:block;font-size:15px;margin-bottom:2px}
+.predict .prTx span{font-size:13.5px;color:var(--mu);line-height:1.45}
+.predict .btn{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -432,6 +439,9 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:10p
   <h2 id="cTitle"></h2>
   <p id="sit"></p>
   <div class="reveal" id="reveal" hidden></div>
+  <div class="predict" id="predict" hidden><div class="prRing" aria-hidden="true"><b id="prSec">10</b></div>
+    <div class="prTx"><strong>먼저 떠올려 보세요</strong><span>보기를 보기 전에 「나라면 어떻게 지휘할까?」를 머릿속으로 정해 보세요. 고르기만 하면 알아보는 연습, 떠올려야 꺼내는 연습이 됩니다.</span></div>
+    <button type="button" class="btn" id="prGo">보기 열기</button></div>
   <div class="choices" id="choices"></div>
   <div class="radio" id="radio" aria-live="polite" hidden></div>
   <div class="after" id="after" hidden>

@@ -8,10 +8,10 @@
     dispatch:  { bpm: 84,  cut: 420, drone: .16, pulse: .45, siren: .09, pump: 0 },
     arrive:    { bpm: 100, cut: 560, drone: .20, pulse: .55, siren: .03, pump: 0 },
     active:    { bpm: 116, cut: 760, drone: .24, pulse: .65, siren: 0,   pump: .09 },
-    knockdown: { bpm: 88,  cut: 480, drone: .16, pulse: .4,  siren: 0,   pump: .05 },
+    knockdown: { bpm: 80,  cut: 420, drone: .12, pulse: .32, siren: 0,   pump: .05, pad: .035, chord: [220, 261.63, 329.63, 392] },  /* 초진: 긴장이 풀리는 단조 화음 */
     emergency: { bpm: 156, cut: 1400, drone: .32, pulse: .95, siren: .06, pump: .1, alarm: true },
-    meeting:   { bpm: 72,  cut: 360, drone: .12, pulse: .28, siren: 0,   pump: 0 },
-    done:      { bpm: 0,   cut: 900, drone: .0,  pulse: 0,   siren: 0,   pump: 0, resolve: true }
+    meeting:   { bpm: 66,  cut: 340, drone: .10, pulse: .22, siren: 0,   pump: 0, pad: .03, chord: [196, 246.94, 293.66, 392] },  /* 상황판단회의: 차분한 정리 */
+    done:      { bpm: 0,   cut: 900, drone: .0,  pulse: 0,   siren: 0,   pump: 0, resolve: true, chord: [220, 277.18, 329.63, 440] }  /* 완진: 밝은 장조 마무리 */
   };
   const A = { ctx: null, on: true, vol: .6, mood: 'calm', urgent: false };
 
@@ -36,7 +36,7 @@
     A.filt.connect(A.droneG); A.droneG.connect(A.music);
     /* 풀림(완진) 화음 */
     A.padG = ctx.createGain(); A.padG.gain.value = 0; A.padG.connect(A.music);
-    [220, 277.18, 329.63, 440].forEach(f => { const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f; o.connect(A.padG); o.start(); });
+    A.padO = [220, 277.18, 329.63, 440].map(f => { const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f; o.connect(A.padG); o.start(); return o; });
     /* 사이렌: 두 음을 오가는 사인파 */
     A.siren = ctx.createOscillator(); A.siren.type = 'triangle'; A.siren.frequency.value = 700;
     const lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = .32;
@@ -88,7 +88,8 @@
       clearTimeout(A.fadeT); ramp(A.music.gain, .9, .5);
       ramp(A.filt.frequency, m.cut, 2); ramp(A.droneG.gain, m.drone, 2.5);
       ramp(A.sirenG.gain, m.siren, 1.5); ramp(A.pumpG.gain, m.pump, 2);
-      ramp(A.padG.gain, m.resolve ? .05 : 0, m.resolve ? 4 : 1.2);
+      ramp(A.padG.gain, m.resolve ? .05 : (m.pad || 0), m.resolve ? 4 : 2.5);
+      if (m.chord && A.padO) A.padO.forEach((o, i) => ramp(o.frequency, m.chord[i], 2));
     },
     urgent(on) { A.urgent = !!on; },
     radio() { /* 무전 잡음 0.25초 + 딸깍 */

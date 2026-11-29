@@ -50,7 +50,7 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 불가 — 무시 */ } }
   };
-  const set = Object.assign({ sound: true, vol: .6, lite: false, mode: 'train', slack: 1 }, store.get(LS_SET, {}));
+  const set = Object.assign({ sound: true, vol: .6, lite: false, mode: 'train', slack: 1, predict: true }, store.get(LS_SET, {}));
   if (![0, 1, 1.5, 2].includes(set.slack)) set.slack = 1;
   if (Q.get('lite') === '1') set.lite = true;
   const saveSet = () => store.set(LS_SET, set);
@@ -119,6 +119,7 @@
         <div class="set"><span>음량</span><input type="range" min="0" max="100" step="5" data-k="vol" aria-label="음량"></div>
         <div class="set col"><span>시간 여유 <span class="small">(제한시간 · 자막)</span></span>
           <div class="slk" role="group" aria-label="시간 여유">${SLACKS.map(([v, t]) => `<button type="button" data-slack="${v}">${t}</button>`).join('')}</div></div>
+        <div class="set"><span>먼저 예측 <span class="small">(보기 전 10초 생각)</span></span><button type="button" class="tog" data-k="predict"></button></div>
         <div class="set"><span>간소 모드 <span class="small">(그림 · 움직임 끔)</span></span><button type="button" class="tog" data-k="lite"></button></div>`;
     });
     syncSets();
@@ -280,7 +281,7 @@
       const text = ((p.variants || []).find(ok) || p).text;
       const noLimit = set.slack === 0;
       const limit = (FAST ? FAST_LIMIT : (p.timeout || 30)) * 1000 * slackMul();
-      const t0 = vnow(); let penalty = 0, raf = 0, lastSec = -1, finished = false, infoUsed = false, said10 = false, said5 = false;
+      let t0 = vnow(), predicting = false; let penalty = 0, raf = 0, lastSec = -1, finished = false, infoUsed = false, said10 = false, said5 = false;
       const startMin = st.min;
       const order = shuffle(p.choices); /* 판마다 표시 순서를 섞음. 기록은 choice id */
       card.dataset.kind = p.kind || '';
@@ -291,10 +292,24 @@
       $('#tbar').hidden = noLimit; $('#tsec').hidden = noLimit;
       const opts = order.map((c, i) => `<button type="button" class="ch" data-c="${esc(c.id)}"><span class="n">${i + 1}</span><span>${hlc(c)}</span></button>`);
       if (p.info) opts.push(`<button type="button" class="ch info" data-info="1"><span class="n">?</span><span>${esc(p.info.label)}<small>정보 확인 · 시간 ${p.info.cost}초 소모</small></span></button>`);
-      box.innerHTML = opts.join(''); box.hidden = false;
+      box.innerHTML = opts.join('');
       card.hidden = false;
-      const first = box.querySelector('button'); if (first) first.focus({ preventScroll: true });
-      if (noLimit) say('제한시간 없음');
+      /* 먼저 예측: 보기를 가린 채 10초 동안 「나라면?」을 떠올리게 함(떠올려 꺼내는 연습). 제한시간은 보기가 열린 뒤 시작 */
+      const openChoices = () => {
+        predicting = false; $('#predict').hidden = true; box.hidden = false; $('#tbar').hidden = noLimit; $('#tsec').hidden = noLimit;
+        const first = box.querySelector('button'); if (first) first.focus({ preventScroll: true });
+        if (noLimit) say('제한시간 없음'); t0 = vnow(); raf = requestAnimationFrame(frame);
+      };
+      if (set.predict && !FAST) {
+        predicting = true; box.hidden = true; $('#tbar').hidden = true; $('#tsec').hidden = true;
+        const pr = $('#predict'), PT = 10000, p0 = vnow(); pr.hidden = false;
+        say('보기를 보기 전에, 나라면 어떻게 할지 먼저 떠올려 보세요. 10초');
+        const go = $('#prGo'); go.focus({ preventScroll: true });
+        const tickP = () => { if (!predicting) return; const left = PT - (vnow() - p0);
+          pr.style.setProperty('--k', Math.max(0, left / PT).toFixed(3)); $('#prSec').textContent = Math.ceil(Math.max(0, left) / 1000);
+          if (left <= 0) openChoices(); else requestAnimationFrame(tickP); };
+        go.onclick = openChoices; requestAnimationFrame(tickP);
+      } else { box.hidden = false; openChoices(); }
 
       function frame() {
         if (finished) return;
@@ -314,7 +329,6 @@
         }
         raf = requestAnimationFrame(frame);
       }
-      raf = requestAnimationFrame(frame);
 
       function finish(c) {
         if (finished) return; finished = true; cancelAnimationFrame(raf); SimAudio.urgent(false);
@@ -374,7 +388,7 @@
         const c = p.choices.find(x => x.id === b.dataset.c); if (c) finish(c);
       };
       document.onkeydown = e => {
-        if (finished || card.hidden) return;
+        if (finished || card.hidden || predicting) return;
         const a = document.activeElement;
         if (/input|textarea|select/i.test(a.tagName) || a.closest('#setPanel') || !$('#setPanel').hidden) return; /* 설정 판에서는 숫자키 무시 */
         const n = parseInt(e.key, 10); const bs = box.querySelectorAll('button');
