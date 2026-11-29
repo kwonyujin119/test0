@@ -30,13 +30,17 @@
     return '근거: ' + esc(t) + (t.includes(VERIFY) ? ' ' + tag : '');
   };
 
-  /* ---------- 보이는 동안만 흐르는 시계(숨긴 탭 시간은 빼고 셈) ---------- */
-  let hidTotal = 0, hidSince = document.hidden ? performance.now() : 0;
-  document.addEventListener('visibilitychange', () => {
-    const now = performance.now();
-    if (document.hidden) { if (!hidSince) hidSince = now; }
-    else if (hidSince) { hidTotal += now - hidSince; hidSince = 0; }
-  });
+  /* ---------- 보이는 동안만 흐르는 시계(숨긴 탭 · 단계 판을 연 시간은 빼고 셈) ----------
+     숨김과 멈춤이 겹쳐도 한 번만 빼도록, 둘 중 하나라도 켜져 있는 구간을 하나로 잰다 */
+  let hidTotal = 0, hidSince = 0, paused = false;
+  const stopUpd = () => {
+    const now = performance.now(), on = document.hidden || paused;
+    if (on && !hidSince) hidSince = now;
+    else if (!on && hidSince) { hidTotal += now - hidSince; hidSince = 0; }
+  };
+  stopUpd();
+  document.addEventListener('visibilitychange', stopUpd);
+  const setPaused = b => { paused = !!b; stopUpd(); };
   const vnow = () => performance.now() - hidTotal - (hidSince ? performance.now() - hidSince : 0);
   /* 보이는 시간으로 ms 만큼 기다림. 숨긴 동안은 멈춘다. */
   const wait = ms => new Promise(r => {
@@ -160,7 +164,7 @@
       else if (curView) G.setView(curView);
     }
     document.body.classList.toggle('lite', set.lite);
-    if (set.lite && window.SimFX) SimFX.warp.set(false);
+    if (set.lite && window.SimFX) { SimFX.warp.set(false); SimFX.beam.off($('#card')); } /* 간소 모드로 바꾸면 테두리 빛도 끔 */
     if (G) G.enable(!set.lite && !inAAR);
   }
   function closeSet(focusBtn) {
@@ -220,11 +224,13 @@
       const box = $('#roleCard'), c = s.card;
       box.dataset.r = s.role || ''; $('#rcTag').textContent = c.tag || '내 역할'; $('#rcTitle').textContent = c.title;
       $('#rcLines').innerHTML = (c.lines || []).map(t => `<li>${esc(t)}</li>`).join('');
+      closeProg(false); /* 단계 판이 열려 있으면 먼저 닫음(Esc 가 두 판에 겹치지 않게) */
       box.hidden = false; SimAudio.radio(); say(c.title);
       if (window.SimFX) SimFX.beam.sweep(box.querySelector('.rc'));
       const prev = document.activeElement, ok = $('#rcOk'); ok.focus({ preventScroll: true });
       ['#hud', '#view', '#setPanel'].forEach(q => { const el = $(q); if (el) el.inert = true; }); /* 카드가 열린 동안 뒤쪽은 막음 */
       const close = () => {
+        abortRole = null;
         box.hidden = true; ok.onclick = null; document.removeEventListener('keydown', key, true);
         ['#hud', '#view', '#setPanel'].forEach(q => { const el = $(q); if (el) el.inert = false; });
         if (prev && prev !== document.body && document.contains(prev)) prev.focus({ preventScroll: true });
@@ -235,16 +241,17 @@
         if (e.key === 'Tab') { e.preventDefault(); ok.focus({ preventScroll: true }); return; } /* 단추가 하나뿐이라 포커스를 가둠 */
         if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
       };
-      ok.onclick = close; document.addEventListener('keydown', key, true);
-      if (FAST) setTimeout(close, 150);
+      ok.onclick = close; document.addEventListener('keydown', key, true); abortRole = close; /* 단계 이동 때 닫힘 */
+      if (FAST) setTimeout(() => { if (!box.hidden) close(); }, 150);
     });
   }
-  async function captions(lines) {
+  async function captions(lines, tk) {
     const cap = $('#caption');
     for (const l of lines.filter(ok)) {
       $('#capTime').textContent = clock(st.min); $('#capWho').textContent = l.who || '무전'; $('#capText').textContent = l.text; cap.classList.add('on');
       SimAudio.radio();
       await wait(Math.max(1800, l.text.length * 75) * slackMul());
+      if (tk !== token) return; /* 단계 이동으로 진행이 바뀜 */
     }
     cap.classList.remove('on');
   }
@@ -289,7 +296,7 @@
   /* ---------- 판단 포인트 ---------- */
   function ask(stage, si, p) {
     return new Promise(done => {
-      const card = $('#card'), box = $('#choices');
+      const card = $('#card'), box = $('#choices'), tk = token;
       const text = ((p.variants || []).find(ok) || p).text;
       const noLimit = set.slack === 0;
       const limit = (FAST ? FAST_LIMIT : (p.timeout || 30)) * 1000 * slackMul();
@@ -306,14 +313,18 @@
       if (p.info) opts.push(`<button type="button" class="ch info" data-info="1" style="--i:${order.length}"><span class="n">?</span><span>${esc(p.info.label)}<small>정보 확인 · 시간 ${p.info.cost}초 소모</small></span></button>`);
       box.innerHTML = opts.join('');
       card.hidden = false; card.querySelector('.cin').scrollTop = 0;
-      /* 테두리 빛 = 남은 시간(제한시간 없음이면 빛 없음). 예측 10초는 흐린 흰색 */
+      /* 테두리 빛: 카드가 열린 동안 계속 돎(예측 = 흐린 흰색, 보통 = 노랑, 마지막 5초 = 빨강 · 조금 빠르게). 남은 시간은 큰 숫자 */
       const BM = window.SimFX && SimFX.beam;
-      if (BM) BM.off(card);
+      if (BM) BM.loop(card, set.predict && !FAST ? 'mute' : '');
+      /* 단계 이동(건너뛰기) 때 이 판단을 바로 닫음 — 결과는 기록하지 않고, 약속(promise)도 끝내지 않음(옛 진행은 그대로 멈춤) */
+      let recRef = null;
+      abortAsk = () => { abortAsk = null; if (recRef && !$('#after').hidden) recRef.reason = $('#reason').value.trim() || recRef.reason; /* 결과 화면에서 이동하면 적던 이유를 남김 */
+        finished = true; predicting = false; cancelAnimationFrame(raf); SimAudio.urgent(false); if (BM) BM.off(card); card.hidden = true; box.onclick = null; document.onkeydown = null; };
       /* 먼저 예측: 보기를 가린 채 10초 동안 「나라면?」을 떠올리게 함(떠올려 꺼내는 연습). 제한시간은 보기가 열린 뒤 시작 */
       const openChoices = () => {
         predicting = false; $('#predict').hidden = true; box.hidden = false; $('#tbar').hidden = noLimit; $('#tsec').hidden = noLimit;
         const first = box.querySelector('button'); if (first) first.focus({ preventScroll: true });
-        if (BM) BM.off(card);
+        if (BM) BM.loop(card, '');
         if (noLimit) say('제한시간 없음'); t0 = vnow(); raf = requestAnimationFrame(frame);
       };
       if (set.predict && !FAST) {
@@ -323,18 +334,18 @@
         const go = $('#prGo'); go.focus({ preventScroll: true });
         const tickP = () => { if (!predicting) return; const left = PT - (vnow() - p0);
           pr.style.setProperty('--k', Math.max(0, left / PT).toFixed(3)); $('#prSec').textContent = Math.ceil(Math.max(0, left) / 1000);
-          if (BM) BM.set(card, left / PT, 'mute');
           if (left <= 0) openChoices(); else requestAnimationFrame(tickP); };
         go.onclick = openChoices; requestAnimationFrame(tickP);
       } else { box.hidden = false; openChoices(); }
 
       function frame() {
         if (finished) return;
+        if (paused) { raf = requestAnimationFrame(frame); return; } /* 단계 판을 연 동안: 시계가 멈춰 있으니 경고음도 내지 않음 */
         if (!noLimit) {
           const left = limit - (vnow() - t0) - penalty;
           const k = Math.max(0, left / limit), sec = Math.ceil(Math.max(0, left) / 1000);
           $('#tbar i').style.transform = `scaleX(${k})`;
-          if (BM) BM.set(card, k, sec <= 5 ? 'low' : '');
+          if (BM) BM.tone(card, sec <= 5 ? 'low' : '');
           $('#tbar').setAttribute('aria-valuenow', Math.round(k * 100));
           const low = sec <= 5;
           $('#tsec').textContent = sec + '초'; $('#tsec').classList.toggle('low', low); $('#tbar').classList.toggle('low', low);
@@ -349,7 +360,8 @@
       }
 
       function finish(c) {
-        if (finished) return; finished = true; cancelAnimationFrame(raf); SimAudio.urgent(false); if (BM) BM.off(card);
+        if (finished) return; finished = true; cancelAnimationFrame(raf); SimAudio.urgent(false); if (BM) BM.tone(card, ''); /* 빛은 카드가 닫힐 때까지 계속 */
+        if (pos && pos.si === si) pos.pi = Math.max(pos.pi, stage.points.indexOf(p) + 1); /* 이 판단은 처리됨(단계 이동 때 다시 자동 처리하지 않음) */
         const secTaken = Math.round((vnow() - t0) / 100) / 10; /* 숨긴 시간은 빠짐 */
         let resText, grade, late = !c;
         if (c) {
@@ -365,12 +377,12 @@
         apply({ min: 1 });
         view(stage, p); /* 고른 결과(표지)를 3D 연출에 바로 반영 — 무전이 오가는 동안 차량 · 장비가 움직임 */
         const rec = { stage: (stage.role ? '[' + stage.role + '] ' : '') + stage.name, si, id: p.id, title: p.title, text, choice: c ? c.id : null, label: c ? c.label : '(결정 지연)', grade, sec: secTaken, at: startMin, clock: clock(startMin), info: infoUsed, reason: '', order: order.map(x => x.id) };
-        log.push(rec); hud();
+        log.push(rec); recRef = rec; hud();
         box.hidden = true; $('#tbar').hidden = true; $('#tsec').hidden = true;
         if (c && !p.noRadio && !c.noRadio) { const ls = radioLines(stage, p, c); rec.radio = ls.map(l => l.who + ': ' + l.text); radioPlay(ls).then(reveal); }
         else reveal();
         function reveal() {
-        if (card.hidden) return;
+        if (card.hidden || tk !== token) return;
         $('#result').textContent = resText; $('#result').classList.toggle('late', late);
         if (set.mode === 'learn') {
           const why = c ? c.why : '정해진 시간 안의 결정도 지휘의 일부다. 늦은 결정은 상황을 키운다.';
@@ -382,7 +394,7 @@
         $('#after').hidden = false;
         $('#btnNext').scrollIntoView({ block: 'nearest' }); $('#btnNext').focus({ preventScroll: true }); /* 휴대폰 키보드가 저절로 뜨지 않게 이유 칸은 자동 포커스하지 않음 */
         say(late ? '결정 지연' : '결정했습니다');
-        const next = skip => { rec.reason = skip ? '' : $('#reason').value.trim(); card.hidden = true; done(rec); };
+        const next = skip => { rec.reason = skip ? '' : $('#reason').value.trim(); abortAsk = null; if (BM) BM.off(card); card.hidden = true; done(rec); };
         $('#btnNext').onclick = () => next(false);
         $('#btnSkip').onclick = () => next(true);
         $('#reason').onkeydown = e => {
@@ -408,16 +420,20 @@
       document.onkeydown = e => {
         if (finished || card.hidden || predicting) return;
         const a = document.activeElement;
-        if (/input|textarea|select/i.test(a.tagName) || a.closest('#setPanel') || !$('#setPanel').hidden) return; /* 설정 판에서는 숫자키 무시 */
+        if (/input|textarea|select/i.test(a.tagName) || a.closest('#setPanel') || !$('#setPanel').hidden || !$('#progPanel').hidden) return; /* 설정 · 진행 판에서는 숫자키 무시 */
         const n = parseInt(e.key, 10); const bs = box.querySelectorAll('button');
         if (n >= 1 && n <= bs.length) bs[n - 1].click();
       };
     });
   }
 
-  /* ---------- 진행 ---------- */
+  /* ---------- 진행 ----------
+     token: 진행 번호. 단계 이동(jumpTo)마다 올려서, 옛 진행(기다리던 await)이 깨어나도 아무것도 하지 않고 멈추게 한다.
+     pos: 지금 위치 { si: 단계, pi: 아직 처리하지 않은 첫 판단, entered: enter 효과를 적용한 마지막 단계 } */
   let started = false, inAAR = false, copied = true;
+  let token = 0, pos = null, abortAsk = null, abortRole = null;
   async function play() {
+    const tk = ++token; pos = null; renderProg();
     reset(); hud(); inAAR = false; if (G) G.enable(!set.lite);
     if (window.SimFX) { SimFX.comm.build(META.phases); SimFX.comm.set('recv'); }
     await orderDoc();
@@ -426,32 +442,205 @@
       await SimFX.map(META.dispatch.map);
       SimFX.comm.set('go'); await SimFX.flash('출동!', { tone: 'red', sub: (META.dispatch.map || {}).stationName || '' });
     }
-    for (let i = 0; i < STAGES.length; i++) {
+    if (tk !== token) return;
+    pos = { si: 0, pi: 0, entered: -1 };
+    return runStages(0, tk);
+  }
+  /* 단계 준비(진입 효과 · 계기 · 배경음 · 장면 · 통신 표시). 처음 진행과 단계 이동이 같은 코드를 씀 */
+  function stageSetup(i) {
+    const s = STAGES[i];
+    if (pos.entered < i) { (s.enter || []).forEach(x => { if (ok(x)) apply(x.effect); }); pos.entered = i; }
+    pos.si = i; pos.pi = 0;
+    chips(i); $('#stageName').textContent = s.name;
+    $('#roleTag').textContent = s.role || ''; $('#roleTag').dataset.r = s.role || '';
+    SimAudio.setMood(s.mood || 'calm');
+    if (G) G.setMood(s.mood);
+    view(s, null);
+    if (window.SimFX) { SimFX.comm.set(s.id); SimFX.warp.set(s.id === 'dispatch' && !set.lite && !(window.SimPhoto && G === SimPhoto)); /* 실사 장면은 장면 안의 달리는 연출을 씀 */ }
+    hud(); renderProg();
+  }
+  async function runStages(from, tk) {
+    const live = () => tk === token;
+    for (let i = from; i < STAGES.length; i++) {
       const s = STAGES[i];
-      (s.enter || []).forEach(x => { if (ok(x)) apply(x.effect); });
-      chips(i); $('#stageName').textContent = s.name;
-      $('#roleTag').textContent = s.role || ''; $('#roleTag').dataset.r = s.role || '';
-      SimAudio.setMood(s.mood || 'calm');
-      if (G) G.setMood(s.mood);
-      view(s, null);
-      if (window.SimFX) { SimFX.comm.set(s.id); SimFX.warp.set(s.id === 'dispatch' && !set.lite && !(window.SimPhoto && G === SimPhoto)); /* 실사 장면은 장면 안의 달리는 연출을 씀 */ await SimFX.flash(s.status || s.name, { sub: `${i + 1}단계${s.role ? ' · ' + s.role : ''}` }); }
+      stageSetup(i);
+      const note = jumpNote; jumpNote = ''; /* 단계 이동 안내는 이 단계 표시에 한 번만 붙여 읽힘 */
+      if (window.SimFX) await SimFX.flash(s.status || s.name, { sub: `${i + 1}단계${s.role ? ' · ' + s.role : ''}${note ? ' · ' + note : ''}` });
+      else if (note) say(note);
       else await banner(i, s);
-      await roleCard(s);
-      await captions(s.intro || []);
-      for (const p of s.points) {
-        if (!ok(p.when)) continue;
+      if (!live()) return;
+      await roleCard(s); if (!live()) return;
+      await captions(s.intro || [], tk); if (!live()) return;
+      for (let k = 0; k < s.points.length; k++) {
+        const p = s.points[k];
+        if (k < pos.pi || !ok(p.when)) continue;
         view(s, p);
         if (p.fx === 'alarm') SimAudio.setMood('emergency'); /* 메이데이: 긴급 배경음(초진 단계에서 원래대로) */
         if (window.SimFX && p.fx) await (p.fx === 'alarm' ? SimFX.alarm(p.fxText || p.title, p.fxSub) : p.fx === 'hazard' ? SimFX.hazard(p.fxText || p.title, p.fxSub) : SimFX.flash(p.fxText || p.title, { sub: p.fxSub, tone: 'blue', hold: 700 }));
-        await ask(s, i, p);
-        await wait(250);
+        if (!live()) return;
+        await ask(s, i, p); if (!live()) return;
+        await wait(250); if (!live()) return;
       }
     }
     if (window.SimFX) SimFX.warp.set(false);
+    pos = null; renderProg();
     SimAudio.setMood('done');
     SimAudio.fadeOut(6, 4);
     showAAR();
   }
+
+  /* ---------- 단계 이동(건너뛰기) ----------
+     뒤 단계는 앞 판단이 남긴 표지(rit_pre · drone · aerial_use · crew_injured …)에 기대므로, 건너뛴 판단은 권장 답으로 조용히 처리한다
+     (효과 · 표지 · 시계만 적용, 무전 · 제한시간 · 연출 없음). 강평에는 「건너뜀」으로 남고 점수 · 분포에서 빠진다.
+     앞 단계로 가면 처음부터 다시 시작해 같은 방법으로 그 단계까지 빨리 감는다. */
+  const RANK = { 권장: 0, 허용: 1, 위험: 2 };
+  let jumpNote = '';
+  /* pick(p) → 그 판단의 옛 기록 [정보 확인 행?, 판단 행] 을 돌려주면 그대로 다시 적용 · 다시 넣고, 없으면 권장 답으로 자동 처리(건너뜀) */
+  function autoResolve(toSi, pick) {
+    const s0 = pos.si, p0 = pos.pi;
+    for (let si = s0; si < toSi; si++) {
+      const s = STAGES[si];
+      if (pos.entered < si) { (s.enter || []).forEach(x => { if (ok(x)) SimCore.apply(st, flags, x.effect, META); }); pos.entered = si; }
+      for (let k = si === s0 ? p0 : 0; k < s.points.length; k++) {
+        const p = s.points[k]; if (!ok(p.when)) continue;
+        const old = pick ? pick(p) : null;
+        if (old && old.main) {
+          /* 실제로 했던 그대로: 정보 확인(min · flag) → 고른 답(effect · resultIf) 또는 지연(timeoutEffect) → 판단마다 1분 */
+          if (old.info && p.info) { const e = { min: p.info.min || 0 }; if (p.info.flag) e.flag = p.info.flag; SimCore.apply(st, flags, e, META); log.push(old.info); }
+          const c = old.main.choice ? p.choices.find(x => x.id === old.main.choice) : null;
+          if (c) { SimCore.apply(st, flags, c.effect, META); const ri = (c.resultIf || []).find(ok); if (ri) SimCore.apply(st, flags, ri.effect, META); }
+          else SimCore.apply(st, flags, p.timeoutEffect, META);
+          SimCore.apply(st, flags, { min: 1 }, META);
+          log.push(old.main);
+          continue;
+        }
+        const c = p.choices.slice().sort((a, b) => RANK[a.grade] - RANK[b.grade])[0], at = st.min;
+        SimCore.apply(st, flags, c.effect, META);
+        const ri = (c.resultIf || []).find(ok); if (ri) SimCore.apply(st, flags, ri.effect, META);
+        SimCore.apply(st, flags, { min: 1 }, META);
+        log.push({ stage: (s.role ? '[' + s.role + '] ' : '') + s.name, si, id: p.id, title: p.title, text: ((p.variants || []).find(ok) || p).text, choice: c.id, label: c.label,
+          grade: '건너뜀', auto: c.grade, skipped: true, sec: 0, at, clock: clock(at), info: false, reason: '', order: [] });
+      }
+    }
+    pos.si = toSi; pos.pi = 0;
+  }
+  /* 확인 문구용 숫자: 뒤로 가면 지워지는 직접 고른 답 수, 앞으로 가면 건너뛰는 판단 수(지금 표지 기준) */
+  function jumpCost(target) {
+    if (target <= pos.si) return { back: true, k: log.filter(r => !r.infoOf && !r.skipped && r.si >= target).length };
+    /* 앞으로: 복사한 상태에서 권장 답으로 미리 돌려 셈(앞 답이 켜는 표지로 생기는 판단까지 정확히) */
+    const st2 = Object.assign({}, st), f2 = new Set(flags); let m = 0;
+    for (let si = pos.si; si < target; si++) {
+      const s = STAGES[si];
+      if (pos.entered < si) (s.enter || []).forEach(x => { if (SimCore.ok(x, f2)) SimCore.apply(st2, f2, x.effect, META); });
+      s.points.forEach((p, k) => {
+        if ((si === pos.si && k < pos.pi) || !SimCore.ok(p.when, f2)) return;
+        const c = p.choices.slice().sort((a, b) => RANK[a.grade] - RANK[b.grade])[0];
+        SimCore.apply(st2, f2, c.effect, META); const ri = (c.resultIf || []).find(r => SimCore.ok(r, f2)); if (ri) SimCore.apply(st2, f2, ri.effect, META); m++;
+      });
+    }
+    return { back: false, m };
+  }
+  function jumpTo(target) {
+    if (!pos || inAAR || target < 0 || target >= STAGES.length) return;
+    if (abortAsk) abortAsk();
+    if (abortRole) abortRole();
+    const tk = ++token; /* 옛 진행은 다음 await 에서 멈춤 */
+    if (window.SimFX) SimFX.stop();
+    $('#caption').classList.remove('on'); SimAudio.urgent(false); document.onkeydown = null;
+    if (target <= pos.si) {
+      /* 뒤로(또는 지금 단계 처음부터): 처음 상태에서 옛 기록을 그대로 다시 적용해 그 단계 앞까지 감음. 실제 시간 기록(run.at · v0)은 이어 감 */
+      const oldLog = log, oldRun = run;
+      reset(); run.at = oldRun.at; run.v0 = oldRun.v0; run.mode = oldRun.mode;
+      pos = { si: 0, pi: 0, entered: -1 };
+      const byId = {};
+      oldLog.forEach(r => { if (r.si >= target) return; const k = r.infoOf || r.id; const o = byId[k] || (byId[k] = {}); if (r.infoOf) o.info = r; else o.main = r; });
+      autoResolve(target, p => byId[p.id] || null);
+      jumpNote = '앞 단계 기록을 다시 적용했습니다';
+    } else {
+      autoResolve(target);
+      jumpNote = '건너뛴 판단은 권장 답으로 자동 처리했습니다';
+    }
+    run.jumped = true;
+    hud();
+    runStages(target, tk);
+  }
+
+  /* ---------- 진행 단추 · 단계 판 ---------- */
+  function renderProg() {
+    const btn = $('#btnProg'), n = STAGES.length, cur = pos ? pos.si : -1;
+    btn.disabled = !pos || inAAR;
+    $('#progNo').textContent = (cur >= 0 ? cur + 1 : 0) + '/' + n;
+    const bar = $('#progBar');
+    if (bar.children.length !== n) bar.innerHTML = '<i></i>'.repeat(n);
+    [...bar.children].forEach((x, i) => { x.className = i < cur ? 'd' : i === cur ? 'c' : ''; });
+    btn.setAttribute('aria-label', `진행 단계 ${cur + 1}/${n}${cur >= 0 ? ' · ' + STAGES[cur].name : ''}. 눌러서 단계 목록 열기`);
+    if (!$('#progPanel').hidden) renderProgList();
+  }
+  function renderProgList() {
+    const cur = pos ? pos.si : -1;
+    $('#progList').innerHTML = STAGES.map((s, i) => {
+      const stt = i < cur ? '완료' : i === cur ? '진행 중' : '예정';
+      return `<li><button type="button" class="pp-st ${i < cur ? 'done' : i === cur ? 'cur' : ''}" data-si="${i}"${i === cur ? ' aria-current="step"' : ''}>
+        <span class="n">${i + 1}</span><span class="pp-t"><b>${esc(s.name)}</b><small>${esc(s.role || '')}</small></span><em>${stt}</em></button></li>`;
+    }).join('');
+  }
+  let progTarget = -1, progSi = -1;
+  const PROG_INERT = ['#card', '#view', '#caption', '#setPanel'];
+  function openProg() {
+    if (!pos || inAAR) return;
+    closeSet(false);
+    /* 판을 연 동안: 게임 시계 멈춤(제한시간 · 예측 10초 · 자막 · 판단 사이 기다림), 경고음 끔, 보기는 가림(생각할 시간을 벌지 못하게), 뒤쪽은 막음 */
+    setPaused(true); SimAudio.urgent(false); $('#card').classList.add('paused');
+    PROG_INERT.forEach(q => { const el = $(q); if (el) el.inert = true; });
+    const pp = $('#progPanel'); pp.hidden = false; $('#btnProg').setAttribute('aria-expanded', 'true');
+    $('#progConfirm').hidden = true; renderProgList();
+    const c = pp.querySelector('.pp-st.cur') || pp.querySelector('.pp-st'); if (c) c.focus({ preventScroll: true });
+  }
+  function closeProg(focusBtn) {
+    const pp = $('#progPanel'); if (pp.hidden) return;
+    pp.hidden = true; $('#progConfirm').hidden = true; $('#btnProg').setAttribute('aria-expanded', 'false');
+    PROG_INERT.forEach(q => { const el = $(q); if (el) el.inert = false; });
+    $('#card').classList.remove('paused'); setPaused(false);
+    if (focusBtn) $('#btnProg').focus({ preventScroll: true });
+  }
+  $('#btnProg').addEventListener('click', () => { if ($('#progPanel').hidden) openProg(); else closeProg(false); });
+  $('#progClose').addEventListener('click', () => closeProg(true));
+  $('#progList').addEventListener('click', e => {
+    const b = e.target.closest('.pp-st'); if (!b) return;
+    progTarget = Number(b.dataset.si); progSi = pos.si; confirmText();
+    $('#progConfirm').hidden = false; $('#progConfirm').scrollIntoView({ block: 'nearest' }); $('#pcYes').focus({ preventScroll: true });
+  });
+  $('#pcNo').addEventListener('click', () => { $('#progConfirm').hidden = true; const b = $(`#progList .pp-st[data-si="${progTarget}"]`); if (b) b.focus({ preventScroll: true }); });
+  /* 확인 문구: 무엇을 잃는지 숫자로 */
+  function confirmText() {
+    const s = STAGES[progTarget], c = jumpCost(progTarget);
+    $('#pcWhere').textContent = `${progTarget + 1}단계 · ${s.name}`;
+    $('#pcMsg').textContent = c.back
+      ? (c.k ? `${progTarget + 1}단계부터 직접 고른 답 ${c.k}개는 지워지고 다시 합니다. 그 앞 단계의 답은 그대로 다시 적용됩니다.` : `${progTarget + 1}단계부터 다시 합니다. 그 뒤에 직접 고른 답이 없어 지워지는 답은 없습니다. 그 앞 단계의 답은 그대로 다시 적용됩니다.`)
+      : `지금 단계의 남은 판단을 포함해 판단 ${c.m}개를 건너뜁니다. 건너뛴 판단은 권장 답으로 자동 처리되고, 강평에 '건너뜀'으로 표시되며 점수에서 제외됩니다.`;
+  }
+  $('#pcYes').addEventListener('click', () => {
+    if (!pos || pos.si !== progSi) { if (pos) { progSi = pos.si; confirmText(); renderProgList(); } return; } /* 확인 칸을 연 뒤 단계가 바뀌었으면 이동하지 않고 문구만 다시 씀 */
+    const t = progTarget; closeProg(false); jumpTo(t);
+  });
+  /* 단계 판은 모달: Tab · Shift+Tab 이 판 안에서만 돎 */
+  $('#progPanel').addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const f = [...$('#progPanel').querySelectorAll('button')].filter(b => !b.disabled && b.offsetParent);
+    if (!f.length) return;
+    const i = f.indexOf(document.activeElement);
+    if (e.shiftKey && (i <= 0)) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && (i === f.length - 1 || i < 0)) { e.preventDefault(); f[0].focus(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || $('#progPanel').hidden) return;
+    e.stopPropagation();
+    if (!$('#progConfirm').hidden) { $('#pcNo').click(); return; }
+    closeProg(true);
+  }, true);
+  document.addEventListener('pointerdown', e => {
+    const pp = $('#progPanel'); if (!pp.hidden && !pp.contains(e.target) && !e.target.closest('#btnProg')) closeProg(false);
+  });
 
   /* ---------- 강평 ---------- */
   /* 실제 소요 시간: 시작 ~ 강평. 보이는 시간(숨긴 탭 빼고)과 숨긴 시간을 나눠 잰다 */
@@ -460,18 +649,18 @@
   function realTime() {
     if (!run) return null;
     if (!run.real) {
-      const vis = vnow() - run.v0, all = Date.now() - run.at, dec = log.filter(r => !r.infoOf).reduce((a, r) => a + (r.sec || 0), 0) * 1000;
-      const n = log.filter(r => !r.infoOf).length;
+      const vis = vnow() - run.v0, all = Date.now() - run.at, dec = log.filter(r => !r.infoOf && !r.skipped).reduce((a, r) => a + (r.sec || 0), 0) * 1000;
+      const n = log.filter(r => !r.infoOf && !r.skipped).length;
       run.real = { vis, hid: Math.max(0, all - vis), dec, avg: n ? dec / n : 0 };
     }
     return run.real;
   }
   function scoreOf() {
-    const ds = log.filter(r => !r.infoOf), gs = META.gradeScore || {};
+    const ds = log.filter(r => !r.infoOf && !r.skipped), gs = META.gradeScore || {}; /* 건너뛴 판단은 점수에서 뺌 */
     const max = ds.length * Math.max(...Object.values(gs), 1);
     const sum = ds.reduce((a, r) => a + (gs[r.grade] || 0), 0);
-    const k = max ? sum / max : 0;
-    return { k, stars: Math.max(1, Math.round(k * 5)), word: k >= .8 ? '안정적' : k >= .55 ? '보완 필요' : '다시 훈련 권장', n: ds.length, late: ds.filter(r => r.grade === '지연').length };
+    const k = max ? sum / max : 0, none = !ds.length;
+    return { k, stars: none ? null : Math.max(1, Math.round(k * 5)), word: none ? '평가 없음(직접 한 판단 없음)' : k >= .8 ? '안정적' : k >= .55 ? '보완 필요' : '다시 훈련 권장', n: ds.length, late: ds.filter(r => r.grade === '지연').length, skipped: log.filter(r => r.skipped).length };
   }
   function outcome() {
     /* 표지로 이야기 사실을 반영: late_found = 늦게 찾은 의식 없는 요구조자, crew_injured = 폭발로 대원 1명 부상(시나리오에서 반드시 일어남) */
@@ -487,10 +676,10 @@
   function showAAR() {
     const sc = scoreOf(); run.score = sc; const rt = realTime();
     inAAR = true; if (G) G.pause(true);
-    $('#card').hidden = true; $('#hud').hidden = true; $('#setPanel').hidden = true; $('#caption').classList.remove('on');
+    $('#card').hidden = true; $('#hud').hidden = true; $('#setPanel').hidden = true; closeProg(false); $('#caption').classList.remove('on');
     $('#aDisc').textContent = META.disclaimer;
     /* 왼쪽: 핵심 수치(구조 · 대원 부상 · 실제 소요 시간 · 등급 분포 막대). 오른쪽: 타임라인 표. 별점은 보이지 않음(점수 자료는 그대로 저장) */
-    const ds = log.filter(r => !r.infoOf), cnt = g => ds.filter(r => r.grade === g).length;
+    const ds = log.filter(r => !r.infoOf && !r.skipped), cnt = g => ds.filter(r => r.grade === g).length;
     const D = [['권장', cnt('권장'), 'd1'], ['허용', cnt('허용'), 'd2'], ['위험', cnt('위험'), 'd3'], ['지연', cnt('지연'), 'd4']];
     /* 대원 부상: 메이데이 폭발 부상(crew_injured)은 시나리오에서 반드시 일어남 → 크게 빨강으로 쓰지 않음. 대원 위험 60% 이상일 때만 추가 부상 가능으로 빨강 */
     const hurt = flags.has('crew_injured') ? 1 : 0, more = st.risk >= 60;
@@ -500,14 +689,15 @@
     $('#aSum').innerHTML = `<div class="kpi">
         <div><span>구조</span><b class="${st.rescued >= META.victimsTotal ? 'y' : 'r'}">${st.rescued} / ${META.victimsTotal}명</b></div>
         <div><span>대원 부상</span>${hurtB}</div>
-        <div class="wd"><span>실제 소요 시간</span><b>${clk(rt.vis)}</b><em>판단에 쓴 시간 ${mmss(rt.dec)} · 판단당 평균 ${mmss(rt.avg)}${rt.hid > 5000 ? ` · 화면을 떠나 있던 시간 ${mmss(rt.hid)}(빼고 셈)` : ''}</em></div>
+        <div class="wd"><span>실제 소요 시간</span><b>${clk(rt.vis)}</b><em>판단에 쓴 시간 ${mmss(rt.dec)} · 판단당 평균 ${mmss(rt.avg)}${rt.hid > 5000 ? ` · 화면을 떠나 있거나 멈춘 시간 ${mmss(rt.hid)}(빼고 셈)` : ''}</em></div>
         <div class="wd"><span>판단 ${ds.length} · ${D.filter(d => d[1] || d[0] !== '지연').map(d => d[0] + ' ' + d[1]).join(' · ')}</span>
-          <div class="dist" role="img" aria-label="${D.map(d => d[0] + ' ' + d[1]).join(', ')}">${D.filter(d => d[1]).map(d => `<i class="${d[2]}" style="flex:${d[1]}"></i>`).join('')}</div></div>
-        <div class="wd"><span>종합 · 참고용</span><b class="s">${esc(sc.word)}</b><em>가상 경과(훈련 속 시간) ${st.min}분 · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}%. 아래 타임라인과 검토 포인트가 본 내용입니다.</em></div>
+          <div class="dist" role="img" aria-label="${D.map(d => d[0] + ' ' + d[1]).join(', ')}">${D.filter(d => d[1]).map(d => `<i class="${d[2]}" style="flex:${d[1]}"></i>`).join('')}</div>${sc.skipped ? `<em>건너뛴 판단 ${sc.skipped}개(점수 제외)</em>` : ''}</div>
+        <div class="wd"><span>종합 · 참고용${sc.n ? ` (직접 한 판단 ${sc.n}개 기준)` : ''}</span><b class="s">${esc(sc.word)}</b><em>가상 경과(훈련 속 시간) ${st.min}분 · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}%. 아래 타임라인과 검토 포인트가 본 내용입니다.</em></div>
       </div>
+      ${sc.skipped ? `<p class="oc">건너뛴 판단 ${sc.skipped}개는 권장 답으로 자동 처리한 결과가 포함됨</p>` : ''}
       <p class="oc">${esc(outcome())}</p>`;
-    $('#aTl').innerHTML = log.map(r => `<tr class="${r.infoOf ? 'inf' : ''}"><td class="tm">${esc(r.clock)}</td><td class="st">${esc(r.stage)}</td><td class="q">${esc(r.title)}</td>
-        <td class="a">${r.infoOf ? '정보 확인: ' : ''}${esc(r.label)}${r.reason ? `<span class="why">이유: ${esc(r.reason)}</span>` : ''}</td>
+    $('#aTl').innerHTML = log.map(r => `<tr class="${r.infoOf ? 'inf' : r.skipped ? 'skip' : ''}"><td class="tm">${esc(r.clock)}</td><td class="st">${esc(r.stage)}</td><td class="q">${esc(r.title)}</td>
+        <td class="a">${r.infoOf ? '정보 확인: ' : ''}${r.skipped ? '(자동 처리) ' : ''}${esc(r.label)}${r.reason ? `<span class="why">이유: ${esc(r.reason)}</span>` : ''}</td>
         <td class="gr">${r.infoOf ? '' : `<span class="grade g-${esc(r.grade)}">${esc(r.grade)}</span>`}</td></tr>`).join('');
     const pts = {}; STAGES.forEach(s => s.points.forEach(p => pts[p.id] = p));
     $('#aRv').innerHTML = log.filter(r => !r.infoOf).map(r => {
@@ -516,13 +706,13 @@
       return `<details class="rv"><summary><span class="grade g-${esc(r.grade)}">${esc(r.grade)}</span>${esc(r.title)}</summary>
         <p class="dir"><b>모범 방향</b> ${esc(p.review || '')}</p>
         <p class="dir small">근거: ${esc(p.basis || '')}${p.verify ? ' <span class="vtag">교관 검수 필요</span>' : ''}</p>
-        ${p.choices.map(c => `<div class="opt ${c.id === r.choice ? 'me' : ''}"><span class="grade g-${esc(c.grade)}">${esc(c.grade)}</span>${esc(c.label)}${c.id === r.choice ? ' <b>(내 선택)</b>' : ''}
+        ${p.choices.map(c => `<div class="opt ${c.id === r.choice ? 'me' : ''}"><span class="grade g-${esc(c.grade)}">${esc(c.grade)}</span>${esc(c.label)}${c.id === r.choice ? (r.skipped ? ' <b>(건너뜀 · 자동 처리)</b>' : ' <b>(내 선택)</b>') : ''}
           <p>${esc(c.why || '')}</p><p class="src">${basisHtml(c.basis)}</p></div>`).join('')}
         ${info}${r.grade === '지연' ? '<div class="opt me"><span class="grade g-지연">지연</span>제한시간 안에 결정하지 못함</div>' : ''}
       </details>`;
     }).join('');
     ['q1', 'q2', 'q3', 'q4'].forEach(id => { $('#' + id).value = ''; });
-    run.final = Object.assign({}, st); run.flags = [...flags]; run.log = log; run.aar = {}; copied = true;
+    run.final = Object.assign({}, st); run.flags = [...flags]; run.log = log; run.aar = {}; run.skipped = sc.skipped; copied = true; /* 건너뛴 판단 수 저장 → 지난 기록에서 부분 실행으로 보임 */
     const runs = store.get(LS_RUNS, []); runs.unshift(run); store.set(LS_RUNS, runs.slice(0, 10));
     $('#aar').hidden = false; $('#aar').scrollTop = 0;
     if (window.SimFX) SimFX.beam.sweep($('#aMain'), 900);
@@ -534,9 +724,10 @@
   }));
   function resultText() {
     const sc = scoreOf();
-    const L = [`[현장지휘 롤플레잉] ${META.title}`, `(${META.disclaimer})`, `모드: ${run.mode === 'learn' ? '학습' : '훈련'} · 종합 ${sc.word}(참고)`,
+    const L = [`[현장지휘 롤플레잉] ${META.title}`, `(${META.disclaimer})`, `모드: ${run.mode === 'learn' ? '학습' : '훈련'} · 종합 ${sc.word}(참고${sc.n ? `, 직접 한 판단 ${sc.n}개 기준` : ''})${sc.skipped ? ` · 건너뛴 판단 ${sc.skipped}개(점수 제외)` : ''}`,
       `구조 ${st.rescued}/${META.victimsTotal} · 경과 ${st.min}분(가상) · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}% · 지연 ${sc.late}회`, `실제 소요 시간 ${mmss(realTime().vis)} · 판단에 쓴 시간 ${mmss(realTime().dec)} · 판단당 평균 ${mmss(realTime().avg)}`, '', '타임라인'];
-    log.forEach(r => L.push(`${r.clock} ${r.stage} · ${r.title}: ${r.infoOf ? '정보 확인 — ' : ''}${r.label}${r.infoOf ? '' : ` [${r.grade}]`} (${r.sec}초)${r.reason ? ' — ' + r.reason : ''}`));
+    log.forEach(r => L.push(r.skipped ? `${r.clock} ${r.stage} · ${r.title}: (자동 처리) ${r.label} [건너뜀]`
+      : `${r.clock} ${r.stage} · ${r.title}: ${r.infoOf ? '정보 확인 — ' : ''}${r.label}${r.infoOf ? '' : ` [${r.grade}]`} (${r.sec}초)${r.reason ? ' — ' + r.reason : ''}`));
     const a = run.aar || {};
     L.push('', 'AAR', '1. 계획: ' + (a.q1 || ''), '2. 실제: ' + (a.q2 || ''), '3. 차이 이유: ' + (a.q3 || ''), '4. 다음에: ' + (a.q4 || ''));
     return L.join('\n');
@@ -566,7 +757,7 @@
     g.fillText(`경과 ${st.min}분(가상) · 요구조자 위험 ${st.danger}% · 대원 위험 ${st.risk}% · 실제 ${mmss(realTime().vis)}`, 60, 285);
     g.fillText(META.disclaimer, 60, 330);
     g.fillStyle = L; g.fillRect(60, 360, W - 120, 1);
-    const col = { 권장: T, 허용: M, 위험: '#FF6B6B', 지연: '#FF6B6B' };
+    const col = { 권장: T, 허용: M, 위험: '#FF6B6B', 지연: '#FF6B6B', 건너뜀: 'rgba(154,161,170,.6)' };
     lines.forEach((r, i) => {
       const y = 410 + i * 58;
       g.fillStyle = M; g.font = `600 26px ${F}`; g.fillText(r.clock, 60, y);
@@ -593,7 +784,8 @@
   /* ---------- 시작 ---------- */
   function lastRunLine() {
     const r = store.get(LS_RUNS, [])[0]; if (!r || !r.score) return '';
-    return `지난 기록: ${new Date(r.at).toLocaleString('ko-KR')} · ${r.score.word}${r.real ? ` · 실제 ${mmss(r.real.vis)}` : ''}`;
+    const sk = r.skipped || (r.log || []).filter(x => x.skipped).length;
+    return `지난 기록: ${new Date(r.at).toLocaleString('ko-KR')} · ${sk ? `부분 실행(건너뛴 판단 ${sk}개) · ` : ''}${r.score.word}${r.real ? ` · 실제 ${mmss(r.real.vis)}` : ''}`;
   }
   $('#btnStart').addEventListener('click', () => {
     if (PROBLEMS.length) return;
@@ -622,6 +814,6 @@
     }
     $('#btnStart').disabled = false; $('#btnStart').textContent = '탭해서 시작';
   }
-  window.__sim = { get state() { return st; }, get flags() { return flags && [...flags]; }, get log() { return log; }, get set() { return set; }, get problems() { return PROBLEMS; }, vnow };
+  window.__sim = { jumpTo: t => jumpTo(t), get pos() { return pos && Object.assign({}, pos); }, get state() { return st; }, get flags() { return flags && [...flags]; }, get log() { return log; }, get set() { return set; }, get problems() { return PROBLEMS; }, vnow };
   boot();
 })();

@@ -1,7 +1,8 @@
 /* 현장지휘 롤플레잉 — 몰입 효과(FX)
    map(지도 · 맥박핀 · 경로) · flash(텍스트 스크램블 상황 표시) · comm(통신 로더 단계 표시) · radio(무전: 음성파형 · 하이퍼텍스트 · 글리치)
    · radar(레이더 스캔) · warp(하이퍼 스피드) · alarm(경보) · hazard(위험 줄무늬)
-   · beam(판의 깎은 테두리를 도는 빛: 판단 카드 = 남은 시간, 예측 = 10초, 다른 판 = 들어올 때 한 바퀴).
+   · beam(판의 깎은 테두리를 도는 빛: 판단 카드 · 예측 = 카드가 열린 동안 계속 돎, 다른 판 = 들어올 때 한 바퀴).
+   단계 이동(건너뛰기)으로 진행이 바뀌면 stop() 으로 재생 중인 상황 표시 · 무전을 멈춘다.
    움직임 줄이기 · 간소 모드 · 시험 모드(fast)에서는 연출을 짧게 하거나 끈다. 모든 글은 화면 읽기용 #sr 에도 알린다. */
 (function () {
   'use strict';
@@ -16,9 +17,10 @@
   /* ---------- 텍스트 스크램블: 글자가 무작위 기호에서 제자리로 맞춰짐 ---------- */
   function scramble(el, text, dur) {
     return new Promise(res => {
-      if (RM() || FAST) { el.textContent = text; return res(); }
-      const chars = [...text], n = chars.length, t0 = performance.now(), D = dur || 700;
+      if (RM() || FAST) { el._sg = (el._sg || 0) + 1; el.textContent = text; return res(); }
+      const chars = [...text], n = chars.length, t0 = performance.now(), D = dur || 700, me = el._sg = (el._sg || 0) + 1; /* 같은 칸에 새 스크램블이 오면 옛 것은 멈춤 */
       const tick = now => {
+        if (el._sg !== me) return res();
         const k = Math.min(1, (now - t0) / D);
         el.textContent = chars.map((c, i) => (c === ' ' || i / n < k * 1.15 - .15) ? c : GLYPH[(Math.random() * GLYPH.length) | 0]).join('');
         if (k < 1) requestAnimationFrame(tick); else { el.textContent = text; res(); }
@@ -28,14 +30,17 @@
   }
 
   /* ---------- 상황 표시(화면 가운데 큰 글): 출동 지령 접수 · 출동 · 선착대 도착 · 메이데이 … ---------- */
+  let gen = 0; /* 단계 이동 때 올림 → 진행 중이던 상황 표시 · 무전이 새 화면을 건드리지 않음 */
+  function stop() { gen++; const f = $('#fxFlash'); if (f) f.classList.remove('on'); }
   async function flash(text, opt) {
     opt = opt || {};
-    const box = $('#fxFlash'); if (!box) return;
+    const box = $('#fxFlash'); if (!box) return; const g = gen;
     box.className = 'fx-flash on' + (opt.tone ? ' t-' + opt.tone : '');
     $('#fxFlashSub').textContent = opt.sub || '';
     say(text + (opt.sub ? ' — ' + opt.sub : ''));
     await scramble($('#fxFlashMain'), text, opt.dur || 650);
     await sleep(opt.hold || 900);
+    if (g !== gen) return;
     box.classList.remove('on'); await sleep(250);
   }
 
@@ -161,9 +166,11 @@
   }
   /* lines: [{who, text, me, fx:'radar', scan, found, ch}] — 차례로 재생. mul = 시간 여유 배율 */
   async function radio(box, lines, mul, hl) {
-    box.innerHTML = ''; box.hidden = false;
+    box.innerHTML = ''; box.hidden = false; const g = gen;
     for (const l of lines) {
+      if (g !== gen) return;
       if (l.fx === 'radar') await radar(box, l.scan || '탐색', l.found);
+      if (g !== gen) return;
       const d = document.createElement('div'); d.className = 'rb' + (l.me ? ' me' : '') + (RM() ? '' : ' glitch');
       /* 한 줄: 시각 │ 보낸 이 → 받는 이 (채널 · 파형) │ 글 */
       d.innerHTML = `<span class="rtm">${esc(l.t || '')}</span><div class="rh"><b>${esc(l.who)}</b>${l.to ? `<span class="rto">→ ${esc(l.to)}</span>` : ''}<span class="chn">${esc(l.ch || (l.me ? '송신' : '수신'))}</span><canvas class="wv" aria-hidden="true"></canvas></div><span class="tx"></span>`;
@@ -173,6 +180,7 @@
       if (window.SimAudio) SimAudio.radio();
       d.classList.add('typing');
       await hyper(d.querySelector('.tx'), l.text, ms * .75);
+      if (g !== gen) { stop(); return; }
       d.classList.remove('typing');
       if (hl) {
         d.querySelector('.tx').innerHTML = hl(l.text);
@@ -185,56 +193,86 @@
   }
   /* ---------- 테두리 빛: 판(.panel)의 깎은 모서리 다각형을 따라가는 SVG 선 ----------
      pathLength=1000 으로 두고 크기가 바뀔 때만(ResizeObserver) 경로를 다시 그린다. 매 프레임에는 stroke-dashoffset 만 바꾼다.
-     set(판, k, tone): k = 남은 비율(1 → 0). 빛 꼬리가 줄어들고, 빛 머리가 꼬리 끝에 붙어 돈다. tone: '' · 'low'(빨강) · 'mute'(흐린 흰색) */
+     loop(판, tone): 카드가 열린 동안 빛 머리 + 옅어지는 꼬리(둘레의 약 13%)가 3초에 한 바퀴 돈다. tone: ''(노랑) · 'low'(빨강, 2초에 한 바퀴) · 'mute'(흐린 흰색)
+     sweep(판): 들어올 때 한 바퀴 그린 뒤 고정 테두리. off(판): 멈춤. 움직임 줄이기 · 간소 모드에서는 빛 없음 */
   const NS = 'http://www.w3.org/2000/svg';
+  const TAIL = [[130, 'bm-a'], [70, 'bm-b'], [22, 'bm-h']]; /* 꼬리 길이(1000 기준) · 이름 — 길수록 옅음 */
   const beam = {
     get(panel) {
       if (panel._bm) return panel._bm;
       const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'bm'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
-      const t = document.createElementNS(NS, 'path'), h = document.createElementNS(NS, 'path');
-      t.setAttribute('class', 'bm-t'); h.setAttribute('class', 'bm-h'); [t, h].forEach(x => { x.setAttribute('pathLength', '1000'); svg.appendChild(x); });
+      const mk = c => { const x = document.createElementNS(NS, 'path'); x.setAttribute('class', c); x.setAttribute('pathLength', '1000'); svg.appendChild(x); return x; };
+      const t = mk('bm-t'), tail = TAIL.map(([, c]) => mk(c));
       const fit = () => {
         const w = panel.clientWidth, H = panel.clientHeight; if (!w || !H) return;
         /* 판 좌표(안쪽 위 = 0). 위 테두리 2px 는 y -2~0 → 선 가운데 y -1. 깎은 선은 (w-cut,-2)→(w,cut-2) */
         const cut = parseFloat(getComputedStyle(panel).getPropertyValue('--cut')) || 22, bt = parseFloat(getComputedStyle(panel).borderTopWidth) || 0;
         svg.setAttribute('width', w); svg.setAttribute('height', H + bt); svg.setAttribute('viewBox', `0 ${-bt} ${w} ${H + bt}`); svg.style.top = -bt + 'px';
         const y0 = -bt / 2 || 1, d = `M1 ${y0}H${w - cut + 1}L${w - 1} ${cut - bt - 1}V${H - 1}H1Z`;
-        t.setAttribute('d', d); h.setAttribute('d', d);
+        t.setAttribute('d', d); tail.forEach(x => x.setAttribute('d', d));
       };
       panel.appendChild(svg);
-      const b = panel._bm = { svg, t, h, fit, tone: null, on: false, k: -1 };
+      const b = panel._bm = { svg, t, tail, fit, tone: null, on: false, raf: 0, sw: 0, pos: 0, last: 0 };
       if (window.ResizeObserver) { b.ro = new ResizeObserver(fit); b.ro.observe(panel); } else addEventListener('resize', fit);
       fit();
       return b;
     },
-    set(panel, k, tone) {
-      if (!panel) return;
-      if (RM()) { this.off(panel); return; } /* 움직임 줄이기 · 간소 모드로 바꾸면 빛을 바로 끔 */
-      const b = this.get(panel);
-      if (!b.on) { b.on = true; b.fit(); b.svg.classList.add('on'); panel.classList.add('bm-live'); }
+    show(panel, b, mode) {
+      if (!b.on) { b.on = true; b.fit(); b.svg.classList.add('on'); }
+      panel.classList.toggle('bm-live', mode === 'sweep'); /* 한 바퀴 그릴 때만 위 테두리를 흐리게 */
+      b.svg.classList.toggle('sweep', mode === 'sweep'); b.svg.classList.toggle('loop', mode === 'loop');
+    },
+    setTone(b, tone) {
       tone = tone || '';
       if (tone !== b.tone) { b.svg.classList.toggle('low', tone === 'low'); b.svg.classList.toggle('mute', tone === 'mute'); b.tone = tone; }
-      k = Math.max(0, Math.min(1, k)); const q = Math.round(k * 1000) / 1000; if (q === b.k) return; b.k = q;
-      b.t.style.strokeDashoffset = 1000 * (1 - q); /* 꼬리: 시작점 ~ 1000·k */
-      b.h.style.strokeDashoffset = 28 - 1000 * q; /* 머리: 꼬리 끝 28 */
+    },
+    /* 계속 도는 빛. 같은 판에 다시 부르면 색만 바꿈 */
+    loop(panel, tone) {
+      if (!panel) return;
+      if (RM()) { this.off(panel); return; }
+      const b = this.get(panel); this.setTone(b, tone);
+      if (b.raf) return;
+      cancelAnimationFrame(b.sw || 0); b.sw = 0;
+      this.show(panel, b, 'loop'); b.last = performance.now();
+      const step = now => {
+        if (RM()) { beam.off(panel); return; } /* 간소 모드 · 움직임 줄이기로 바뀌면 바로 멈춤 */
+        const dt = Math.min(100, now - b.last); b.last = now;
+        b.pos = (b.pos + dt / (b.tone === 'low' ? 2000 : 3000) * 1000) % 1000;
+        for (let i = 0; i < TAIL.length; i++) b.tail[i].style.strokeDashoffset = TAIL[i][0] - b.pos; /* 각 조각의 끝 = 빛 머리 위치 */
+        b.raf = requestAnimationFrame(step);
+      };
+      b.raf = requestAnimationFrame(step);
+    },
+    tone(panel, tone) { const b = panel && panel._bm; if (b && b.raf) this.setTone(b, tone); },
+    /* 한 바퀴 그림(sweep 용): k = 0 → 1 */
+    set(panel, k) {
+      if (!panel) return;
+      if (RM()) { this.off(panel); return; }
+      const b = this.get(panel); this.show(panel, b, 'sweep'); this.setTone(b, '');
+      b.t.style.strokeDashoffset = 1000 * (1 - Math.max(0, Math.min(1, k)));
     },
     off(panel) {
-      const b = panel && panel._bm; if (!b) return; cancelAnimationFrame(b.sw || 0);
-      b.on = false; b.k = -1; b.svg.classList.remove('on'); panel.classList.remove('bm-live');
+      const b = panel && panel._bm; if (!b) return;
+      cancelAnimationFrame(b.sw || 0); cancelAnimationFrame(b.raf || 0); b.sw = 0; b.raf = 0;
+      b.on = false; b.svg.classList.remove('on', 'loop', 'sweep'); panel.classList.remove('bm-live');
     },
-    /* 들어올 때 한 바퀴(≤900ms) 뒤 고정 테두리 */
     sweep(panel, ms) {
       if (!panel || RM()) return;
       const D = ms || 800, t0 = performance.now(), b = this.get(panel); cancelAnimationFrame(b.sw || 0);
       const step = now => {
         const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
-        this.set(panel, e, '');
+        this.set(panel, e);
         if (k < 1) b.sw = requestAnimationFrame(step); else this.off(panel);
       };
       b.sw = requestAnimationFrame(step);
     }
   };
+  /* 탭을 숨기면 도는 빛을 멈추고, 다시 보이면 이어서 돈다 */
+  document.addEventListener('visibilitychange', () => {
+    document.querySelectorAll('.panel').forEach(p => { const b = p._bm; if (!b || !b.on || !b.svg.classList.contains('loop')) return;
+      if (document.hidden) { cancelAnimationFrame(b.raf); b.raf = 0; } else if (!b.raf) { const tone = b.tone; b.on = true; beam.loop(p, tone); } });
+  });
   function say(t) { const el = $('#sr'); if (!el) return; el.textContent = ''; setTimeout(() => { el.textContent = t; }, 30); }
 
-  window.SimFX = { scramble, flash, comm, map, warp, alarm, hazard, radio, beam };
+  window.SimFX = { scramble, flash, comm, map, warp, alarm, hazard, radio, beam, stop };
 })();
