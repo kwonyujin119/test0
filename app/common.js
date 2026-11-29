@@ -242,11 +242,11 @@ const UiTheme = {
 };
 if (typeof document !== 'undefined' && document.body) { fillIcons(document); UiTheme.init(); }
 
-/* ---------- 커서 스포트라이트 — DPV 창 안에서 마우스를 따라다니는 은은한 빛 ----------
+/* ---------- 커서 포인트 — DPV 창 안에서 마우스 끝을 따라다니는 작은 빛점 ----------
    · 마우스(정밀 포인터)가 있는 기기에서만. 휴대폰 · 태블릿 터치, 움직임 줄이기 설정이면 켜지지 않음
    · 발표 화면(present.html)은 청중 화면이라 빼고, 발표에는 기존 레이저 포인터를 씀
-   · 클릭 · 글자 선택을 막지 않음(pointer-events: none), 화면 색을 바꾸지 않을 만큼 옅게. 작업장 색(--ws-dot)이 있으면 그 색
-   · 끄기/켜기: 명령 찾기(Ctrl+K) → '커서 스포트라이트' 또는 localStorage 'dpv:spot' = '0' */
+   · 클릭 · 글자 선택을 막지 않음(pointer-events: none). 가운데는 거의 비쳐서 누를 곳을 가리지 않음. 작업장 색(--ws-dot)
+   · 끄기/켜기: 명령 찾기(Ctrl+K) → '커서 포인트' 또는 localStorage 'dpv:spot' = '0' */
 const CursorSpot = {
   KEY: 'dpv:spot', el: null, x: -999, y: -999, raf: 0,
   on() { try { return localStorage.getItem(this.KEY) !== '0'; } catch (e) { return true; } },
