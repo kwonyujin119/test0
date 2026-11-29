@@ -11,7 +11,8 @@
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (q.get('ui') === '0') document.body.classList.add('noui');
   const cv = document.getElementById('c'), ARIA = cv.getAttribute('aria-label'), veil = document.getElementById('veil');
-  const fail = () => { document.getElementById('err').style.display = 'grid'; veil.classList.add('off'); };
+  const toParent = m => { try { if (window.parent !== window) window.parent.postMessage(m, location.origin); } catch (e) { } };
+  const fail = () => { document.getElementById('err').style.display = 'grid'; veil.classList.add('off'); toParent({ sim: 'fail' }); };
   if (!window.THREE) return fail();
   let R;
   try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: false, preserveDrawingBuffer: STILL, powerPreference: 'high-performance' }); }
@@ -293,7 +294,7 @@
   /* ---------- 그리기 ---------- */
   const ready = { plate: false };
   let started = false;
-  function maybeStart() { if (started || !ready.plate) return; started = true; resize(); if (STILL) { prewarm(); draw(T); veil.classList.add('off'); window.__ready = true; } else { prewarm(); veil.classList.add('off'); kick(); window.__ready = true; } }
+  function maybeStart() { if (started || !ready.plate) return; started = true; resize(); if (STILL) { prewarm(); draw(T); veil.classList.add('off'); window.__ready = true; } else { prewarm(); veil.classList.add('off'); kick(); window.__ready = true; } toParent({ sim: 'ready' }); }
   function prewarm() { for (let i = 0; i < 200; i++) { stepSmoke(1 / 15); } stepEmbers(.01, 0); }
   let T = 3.2, last = performance.now(), running = false;
   const SPEED = RM ? .3 : 1;

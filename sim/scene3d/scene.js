@@ -137,14 +137,15 @@
     if (ladder) { const lg = new THREE.Group(); lg.position.set(0, 3.1, -2.5); g.add(lg); const lr = M(0xD0D4DA, { metalness: .6, roughness: .35 }); box(.9, .35, 11, lr, 0, 0, 5.5, lg); lg.rotation.x = -.62; }
     return g;
   }
-  engine(-13, 11.5, Math.PI / 2, '펌프차 1', false); // 선착대(도착 직후 장면에는 이것만)
+  const E1 = engine(-13, 11.5, Math.PI / 2, '펌프차 1', false); // 선착대(도착 직후 장면에는 이것만)
   /* 출동대 전개(교육생이 결정한 뒤 「전개 보기」로 보여 줌): 펌프차 2 · 고가사다리차 · 수관 · 진입 대원 */
+  let ladderDEP = null;
   const DEP = new THREE.Group(); S.add(DEP); let mark = S.children.length;
   const toDEP = () => { const add = S.children.slice(mark); add.forEach(o => DEP.add(o)); mark = S.children.length; };
   engine(5, 16.5, -Math.PI / 2, '펌프차 2', false);
   engine(-1.5, 11.5, Math.PI / 2, '고가사다리차', false);
   { // 사다리: 바람 위쪽(왼쪽)에서 4층 요구조자 창으로
-    const lg = new THREE.Group(); lg.position.set(-3.2, 3.3, 11.5); S.add(lg);
+    const lg = new THREE.Group(); lg.position.set(-3.2, 3.3, 11.5); S.add(lg); ladderDEP = lg;
     const tgt = new THREE.Vector3(-1.9, 3 * 3.6 + 1.3, 7.6); const L = lg.position.distanceTo(tgt);
     const lr = M(0xD0D4DA, { metalness: .6, roughness: .35 }); box(.9, .35, L, lr, 0, 0, L / 2, lg); box(1.1, .5, .9, lr, 0, 0, L - .2, lg);
     lg.lookAt(tgt); cyl(.6, .7, .5, M(0x8A8F99, { metalness: .5 }), -3.2, 3.05, 11.5);
@@ -152,12 +153,13 @@
   toDEP();
   // 지휘차 + 현장지휘소(길 건너 보도)
   const CP = new THREE.Vector3(-1.5, 0, 25.5);
-  (() => {
+  const CMDCAR = (() => {
     const g = new THREE.Group(); g.position.set(CP.x - 8, 0, CP.z + 1.5); g.rotation.y = Math.PI / 2; S.add(g);
     box(2.2, 1.9, 5.2, M(0xF4F4F4, { roughness: .4 }), 0, 1.45, 0, g); box(2.24, .35, 5.2, M(0xE4521B), 0, 1.25, 0, g);
     for (const zz of [-1.7, 1.7]) for (const xx of [-1.1, 1.1]) { const wh = cyl(.45, .45, .35, M(0x111111), xx, .45, zz, g); wh.rotation.z = Math.PI / 2; }
     const bar = box(1.4, .18, .35, M(0xFF3322, { emissive: 0xFF3322, emissiveIntensity: 2 }), 0, 2.5, 1, g); bar.userData.flash = true;
     plane(3.6, .6, textTex('현장지휘차', { w: 480, h: 80, bg: '#E4521B', size: 52 }), 1.13, 1.8, 0, Math.PI / 2, g, .5);
+    return g;
   })();
   // 지휘소 깃발 · 상황판
   cyl(.05, .05, 3.2, M(0xCCCCCC, { metalness: .6 }), CP.x + 3.2, 1.6, CP.z + 6);
@@ -287,6 +289,10 @@
     left: { name: '좌측', pos: [-40, 10, 10], tgt: [-6, 8, 0] },
     rear: { name: '후면', pos: [6, 9, -34], tgt: [3, 7, -4] },
     right: { name: '우측(인접 6층과 붙음)', pos: [34, 15, 26], tgt: [8, 8, 0] },
+    ev: { name: '전기차', pos: [4.5, 17, 13.5], tgt: [4.5, .5, 8.9] },
+    hyd: { name: '소화전 · 중요탱크', pos: [-14, 8, 27], tgt: [-19, 1.2, 10] },
+    aerialv: { name: '굴절차 · 소형사다리차', pos: [24, 9, 33], tgt: [6, 8, 9] },
+    entry: { name: '주출입구', pos: [7.8, 16, 14], tgt: [7.6, .6, 8.2] },
     top: { name: '위에서', pos: [-2, 62, 30], tgt: [0, 2, 6] },
   };
   let target = new THREE.Vector3(...V.cmd.tgt), sph0 = new THREE.Spherical().setFromVector3(new THREE.Vector3(...V.cmd.pos).sub(target));
@@ -339,6 +345,118 @@
   addEventListener('resize', resize);
   const flashers = []; S.traverse(o => { if (o.userData && o.userData.flash) flashers.push(o); });
   let last = performance.now(), T = 0, running = false; const SPEED = RM ? .25 : 1;
+  /* ---------- 롤플레잉 연출(?rp=1): 단계 · 판단 · 표지에 따라 차량 · 장비가 움직임 ----------
+     부모(롤플레잉)가 {sim:'state', stage, point, flags} 를 보내면 아래 조건이 처음 맞을 때 한 번씩 움직인다.
+     교안에서 열 때(rp 없음)는 아무것도 바꾸지 않는다. */
+  const RP = q.get('rp') === '1';
+  const TW = [];
+  const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+  const tween = (dur, fn, done) => { const t = { t: 0, dur: RM ? Math.min(dur, .3) : dur, fn, done }; TW.push(t); return t; };
+  const slideIn = (g, axis, from, dur, done) => { const to = g.position[axis]; g.position[axis] = from; g.visible = true; tween(dur, k => { g.position[axis] = from + (to - from) * ease(k); }, done); };
+  const RPS = { stage: '', point: '', flags: new Set(), done: {} };
+  let rpStep = () => { }, rpApply = () => { };
+  if (RP) {
+    const E1home = E1.position.x; E1.position.x = -95;
+    const CMDhome = CMDCAR.position.x; CMDCAR.visible = false; AI.visible = ring.visible = false;
+    DEP.visible = false; if (ladderDEP) ladderDEP.visible = false; /* 4층 구조는 굴절차가 맡음 */
+    // 중요탱크 + 소화전 → 탱크 → 1선 펌프 수관
+    const TK = engine(-25, 11.5, Math.PI / 2, '중요탱크', false); TK.visible = false;
+    const tkHose = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[hyd.x, .3, hyd.z], [-18, .15, 8.6], [-22, .15, 10.2], [-20.8, .3, 11.5], [-17, .15, 12.8], [-14.2, .3, 12.6]].map(p => new THREE.Vector3(...p))), 50, .1, 6), M(0xEDE6D2)); tkHose.visible = false; S.add(tkHose);
+    // 임시의료소 텐트(B면 쪽 건너편 보도)
+    const TENT = new THREE.Group(); TENT.position.set(-24, 0, 23.5); S.add(TENT); TENT.visible = false;
+    box(4, .1, 3, M(0xF4F4F4), 0, 2.4, 0, TENT); [[-1.9, -1.4], [1.9, -1.4], [-1.9, 1.4], [1.9, 1.4]].forEach(([x, z]) => cyl(.06, .06, 2.4, M(0x9AA0A8, { metalness: .5 }), x, 1.2, z, TENT));
+    plane(1.4, 1.4, textTex('✚', { w: 128, h: 128, bg: '#ffffff', fg: '#D7261E', size: 110 }), 0, 1.8, -1.52, Math.PI, TENT, .3);
+    plane(3.6, .6, textTex('임시의료소', { w: 480, h: 80, bg: '#1E7A3A', size: 50 }), 0, 2.85, -1.52, Math.PI, TENT, .6);
+    // 굴절사다리차: 2단 붐을 펴서 4층 창가로
+    const AE = engine(9.5, 11.5, -Math.PI / 2, '굴절사다리차', false); AE.visible = false;
+    const AEG = new THREE.Group(); S.add(AEG); AEG.visible = false;
+    const lrm = M(0xD8DCE2, { metalness: .6, roughness: .35 });
+    const seg = () => { const m = new THREE.Mesh(new THREE.BoxGeometry(.55, .45, 1), lrm); AEG.add(m); return m; };
+    const s1 = seg(), s2 = seg(), bk = new THREE.Mesh(new THREE.BoxGeometry(1.4, .9, 1), M(0xF2F2F2, { roughness: .5 })); AEG.add(bk);
+    const BP = new THREE.Vector3(10.5, 3.4, 11.5), L1 = 7.2, L2 = 7.2;
+    const T0 = new THREE.Vector3(7, 4.2, 11.5), T1 = new THREE.Vector3(1.8, 12.5, 8.9), Tm = new THREE.Vector3(9, 9, 11);
+    const place = (m, a, b) => { m.position.copy(a).add(b).multiplyScalar(.5); m.scale.z = Math.max(.01, a.distanceTo(b)); m.lookAt(b); };
+    function boomTo(T) {
+      const d = T.clone().sub(BP), hz = new THREE.Vector3(d.x, 0, d.z), r = hz.length(); hz.normalize();
+      const D = Math.min(L1 + L2 - .01, Math.max(.01, Math.hypot(r, d.y)));
+      const a = Math.atan2(d.y, r), al = Math.acos(Math.min(1, (L1 * L1 + D * D - L2 * L2) / (2 * L1 * D))), e = a + al;
+      const E = BP.clone().add(hz.clone().multiplyScalar(L1 * Math.cos(e))).add(new THREE.Vector3(0, L1 * Math.sin(e), 0));
+      place(s1, BP, E); place(s2, E, T); bk.position.copy(T); bk.lookAt(T.x - hz.x, T.y, T.z - hz.z);
+    }
+    boomTo(T0);
+    const lerp3 = (a, b, k) => a.clone().lerp(b, k);
+    // 소형사다리차(18m): 사다리를 5층 창으로 뽑아 올림
+    const L18 = engine(17, 16.8, -Math.PI / 2, '소형사다리 18m', false); L18.visible = false;
+    const LDG = new THREE.Group(); LDG.position.set(17.5, 3.2, 15.2); S.add(LDG); LDG.visible = false;
+    const ldl = 13.5; box(.8, .3, 1, lrm, 0, 0, .5, LDG); LDG.children[0].geometry.translate(0, 0, 0);
+    const ladderMesh = LDG.children[0]; ladderMesh.scale.z = .05; ladderMesh.position.z = .025;
+    LDG.lookAt(new THREE.Vector3(7.5, 4 * FH + 1.6, 7.7));
+    // 생활안전차 + 드론
+    const SAFE = new THREE.Group(); SAFE.position.set(24, 0, 22); SAFE.rotation.y = -Math.PI / 2; S.add(SAFE); SAFE.visible = false;
+    box(2.2, 2, 5, M(0xF4F4F4, { roughness: .4 }), 0, 1.5, 0, SAFE); box(2.24, .35, 5, M(0xF2C200), 0, 1.2, 0, SAFE);
+    const sbar = box(1.3, .18, .35, M(0xFF3322, { emissive: 0xFF3322, emissiveIntensity: 2 }), 0, 2.6, 1, SAFE); sbar.userData.flash = true;
+    plane(3.4, .55, textTex('생활안전', { w: 420, h: 70, bg: '#F2C200', fg: '#1b2230', size: 46 }), 1.13, 1.9, 0, Math.PI / 2, SAFE, .3);
+    const DR = new THREE.Group(); S.add(DR); DR.visible = false; DR.position.set(22, 2.6, 22);
+    box(.7, .2, .7, M(0x22262E), 0, 0, 0, DR); const rot = [];
+    [[-.6, -.6], [.6, -.6], [-.6, .6], [.6, .6]].forEach(([x, z]) => { box(.5, .06, .1, M(0x22262E), x / 2, 0, z / 2, DR); const r = cyl(.38, .38, .02, M(0xAAB4C3, { transparent: true, opacity: .6 }), x, .12, z, DR); rot.push(r); });
+    const drL = sph(.07, M(0xFF3030, { emissive: 0xFF2020, emissiveIntensity: 3 }), 0, -.15, .3, DR);
+    const drCone = new THREE.Mesh(new THREE.ConeGeometry(4, 10, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0x6FB2FF, transparent: true, opacity: .07, side: THREE.DoubleSide, depthWrite: false })); drCone.position.y = -5; DR.add(drCone);
+    let droneMode = 0, droneT = 0;
+    // 전기차 + 불 + 질식소화덮개
+    const EV = new THREE.Group(); EV.position.set(4.5, 0, 8.95); EV.rotation.y = Math.PI / 2; S.add(EV);
+    box(1.8, .8, 4.3, M(0xCFD6E0, { roughness: .3, metalness: .4 }), 0, .7, 0, EV); box(1.6, .6, 2.2, M(0x33445C, { roughness: .2, metalness: .5 }), 0, 1.35, -.2, EV);
+    box(1.82, .08, 4.32, M(0x3CCB8B, { emissive: 0x3CCB8B, emissiveIntensity: .4 }), 0, .55, 0, EV);
+    for (const zz of [-1.4, 1.4]) for (const xx of [-.9, .9]) { const wh = cyl(.36, .36, .25, M(0x111111), xx, .36, zz, EV); wh.rotation.z = Math.PI / 2; }
+    const evFl = [], evL = new THREE.PointLight(0xFF7A2A, 0, 12, 2); evL.position.set(4.5, 1, 8.95); S.add(evL);
+    for (let i = 0; i < 6; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 })); sp.userData = { ph: Math.random() * 6.28, x: (Math.random() - .5) * 3.6, z: (Math.random() - .5) * 1.4 }; S.add(sp); evFl.push(sp); }
+    const BL = box(2.2, 1.9, 4.8, M(0x8A8F99, { roughness: 1 }), 4.5, .95, 8.95); BL.visible = false; BL.rotation.y = Math.PI / 2;
+    let evBurn = 0;
+    // 폭발 섬광 · RIT 3명 · 회의 지휘관
+    const BOOM = new THREE.PointLight(0xFFAA55, 0, 45, 2); BOOM.position.set(-3, FH * 2 + 1.9, DP / 2 + 1.5); S.add(BOOM);
+    const boomSp = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 })); boomSp.position.copy(BOOM.position); S.add(boomSp);
+    const RIT = [0, 1, 2].map(i => { const g = crew(CP.x + 2 + i * .8, CP.z - 3, Math.PI); g.visible = false; return g; });
+    const MEET = [[1.6, 1], [2.4, .2], [2.6, -.9], [1.8, -1.6]].map(([dx, dz]) => { const g = crew(CP.x + dx + 1.5, CP.z + dz + 4, -Math.PI / 2); g.visible = false; return g; });
+    [TK, AE, L18, SAFE].forEach(g => g.traverse(o => { if (o.userData && o.userData.flash) flashers.push(o); }));
+    const AFTER_CMD = ['command', 'reinforce', 'active', 'knockdown', 'meeting', 'done'];
+    const once = (k, fn) => { if (!RPS.done[k]) { RPS.done[k] = true; fn(); } };
+    rpApply = m => {
+      RPS.stage = m.stage || ''; RPS.point = m.point || ''; RPS.flags = new Set(m.flags || []);
+      const F = RPS.flags, st = RPS.stage;
+      if (st && st !== 'dispatch') once('e1', () => tween(2.4, k => { E1.position.x = E1.position.x + (E1home - E1.position.x) * Math.min(1, ease(k) + .02); }));
+      if (AFTER_CMD.includes(st)) once('cmd', () => slideIn(CMDCAR, 'x', CMDhome - 45, 3, () => { AI.visible = ring.visible = true; }));
+      if (F.has('first_tasks')) once('tank', () => { slideIn(TK, 'x', -80, 3, () => { tkHose.visible = true; }); TENT.visible = true; TENT.scale.setScalar(.01); tween(1.2, k => TENT.scale.setScalar(Math.max(.01, ease(k)))); });
+      if (F.has('reinforce')) once('dep', () => { DEP.visible = true; DEP.position.x = -45; tween(3, k => { DEP.position.x = -45 * (1 - ease(k)); }); });
+      if (['reinforce', 'active', 'knockdown', 'meeting', 'done'].includes(st)) once('safe', () => slideIn(SAFE, 'x', 70, 2.6));
+      if (F.has('aerial_use')) once('aerial', () => {
+        slideIn(AE, 'x', 60, 2.4, () => { AEG.visible = true; tween(3.2, k => boomTo(lerp3(T0, T1, ease(k))), () => tween(1.4, () => { }, () => { people.forEach(g => g.visible = false); tween(2.2, k => boomTo(lerp3(T1, Tm, ease(k)))); })); });
+        slideIn(L18, 'x', 70, 2.8, () => { LDG.visible = true; tween(3, k => { const z = .05 + (ldl - .05) * ease(k); ladderMesh.scale.z = z; ladderMesh.position.z = z / 2; }); });
+      });
+      if (F.has('drone')) once('drone', () => { DR.visible = true; droneMode = 1; droneT = 0; });
+      if (RPS.point === 'e1' && !F.has('ev_ok')) evBurn = 1;
+      if (F.has('ev_ok')) once('blanket', () => { BL.visible = true; BL.scale.y = .01; tween(1.2, k => { BL.scale.y = Math.max(.01, ease(k)); evBurn = 1 - k; }); });
+      if (['knockdown', 'meeting', 'done'].includes(st)) evBurn = 0;
+      if (RPS.point === 'p8') once('boom', () => {
+        tween(1.4, k => { const f = k < .15 ? k / .15 : 1 - (k - .15) / .85; BOOM.intensity = 500 * f; boomSp.material.opacity = f; boomSp.scale.setScalar(2 + 10 * k); });
+        RIT.forEach((g, i) => { g.visible = true; const a = g.position.clone(), b = new THREE.Vector3(7.6 + i * .5, 0, 8.3); g.lookAt(b.x, 0, b.z); tween(5 + i * .4, k => { g.position.lerpVectors(a, b, ease(k)); g.position.y = Math.abs(Math.sin(k * 40)) * .08; }, () => { g.visible = false; }); });
+      });
+      if (st === 'meeting') once('meet', () => MEET.forEach(g => { g.visible = true; }));
+      kick();
+    };
+    let rpLast = performance.now();
+    rpStep = (t, dt0) => {
+      const now = performance.now(), dt = RM ? dt0 : Math.min(.25, (now - rpLast) / 1000); rpLast = now; /* 느린 기기에서도 연출이 제시간에 끝나게 실제 시간 기준 */
+      for (let i = TW.length - 1; i >= 0; i--) { const w = TW[i]; w.t = Math.min(1, w.t + dt / w.dur); w.fn(w.t); if (w.t >= 1) { TW.splice(i, 1); if (w.done) w.done(); } }
+      if (RPS.stage === 'dispatch') E1.position.x = Math.min(-28, E1.position.x + dt * 5);
+      if (droneMode) {
+        droneT += dt; rot.forEach(r => r.rotation.y += dt * 40);
+        if (droneMode === 1) { const k = Math.min(1, droneT / 3); DR.position.set(22 - 4 * k, 2.6 + 20 * ease(k), 22 - 6 * k); if (k >= 1) { droneMode = 2; droneT = 0; } }
+        else { const a = droneT * .35; DR.position.set(Math.cos(a) * 17, 22.5 + Math.sin(droneT * 1.3) * .4, Math.sin(a) * 15); }
+        drL.material.emissiveIntensity = Math.sin(t * 8) > 0 ? 3 : .3;
+      }
+      evL.intensity = evBurn * (14 + Math.sin(t * 13) * 5);
+      evFl.forEach(f => { const u = f.userData, k = (t * 1.6 + u.ph) % 1; f.position.set(4.5 + u.x * .55, .6 + k * 1.8, 8.95 + u.z * .5); const s = (1 - k) * 1.6 + .4; f.scale.set(s, s * 1.3, 1); f.material.opacity = evBurn * (1 - k) * .9; });
+    };
+  }
   /* 롤플레잉 배경으로 쓸 때(같은 사이트 부모만): {sim:'view', v} · {sim:'fire', k:0~1} · {sim:'dep', on} · {sim:'pause', on} */
   let FIRE = 1, PAUSED = false;
   addEventListener('message', e => {
@@ -346,6 +464,8 @@
     const m = e.data;
     if (m.sim === 'view' && Object.prototype.hasOwnProperty.call(V, m.v) && m.v !== view) go(m.v, PAUSED);
     if (m.sim === 'fire') FIRE = Math.max(0, Math.min(1, +m.k || 0));
+    if (m.sim === 'state') rpApply(m);
+    if (RP && ['ai', 'v4', 'dep'].includes(m.sim)) { kick(); return; } /* 롤플레잉 연출이 직접 맡음 */
     if (m.sim === 'dep') { DEP.visible = !!m.on; bD.setAttribute('aria-pressed', String(DEP.visible)); }
     if (m.sim === 'pause') PAUSED = !!m.on;
     if (m.sim === 'ai') { AI.visible = ring.visible = !!m.on; }                 /* 47 AI(지휘대장)는 지휘대 단계부터 */
@@ -353,12 +473,13 @@
     kick();
   });
   function frame(now) {
-    const dt0 = Math.min(.05, (now - last) / 1000), dt = dt0 * SPEED; last = now; T += dt;
-    if (tw) { tw.t = Math.min(1, tw.t + dt0 / 1.2); const k = tw.t < .5 ? 2 * tw.t * tw.t : 1 - Math.pow(-2 * tw.t + 2, 2) / 2; target.lerpVectors(tw.t0, tw.t1, k); const arc = Math.sin(Math.PI * k) * Math.min(1, Math.abs(tw.dth) / 1.2); sph0.radius = tw.s0.radius + (tw.s1.radius - tw.s0.radius) * k + arc * 14; sph0.phi = Math.max(.15, tw.s0.phi + (tw.s1.phi - tw.s0.phi) * k - arc * .75); /* 크게 돌 때는 위로 올라가 옆 건물을 지나치지 않게 */ sph0.theta = tw.th0 + tw.dth * k; if (tw.t >= 1) tw = null; }
+    const rdt = Math.min(.25, (now - last) / 1000), dt0 = Math.min(.05, rdt), dt = dt0 * SPEED; last = now; T += dt; /* 시점 이동은 실제 시간(rdt) 기준 */
+    if (tw) { tw.t = Math.min(1, tw.t + rdt / 1.2); const k = tw.t < .5 ? 2 * tw.t * tw.t : 1 - Math.pow(-2 * tw.t + 2, 2) / 2; target.lerpVectors(tw.t0, tw.t1, k); const arc = Math.sin(Math.PI * k) * Math.min(1, Math.abs(tw.dth) / 1.2); sph0.radius = tw.s0.radius + (tw.s1.radius - tw.s0.radius) * k + arc * 14; sph0.phi = Math.max(.15, tw.s0.phi + (tw.s1.phi - tw.s0.phi) * k - arc * .75); /* 크게 돌 때는 위로 올라가 옆 건물을 지나치지 않게 */ sph0.theta = tw.th0 + tw.dth * k; if (tw.t >= 1) tw = null; }
     applyCam(); animate(T, dt); R.render(S, cam);
     if (!STILL && !document.hidden && !PAUSED) requestAnimationFrame(frame); else running = false;
   }
   function animate(t, dt) {
+    rpStep(t, dt);
     for (const f of flames) { const u = f.userData; const k = (t * u.sp + u.ph) % 1; f.position.set(u.base.x + Math.sin(t * 3 + u.ph) * .25, u.base.y + k * 2.6, u.base.z + k * .6); const s = (1 - k) * 2.2 + .6; f.scale.set(s, s * 1.3, 1); f.material.opacity = (1 - k) * .95 * FIRE; }
     fireLights.forEach((l, i) => l.intensity = (50 + Math.sin(t * 9 + i * 2) * 12 + Math.sin(t * 23 + i) * 8) * FIRE);
     sideL.intensity = (20 + Math.sin(t * 11) * 6) * FIRE;

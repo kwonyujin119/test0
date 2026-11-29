@@ -7,7 +7,9 @@
   const Q = new URLSearchParams(location.search);
   const FAST = Q.get('fast') === '1';
   const FAST_LIMIT = Math.max(1, Math.min(60, Number(Q.get('limit')) || 3)); /* ?fast=1&limit=초 */
-  const USE3D = Q.get('2d') !== '1'; /* 기본은 3D 현장 배경, ?2d=1 이면 2D 그림 */
+  /* 배경: 기본은 실사 장면(photo), ?bg=3d 는 상자 3D 현장, ?bg=2d(또는 ?2d=1)는 2D 그림 */
+  const BG = Q.get('2d') === '1' ? '2d' : (Q.get('bg') || 'photo');
+  const USE3D = BG === '3d';
   let G = null; /* 지금 쓰는 그림(Sim3D 또는 SimScene) */
   const SC = (Q.get('s') || 'karaoke').replace(/[^a-z0-9_-]/gi, '');
   const BASE = 'scenario/' + SC + '/';
@@ -142,15 +144,17 @@
   function applyLite() {
     if (!set.lite && !sceneTried && started) {
       sceneTried = true;
-      if (USE3D && window.Sim3D && Sim3D.init($('#cv'), META, { reduced: REDUCED, onfail: () => { /* 3D 를 못 띄우면 2D 로 */
+      const R3 = BG === 'photo' && window.SimPhoto ? SimPhoto : (USE3D && window.Sim3D ? Sim3D : null);
+      if (R3 && R3.init($('#cv'), META, { reduced: REDUCED, onfail: () => { /* 3D 를 못 띄우면 2D 로 */
         document.body.classList.remove('is3d'); G = SimScene.init($('#cv'), META, { reduced: REDUCED }) ? SimScene : null;
-        if (G) { if (curView) G.setView(curView); if (st) G.setFire(st.fire / 100); G.enable(!set.lite && !inAAR); } toast('3D 를 띄울 수 없어 2D 그림으로 진행합니다'); } })) { G = Sim3D; sceneOn = true; document.body.classList.add('is3d'); }
+        if (G) { if (curView) G.setView(curView); if (st) G.setFire(st.fire / 100); G.enable(!set.lite && !inAAR); } toast('장면을 띄울 수 없어 2D 그림으로 진행합니다'); } })) { G = R3; sceneOn = true; document.body.classList.add('is3d'); }
       else { sceneOn = SimScene.init($('#cv'), META, { reduced: REDUCED }); if (sceneOn) G = SimScene; }
       if (G && st) G.setFire(st.fire / 100);
       if (!sceneOn) { set.lite = true; syncSets(); toast('그림을 켤 수 없어 간소 모드로 진행합니다'); }
       else if (curView) G.setView(curView);
     }
     document.body.classList.toggle('lite', set.lite);
+    if (set.lite && window.SimFX) SimFX.warp.set(false);
     if (G) G.enable(!set.lite && !inAAR);
   }
   function closeSet(focusBtn) {
@@ -189,7 +193,7 @@
       $('#odUnits').innerHTML = (o.units || []).map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('');
       $('#odNote').textContent = o.note || ''; $('#odNote').hidden = !o.note;
       ['#hud', '#view'].forEach(q => { const el = $(q); if (el) el.inert = true; });
-      box.hidden = false; box.scrollTop = 0; SimAudio.radio(); say((o.title || '출동지령서') + '. 확인을 누르면 출동합니다');
+      box.hidden = false; box.scrollTop = 0; SimAudio.radio(); say((o.title || '출동지령서') + '. 확인을 누르면 출동 경로 지도로 넘어갑니다');
       const go = $('#odGo'); go.focus({ preventScroll: true });
       const key = e => { if (e.key === 'Tab') { e.preventDefault(); go.focus({ preventScroll: true }); } else if (e.key === 'Escape') { e.preventDefault(); close(); } };
       let closed = false;
@@ -240,7 +244,7 @@
     v.focus = point && point.scene ? point.scene.focus : null;
     curView = v;
     v.dep = flags && (flags.has('aerial_use') || flags.has('reinforce'));
-    v.ai = stage.role === '지휘대'; v.v4 = !(flags && flags.has('aerial_use')); /* 3D 출동대 전개는 후착대 · 특수차량 임무를 준 뒤에만 */
+    v.ai = stage.role === '지휘대'; v.stage = stage.id; v.point = point ? point.id : ''; v.flags = flags ? [...flags] : []; v.v4 = !(flags && flags.has('aerial_use')); /* 3D 출동대 전개는 후착대 · 특수차량 임무를 준 뒤에만 */
     if (G && G.ok) G.setView(v);
   }
   /* 무전 교신: 보기를 고르면 나(선착대장 · 지휘대장)와 받는 쪽(point.to)이 주고받는다. 보기에 say · reply 를 쓰면 그 문장, 없으면 보기 문장으로 만든다 */
@@ -326,6 +330,7 @@
           apply(p.timeoutEffect); resText = '결정 지연 — ' + (p.timeoutResult || '시간이 지났다.'); grade = '지연';
         }
         apply({ min: 1 });
+        view(stage, p); /* 고른 결과(표지)를 3D 연출에 바로 반영 — 무전이 오가는 동안 차량 · 장비가 움직임 */
         const rec = { stage: (stage.role ? '[' + stage.role + '] ' : '') + stage.name, si, id: p.id, title: p.title, text, choice: c ? c.id : null, label: c ? c.label : '(결정 지연)', grade, sec: secTaken, at: startMin, clock: clock(startMin), info: infoUsed, reason: '', order: order.map(x => x.id) };
         log.push(rec);
         box.hidden = true; $('#tbar').hidden = true; $('#tsec').hidden = true;

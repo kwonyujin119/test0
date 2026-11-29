@@ -286,7 +286,7 @@ body.is3d #view::after{background:linear-gradient(180deg,rgba(9,12,20,.45),trans
 #fxWarp{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s;pointer-events:none;mix-blend-mode:screen}
 #fxWarp.on{opacity:.9}
 /* 통신 로더 */
-.comm{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
+.comm{flex:1;min-width:0;display:flex;align-items:center;gap:10px;overflow:hidden}
 .cm-track{flex:1;min-width:0;display:flex;align-items:center}
 .cm-node{position:relative;flex:none;display:grid;place-items:center}
 .cm-node i{width:9px;height:9px;border-radius:50%;background:#2a3450;border:1px solid #3a4870;display:block}
@@ -297,14 +297,15 @@ body.is3d #view::after{background:linear-gradient(180deg,rgba(9,12,20,.45),trans
 .cm-link{flex:1;height:2px;background:#232c44;position:relative;overflow:hidden;min-width:6px}
 .cm-link.done{background:#7a5a46}
 .cm-link.now em{position:absolute;inset:0;background:linear-gradient(90deg,transparent,#9fd0ff,transparent);width:40%;animation:cmFlow 1s linear infinite}
-.cm-now{display:none;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--ac2);white-space:nowrap;font-family:ui-monospace,Menlo,monospace}
+.cm-now b{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cm-now{display:none;min-width:0;overflow:hidden;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--ac2);white-space:nowrap;font-family:ui-monospace,Menlo,monospace}
 .cm-sig{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
 .cm-sig i{width:3px;background:var(--info);border-radius:1px;animation:cmSig 1s infinite ease-in-out}
 .cm-sig i:nth-child(1){height:4px}.cm-sig i:nth-child(2){height:7px;animation-delay:.15s}.cm-sig i:nth-child(3){height:10px;animation-delay:.3s}.cm-sig i:nth-child(4){height:12px;animation-delay:.45s}
 @keyframes cmPulse{50%{box-shadow:0 0 0 7px rgba(255,138,76,0),0 0 18px var(--ac)}}
 @keyframes cmFlow{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
 @keyframes cmSig{50%{opacity:.25}}
-@media (max-width:899px){.cm-track{display:none}.cm-now{display:inline-flex}}
+@media (max-width:1199px){.cm-track{display:none}.cm-now{display:inline-flex}}
 #hud .hrow{padding-bottom:10px}
 /* 상황 표시(텍스트 스크램블) */
 .fx-flash{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.98);z-index:8;text-align:center;pointer-events:none;opacity:0;transition:opacity .3s,transform .3s}
@@ -319,15 +320,15 @@ body.fx-alarm::after{content:"";position:fixed;inset:0;z-index:7;pointer-events:
 body.fx-alarm #view{animation:shake .5s 2}
 @keyframes alarm{from{opacity:.2}to{opacity:1}}
 @keyframes shake{25%{transform:translate(-6px,3px)}50%{transform:translate(5px,-4px)}75%{transform:translate(-3px,-2px)}}
-body.fx-hazard::after{content:"";position:fixed;left:0;right:0;top:0;height:10px;z-index:7;pointer-events:none;background:repeating-linear-gradient(45deg,#ffb300 0 14px,#1a1406 14px 28px);animation:hz 1s linear infinite;box-shadow:0 0 30px rgba(255,180,0,.6)}
+body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:10px;z-index:7;pointer-events:none;background:repeating-linear-gradient(45deg,#ffb300 0 14px,#1a1406 14px 28px);animation:hz 1s linear infinite;box-shadow:0 0 30px rgba(255,180,0,.6)}
 @keyframes hz{to{background-position:28px 0}}
 /* 지도 */
-#fxMap{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(5,7,12,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#fxMap{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;overflow:auto;background:rgba(5,7,12,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #fxMap[hidden]{display:none}
 .mp-card{width:min(860px,100%);background:linear-gradient(165deg,rgba(24,32,50,.95),rgba(9,12,20,.97));border:1px solid rgba(111,178,255,.35);border-radius:18px;padding:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.3)}
 .mp-head small{display:block;font-size:12px;color:var(--info);font-weight:800;letter-spacing:.06em}
 .mp-head b{display:block;font-size:20px;font-family:ui-monospace,"Pretendard Variable",monospace;margin:2px 0 8px}
-.mp-card svg{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #1d2a44}
+.mp-card svg{width:100%;height:auto;max-height:calc(100dvh - 230px);display:block;margin:0 auto;border-radius:12px;border:1px solid #1d2a44}
 .mp-card .sea{fill:#0a1220} .mp-card .bk{fill:#14213a;stroke:#1d2f52} .mp-card .st{stroke:#22365a;stroke-width:6}
 .mp-card .rt-bg{fill:none;stroke:rgba(255,138,76,.18);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
 .mp-card .rt{fill:none;stroke:#FF8A4C;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:route 1.6s .3s ease-out forwards;filter:drop-shadow(0 0 6px #ff8a4c)}
@@ -378,7 +379,7 @@ body.fx-hazard::after{content:"";position:fixed;left:0;right:0;top:0;height:10px
     <strong id="stageName">출동 중</strong>
     <span id="roleTag"></span>
     <div id="chips" hidden></div>
-    <div id="comm" class="comm" aria-label="진행 단계"></div>
+    <div id="comm" class="comm" aria-hidden="true"></div>
     <span id="clock">22:14</span>
     <button class="ibtn" id="btnSet" aria-label="설정" aria-expanded="false" aria-controls="setPanel">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
@@ -401,7 +402,7 @@ body.fx-hazard::after{content:"";position:fixed;left:0;right:0;top:0;height:10px
   <header><small>119 종합상황실</small><h2 id="odTitle">출동지령서</h2><span class="no" id="odNo"></span></header>
   <span class="stamp" aria-hidden="true">출동</span>
   <dl id="odList"></dl><div class="units" id="odUnits"></div><p class="note" id="odNote"></p>
-  <button class="btn pri big" id="odGo">확인 — 출동</button></div></section>
+  <button class="btn pri big" id="odGo">확인 — 출동 경로 보기</button></div></section>
 <div id="roleCard" role="dialog" aria-modal="true" aria-labelledby="rcTitle" hidden><div class="rc"><small id="rcTag">내 역할</small><h2 id="rcTitle"></h2><ul id="rcLines"></ul><button class="btn pri big" id="rcOk">확인 — 계속</button></div></div>
 <div id="caption" aria-live="polite"><div><em id="capWho">상황실</em><span id="capText"></span></div></div>
 
@@ -412,7 +413,7 @@ body.fx-hazard::after{content:"";position:fixed;left:0;right:0;top:0;height:10px
   <p id="sit"></p>
   <div class="reveal" id="reveal" hidden></div>
   <div class="choices" id="choices"></div>
-  <div class="radio" id="radio" hidden></div>
+  <div class="radio" id="radio" aria-live="polite" hidden></div>
   <div class="after" id="after" hidden>
     <p class="result" id="result"></p>
     <div class="learn" id="learn" hidden></div>
@@ -488,6 +489,7 @@ body.fx-hazard::after{content:"";position:fixed;left:0;right:0;top:0;height:10px
 <script src="audio.js" defer></script>
 <script src="scene.js" defer></script>
 <script src="scene3d-bridge.js" defer></script>
+<script src="photo-bridge.js" defer></script>
 <script src="fx.js" defer></script>
 <script src="app.js" defer></script>
 <script>try { if (window.top !== window) document.getElementById('pLink').hidden = true; } catch (e) { } /* 교안 안에서 열리면 교안 링크 숨김 */</script>

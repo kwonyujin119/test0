@@ -10,6 +10,7 @@
     building: 'front', smoke: 'front', fire: 'front', crew1: 'front', crew2: 'front', ladder1: 'front', ev: 'front', evfire: 'front',
     cmdcar: 'cmd', huddle: 'cmd', engine1: 'left', hydrant1: 'left', engine2: 'right', aerial: 'right', ladder18: 'right', safety: 'right', drone: 'top'
   };
+  const POINT = { c4: 'hyd', r2: 'aerialv', e1: 'ev', p8: 'entry' }; /* 3D 연출이 일어나는 판단은 그 장면을 비춤 */
   const S = { ok: false, ready: false, q: [], last: {} };
   function webgl() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
   function post(m) {
@@ -22,7 +23,7 @@
     if (!webgl()) return false;
     try {
       const f = document.createElement('iframe');
-      f.src = '../scene3d/index.html?ui=0&ailabel=0&view=top';
+      f.src = '../scene3d/index.html?ui=0&ailabel=0&rp=1&view=top';
       S.onfail = o && o.onfail; S.dep = false;
       addEventListener('message', e => { if (e.source !== f.contentWindow) return; if (e.data && e.data.sim === 'ready') S.alive = true; if (e.data && e.data.sim === 'fail') fail(); });
       setTimeout(() => { if (!S.alive) fail(); }, 8000);
@@ -35,10 +36,11 @@
   }
   function setView(v) {
     if (!S.ok) return;
-    const view = (v.focus && FOCUS[v.focus]) || CAM[v.cam] || 'cmd';
+    const view = (v.point && POINT[v.point]) || (v.focus && FOCUS[v.focus]) || CAM[v.cam] || 'cmd';
     post({ sim: 'view', v: view });
     if (v.dep) S.dep = true; /* 한 번 전개하면 다시 접지 않음 */
     post({ sim: 'dep', on: !!S.dep });
+    if (v.stage) post({ sim: 'state', stage: v.stage, point: v.point || '', flags: v.flags || [] }); /* 3D 연출: 차량 · 장비 움직임 */
     if (v.ai != null) post({ sim: 'ai', on: !!v.ai });
     if (v.v4 != null) post({ sim: 'v4', on: !!v.v4 });
   }

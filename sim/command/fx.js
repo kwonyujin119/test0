@@ -76,10 +76,11 @@
         <div class="mp-foot"><span>거리 <b>${esc(o.distance || '')}</b></span><span>도착 예정 <b>${esc(o.eta || '')}</b></span><span class="mp-st" id="mpStatus">위치 확인 중…</span></div>
         <button class="btn pri big" id="mpGo" disabled>출동</button></div>`;
       box.hidden = false; ['#hud', '#view'].forEach(q => { const el = $(q); if (el) el.inert = true; });
+      const card = box.querySelector('.mp-card'); card.tabIndex = -1; card.focus({ preventScroll: true });
       say('지도: ' + (o.stationName || '') + '에서 ' + (o.targetName || '') + '까지 ' + (o.distance || '') + ', 도착 예정 ' + (o.eta || ''));
       scramble($('#mpTitle'), o.targetName || '', 700);
       const go = $('#mpGo');
-      (async () => { await sleep(RM() ? 200 : 1600); $('#mpStatus').textContent = '위치 확인 완료'; $('#mpStatus').classList.add('ok'); go.disabled = false; go.focus({ preventScroll: true }); if (FAST) close(); })();
+      (async () => { await sleep(RM() ? 200 : 1600); $('#mpStatus').textContent = '위치 확인 완료'; $('#mpStatus').classList.add('ok'); go.disabled = false; say('위치 확인 완료. 출동을 누르세요'); go.scrollIntoView({ block: 'nearest' }); go.focus({ preventScroll: true }); if (FAST) close(); })();
       const close = () => { if (box.hidden) return; box.hidden = true; ['#hud', '#view'].forEach(q => { const el = $(q); if (el) el.inert = false; }); document.removeEventListener('keydown', key, true); res(); };
       const key = e => { if (e.key === 'Escape' && !go.disabled) { e.preventDefault(); close(); } else if (e.key === 'Tab') { e.preventDefault(); go.focus({ preventScroll: true }); } };
       go.onclick = close; document.addEventListener('keydown', key, true);
@@ -97,9 +98,9 @@
       if (!on) return;
       const cv = this.cv, g = cv.getContext('2d');
       const fit = () => { cv.width = innerWidth * Math.min(1.5, devicePixelRatio || 1); cv.height = innerHeight * Math.min(1.5, devicePixelRatio || 1); };
-      fit(); addEventListener('resize', fit);
+      fit(); if (!this.fitOn) { this.fitOn = true; addEventListener('resize', () => { if (this.on) fit(); }); }
       this.st = Array.from({ length: 160 }, () => ({ a: Math.random() * 6.283, r: Math.random(), v: .4 + Math.random() * .9, c: Math.random() < .12 ? (Math.random() < .5 ? '#ff4a4a' : '#4a7dff') : '#cfe3ff' }));
-      let last = performance.now();
+      let last = performance.now(); const gen = this.gen = (this.gen || 0) + 1;
       const step = now => {
         const dt = Math.min(.05, (now - last) / 1000); last = now;
         const w = cv.width, h = cv.height, cx = w / 2, cy = h * .46, R = Math.hypot(w, h) * .6;
@@ -110,7 +111,8 @@
           g.strokeStyle = s.c; g.globalAlpha = Math.min(1, s.r * 2); g.lineWidth = 1 + s.r * 3; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
         }
         g.globalAlpha = 1;
-        if (!document.hidden) this.raf = requestAnimationFrame(step); else this.on && setTimeout(() => this.on && (this.raf = requestAnimationFrame(step)), 500);
+        if (gen !== this.gen) return;
+        if (!document.hidden) this.raf = requestAnimationFrame(step); else setTimeout(() => { if (this.on && gen === this.gen) this.raf = requestAnimationFrame(step); }, 500);
       };
       this.raf = requestAnimationFrame(step);
     }
@@ -166,10 +168,9 @@
       const ms = Math.max(700, [...l.text].length * 34) * (mul || 1);
       const stop = wave(d.querySelector('canvas'), ms);
       if (window.SimAudio) SimAudio.radio();
-      say(l.who + ': ' + l.text);
       await hyper(d.querySelector('.tx'), l.text, ms * .75);
       if (hl) d.querySelector('.tx').innerHTML = hl(l.text);
-      await sleep(ms * .25 + 120); stop(); d.classList.add('done');
+      await sleep(Math.max(ms * .25 + 120, RM() ? Math.max(900, [...l.text].length * 38) * (mul || 1) - ms * .75 : 0)); stop(); d.classList.add('done');
     }
   }
   function say(t) { const el = $('#sr'); if (!el) return; el.textContent = ''; setTimeout(() => { el.textContent = t; }, 30); }
