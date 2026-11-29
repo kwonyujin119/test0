@@ -109,7 +109,7 @@ body.lite #cv{display:none} body.lite #liteBg{display:block}
 #hud{text-shadow:0 1px 2px rgba(0,0,0,.7)}
 .gh b small{font-size:12px;font-weight:400;color:var(--mu);margin-left:1px}
 .g{min-width:0}
-.gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:#C3C8CF;margin-bottom:3px;white-space:nowrap}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:#D5D9DE;margin-bottom:3px;white-space:nowrap}
 .gh span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .gh b{flex:none}
 .gh b{color:var(--tx);font-size:14px}
@@ -129,7 +129,9 @@ body.lite #cv{display:none} body.lite #liteBg{display:block}
 /* 판단 카드 */
 #card{position:fixed;z-index:7;right:40px;bottom:calc(40px + env(safe-area-inset-bottom));width:clamp(480px,42vw,680px);max-height:calc(100% - 140px);display:flex;flex-direction:column;
   animation:cardIn .2s var(--ease)}
-#card{background:rgba(13,15,18,.72)} /* 반투명 카드: 장면이 비침. 글은 옅은 그림자로 읽힘 */
+#card{background:rgba(13,15,18,.72);--mu:#C9CED4} /* 반투명 카드 위 흐린 글은 밝게(밝은 장면에서도 읽히게) */
+#card.paused #choices{visibility:hidden} /* 단계 판을 연 동안 보기를 가림 */
+body.lite .panel > svg.bm{display:none} /* 반투명 카드: 장면이 비침. 글은 옅은 그림자로 읽힘 */
 #card .cin{text-shadow:0 1px 2px rgba(0,0,0,.6);overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;padding:18px 24px 20px}
 @keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .ctop{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mu);min-height:28px}
@@ -482,7 +484,7 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:8px
 </header>
 
 <div id="setPanel" class="panel" hidden><div class="sets" data-sets></div></div>
-<section id="progPanel" class="panel" role="dialog" aria-modal="false" aria-labelledby="progTitle" hidden>
+<section id="progPanel" class="panel" role="dialog" aria-modal="true" aria-labelledby="progTitle" hidden>
   <div class="pp-hd"><b id="progTitle">진행 단계</b><button type="button" class="ibtn" id="progClose" aria-label="단계 판 닫기">닫기</button></div>
   <ol id="progList"></ol>
   <div id="progConfirm" role="alertdialog" aria-labelledby="pcWhere" aria-describedby="pcMsg" hidden>

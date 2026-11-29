@@ -235,6 +235,7 @@
       cancelAnimationFrame(b.sw || 0); b.sw = 0;
       this.show(panel, b, 'loop'); b.last = performance.now();
       const step = now => {
+        if (RM()) { beam.off(panel); return; } /* 간소 모드 · 움직임 줄이기로 바뀌면 바로 멈춤 */
         const dt = Math.min(100, now - b.last); b.last = now;
         b.pos = (b.pos + dt / (b.tone === 'low' ? 2000 : 3000) * 1000) % 1000;
         for (let i = 0; i < TAIL.length; i++) b.tail[i].style.strokeDashoffset = TAIL[i][0] - b.pos; /* 각 조각의 끝 = 빛 머리 위치 */
