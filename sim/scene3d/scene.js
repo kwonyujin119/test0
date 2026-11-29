@@ -301,12 +301,12 @@
     tw = { t: 0, t0: target.clone(), t1, s0: sph0.clone(), s1, dth, th0: sph0.theta };
   }
   function applyCam() { const p = new THREE.Vector3().setFromSpherical(sph0).add(target); cam.position.copy(p); cam.lookAt(target); }
-  document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { go(b.dataset.v); kick(); }));
+  document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', e => { go(b.dataset.v); kick(); if (e.detail) b.blur(); /* 마우스 · 터치로 눌렀으면 포커스를 풀어 Space 가 장 넘김으로 감 */ }));
   const bD = document.getElementById('bDep');
   bD.setAttribute('aria-pressed', String(DEP.visible)); bD.textContent = DEP.visible ? '전개 숨기기' : '출동대 전개 보기';
-  bD.addEventListener('click', () => { DEP.visible = !DEP.visible; bD.setAttribute('aria-pressed', String(DEP.visible)); bD.textContent = DEP.visible ? '전개 숨기기' : '출동대 전개 보기'; kick(); });
+  bD.addEventListener('click', e => { if (e.detail) bD.blur(); DEP.visible = !DEP.visible; bD.setAttribute('aria-pressed', String(DEP.visible)); bD.textContent = DEP.visible ? '전개 숨기기' : '출동대 전개 보기'; kick(); });
   const bL = document.getElementById('bLabels');
-  bL.addEventListener('click', () => { labels.visible = !labels.visible; bL.setAttribute('aria-pressed', String(labels.visible)); kick(); });
+  bL.addEventListener('click', e => { if (e.detail) bL.blur(); labels.visible = !labels.visible; bL.setAttribute('aria-pressed', String(labels.visible)); kick(); });
   go(V[q.get('view')] ? q.get('view') : 'cmd', true);
 
   /* 끌어서 돌리기 · 휠/두 손가락 확대 */
