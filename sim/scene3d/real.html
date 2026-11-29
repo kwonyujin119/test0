@@ -1,0 +1,23 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>현장 도착 · 3D 실감 장면</title>
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+:root{--bg:#05070C;--fg:#EEF1F7;--mu:#A3ACBD;--ac:#FF8A4C;--card:rgba(10,13,20,.62)}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);overflow:hidden;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#tag{position:fixed;transform-origin:0 0;left:max(16px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));padding:.55em 1em;border-radius:12px;background:var(--card);font-size:clamp(12px,1.15vw,17px);line-height:1.45;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;border:1px solid rgba(255,255,255,.08)}
+#tag b{color:var(--ac)}#tag small{color:var(--mu);display:block}
+#err{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--mu)}
+#veil{position:fixed;inset:0;background:var(--bg);transition:opacity 1.2s ease;pointer-events:none}
+#veil.off{opacity:0}
+body.noui #tag{display:none}
+@media (prefers-reduced-motion:reduce){#veil{transition:none}}
+</style></head><body>
+<canvas id="c" role="img" aria-label="밤, 5층 상가 건물 3층 창문에서 불길이 치솟고 검은 연기가 위로 피어오른다. 화면 가운데 아래에 47 AI가 등을 보이고 서서 화재 건물을 바라본다. 4층 창가에 구조를 기다리는 사람 두 명이 보이고, 왼쪽에 경광등을 켠 펌프차가 서 있다."></canvas>
+<div id="tag"><b>현장 도착</b> · 22:18 · 5층 상가 3층 화재<small>가상 현장 · 교육용 · 47 AI 가 지휘 위치에서 건물을 본다</small></div>
+<div id="err">3D 를 표시할 수 없는 기기입니다(WebGL 꺼짐).</div>
+<div id="veil"></div>
+<script src="vendor/three.min.js"></script>
+<script src="real.js"></script>
+</body></html>

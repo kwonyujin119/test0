@@ -14,9 +14,10 @@
 |---|---|
 | `00-meta.json` | 시나리오 정보 · 상태 변수 정의 · 초기 상태 · 3D 사물 배치(objects) · 파일 순서 |
 | `10-dispatch.json` | ① 출동 중 |
-| `20-arrival.json` | ② 현장 도착(선착대, 지·상·전·투) |
-| `30-operations.json` | ③ 현장 활동(화재진압 · 인명구조) |
-| `40-control-to-extinguish.json` | ④ 초진 ⑤ 상황판단회의 ⑥ 완진 |
+| `20-arrival.json` | ② 현장 도착(선착대: 최초 상황판단 · 인명 검색 · 진입 조) |
+| `25-command.json` | ③ 지휘대 도착 · 지휘권(지휘권 선언 · 전략 · 방면 A~D · 선착대 · 지휘대 임무 · 추가 요청) — 역할이 지휘대로 바뀜 |
+| `30-operations.json` | ④ 현장 활동(화재진압 · 인명구조) |
+| `40-control-to-extinguish.json` | ⑤ 초진 ⑥ 상황판단회의(지휘차 앞 회의 그림) ⑦ 완진 |
 
 한 사람(세션)이 한 파일만 고친다. 다른 단계 파일은 건드리지 않는다.
 
@@ -37,7 +38,13 @@
 - **조건 형식**: `flag` · `notFlag` 는 이름 하나 또는 이름 배열(배열이면 모두 켜짐 / 모두 꺼짐).
 - **진입 조건**: 단계 파일은 앞 파일이 넘긴 상태를 그대로 받는다. 앞 파일 표지를 읽으면 `contract.requires.flagsMayRead` 에 적는다. 어디서도 만들지 않은 표지를 읽으면(when · variants · enter · intro · resultIf · scene.if) 검사 오류.
 - **종료 시 넘기는 상태**: `contract.hands` = `min, fire, danger, risk, rescued, flags` 전부. 새로 켜는 표지는 `contract.sets` 에 적는다(빠지면 검사 오류).
-- 지금 쓰는 표지: `pre_brief` `early_support` `late_support`(10) → `command` `knows_inside` `search_first` `rit`(20) → `coord_vent` `bad_vent`(30) → `checked_exit`(40).
+- 지금 쓰는 표지: `pre_brief` `obstacle_shared` `early_support` `late_support` `rit_pre`(10) → `sizeup` `knows_inside` `search_first` `rit`(20) → `declared` `offensive` `defensive` `sides` `first_tasks` `cmd_tasks` `agencies`(25) → `coord_vent` `bad_vent`(30) → `checked_exit`(40).
+
+## 역할(선착대 → 지휘대)
+
+- 단계에 `"role": "선착대" | "지휘대"` 를 쓰면 화면 위 계기판에 역할 표시가 붙고, 강평 타임라인에도 `[역할]` 이 붙는다.
+- 단계에 `"card": { "tag", "title", "lines": [...] }` 를 쓰면 단계 시작 때 역할 카드가 뜨고 「확인」을 누를 때까지 기다린다(10 = 선착대 안내, 25 = 지휘대로 바뀜 강조).
+- 방면 · 임무 부여 기준은 교관 지정(2026-11-29): 주출입구 면 = A, 시계방향 B · C · D / 선착 구급 = 임시의료소, 선착 펌프 = 1선 펌프차, 선착 탱크(물탱크차) = 중요탱크 지정 — 소화전 점령 → 1선 펌프 용수 보급 / 지휘팀장 = 직전대기 후착대 통제, 안전팀장 = RIT · 대원 안전, 화재조사 = 관계인 확보, 통신 = 직전대기 · 현장대응단장 보좌, 지휘운전 = 통제선 · 대기단계 지정.
 
 ## 단계 파일 작성 규칙
 
@@ -66,7 +73,7 @@
 지금은 가벼운 2D SVG 로 그린다. 스토리 완성도가 잡히면 **같은 `window.SimScene` API** 를 가진 3D 렌더러로 바꿔 끼운다(시나리오 · app.js 는 그대로).
 - API: `init(el, META, {reduced})` · `setView({cam, show, focus})` · `setFire(0~1)` · `setMood(이름)` · `enable(켜기)` · `pause(멈춤)` · `ok` · `OBJECTS` · `CAMS`
 - 사물 등록표 `OBJECTS`: 종류 → `(opts, ctx) => { svg: 'SVG 조각', focus?: [dx, dy] }`. 원점은 사물 바닥 가운데. 종류: `road` `neighbors` `building` `engine`(소방차) `firefighter`(실루엣 자리표시) `hydrant` `ladder` `smoke` `fire`. 디자인은 함수만 바꿔 끼운다.
-- 배치(사물 이름 → 종류 · 위치 `at:[x,y,z]`)는 `00-meta.json` 의 `objects`. 2D 에서는 가로 = 700 − z·30, 세로 = 760 − y·30, 앞뒤 순서 = x.
+- 배치(사물 이름 → 종류 · 위치 `at:[x,y,z]`)는 `00-meta.json` 의 `objects`. 2D 에서는 가로 = 700 − z·30, 세로 = 760 − y·30, 앞뒤 순서 = x. 종류에 `cmdcar`(현장지휘차) · `huddle`(상황판단회의 무리)도 있다.
 - 카메라 `CAMS`(drive · arrive · close · knockdown · meeting · done) = 화면 가운데와 보이는 높이. 바뀔 때만 짧게 보간하고 상시 루프는 없다. 연기 · 불빛은 `fire` 값과 CSS 애니메이션. reduced-motion · 강평 · 간소 모드에서는 움직임을 멈춘다.
 
 ## 모드 · 기록

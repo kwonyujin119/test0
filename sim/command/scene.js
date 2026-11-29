@@ -80,6 +80,29 @@
       }
       return { svg: `<g class="smk" data-n="${n}">${s}</g>` };
     },
+    cmdcar() { /* 현장지휘차(흰 차체 · 주황 띠 · 뒷문 열림 + 상황판), 앞이 왼쪽 */
+      return { svg: `<g><rect x="-150" y="-118" width="270" height="100" rx="10" fill="#e9ecf1"/><path d="M-150 -100 Q-150 -118 -132 -118 H-96 V-18 H-170 V-70 Q-168 -100 -150 -100Z" fill="#f4f6f9"/>
+        <rect x="-160" y="-92" width="52" height="30" rx="4" fill="#7fa6cc"/><rect x="-150" y="-60" width="270" height="14" fill="#e4521b"/>
+        <text x="20" y="-74" font-size="20" font-weight="900" fill="#1b2230" text-anchor="middle">현장지휘</text>
+        <rect class="lr" x="-120" y="-130" width="26" height="10" rx="3" fill="#ff3030"/><rect class="lb" x="-90" y="-130" width="26" height="10" rx="3" fill="#3060ff"/>
+        <rect x="120" y="-116" width="64" height="96" fill="#2a3346"/><rect x="128" y="-108" width="48" height="56" rx="3" fill="#f3f1e6"/>
+        <path d="M134 -98 h20 M134 -88 h34 M134 -78 h26 M134 -68 h30" stroke="#3a4660" stroke-width="3"/><circle cx="164" cy="-96" r="4" fill="#e4521b"/>
+        <rect x="120" y="-118" width="6" height="100" fill="#cfd4dc"/>
+        <circle cx="-110" cy="-16" r="17" fill="#111"/><circle cx="-110" cy="-16" r="6" fill="#555"/><circle cx="70" cy="-16" r="17" fill="#111"/><circle cx="70" cy="-16" r="6" fill="#555"/>
+        <ellipse cx="160" cy="-70" rx="90" ry="70" fill="url(#gLamp)" opacity=".25"/></g>`, focus: [40, -60] };
+    },
+    huddle() { /* 상황판단회의: 지휘차 뒤 상황판 앞에 모인 지휘관들(헬멧 색 = 역할) */
+      const P = [[-70, '#f4f4f4', 1], [-28, '#d62b2b', 0], [14, '#f2c200', 0], [56, '#2f6fd6', 0], [96, '#f2c200', 0]];
+      const man = (x, hc, lead) => `<g transform="translate(${x},0)">
+        <rect x="-9" y="-30" width="8" height="30" fill="#1d1b16"/><rect x="2" y="-30" width="8" height="30" fill="#1d1b16"/>
+        <rect x="-13" y="-66" width="26" height="38" rx="8" fill="#3a352a"/><rect x="-13" y="-42" width="26" height="4" fill="#d8ff5a"/><rect x="-13" y="-56" width="26" height="3" fill="#c9ced6"/>
+        ${lead ? '<path d="M12 -60 L40 -84" stroke="#3a352a" stroke-width="7" stroke-linecap="round"/>' : '<path d="M-12 -58 L-18 -36 M12 -58 L18 -36" stroke="#3a352a" stroke-width="7" stroke-linecap="round"/>'}
+        <circle cx="0" cy="-76" r="11" fill="${hc}"/><rect x="-12" y="-78" width="24" height="4" fill="rgba(0,0,0,.25)"/></g>`;
+      return { svg: `<ellipse cx="10" cy="2" rx="140" ry="12" fill="rgba(0,0,0,.35)"/>
+        <rect x="-38" y="-62" width="74" height="26" rx="3" fill="#596273"/><rect x="-34" y="-36" width="5" height="36" fill="#3a4250"/><rect x="26" y="-36" width="5" height="36" fill="#3a4250"/>
+        <rect x="-30" y="-60" width="58" height="20" fill="#e8e4d6"/><path d="M-26 -52 h22 M2 -52 h20 M-26 -46 h40" stroke="#4a5670" stroke-width="2"/>
+        ${P.map(([x, c, l]) => man(x, c, l)).join('')}`, focus: [10, -60] };
+    },
     fire() {
       let fl = '';
       for (let i = 0; i < 5; i++) fl += `<path class="fl" style="--d:${(-i * .37).toFixed(2)}s" d="M${-184 + i * 92} 10 q-14 -36 0 -64 q14 28 4 40 q16 -12 12 -38 q20 30 0 62Z" fill="url(#gFlame)"/>`;
@@ -93,7 +116,7 @@
     arrive: { cx: 760, cy: 500, h: 760 },
     close: { cx: 700, cy: 500, h: 400 },
     knockdown: { cx: 740, cy: 510, h: 580 },
-    meeting: { cx: 760, cy: 470, h: 900 },
+    meeting: { cx: 330, cy: 560, h: 620, pcy: 640 }, /* 지휘차 뒤 상황판 앞 회의(건물 왼쪽) */
     done: { cx: 760, cy: 500, h: 760 }
   };
 

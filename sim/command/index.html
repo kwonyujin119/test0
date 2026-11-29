@@ -41,6 +41,22 @@ body.lite #cv{display:none} body.lite #liteBg{display:block}
 #chips span{flex:1;height:5px;border-radius:3px;background:#2a3450}
 #chips span.done{background:#7a5a46} #chips span.now{background:var(--ac)}
 #stageName{font-weight:800;font-size:14px;white-space:nowrap}
+#roleTag{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;background:#20406e;color:#cfe3ff;border:1px solid #3a63a0}
+#roleTag[data-r="지휘대"]{background:#6b2a0e;color:#ffd9c2;border-color:var(--ac)}
+#roleTag:empty{display:none}
+#roleCard{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:rgba(5,7,12,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#roleCard[hidden]{display:none}
+#roleCard .rc{width:min(560px,100%);background:var(--panel,#121826);border:2px solid var(--ac);border-radius:18px;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:rcIn .35s ease-out}
+#roleCard[data-r="선착대"] .rc{border-color:#4a86d8}
+#roleCard small{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.06em;color:var(--ac-ink);background:var(--ac);padding:3px 10px;border-radius:999px}
+#roleCard[data-r="선착대"] small{background:#4a86d8;color:#06101f}
+#roleCard h2{margin:10px 0 10px;font-size:clamp(22px,5.4vw,30px);line-height:1.25}
+#roleCard ul{margin:0 0 16px;padding-left:1.1em;line-height:1.6}
+#roleCard li{margin:4px 0}
+#roleCard .btn{width:100%}
+@keyframes rcIn{from{transform:translateY(12px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#roleCard .rc{animation:none}}
+.plink{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:var(--ac2);font-weight:700;font-size:14px;text-decoration:none;border-bottom:1px solid currentColor}
 #clock{font-variant-numeric:tabular-nums;color:var(--mu);font-size:13px;white-space:nowrap}
 .ibtn{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(15,20,32,.8);display:inline-grid;place-items:center;padding:0 10px;font-size:13px;font-weight:700}
 .ibtn svg{width:20px;height:20px}
@@ -198,6 +214,7 @@ details.rv[open] summary::before{content:"–"}
 <header id="hud" hidden>
   <div class="hrow">
     <strong id="stageName">출동 중</strong>
+    <span id="roleTag"></span>
     <div id="chips"></div>
     <span id="clock">22:14</span>
     <button class="ibtn" id="btnSet" aria-label="설정" aria-expanded="false" aria-controls="setPanel">
@@ -215,6 +232,7 @@ details.rv[open] summary::before{content:"–"}
 <div id="setPanel" hidden><div class="sets" data-sets></div></div>
 
 <div id="banner" aria-hidden="true"><small id="bnNo">1단계</small><strong id="bnName">출동 중</strong></div>
+<div id="roleCard" role="dialog" aria-modal="true" aria-labelledby="rcTitle" hidden><div class="rc"><small id="rcTag">내 역할</small><h2 id="rcTitle"></h2><ul id="rcLines"></ul><button class="btn pri big" id="rcOk">확인 — 계속</button></div></div>
 <div id="caption" aria-live="polite"><div><em id="capWho">상황실</em><span id="capText"></span></div></div>
 
 <section id="card" role="dialog" aria-labelledby="cTitle" aria-describedby="sit" hidden>
@@ -238,6 +256,7 @@ details.rv[open] summary::before{content:"–"}
     <div class="eyebrow">현장지휘 의사결정 롤플레잉</div>
     <h1 id="sTitle">상가 건물 노래연습장 화재</h1>
     <p class="lead" id="sRole"></p>
+    <a class="plink" href="../../present.html?deck=305.%20%EC%A7%80%ED%9C%98%20%EA%B0%95%ED%99%94%20%EC%9B%8C%EA%B2%8C%EC%9E%84" target="_blank" rel="noopener" id="pLink">교안 305 · 지휘 강화 워게임(Pres)으로 보기 ↗</a>
     <div class="box warn">
       <p><strong id="sDisc">교육용 가상 훈련 · 실제 SOP 와 다를 수 있음 · 교관 검수 전 초안</strong></p>
       <p id="sSource" style="margin-top:6px"></p>
@@ -246,7 +265,8 @@ details.rv[open] summary::before{content:"–"}
     <div class="box">
       <h2>진행 방법</h2>
       <ul class="tight small">
-        <li>6단계: 출동 중 → 현장 도착 → 현장 활동 → 초진 → 상황판단회의 → 완진</li>
+        <li>7단계: 출동 중 → 현장 도착 → 지휘대 도착 · 지휘권 → 현장 활동 → 초진 → 상황판단회의 → 완진</li>
+        <li>처음에는 <b>선착대</b>(선착 진압대장)입니다. 지휘대가 도착하면 <b>지휘대</b>(현장대응단장) 역할로 바뀌고 카드로 알려 줍니다.</li>
         <li>상황 카드가 뜨면 제한시간 안에 고릅니다. 시간이 지나면 「결정 지연」으로 기록되고 상황이 나빠집니다.</li>
         <li>선택지 순서는 판마다 바뀝니다. 숫자 키 1~4 로도 고를 수 있습니다.</li>
         <li>파란 점선 칸은 「정보 확인」입니다. 숨은 정보를 볼 수 있지만 시간이 듭니다.</li>
@@ -297,5 +317,6 @@ details.rv[open] summary::before{content:"–"}
 <script src="audio.js" defer></script>
 <script src="scene.js" defer></script>
 <script src="app.js" defer></script>
+<script>try { if (window.top !== window) document.getElementById('pLink').hidden = true; } catch (e) { } /* 교안 안에서 열리면 교안 링크 숨김 */</script>
 </body>
 </html>

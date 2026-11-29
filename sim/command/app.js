@@ -165,6 +165,31 @@
     $('#bnNo').textContent = (i + 1) + '단계'; $('#bnName').textContent = s.name;
     $('#banner').classList.add('on'); await wait(1600); $('#banner').classList.remove('on'); await wait(300);
   }
+  /* 역할 카드: 단계에 card 가 있으면 확인을 누를 때까지 기다린다(선착대 → 지휘대 전환을 강조) */
+  function roleCard(s) {
+    if (!s.card) return Promise.resolve();
+    return new Promise(res => {
+      const box = $('#roleCard'), c = s.card;
+      box.dataset.r = s.role || ''; $('#rcTag').textContent = c.tag || '내 역할'; $('#rcTitle').textContent = c.title;
+      $('#rcLines').innerHTML = (c.lines || []).map(t => `<li>${esc(t)}</li>`).join('');
+      box.hidden = false; SimAudio.radio(); say(c.title);
+      const prev = document.activeElement, ok = $('#rcOk'); ok.focus({ preventScroll: true });
+      ['#hud', '#view', '#setPanel'].forEach(q => { const el = $(q); if (el) el.inert = true; }); /* 카드가 열린 동안 뒤쪽은 막음 */
+      const close = () => {
+        box.hidden = true; ok.onclick = null; document.removeEventListener('keydown', key, true);
+        ['#hud', '#view', '#setPanel'].forEach(q => { const el = $(q); if (el) el.inert = false; });
+        if (prev && prev !== document.body && document.contains(prev)) prev.focus({ preventScroll: true });
+        res();
+      };
+      const key = e => {
+        if (!box.contains(e.target) && e.target !== document.body) return; /* 카드 밖(설정 등)의 키는 건드리지 않음 */
+        if (e.key === 'Tab') { e.preventDefault(); ok.focus({ preventScroll: true }); return; } /* 단추가 하나뿐이라 포커스를 가둠 */
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+      };
+      ok.onclick = close; document.addEventListener('keydown', key, true);
+      if (FAST) setTimeout(close, 150);
+    });
+  }
   async function captions(lines) {
     const cap = $('#caption');
     for (const l of lines.filter(ok)) {
@@ -242,7 +267,7 @@
           apply(p.timeoutEffect); resText = '결정 지연 — ' + (p.timeoutResult || '시간이 지났다.'); grade = '지연';
         }
         apply({ min: 1 });
-        const rec = { stage: stage.name, si, id: p.id, title: p.title, text, choice: c ? c.id : null, label: c ? c.label : '(결정 지연)', grade, sec: secTaken, at: startMin, clock: clock(startMin), info: infoUsed, reason: '', order: order.map(x => x.id) };
+        const rec = { stage: (stage.role ? '[' + stage.role + '] ' : '') + stage.name, si, id: p.id, title: p.title, text, choice: c ? c.id : null, label: c ? c.label : '(결정 지연)', grade, sec: secTaken, at: startMin, clock: clock(startMin), info: infoUsed, reason: '', order: order.map(x => x.id) };
         log.push(rec);
         box.hidden = true; $('#tbar').hidden = true; $('#tsec').hidden = true;
         $('#result').textContent = resText; $('#result').classList.toggle('late', late);
@@ -272,7 +297,7 @@
           const eff = { min: p.info.min || 0 }; if (p.info.flag) eff.flag = p.info.flag;
           apply(eff);
           $('#reveal').innerHTML = `<b>확인한 정보</b>${esc(p.info.reveal)}`; $('#reveal').hidden = false;
-          log.push({ stage: stage.name, si, id: p.id + '-info', title: '정보 확인', text: p.info.label, label: p.info.label, grade: '확인', sec: Math.round((vnow() - t0) / 100) / 10, at: st.min, clock: clock(st.min), info: true, reason: '', infoOf: p.id });
+          log.push({ stage: (stage.role ? '[' + stage.role + '] ' : '') + stage.name, si, id: p.id + '-info', title: '정보 확인', text: p.info.label, label: p.info.label, grade: '확인', sec: Math.round((vnow() - t0) / 100) / 10, at: st.min, clock: clock(st.min), info: true, reason: '', infoOf: p.id });
           b.remove(); const f = box.querySelector('button'); if (f) f.focus({ preventScroll: true });
           return;
         }
@@ -296,10 +321,12 @@
       const s = STAGES[i];
       (s.enter || []).forEach(x => { if (ok(x)) apply(x.effect); });
       chips(i); $('#stageName').textContent = s.name;
+      $('#roleTag').textContent = s.role || ''; $('#roleTag').dataset.r = s.role || '';
       SimAudio.setMood(s.mood || 'calm');
       SimScene.setMood(s.mood);
       view(s, null);
       await banner(i, s);
+      await roleCard(s);
       await captions(s.intro || []);
       for (const p of s.points) {
         if (!ok(p.when)) continue;
