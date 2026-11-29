@@ -694,7 +694,7 @@ if (!window.EMBEDDED_DECK && !document.querySelector('link[href$="pres-fx.css"]'
     /* 직접 옮기지 않은 교안: 아래쪽을 웹 화면(3D 등)이 차지한 장에서는 막대가 저절로 위로 비켜 남 */
     const bottomBusy = () => { try { return (slideOf(st.idx).elements || []).some(e => e.type === 'embed' && e.po && (e.y || 0) + (e.h || 0) >= 1000 && (e.w || 0) >= 1200); } catch (e) { return false; } };
     const place = () => {
-      const p = pos || (bottomBusy() ? { x: .5, y: .08 } : null);
+      const p = pos || (bottomBusy() ? { x: .5, y: Math.max(.08, 64 / innerHeight) } : null); // 오른쪽 위 메뉴(약 56px) 아래로
       if (!p) { dock.style.left = dock.style.top = dock.style.bottom = ''; dock.classList.remove('moved'); document.body.classList.remove('pf-dock-moved'); return; }
       const w = dock.offsetWidth || 300, h = dock.offsetHeight || 44, W = innerWidth, H = innerHeight;
       const cx = Math.min(W - w / 2 - 8, Math.max(w / 2 + 8, p.x * W)), top = Math.min(H - h - 8, Math.max(8, p.y * H));
