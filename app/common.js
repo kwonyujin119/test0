@@ -274,6 +274,41 @@ const CursorSpot = {
 };
 if (typeof document !== 'undefined' && document.body) { CursorSpot.start(); window.CursorSpot = CursorSpot; }
 
+/* ---------- 전용 커서 — DPV 창 안의 기본 화살표 · '누를 수 있는 곳' 커서를 DPV 모양으로 ----------
+   · 바꾸는 것은 두 가지뿐: 기본 화살표(남색 화살표) · 누를 수 있는 곳(금색 화살표). 글자 입력(I) · 크기 조절 · 이동 · 그리기 등 기능 커서는 그대로
+   · 커서 그림은 운영체제가 그림(지연 없음). 화면의 CSS 에 적힌 cursor: pointer 를 열릴 때 한 번 전용 커서로 바꿔 씀
+   · 마우스 기기에서만, 발표 화면 제외. 끄기/켜기: 명령 찾기(Ctrl+K) → '전용 커서' 또는 localStorage 'dpv:cur' = '0' */
+const DpvCursor = {
+  KEY: 'dpv:cur',
+  svg(fill, line) { return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M4 2.5v16.2l4.2-4 2.9 6.3 2.7-1.2-2.8-6.2h5.9z' fill='${fill}' stroke='${line}' stroke-width='1.6' stroke-linejoin='round'/></svg>`)}") 4 2` },
+  get arrow() { return this.svg('#101629', '#ffffff') + ', default'; },
+  get hand() { return this.svg('#ffd23f', '#101629') + ', pointer'; },
+  on() { try { return localStorage.getItem(this.KEY) !== '0'; } catch (e) { return true; } },
+  ok() { return (location.pathname.split('/').pop() || 'index.html') !== 'present.html' && matchMedia('(hover: hover) and (pointer: fine)').matches; },
+  active: false,
+  start() {
+    if (this.active || !this.ok() || !this.on()) return; this.active = true;
+    const h = document.documentElement; h.style.setProperty('--dpv-cur', this.arrow); h.style.setProperty('--dpv-cur-hand', this.hand); h.classList.add('dpv-cur');
+    this.swap(); if (document.readyState !== 'complete') addEventListener('load', () => this.swap(), { once: true });
+  },
+  /* 같은 출처 CSS 안의 cursor: pointer 규칙을 전용 커서로 (원래 값은 기억해 두었다가 끌 때 되돌림) */
+  swap(back) {
+    for (const sh of document.styleSheets) {
+      let rules; try { rules = sh.cssRules; } catch (e) { continue; }
+      const walk = (list) => { for (const r of list) {
+        if (r.cssRules && !r.selectorText) { walk(r.cssRules); continue; }
+        if (!r.style) continue;
+        if (back) { if (r._dpvCur) { r.style.setProperty('cursor', r._dpvCur, r.style.getPropertyPriority('cursor')); delete r._dpvCur; } }
+        else if (r.style.cursor === 'pointer') { r._dpvCur = 'pointer'; r.style.setProperty('cursor', this.hand, r.style.getPropertyPriority('cursor')); }
+      } };
+      walk(rules);
+    }
+  },
+  stop() { if (!this.active) return; this.active = false; document.documentElement.classList.remove('dpv-cur'); this.swap(true); },
+  set(v) { try { localStorage.setItem(this.KEY, v ? '1' : '0'); } catch (e) { } v ? this.start() : this.stop(); },
+};
+if (typeof document !== 'undefined' && document.body) { DpvCursor.start(); window.DpvCursor = DpvCursor; }
+
 /* ---------- 모델 생성 ---------- */
 function newDeck(title) {
   const d = { title: title || '새 교안', theme: 'clean', created: new Date().toISOString(), slides: [] };

@@ -1489,3 +1489,9 @@ body > .app-nav { display: none; }
 :root[data-theme=dark] #dpvSpot { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 85%, white), 0 0 12px 3px color-mix(in srgb, var(--c) 55%, transparent); }
 @media (prefers-reduced-motion: reduce) { #dpvSpot { display: none; } }
 @media print { #dpvSpot { display: none; } }
+
+/* ---------- 전용 커서 (common.js DpvCursor) — 기본 화살표 · 누를 수 있는 곳만 DPV 모양. 기능 커서(입력 · 크기 조절 · 이동 · 그리기)는 그대로 ---------- */
+/* :where() 로 우선순위를 0 으로 — 화면이 따로 정한 커서(잡기 · 이동 · 크기 조절 등)가 늘 이김 */
+:where(html.dpv-cur), :where(html.dpv-cur body) { cursor: var(--dpv-cur); }
+:where(html.dpv-cur) :where(a[href], button:not(:disabled), summary, select, label[for], [role=button], [role=tab], [role=menuitem], [role=option], [role=link], input[type=checkbox], input[type=radio], input[type=range]) { cursor: var(--dpv-cur-hand); }
+:where(html.dpv-cur) :where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=color]), textarea, [contenteditable=""], [contenteditable=true]) { cursor: text; }
