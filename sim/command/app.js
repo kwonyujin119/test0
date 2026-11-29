@@ -154,7 +154,7 @@
   function applyLite() {
     if (!set.lite && !sceneTried && started) {
       sceneTried = true;
-      const R3 = BG === 'photo' && window.SimPhoto ? SimPhoto : (USE3D && window.Sim3D ? Sim3D : null);
+      const R3 = /^(photo|still|live)$/.test(BG) && window.SimPhoto ? SimPhoto : (USE3D && window.Sim3D ? Sim3D : null);
       if (R3 && R3.init($('#cv'), META, { reduced: REDUCED, onfail: () => { /* 3D 를 못 띄우면 2D 로 */
         document.body.classList.remove('is3d'); G = SimScene.init($('#cv'), META, { reduced: REDUCED }) ? SimScene : null;
         if (G) { if (curView) G.setView(curView); if (st) G.setFire(st.fire / 100); G.enable(!set.lite && !inAAR); } toast('장면을 띄울 수 없어 2D 그림으로 진행합니다'); } })) { G = R3; sceneOn = true; document.body.classList.add('is3d'); }

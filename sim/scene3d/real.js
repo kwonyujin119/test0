@@ -25,6 +25,9 @@
   const shown = () => { try { const fe = window.frameElement; if (fe) { const r = fe.getBoundingClientRect(); return Math.max(.15, Math.min(1, r.width / innerWidth)); } } catch (e) { } return 1; };
   const MOBILE = /Mobi|Android|iPhone|iPad/.test(navigator.userAgent) || Math.min(innerWidth, innerHeight) < 600;
   const prMax = MOBILE ? 1.25 : 1.6;
+  const PXBUDGET = (MOBILE ? 1.0 : 1.25) * 1536 * 864; /* 그리는 픽셀 수 상한(사진 해상도 기준) */
+  let qScale = 1; /* 느린 기기에서 자동으로 줄이는 화질 배율(0.6~1) */
+  const FRAME_MIN = 1000 / 45; /* 배경 장면은 45fps 이하로(120 · 144Hz 모니터에서 GPU를 아낌) */
 
   /* ---------- 배경 사진 좌표(1536×864 픽셀) — 장면마다 하나(window.SCENE 또는 ?s=) ---------- */
   const SCENES = {};
@@ -392,6 +395,8 @@
   }
   function resize() {
     const s = shown(); px = Math.max(.6, Math.min((devicePixelRatio || 1) * s, prMax));
+    /* PC 큰 화면: 사진 해상도(약 1536x864)보다 크게 그려도 더 선명해지지 않고 GPU만 무거워진다 → 그리는 픽셀 수 상한 + 느리면 자동으로 낮춤 */
+    if (!STILL) px = Math.max(.45, Math.min(px, Math.sqrt(PXBUDGET / Math.max(1, innerWidth * innerHeight))) * qScale);
     W = Math.max(2, Math.round(innerWidth * px)); H = Math.max(2, Math.round(innerHeight * px));
     R.setPixelRatio(1); R.setSize(W, H, false); cv.style.width = '100%'; cv.style.height = '100%';
     rtMain.setSize(W, H);
@@ -437,9 +442,19 @@
     compMat.uniforms.tS.value = rtMain.texture; compMat.uniforms.t0.value = rtA[0].texture; compMat.uniforms.t1.value = rtA[1].texture; compMat.uniforms.t2.value = rtA[2].texture;
     pass(compMat, null);
   }
+  let slowT = 0, fastT = 0, slowSent = false;
   function frame(now) {
-    const dt0 = Math.min(.05, (now - last) / 1000), dt = dt0 * SPEED; last = now; T += dt;
+    if (!STILL && !document.hidden && now - last < FRAME_MIN - 2) { requestAnimationFrame(frame); return; } /* 프레임 상한 */
+    const gap = now - last;
+    const dt0 = Math.min(.05, gap / 1000), dt = dt0 * SPEED; last = now; T += dt;
     animate(T, dt); draw(T);
+    /* 자동 화질: 2초 넘게 25fps 아래면 해상도를 15% 낮추고, 8초 넘게 여유가 있으면 조금 올린다 */
+    if (gap < 200) {
+      if (gap > 40) { slowT += gap; fastT = 0; } else if (gap < 28) { fastT += gap; slowT = Math.max(0, slowT - gap); }
+      if (slowT > 2000 && qScale > .6) { qScale = Math.max(.6, qScale * .85); slowT = 0; resize(); }
+      else if (slowT > 3000 && qScale <= .6 && !slowSent) { slowSent = true; toParent({ sim: 'slow' }); } /* 가장 낮춰도 느리면 부모에게 알림 → 정지 사진으로 바꿈 */
+      else if (fastT > 8000 && qScale < 1) { qScale = Math.min(1, qScale * 1.1); fastT = 0; resize(); }
+    }
     if (!STILL && !document.hidden) requestAnimationFrame(frame); else running = false;
   }
   function kick() { if (!started) return; if (STILL) { animate(T, 0); draw(T); return; } if (!running && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
