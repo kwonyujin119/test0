@@ -514,6 +514,7 @@
           log.push(old.main);
           continue;
         }
+        if (p.info) { const e = { min: p.info.min || 0 }; if (p.info.flag) e.flag = p.info.flag; SimCore.apply(st, flags, e, META); } /* 자동 처리도 권장 행동(관계자 정보 확인)을 한다 */
         const c = p.choices.slice().sort((a, b) => RANK[a.grade] - RANK[b.grade])[0], at = st.min;
         SimCore.apply(st, flags, c.effect, META);
         const ri = (c.resultIf || []).find(ok); if (ri) SimCore.apply(st, flags, ri.effect, META);
@@ -534,6 +535,7 @@
       if (pos.entered < si) (s.enter || []).forEach(x => { if (SimCore.ok(x, f2)) SimCore.apply(st2, f2, x.effect, META); });
       s.points.forEach((p, k) => {
         if ((si === pos.si && k < pos.pi) || !SimCore.ok(p.when, f2)) return;
+        if (p.info) { const e = { min: p.info.min || 0 }; if (p.info.flag) e.flag = p.info.flag; SimCore.apply(st2, f2, e, META); }
         const c = p.choices.slice().sort((a, b) => RANK[a.grade] - RANK[b.grade])[0];
         SimCore.apply(st2, f2, c.effect, META); const ri = (c.resultIf || []).find(r => SimCore.ok(r, f2)); if (ri) SimCore.apply(st2, f2, ri.effect, META); m++;
       });
@@ -666,7 +668,7 @@
     /* 표지로 이야기 사실을 반영: late_found = 늦게 찾은 의식 없는 구조대상자, crew_injured = 폭발로 대원 1명 부상(시나리오에서 반드시 일어남) */
     let v = st.danger >= 70 ? '구조대상자 다수가 연기를 많이 마셨다. 생명이 위험한 사람이 있다.' : st.danger >= 40 ? '일부 구조대상자가 연기 흡입으로 병원에 이송됐다.' : '구조된 사람들은 대부분 의식이 있는 상태로 이송됐다.';
     if (flags.has('late_found')) v += ' 2차 검색에서 늦게 찾은 1명은 의식이 없어 응급 이송됐다.';
-    if (st.rescued < META.victimsTotal) v += ` 찾지 못한 사람이 ${META.victimsTotal - st.rescued}명 남았다.`;
+    if (st.rescued < META.victimsTotal) v += ` 찾지 못한 사람이 ${META.victimsTotal - st.rescued}명 남았다.` + (flags.has('knows_inside') ? '' : ' 현장 도착 때 관계자(업주)에게 내부 인원 · 방 배치를 확인하지 않아, 안쪽 방 사람을 1차 검색에서 놓쳤다.');
     const hurt = flags.has('crew_injured');
     const r = st.risk >= 60 ? (hurt ? '폭발로 다친 대원 말고도 다친 대원이 더 나왔다.' : '대원 중 다친 사람이 나왔다.')
       : st.risk >= 35 ? (hurt ? '폭발로 대원 1명이 다쳐 이송됐고, 몇 명이 탈진 · 경상을 입었다.' : '대원 몇 명이 탈진 · 경상을 입었다.')

@@ -7,7 +7,7 @@
   'use strict';
   const HAVE = ['enroute', 'arrival', 'meeting', 'command', 'hydrant', 'aerial', 'drone', 'ev', 'search', 'mayday', 'done', 'droneview', 'dronerear', 'rescued'];
   const STAGE = { dispatch: 'enroute', arrive: 'arrival', command: 'command', reinforce: 'aerial', active: 'search', knockdown: 'arrival', meeting: 'meeting', done: 'done' };
-  const POINT = { c4: 'hydrant', r1: 'hydrant', r2: 'aerial', r3: 'drone', r3b: 'droneview', u1: 'search', p6: 'search', p7: 'arrival', e1: 'ev', p8: 'mayday', p9: 'arrival', m1: 'meeting', p10: 'meeting', p11: 'meeting', p12: 'done' };
+  const POINT = { c4: 'hydrant', r1: 'hydrant', r2: 'aerial', r3: 'drone', r3b: 'droneview', u1: 'search', p6: 'search', p7: 'arrival', e1: 'ev', p8: 'mayday', p8b: 'arrival', p8c: 'command', p9: 'arrival', m1: 'meeting', p10: 'meeting', p11: 'meeting', p12: 'done' };
   const FALLBACK = { command: 'arrival', hydrant: 'arrival', aerial: 'arrival', drone: 'arrival', ev: 'arrival', search: 'arrival', mayday: 'arrival', done: 'arrival' };
   const S = { ok: false, el: null, cur: '', f: null, onfail: null, alive: false };
   function webgl() { try { const c = document.createElement('canvas'); const g = c.getContext('webgl2') || c.getContext('webgl'); const ok = !!g; const l = g && g.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); return ok; } catch (e) { return false; } }

@@ -6,7 +6,8 @@
         "aerial_use",
         "bad_vent",
         "defensive",
-        "floor_cmd"
+        "floor_cmd",
+        "evac_all"
       ]
     },
     "sets": [
@@ -72,7 +73,13 @@
       "intro": [
         {
           "who": "진입조",
-          "text": "3층 주 불길 잡음. 연기는 남아 있음."
+          "text": "3층 주 불길 잡음. 연기는 남아 있음.",
+          "notFlag": "evac_all"
+        },
+        {
+          "who": "지휘팀장",
+          "text": "외부 방수로 3층 주 불길 잡음. 붕괴 위험 구역은 계속 진입 금지.",
+          "flag": "evac_all"
         },
         {
           "who": "진입조",
