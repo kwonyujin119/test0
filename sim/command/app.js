@@ -54,7 +54,7 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 불가 — 무시 */ } }
   };
-  const set = Object.assign({ sound: true, vol: .6, lite: false, mode: 'train', slack: 1, predict: true }, store.get(LS_SET, {}));
+  const set = Object.assign({ sound: true, vol: .6, lite: false, mode: 'train', slack: 1, predict: true, fs: true }, store.get(LS_SET, {}));
   if (![0, 1, 1.5, 2].includes(set.slack)) set.slack = 1;
   if (Q.get('lite') === '1') set.lite = true;
   const saveSet = () => store.set(LS_SET, set);
@@ -129,7 +129,8 @@
         <div class="set col"><span>시간 여유 <span class="small">(제한시간 · 자막)</span></span>
           <div class="slk" role="group" aria-label="시간 여유">${SLACKS.map(([v, t]) => `<button type="button" data-slack="${v}">${t}</button>`).join('')}</div></div>
         <div class="set"><span>먼저 예측 <span class="small">(보기 전 10초 생각)</span></span><button type="button" class="tog" data-k="predict"></button></div>
-        <div class="set"><span>간소 모드 <span class="small">(그림 · 움직임 끔)</span></span><button type="button" class="tog" data-k="lite"></button></div>`;
+        <div class="set"><span>간소 모드 <span class="small">(그림 · 움직임 끔)</span></span><button type="button" class="tog" data-k="lite"></button></div>
+        <div class="set fs-only"><span>전체화면 <span class="small">(시작할 때 화면 꽉 차게 · F 키)</span></span><button type="button" class="tog" data-k="fs"></button></div>`;
     });
     syncSets();
   }
@@ -145,6 +146,7 @@
     const k = b.dataset.k; set[k] = !set[k]; saveSet(); syncSets();
     if (k === 'sound') SimAudio.setOn(set.sound);
     if (k === 'lite') applyLite();
+    if (k === 'fs' && started) FS.set(set.fs); /* 진행 중에 켜고 끄면 바로 적용(누른 동작이라 허용됨) */
   });
   document.addEventListener('input', e => {
     const r = e.target.closest('input[data-k="vol"]'); if (!r) return;
@@ -789,8 +791,33 @@
     const sk = r.skipped || (r.log || []).filter(x => x.skipped).length;
     return `지난 기록: ${new Date(r.at).toLocaleString('ko-KR')} · ${sk ? `부분 실행(건너뛴 판단 ${sk}개) · ` : ''}${r.score.word}${r.real ? ` · 실제 ${mmss(r.real.vis)}` : ''}`;
   }
+  /* ---------- 전체화면: 브라우저는 사용자가 누른 순간에만 허락하므로 「시작」을 누를 때 켠다 ---------- */
+  const FS = {
+    el: document.documentElement,
+    ok() { const e = this.el; return !!(document.fullscreenEnabled || document.webkitFullscreenEnabled) && !!(e.requestFullscreen || e.webkitRequestFullscreen); },
+    on() { return !!(document.fullscreenElement || document.webkitFullscreenElement); },
+    set(want) {
+      if (!this.ok() || want === this.on()) return;
+      try {
+        const e = this.el, r = want ? (e.requestFullscreen ? e.requestFullscreen({ navigationUI: 'hide' }) : e.webkitRequestFullscreen())
+          : (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen());
+        if (r && r.catch) r.catch(() => { });
+      } catch (e) { }
+    },
+    sync() { const b = $('#btnFs'); if (!b) return; const on = this.on(); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? '전체화면 끝내기 (F)' : '전체화면 (F)'); b.classList.toggle('on', on); }
+  };
+  if (!FS.ok()) document.documentElement.classList.add('no-fs'); /* 아이폰 등 지원 안 하는 기기는 단추 · 설정을 숨김 */
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => FS.sync()));
+  document.addEventListener('click', e => { if (e.target.closest('#btnFs')) FS.set(!FS.on()); });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && started) {
+      const a = document.activeElement; if (a && /input|textarea|select/i.test(a.tagName)) return;
+      FS.set(!FS.on());
+    }
+  });
   $('#btnStart').addEventListener('click', () => {
     if (PROBLEMS.length) return;
+    if (set.fs) FS.set(true);
     SimAudio.start(); SimAudio.setOn(set.sound); SimAudio.setVolume(set.vol);
     started = true; $('#start').hidden = true; $('#hud').hidden = false;
     applyLite();
