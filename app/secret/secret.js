@@ -3507,6 +3507,13 @@ ${[
      ===================================================================== */
   const K_MANSEEN = 'sec:manSeen';
   const MAN = window.SEC_MAN;
+  /* 큰 데이터는 그 탭을 처음 열 때 불러옴 — SECRET 첫 열기를 가볍게 (브리핑 글 약 690KB · 공부 레슨 약 150KB).
+     한 번 받으면 다시 받지 않음. 오프라인이면 서비스 워커 사본(sw.js CORE)으로 열림 */
+  const NEED = { man: ['app/secret/man-data.js', 'SEC_MAN_DATA'], study: ['app/secret/study-data.js', 'SEC_STUDY_DATA'] }, needP = {};
+  window.SEC_NEED = k => { const [src, g] = NEED[k] || []; if (!src || window[g]) return Promise.resolve();
+    return needP[k] || (needP[k] = new Promise(res => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => res(); sc.onerror = () => { delete needP[k]; res(); }; document.head.appendChild(sc); })); };
+  /* 첫 화면이 뜬 뒤 쉬는 시간에 미리 받아 둠 — 탭을 처음 누를 때 기다리지 않게 (서비스 워커 사본 · 브라우저 캐시가 있어 데이터를 더 쓰지는 않음) */
+  addEventListener('load', () => { const idle = window.requestIdleCallback || (f => setTimeout(f, 2500)); idle(() => window.SEC_NEED('man').then(() => window.SEC_NEED('study')), { timeout: 6000 }); }, { once: true });
   const manNow = () => { const k = kstNow(), h = k.getUTCHours(), d = k.toISOString().slice(0, 10); const s = MAN.SLOTS.filter(x => x.h <= h).pop(); if (s) return d + '-' + s.key; return new Date(k.getTime() - 864e5).toISOString().slice(0, 10) + '-pm'; };
   /* 지금까지 열린 판 (최근 7일, 새것부터) */
   /* 고를 수 있는 판: 오늘 세 판 모두(아직 시각 전이어도 미리 열어 볼 수 있음) + 지난 6일 — 새것부터 */
@@ -3652,6 +3659,11 @@ ${[
   }
   async function renderMan() {
     paintThemes();
+    if (!window.SEC_MAN_DATA) { // 날짜별 브리핑 글을 받은 뒤에 목록 · 글을 만듦 (먼저 만들면 지난 판 목록이 짧아짐)
+      $('manBody').innerHTML = '<div class="sc-bmsg">브리핑을 불러오는 중…</div>'; await window.SEC_NEED('man');
+      if ($('vMan').hidden) return;
+      if (!window.SEC_MAN_DATA) { $('manBody').innerHTML = '<div class="sc-bmsg">브리핑 글을 불러오지 못했습니다 — 인터넷 연결을 확인하고 탭을 다시 눌러 주세요.</div>'; return; }
+    }
     const sched = manList(), l = manX.map(x => x.id).concat(sched), now = manNow(); if (!mnui.id || !l.includes(mnui.id)) mnui.id = sched.includes(now) ? now : sched[0];
     $('manPick').innerHTML = (manX.length ? `<optgroup label="[한 판 더]로 만든 브리핑">${manX.map(x => `<option value="${x.id}"${x.id === mnui.id ? ' selected' : ''}>${manXLabel(x)}</option>`).join('')}</optgroup>` : '') + (() => { let h = '', cd = ''; for (const id of sched) { const d = id.slice(0, 10); if (d !== cd) { h += (cd ? '</optgroup>' : '') + `<optgroup label="${esc(dLabel(d))}">`; cd = d; } const sl = MAN.SLOTS.find(x => x.key === id.slice(11)); h += `<option value="${id}"${id === mnui.id ? ' selected' : ''}>${esc(dLabel(d))} ${sl ? sl.name : ''}${id === now ? ' · 지금' : id > now ? ' · 미리 보기' : ''}</option>`; } return h + (cd ? '</optgroup>' : ''); })();
     const i = l.indexOf(mnui.id); $('manPrev').disabled = i >= l.length - 1; $('manNext').disabled = i <= 0;
