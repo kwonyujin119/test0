@@ -3512,6 +3512,8 @@ ${[
   const NEED = { man: ['app/secret/man-data.js', 'SEC_MAN_DATA'], study: ['app/secret/study-data.js', 'SEC_STUDY_DATA'] }, needP = {};
   window.SEC_NEED = k => { const [src, g] = NEED[k] || []; if (!src || window[g]) return Promise.resolve();
     return needP[k] || (needP[k] = new Promise(res => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => res(); sc.onerror = () => { delete needP[k]; res(); }; document.head.appendChild(sc); })); };
+  /* 첫 화면이 뜬 뒤 쉬는 시간에 미리 받아 둠 — 탭을 처음 누를 때 기다리지 않게 (서비스 워커 사본 · 브라우저 캐시가 있어 데이터를 더 쓰지는 않음) */
+  addEventListener('load', () => { const idle = window.requestIdleCallback || (f => setTimeout(f, 2500)); idle(() => window.SEC_NEED('man').then(() => window.SEC_NEED('study')), { timeout: 6000 }); }, { once: true });
   const manNow = () => { const k = kstNow(), h = k.getUTCHours(), d = k.toISOString().slice(0, 10); const s = MAN.SLOTS.filter(x => x.h <= h).pop(); if (s) return d + '-' + s.key; return new Date(k.getTime() - 864e5).toISOString().slice(0, 10) + '-pm'; };
   /* 지금까지 열린 판 (최근 7일, 새것부터) */
   /* 고를 수 있는 판: 오늘 세 판 모두(아직 시각 전이어도 미리 열어 볼 수 있음) + 지난 6일 — 새것부터 */
@@ -3657,6 +3659,11 @@ ${[
   }
   async function renderMan() {
     paintThemes();
+    if (!window.SEC_MAN_DATA) { // 날짜별 브리핑 글을 받은 뒤에 목록 · 글을 만듦 (먼저 만들면 지난 판 목록이 짧아짐)
+      $('manBody').innerHTML = '<div class="sc-bmsg">브리핑을 불러오는 중…</div>'; await window.SEC_NEED('man');
+      if ($('vMan').hidden) return;
+      if (!window.SEC_MAN_DATA) { $('manBody').innerHTML = '<div class="sc-bmsg">브리핑 글을 불러오지 못했습니다 — 인터넷 연결을 확인하고 탭을 다시 눌러 주세요.</div>'; return; }
+    }
     const sched = manList(), l = manX.map(x => x.id).concat(sched), now = manNow(); if (!mnui.id || !l.includes(mnui.id)) mnui.id = sched.includes(now) ? now : sched[0];
     $('manPick').innerHTML = (manX.length ? `<optgroup label="[한 판 더]로 만든 브리핑">${manX.map(x => `<option value="${x.id}"${x.id === mnui.id ? ' selected' : ''}>${manXLabel(x)}</option>`).join('')}</optgroup>` : '') + (() => { let h = '', cd = ''; for (const id of sched) { const d = id.slice(0, 10); if (d !== cd) { h += (cd ? '</optgroup>' : '') + `<optgroup label="${esc(dLabel(d))}">`; cd = d; } const sl = MAN.SLOTS.find(x => x.key === id.slice(11)); h += `<option value="${id}"${id === mnui.id ? ' selected' : ''}>${esc(dLabel(d))} ${sl ? sl.name : ''}${id === now ? ' · 지금' : id > now ? ' · 미리 보기' : ''}</option>`; } return h + (cd ? '</optgroup>' : ''); })();
     const i = l.indexOf(mnui.id); $('manPrev').disabled = i >= l.length - 1; $('manNext').disabled = i <= 0;
@@ -3665,7 +3672,6 @@ ${[
     $('manSlots').innerHTML = MAN.SLOTS.map(s => { const id = d + '-' + s.key, open = s.h <= h; return `<button type="button" class="${id === mnui.id ? 'on' : ''}${open ? '' : ' soon'}" data-mid="${id}" aria-pressed="${id === mnui.id}"><b>${s.name}</b><span>${id === now ? '지금' : open ? '지난 판' : `${s.h}시 판 · 미리 보기`}</span></button>`; }).join('');
     $('manSlots').querySelectorAll('[data-mid]').forEach(b => b.onclick = () => { mnui.id = b.dataset.mid; renderMan(); });
     const box = $('manBody'), x = manXget(mnui.id);
-    if (!window.SEC_MAN_DATA) { box.innerHTML = '<div class="sc-bmsg">브리핑을 불러오는 중…</div>'; await window.SEC_NEED('man'); if ($('vMan').hidden) return; }
     const b = MAN.build(manCtx(mnui.id));
     box.innerHTML = `<header><span class="tag">${x ? '한 판 더 · ' + esc(b.theme) : esc(b.slot.name)}</span><p class="man-punch">${esc(b.punch)}</p><h2>${esc(b.title)}</h2><p class="sub">${esc(x ? manXLabel(x) : manLabel(mnui.id))} · 약 ${b.chars.toLocaleString()}자</p></header>
       ${b.parts.map(p => `<section><h3>${esc(p.h)}</h3><p>${esc(p.t)}</p>${p.src ? `<small>출처: ${esc(p.src)}</small>` : ''}</section>`).join('')}
