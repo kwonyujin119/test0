@@ -3,7 +3,7 @@
    · 진행 · 작문은 이 기기에만(sec:study). 읽어 주기는 브라우저 음성 합성(speechSynthesis) — 기기에 그 언어 음성이 없으면 안내 */
 'use strict';
 window.SEC_STUDY = (() => {
-  const D = window.SEC_STUDY_DATA;
+  let D = window.SEC_STUDY_DATA; // 처음에는 비어 있을 수 있음 — render 에서 SEC_NEED('study') 로 불러온 뒤 채움
   const K = 'sec:study', KAI = 'sec:studyAI';
   let H = null; // { esc, icon, toast, LS, ai, aiName }
   const st = () => Object.assign({ done: {}, write: {}, pick: {}, quiz: {} }, H.LS.get(K, {}));
@@ -237,6 +237,7 @@ window.SEC_STUDY = (() => {
       const go = () => { if (view === 'en') renderEn(el); else renderKid(el, view); };
       last.view = view; last.el = el;
       if (!dui.idx) el.innerHTML = '<div class="sc-bmsg">오늘의 레슨을 불러오는 중…</div>';
+      if (!D) { el.innerHTML = '<div class="sc-bmsg">오늘의 레슨을 불러오는 중…</div>'; if (window.SEC_NEED) await window.SEC_NEED('study'); D = window.SEC_STUDY_DATA; if (!D) { el.innerHTML = '<div class="sc-bmsg">레슨 자료를 불러오지 못했습니다 — 인터넷 연결을 확인하고 다시 눌러 주세요.</div>'; return; } }
       try { await ensureDay(); } catch (e) { }
       go();
     },

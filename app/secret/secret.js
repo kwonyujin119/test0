@@ -3507,6 +3507,11 @@ ${[
      ===================================================================== */
   const K_MANSEEN = 'sec:manSeen';
   const MAN = window.SEC_MAN;
+  /* 큰 데이터는 그 탭을 처음 열 때 불러옴 — SECRET 첫 열기를 가볍게 (브리핑 글 약 690KB · 공부 레슨 약 150KB).
+     한 번 받으면 다시 받지 않음. 오프라인이면 서비스 워커 사본(sw.js CORE)으로 열림 */
+  const NEED = { man: ['app/secret/man-data.js', 'SEC_MAN_DATA'], study: ['app/secret/study-data.js', 'SEC_STUDY_DATA'] }, needP = {};
+  window.SEC_NEED = k => { const [src, g] = NEED[k] || []; if (!src || window[g]) return Promise.resolve();
+    return needP[k] || (needP[k] = new Promise(res => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => res(); sc.onerror = () => { delete needP[k]; res(); }; document.head.appendChild(sc); })); };
   const manNow = () => { const k = kstNow(), h = k.getUTCHours(), d = k.toISOString().slice(0, 10); const s = MAN.SLOTS.filter(x => x.h <= h).pop(); if (s) return d + '-' + s.key; return new Date(k.getTime() - 864e5).toISOString().slice(0, 10) + '-pm'; };
   /* 지금까지 열린 판 (최근 7일, 새것부터) */
   /* 고를 수 있는 판: 오늘 세 판 모두(아직 시각 전이어도 미리 열어 볼 수 있음) + 지난 6일 — 새것부터 */
@@ -3660,6 +3665,7 @@ ${[
     $('manSlots').innerHTML = MAN.SLOTS.map(s => { const id = d + '-' + s.key, open = s.h <= h; return `<button type="button" class="${id === mnui.id ? 'on' : ''}${open ? '' : ' soon'}" data-mid="${id}" aria-pressed="${id === mnui.id}"><b>${s.name}</b><span>${id === now ? '지금' : open ? '지난 판' : `${s.h}시 판 · 미리 보기`}</span></button>`; }).join('');
     $('manSlots').querySelectorAll('[data-mid]').forEach(b => b.onclick = () => { mnui.id = b.dataset.mid; renderMan(); });
     const box = $('manBody'), x = manXget(mnui.id);
+    if (!window.SEC_MAN_DATA) { box.innerHTML = '<div class="sc-bmsg">브리핑을 불러오는 중…</div>'; await window.SEC_NEED('man'); if ($('vMan').hidden) return; }
     const b = MAN.build(manCtx(mnui.id));
     box.innerHTML = `<header><span class="tag">${x ? '한 판 더 · ' + esc(b.theme) : esc(b.slot.name)}</span><p class="man-punch">${esc(b.punch)}</p><h2>${esc(b.title)}</h2><p class="sub">${esc(x ? manXLabel(x) : manLabel(mnui.id))} · 약 ${b.chars.toLocaleString()}자</p></header>
       ${b.parts.map(p => `<section><h3>${esc(p.h)}</h3><p>${esc(p.t)}</p>${p.src ? `<small>출처: ${esc(p.src)}</small>` : ''}</section>`).join('')}
