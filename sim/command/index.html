@@ -37,8 +37,9 @@ b,strong{font-weight:700}
 .panel{position:relative;background:var(--pn);border-top:2px solid var(--y);clip-path:var(--clip)}
 .panel.bm-live{border-top-color:rgba(245,196,0,.22)}
 /* 테두리 빛(fx.js beam): 깎은 모서리를 따라가는 SVG 선. stroke-dashoffset 만 바뀜 */
-.panel > svg.bm{position:absolute;left:0;top:0;margin:0;border:0;max-height:none;pointer-events:none;z-index:3;display:none;overflow:visible}
-.panel > svg.bm.on{display:block}
+.panel > svg.bm,.bmx > svg.bm{position:absolute;left:0;top:0;margin:0;border:0;max-height:none;pointer-events:none;z-index:3;display:none;overflow:visible}
+.panel > svg.bm.on,.bmx > svg.bm.on{display:block}
+.bmx.bm-live{border-top-color:rgba(245,196,0,.22)}
 .bm path{fill:none;stroke:var(--y);stroke-linejoin:miter;display:none}
 /* 들어올 때 한 바퀴(sweep): 꼬리가 자라며 테두리를 그림 */
 .bm.sweep .bm-t{display:inline;stroke-width:2;stroke-dasharray:1000 1000;opacity:.9}
@@ -127,6 +128,14 @@ body.lite #cv{display:none} body.lite #liteBg{display:block}
 #caption.on{visibility:visible;opacity:1}
 #caption .ln{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:16px;width:fit-content;max-width:760px;padding:10px 16px;background:var(--pn);border-top:1px solid var(--ln);font-size:16px;line-height:1.5}
 #caption .tm{color:var(--mu)}
+/* 무전 자막: 노란 윗선 + 깎은 모서리 + 새 무전마다 들어오는 움직임(테두리 빛은 fx.js beam.sweep) */
+#caption .ln{position:relative;border-top:2px solid var(--y);--cut:12px;clip-path:var(--clip)}
+#caption .ln.in{animation:capIn .22s var(--ease)}
+@keyframes capIn{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+#caption #capWho{color:var(--y);font-weight:600}
+/* 카드 안 무전 줄: 왼쪽 빛 막대가 위→아래로 한 번 그어짐 */
+#card .rb.cue::after{content:"";position:absolute;left:0;top:0;width:2px;height:100%;background:var(--rc);transform-origin:top;animation:rbCue .45s var(--ease) both;pointer-events:none}
+@keyframes rbCue{from{transform:scaleY(0);opacity:1}70%{opacity:1}to{transform:scaleY(1);opacity:.35}}
 #caption em{font-style:normal;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px}
 
 /* 판단 카드 */
@@ -134,7 +143,7 @@ body.lite #cv{display:none} body.lite #liteBg{display:block}
   animation:cardIn .2s var(--ease)}
 #card{background:rgba(13,15,18,.72);--mu:#C9CED4} /* 반투명 카드 위 흐린 글은 밝게(밝은 장면에서도 읽히게) */
 #card.paused #choices{visibility:hidden} /* 단계 판을 연 동안 보기를 가림 */
-body.lite .panel > svg.bm{display:none} /* 반투명 카드: 장면이 비침. 글은 옅은 그림자로 읽힘 */
+body.lite .panel > svg.bm,body.lite .bmx > svg.bm{display:none} /* 반투명 카드: 장면이 비침. 글은 옅은 그림자로 읽힘 */
 #card .cin{text-shadow:0 1px 2px rgba(0,0,0,.6);overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;padding:18px 24px 20px}
 @keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .ctop{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mu);min-height:28px}
@@ -473,9 +482,10 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:8px
   #caption #capText{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){
+  #caption .ln.in,#card .rb.cue::after{animation:none}
   *{animation:none!important;transition:none!important}
   .mp-card .rt{stroke-dashoffset:0}
-  .panel > svg.bm{display:none!important}
+  .panel > svg.bm,.bmx > svg.bm{display:none!important}
   .panel.bm-live{border-top-color:var(--y)}
 }
 </style>
@@ -515,7 +525,7 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:8px
   </div>
 </section>
 
-<div id="fxFlash" class="fx-flash" aria-hidden="true"><small id="fxFlashSub"></small><strong id="fxFlashMain"></strong></div>
+<div id="fxFlash" class="fx-flash bmx" aria-hidden="true"><small id="fxFlashSub"></small><strong id="fxFlashMain"></strong></div>
 <section id="fxMap" role="dialog" aria-modal="true" aria-label="출동 경로 지도" hidden></section>
 <div id="banner" aria-hidden="true"><small id="bnNo">1단계</small><strong id="bnName">출동 중</strong></div>
 <section id="order" role="dialog" aria-modal="true" aria-labelledby="odTitle" aria-describedby="odList" hidden><div class="od panel">
@@ -523,7 +533,7 @@ body.fx-hazard::before{content:"";position:fixed;left:0;right:0;top:0;height:8px
   <div class="gr" id="odList"></div>
   <div class="go"><span id="odFoot"></span><button class="btn pri big" id="odGo">확인 — 출동 경로 보기</button></div></div></section>
 <div id="roleCard" role="dialog" aria-modal="true" aria-labelledby="rcTitle" hidden><div class="rc panel"><small id="rcTag">내 역할</small><h2 id="rcTitle"></h2><ul id="rcLines"></ul><button class="btn pri big" id="rcOk">확인 — 계속</button></div></div>
-<div id="caption" aria-live="polite"><div class="ln"><span class="tm" id="capTime"></span><em id="capWho">상황실</em><span id="capText"></span></div></div>
+<div id="caption" aria-live="polite"><div class="ln bmx"><span class="tm" id="capTime"></span><em id="capWho">상황실</em><span id="capText"></span></div></div>
 
 <section id="card" class="panel" role="dialog" aria-labelledby="cTitle" aria-describedby="sit" hidden><div class="cin">
   <div class="ctop"><span class="clbl"><span class="kind" id="cKind">무전</span> · <span id="cStage"></span></span><span id="tsec" aria-live="off"></span></div>
