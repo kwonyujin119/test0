@@ -522,13 +522,21 @@ function renderElement(e, theme, mode) {
 }
 
 /* 요소 종류별 글자 기본값 */
-/* 저장된 글(HTML)에서 실행될 수 있는 것 제거 — 가져온 교안 · 웹에서 끌어온 글 대비. 대부분의 글은 검사만 하고 그대로 통과 */
-const UNSAFE_HTML = /<\s*(script|iframe|object|embed|style|link|meta|base|form)\b|\son\w+\s*=|javascript:|vbscript:|data:text\/html/i;
+/* 저장된 글(HTML)에서 실행될 수 있는 것 제거 — 가져온 교안 · 웹에서 끌어온 글 · 남이 고친 교안 대비 (열람자 기기의 GitHub 토큰 보호)
+   빠른 길은 '태그도 문자 참조(&)도 없는 순수 글자'만. 그 밖에는 늘 실제로 파싱해서 검사한다.
+   (예전 빠른 길은 `<img/onerror=…>`, `java&#115;cript:`, `java<TAB>script:` 를 통과시켰음 — 2026-11-30 수정) */
+const SAFE_DROP = 'script,iframe,frame,frameset,object,embed,applet,style,link,meta,base,form,animate,set,animatemotion,animatetransform';
+const URL_ATTR = /^(href|src|xlink:href|action|formaction|background|poster|srcset|data|codebase|cite|dynsrc|lowsrc)$/i;
 function safeHtml(html) {
-  html = html || ''; if (!UNSAFE_HTML.test(html)) return html;
+  html = html || ''; if (!/[<&]/.test(html)) return html;
   const t = document.createElement('template'); t.innerHTML = html;
-  t.content.querySelectorAll('script,iframe,object,embed,style,link,meta,base,form').forEach(x => x.remove());
-  t.content.querySelectorAll('*').forEach(x => { for (const a of Array.from(x.attributes)) { if (/^on/i.test(a.name) || (/^(href|src|xlink:href|action|formaction)$/i.test(a.name) && /^\s*(javascript|vbscript|data:text\/html)/i.test(a.value))) x.removeAttribute(a.name); } });
+  t.content.querySelectorAll(SAFE_DROP).forEach(x => x.remove());
+  t.content.querySelectorAll('*').forEach(x => { for (const a of Array.from(x.attributes)) {
+    const n = a.name.toLowerCase();
+    if (n.startsWith('on') || n === 'srcdoc') { x.removeAttribute(a.name); continue; }
+    if (URL_ATTR.test(n)) { const v = a.value.replace(/[\u0000-\u0020\u007f-\u009f]/g, '').toLowerCase(); // 브라우저처럼 공백 · 제어 문자를 빼고 본다
+      if (/^(javascript|vbscript|livescript):/.test(v) || (/^data:/.test(v) && !(n === 'src' ? /^data:image\//.test(v) : /^data:image\/(png|jpe?g|gif|webp|avif|bmp)[;,]/.test(v)))) x.removeAttribute(a.name); }
+  } });
   return t.innerHTML;
 }
 function resolveTextStyle(e, theme) {
