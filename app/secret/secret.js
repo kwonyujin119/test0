@@ -2663,10 +2663,12 @@ ${[
     if (text == null) { const b = await gh('GET', '/git/blobs/' + j.sha); text = b64d(b.content); } // 1MB 가 넘는 파일
     return { sha: j.sha, data: JSON.parse(text) };
   }
-  async function putFile(path, data, sha, msg) {
+  /* safe: 충돌(그 사이 다른 기기가 먼저 저장)이면 덮어쓰지 않고 e.conflict 를 던짐 → syncNow 가 다시 읽어 합친 뒤 저장 (state.json 처럼 여러 기기 내용이 섞이는 파일) */
+  async function putFile(path, data, sha, msg, safe) {
     const body = { message: msg, content: b64e(JSON.stringify(data)) }; if (sha) body.sha = sha;
     try { return (await gh('PUT', '/contents/' + path, body)).content.sha; }
-    catch (e) { if (e.status === 409 || e.status === 422) { const cur = await gh('GET', '/contents/' + path); body.sha = cur ? cur.sha : undefined; if (!body.sha) delete body.sha; return (await gh('PUT', '/contents/' + path, body)).content.sha; } throw e; }
+    catch (e) { if ((e.status === 409 || e.status === 422) && safe) { e.conflict = true; throw e; }
+      if (e.status === 409 || e.status === 422) { const cur = await gh('GET', '/contents/' + path); body.sha = cur ? cur.sha : undefined; if (!body.sha) delete body.sha; return (await gh('PUT', '/contents/' + path, body)).content.sha; } throw e; }
   }
   const chatPath = id => `secret/chats/${String(id).replace(/[^\w-]/g, '')}.json`;
   const plainChat = c => { const o = Object.assign({}, c); delete o.live; return o; };
@@ -2799,14 +2801,16 @@ ${[
       for (const id of Object.keys(sy.tomb.chats)) if (rIdx.has(id) && !chats.some(c => c.id === id)) { try { const f = await gh('GET', '/contents/' + chatPath(id)); if (f) await gh('DELETE', '/contents/' + chatPath(id), { message: 'SECRET 대화 지움', sha: f.sha }); } catch (e) { } delete sy.shaChat[id]; }
       const st = localState(), core = hashOf(JSON.stringify(Object.assign({}, st, { at: 0, device: '' })));
       if (!rem || core !== sy.pushed || (rem && rem.sha !== sy.shaState)) {
-        sy.shaState = await putFile('secret/state.json', st, rem ? rem.sha : undefined, `SECRET 저장 (${deviceName()})`);
+        sy.shaState = await putFile('secret/state.json', st, rem ? rem.sha : undefined, `SECRET 저장 (${deviceName()})`, true); // 충돌이면 덮어쓰지 않고 아래 catch 에서 다시 맞춤
         sy.pushed = core;
       } else sy.shaState = rem.sha;
       sy.at = Date.now(); saveSy(); setSy('ok', '');
       if (changed) { chats.sort((a, b) => (b.updated || 0) - (a.updated || 0)); renderChatList(); }
     } catch (e) {
-      setSy(e.offline ? 'idle' : 'bad', e.message); saveSy();
+      if (e.conflict && (SY.retry = (SY.retry || 0) + 1) <= 2) { setSy('busy', '다른 기기가 먼저 저장해서 합치는 중…'); clearTimeout(SY.timer); SY.timer = setTimeout(() => syncNow(), SY.retry === 1 ? 2000 : 5000); } // GitHub 이 새 판을 늦게 돌려줄 수 있어 2초 · 5초 뒤 // 다른 기기 내용을 덮어쓰지 않게 다시 읽어 합침 (최대 2번)
+      else { SY.retry = 0; setSy(e.offline || e.conflict ? 'idle' : 'bad', e.conflict ? '다른 기기와 동시에 저장 중 — 다음 동기화 때 다시 맞춥니다' : e.message); saveSy(); } // 충돌은 다음 주기에 알아서 맞으므로 빨간 경고로 띄우지 않음
     } finally {
+      if (SY.state === 'ok') SY.retry = 0;
       SY.busy = false; if (SY.again) { SY.again = false; setTimeout(() => syncNow(), 500); }
     }
   }

@@ -2,7 +2,7 @@
    인터넷이 될 때는 늘 인터넷에서 받은 최신 화면을 그대로 씁니다 (받지 못할 때만 저장해 둔 사본).
    인터넷이 끊겼거나 먹통일 때는 저장해 둔 화면 파일(html·js·css)로 엽니다.
    교안·문서함·GitHub API 같은 데이터는 저장하지 않습니다. */
-const CACHE = 'ws-app-v165';
+const CACHE = 'ws-app-v166';
 const CORE = [
   './', 'index.html', 'gyoan.html', 'hangul.html', 'video.html', 'editor.html', 'present.html', 'shortcuts.html', 'quiz.html', 'manifest.webmanifest',
   'app/common.js', 'app/motion.js', 'app/anim.css', 'app/pres-fx.css', 'app/ai-motion.css', 'app/ai-motion.js', 'app/access.js', 'app/hub.css', 'app/hub.js', 'app/editor.js', 'app/present.js', 'app/prestime.js', 'app/folderlock.js', 'app/pptx.js', 'app/pptsym.js', 'app/pptin.js', 'app/bgai.js', 'app/ui.css', 'app/slide.css', 'app/pwa.js', 'app/appnav.js',
@@ -23,7 +23,7 @@ self.addEventListener('message', e => { if (e.data === 'refresh') e.waitUntil(re
 /* 화면 파일: 늘 인터넷에서 먼저 받고(= 늘 최신), 받지 못할 때만 저장해 둔 사본으로 엽니다.
    - 인터넷이 끊겼을 때, 그리고 "연결은 됐는데 먹통"인 와이파이(로그인 창이 뜨는 곳 등)에서도 앱이 열립니다.
    - 내 PC 서버(localhost)와 교안·이미지·API 요청에는 끼어들지 않습니다. */
-const SHELL = /\.(html|js|css|png|svg|ico|webmanifest)$/i;
+const SHELL = /\.(html|js|css|png|svg|ico|webmanifest|webp|woff2?)$/i; // webp · woff2: 첫 화면 카드 · 47 그림, 한글 글꼴(hwp-pua.woff2), 영상 인물 그림
 function saveCopy(req, res) { // 받은 최신 파일을 사본으로 (다음에 인터넷이 안 될 때 쓸 것)
   try { if (res && res.ok && res.type === 'basic') { const u = new URL(req.url); u.search = ''; const copy = res.clone(); caches.open(CACHE).then(c => c.put(u.href, copy)).catch(() => { }); } } catch (e) { }
 }
@@ -87,7 +87,7 @@ self.addEventListener('fetch', e => {
     const rel = u.pathname.slice(new URL(self.registration.scope).pathname.length); // 앱 폴더 기준 경로
     const bv = BIGV.exec(rel); if (bv) { e.respondWith(bigVideo(req, bv)); return; }      // 조각으로 올린 큰 영상
     if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(u.hostname)) return;
-    if (/^(api|decks|assets|hwp|best)\//.test(rel) || req.headers.has('range')) return;  // 교안·이미지·문서 같은 데이터는 그대로 둠
+    if (/^(api|decks|hwp|best)\//.test(rel) || (/^assets\//.test(rel) && !/^assets\/ui\//.test(rel)) || req.headers.has('range')) return;  // 교안·이미지·문서 같은 데이터는 그대로 둠 (화면 그림 assets/ui/ 는 사본으로 오프라인에서도 보이게)
     if (req.mode !== 'navigate' && !SHELL.test(u.pathname)) return;
     e.respondWith(netFirst(req).catch(() => fetch(req)));
   } catch (err) { /* 문제가 생기면 끼어들지 않음 */ }
