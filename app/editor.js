@@ -161,9 +161,9 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
       } else if (e.partial) { // 교안 파일은 저장됨 · 그림 몇 개가 덜 올라감
         afterSaved(-1);
         alert('교안은 저장했지만, ' + e.message + '\n\n그 그림은 이 화면에서는 보이지만 다른 기기에서는 아직 보이지 않습니다.');
-      } else if (e && (e.name === 'QuotaExceededError' || /quota|exceeded the quota/i.test(e.message || ''))) {
+      } else if (API.mode === 'local' && e instanceof DOMException && (e.name === 'QuotaExceededError' || e.code === 22 || e.name === 'NS_ERROR_DOM_QUOTA_REACHED')) { // 이 브라우저 저장소의 용량 오류만 (서버 디스크 오류 등은 아래 일반 안내)
         /* 이 브라우저 안(로컬 모드) 저장 공간이 꽉 참 — 임시 작업본도 같은 공간이라 함께 실패할 수 있음. 영어 오류 대신 바로 파일로 받게 */
-        const kept = draftPut();
+        const kept = Draft.put(S.name, S.deck, { base: S.base }); // draftPut 의 '[저장] 을 누르세요' 알림은 여기서 말이 어긋나서 쓰지 않음
         if (confirm('저장하지 못했습니다 — 이 브라우저의 저장 공간이 꽉 찼습니다.\n' + (kept ? '고친 내용은 임시로 남아 있지만, 공간이 꽉 차서 오래 두면 안전하지 않습니다.' : '임시 보관도 되지 않았습니다. 창을 닫으면 고친 내용이 사라집니다.') +
           '\n\n[확인] 을 누르면 지금 교안을 파일(.json)로 받습니다. 받은 파일은 나중에 교안 목록의 [파일 가져오기] 로 다시 넣을 수 있습니다.')) download(S.name + '.json', JSON.stringify(S.deck, null, 1), 'application/json');
       } else {

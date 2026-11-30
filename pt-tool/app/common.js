@@ -525,7 +525,7 @@ function renderElement(e, theme, mode) {
 /* 저장된 글(HTML)에서 실행될 수 있는 것 제거 — 가져온 교안 · 웹에서 끌어온 글 · 남이 고친 교안 대비 (열람자 기기의 GitHub 토큰 보호)
    빠른 길은 '태그도 문자 참조(&)도 없는 순수 글자'만. 그 밖에는 늘 실제로 파싱해서 검사한다.
    (예전 빠른 길은 `<img/onerror=…>`, `java&#115;cript:`, `java<TAB>script:` 를 통과시켰음 — 2026-11-30 수정) */
-const SAFE_DROP = 'script,iframe,frame,frameset,object,embed,applet,style,link,meta,base,form,animate,set,animatemotion,animatetransform';
+const SAFE_DROP = 'template,script,iframe,frame,frameset,object,embed,applet,style,link,meta,base,form,animate,set,animatemotion,animatetransform';
 const URL_ATTR = /^(href|src|xlink:href|action|formaction|background|poster|srcset|data|codebase|cite|dynsrc|lowsrc)$/i;
 function safeHtml(html) {
   html = html || ''; if (!/[<&]/.test(html)) return html;

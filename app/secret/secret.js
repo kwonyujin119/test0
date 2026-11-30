@@ -2807,8 +2807,8 @@ ${[
       sy.at = Date.now(); saveSy(); setSy('ok', '');
       if (changed) { chats.sort((a, b) => (b.updated || 0) - (a.updated || 0)); renderChatList(); }
     } catch (e) {
-      if (e.conflict && (SY.retry = (SY.retry || 0) + 1) <= 2) { SY.again = true; setSy('busy', '다른 기기가 먼저 저장해서 합치는 중…'); } // 다른 기기 내용을 덮어쓰지 않게 다시 읽어 합침 (최대 2번)
-      else { SY.retry = 0; setSy(e.offline ? 'idle' : 'bad', e.conflict ? '다른 기기와 계속 부딪칩니다 — 잠시 뒤 다시 맞춥니다' : e.message); saveSy(); }
+      if (e.conflict && (SY.retry = (SY.retry || 0) + 1) <= 2) { setSy('busy', '다른 기기가 먼저 저장해서 합치는 중…'); clearTimeout(SY.timer); SY.timer = setTimeout(() => syncNow(), SY.retry === 1 ? 2000 : 5000); } // GitHub 이 새 판을 늦게 돌려줄 수 있어 2초 · 5초 뒤 // 다른 기기 내용을 덮어쓰지 않게 다시 읽어 합침 (최대 2번)
+      else { SY.retry = 0; setSy(e.offline || e.conflict ? 'idle' : 'bad', e.conflict ? '다른 기기와 동시에 저장 중 — 다음 동기화 때 다시 맞춥니다' : e.message); saveSy(); } // 충돌은 다음 주기에 알아서 맞으므로 빨간 경고로 띄우지 않음
     } finally {
       if (SY.state === 'ok') SY.retry = 0;
       SY.busy = false; if (SY.again) { SY.again = false; setTimeout(() => syncNow(), 500); }
