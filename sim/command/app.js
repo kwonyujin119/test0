@@ -251,6 +251,8 @@
     const cap = $('#caption');
     for (const l of lines.filter(ok)) {
       $('#capTime').textContent = clock(st.min); $('#capWho').textContent = l.who || '무전'; $('#capText').textContent = l.text; cap.classList.add('on');
+      const ln = cap.querySelector('.ln'); ln.classList.remove('in'); void ln.offsetWidth; ln.classList.add('in'); /* 새 무전마다 들어오는 움직임 */
+      if (window.SimFX && SimFX.beam) SimFX.beam.sweep(ln, 700); /* 테두리 빛 한 바퀴로 새 무전을 알림 */
       SimAudio.radio();
       await wait(Math.max(1800, l.text.length * 75) * slackMul());
       if (tk !== token) return; /* 단계 이동으로 진행이 바뀜 */

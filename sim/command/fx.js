@@ -35,8 +35,9 @@
   async function flash(text, opt) {
     opt = opt || {};
     const box = $('#fxFlash'); if (!box) return; const g = gen;
-    box.className = 'fx-flash on' + (opt.tone ? ' t-' + opt.tone : '');
+    box.className = 'fx-flash bmx on' + (opt.tone ? ' t-' + opt.tone : '');
     $('#fxFlashSub').textContent = opt.sub || '';
+    if (beam) requestAnimationFrame(() => beam.sweep(box, 800)); /* 상황 표시가 뜰 때 테두리 빛 한 바퀴 */
     say(text + (opt.sub ? ' — ' + opt.sub : ''));
     await scramble($('#fxFlashMain'), text, opt.dur || 650);
     await sleep(opt.hold || 900);
@@ -174,7 +175,7 @@
       const d = document.createElement('div'); d.className = 'rb' + (l.me ? ' me' : '') + (RM() ? '' : ' glitch');
       /* 한 줄: 시각 │ 보낸 이 → 받는 이 (채널 · 파형) │ 글 */
       d.innerHTML = `<span class="rtm">${esc(l.t || '')}</span><div class="rh"><b>${esc(l.who)}</b>${l.to ? `<span class="rto">→ ${esc(l.to)}</span>` : ''}<span class="chn">${esc(l.ch || (l.me ? '송신' : '수신'))}</span><canvas class="wv" aria-hidden="true"></canvas></div><span class="tx"></span>`;
-      box.appendChild(d); requestAnimationFrame(() => d.classList.add('on'));
+      box.appendChild(d); requestAnimationFrame(() => d.classList.add('on', 'cue')); /* 무전 줄: 왼쪽 빛 막대가 위→아래로 그어짐 */
       const ms = Math.max(700, [...l.text].length * 34) * (mul || 1);
       const stop = wave(d.querySelector('canvas'), ms);
       if (window.SimAudio) SimAudio.radio();
@@ -206,7 +207,7 @@
       const fit = () => {
         const w = panel.clientWidth, H = panel.clientHeight; if (!w || !H) return;
         /* 판 좌표(안쪽 위 = 0). 위 테두리 2px 는 y -2~0 → 선 가운데 y -1. 깎은 선은 (w-cut,-2)→(w,cut-2) */
-        const cut = parseFloat(getComputedStyle(panel).getPropertyValue('--cut')) || 22, bt = parseFloat(getComputedStyle(panel).borderTopWidth) || 0;
+        const cv = parseFloat(getComputedStyle(panel).getPropertyValue('--cut')), cut = isNaN(cv) ? 22 : cv, bt = parseFloat(getComputedStyle(panel).borderTopWidth) || 0;
         svg.setAttribute('width', w); svg.setAttribute('height', H + bt); svg.setAttribute('viewBox', `0 ${-bt} ${w} ${H + bt}`); svg.style.top = -bt + 'px';
         const y0 = -bt / 2 || 1, d = `M1 ${y0}H${w - cut + 1}L${w - 1} ${cut - bt - 1}V${H - 1}H1Z`;
         t.setAttribute('d', d); tail.forEach(x => x.setAttribute('d', d));
