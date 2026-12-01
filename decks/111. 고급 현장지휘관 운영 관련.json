@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-11-25T02:44:31.000Z",
- "modified": "2026-12-01T09:46:57.000Z",
+ "modified": "2026-12-01T09:49:07.000Z",
  "footer": {
   "text": "",
   "num": false,
@@ -2458,7 +2458,7 @@
      "enter": true,
      "delay": 0.1,
      "role": "text",
-     "html": "A조",
+     "html": "1조",
      "style": {
       "fontSize": 60,
       "color": "#F04E23",
@@ -2676,7 +2676,7 @@
      "enter": true,
      "delay": 0.18,
      "role": "text",
-     "html": "B조",
+     "html": "2조",
      "style": {
       "fontSize": 60,
       "color": "#36B3E0",
@@ -2894,7 +2894,7 @@
      "enter": true,
      "delay": 0.26,
      "role": "text",
-     "html": "C조",
+     "html": "3조",
      "style": {
       "fontSize": 60,
       "color": "#F7A35C",
@@ -3317,7 +3317,7 @@
      "enter": true,
      "delay": 0.45,
      "role": "text",
-     "html": "평가관 역할 <span style=\"color:#7D8796;font-weight:400\">(C조는 4명)</span>",
+     "html": "평가관 역할 <span style=\"color:#7D8796;font-weight:400\">(3조는 4명)</span>",
      "style": {
       "fontSize": 24,
       "color": "#FFFFFF",
@@ -3428,7 +3428,7 @@
      "enter": true,
      "delay": 0.65,
      "role": "text",
-     "html": "A조가 평가받는 동안<br><b style=\"color:#FFFFFF\">B조 · C조</b>가 A실에서 교육",
+     "html": "1조가 평가받는 동안<br><b style=\"color:#FFFFFF\">2조 · 3조</b>가 A실에서 교육",
      "style": {
       "fontSize": 24,
       "color": "#B4BCC8",
@@ -3561,7 +3561,7 @@
      "enter": true,
      "delay": 0.75,
      "role": "text",
-     "html": "<span style=\"color:#F04E23\">A조</span> 평가",
+     "html": "<span style=\"color:#F04E23\">1조</span> 평가",
      "style": {
       "fontSize": 36,
       "color": "#FFFFFF",
@@ -3606,7 +3606,7 @@
      "enter": true,
      "delay": 0.75,
      "role": "text",
-     "html": "B조 · C조",
+     "html": "2조 · 3조",
      "style": {
       "fontSize": 24,
       "color": "#B4BCC8",
@@ -3718,7 +3718,7 @@
      "enter": true,
      "delay": 0.85,
      "role": "text",
-     "html": "<span style=\"color:#36B3E0\">B조</span> 평가",
+     "html": "<span style=\"color:#36B3E0\">2조</span> 평가",
      "style": {
       "fontSize": 36,
       "color": "#FFFFFF",
@@ -3763,7 +3763,7 @@
      "enter": true,
      "delay": 0.85,
      "role": "text",
-     "html": "C조",
+     "html": "3조",
      "style": {
       "fontSize": 24,
       "color": "#B4BCC8",
@@ -3875,7 +3875,7 @@
      "enter": true,
      "delay": 0.95,
      "role": "text",
-     "html": "<span style=\"color:#F7A35C\">C조</span> 평가",
+     "html": "<span style=\"color:#F7A35C\">3조</span> 평가",
      "style": {
       "fontSize": 36,
       "color": "#FFFFFF",
@@ -3930,7 +3930,7 @@
      }
     }
    ],
-   "notes": "⏱ 2분 · 과정평가 진행 안내.\n① 조 편성: A조 1~4번, B조 5~8번, C조 9~13번.\n② 평가 중인 조: 1명은 B실에서 평가, 나머지 3명(C조 4명)은 평가관실에서 평가관 역할 — 조 안에서 1명씩 돌아가며.\n③ 기다리는 조(B · C조)는 A실에서 현장지휘사례 영상 교육.\n④ A조가 끝나면 B조 → C조 순서로 순환."
+   "notes": "⏱ 2분 · 과정평가 진행 안내.\n① 조 편성: 1조 1~4번, 2조 5~8번, 3조 9~13번 (장소 A실 · B실과 헷갈리지 않게 숫자로).\n② 평가 중인 조: 1명은 B실에서 평가, 나머지 3명(3조 4명)은 평가관실에서 평가관 역할 — 조 안에서 1명씩 돌아가며.\n③ 기다리는 조(2 · 3조)는 A실에서 현장지휘사례 영상 교육.\n④ 1조가 끝나면 2조 → 3조 순서로 순환."
   }
  ]
 }
