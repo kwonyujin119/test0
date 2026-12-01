@@ -48,6 +48,14 @@
 3. **완료 기준을 처음에 말하기**(대상 · 장수 · 언제 쓰는지). 다시 만드는 횟수가 줄어듭니다.
 4. **CLAUDE.md 를 늘리기만 하지 말고 줄이기**. 규칙이 많을수록 각 규칙이 덜 지켜집니다. 한 번만 필요했던 지시는 빼거나 해당 문서로 옮깁니다.
 
+## Codex 플러그인 (2026-12-01)
+
+- OpenAI 공식 `codex@openai-codex`(github.com/openai/codex-plugin-cc)를 `.claude/settings.json` 에 등록했다. 이 저장소를 여는 세션에서 자동으로 켜진다.
+- 쓰는 법: `/codex:review`(바꾼 코드 읽기 전용 검토), `/codex:adversarial-review`(반대 입장 검토), `/codex:rescue`(일을 Codex 에 맡김, 파일을 고칠 수 있음), `/codex:setup`(연결 점검).
+- 필요: Codex CLI(`npm i -g @openai/codex`)와 로그인. 클라우드 세션은 api.openai.com 키가 프록시로 들어가므로 `codex login --with-api-key` 에 가짜 키를 넣으면 된다. PC 에서는 ChatGPT 구독 로그인(`codex login`)이 API 잔액을 쓰지 않는다.
+- **비용**: API 키로 쓰면 이미지 생성과 같은 OpenAI 선불 잔액에서 빠진다. 시험 한 번(답 「OK」)에 약 14,000 토큰이 들었다. 리뷰 한 번은 그보다 훨씬 크다.
+- Codex 가 실행하는 명령은 이 저장소의 가드 훅을 거치지 않는다. `/codex:rescue` 결과는 main 에 올리기 전에 Claude 가 diff 를 확인한다.
+
 ## 참고 자료
 
 - 공식 변경 기록: https://code.claude.com/docs/en/changelog
