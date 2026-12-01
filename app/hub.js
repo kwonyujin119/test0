@@ -135,6 +135,8 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
     notice.style.display = 'block'; notice.className = 'hub-notice local'; // 저장 위치 경고는 접어도 보임
     notice.innerHTML = '서버 없이 열렸습니다. 지금은 교안이 <b>브라우저 안에만</b> 저장됩니다. 폴더의 <b>start.cmd</b> 를 실행해 열면 decks/ 폴더에 파일로 저장되고 Git 으로 관리할 수 있습니다.';
   }
+  /* 검색창: 화면 아래에 떠 있는 유리 막대로 (사용자 지시 2026-12-01) — 위 메뉴를 접어도 늘 보이게 body 로 옮김. id · 단축키(/)는 그대로 */
+  { const sb = q.closest('.searchbox'); if (sb) { sb.classList.add('float-search'); document.body.appendChild(sb); } }
   /* 위 메뉴(분류 · 폴더 · 도구 · 검색 · 폴더 도구) 접기/펴기 — 좁은 화면(휴대폰 · 폴드)에서만 단추가 보임. 이 기기에 기억 */
   { const shell = document.querySelector('.shell'), fb = $('btnFold'), KEY = 'gyoan:fold';
     const set = (on, save) => { shell.classList.toggle('top-folded', on); fb.setAttribute('aria-expanded', on ? 'false' : 'true'); const t = on ? '위 메뉴 펴기' : '위 메뉴 접기'; fb.title = t; fb.setAttribute('aria-label', t); fb.innerHTML = icon(on ? 'chevronDown' : 'chevronUp'); if (save) try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) { } };
@@ -336,6 +338,8 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
     $('cWeek').textContent = visDecks().filter(inWeek).length || '';
     $('cDraft').textContent = visDecks().filter(d => Draft.has(d.name)).length || '';
     $('pageTitle').textContent = kw ? '검색 결과' : vf ? vf.name : (FILTER_NAMES[filter] || FILTER_NAMES.all);
+    { const ft = $('foldTag'), on = filter === 'week' || filter === 'draft'; // 위 메뉴를 접어도 지금 걸린 분류를 알 수 있게 (누르면 모든 교안)
+      ft.hidden = !on; if (on) { ft.innerHTML = `${esc(FILTER_NAMES[filter])} <span aria-hidden="true">✕</span>`; ft.title = ft.ariaLabel = FILTER_NAMES[filter] + ' — 누르면 모든 교안'; ft.onclick = () => { filter = 'all'; render(); }; } }
     $('sub').textContent = loadedOnce ? `${list.length}개` : '';
     $('nav').querySelectorAll('[data-filter]').forEach(x => { const on = x.dataset.filter === filter; x.classList.toggle('on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
     renderFolderBar(vf && !kw ? vf : null, list.length);

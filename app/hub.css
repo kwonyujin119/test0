@@ -286,11 +286,17 @@ body.deck-dragging .folder-card .deck-thumb { box-shadow: 0 0 0 1.5px var(--ui-b
 
 /* ---------- 위 메뉴 접기/펴기 (좁은 화면) — 접으면 이름 줄만 남고 아래는 교안 목록만 ---------- */
 .fold-btn { display: none; }
+.fold-tag { display: none; margin: 0 0 12px; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--ws-dot, var(--ui-accent)); color: #fff; font: inherit; font-size: var(--fs-sm); font-weight: 600; cursor: pointer; }
 @media (max-width: 820px) {
   .shell > .rail > .btn.fold-btn { display: inline-grid; order: 1; margin: 0; padding: 0; border-radius: 10px; flex: none; width: 40px; height: 40px; min-height: 40px; }
   .shell.top-folded > .rail > :not(.brand):not(.fold-btn):not(.btn.ink):not(.rail-role):not(.app-nav) { display: none !important; } /* 아래 탭 바(.app-nav)는 남김 */
   .shell.top-folded > .rail::after { display: none; }
-  .shell.top-folded .hub-bar, .shell.top-folded .folder-bar, .shell.top-folded .hub-notice:not(.local) { display: none !important; }
+  .shell.top-folded .hub-bar, .shell.top-folded .hub-notice:not(.local) { display: none !important; }
+  /* 폴더 안: 접어도 '← 모든 교안' · 폴더 이름은 남김 (나갈 길 · 지금 위치) — 폴더 도구(잠금 · 이름 바꾸기 · ⋯)만 숨김 */
+  .shell.top-folded .folder-bar > :not(.fb-back):not(.fb-name):not(.drop-out) { display: none !important; }
+  .shell.top-folded .folder-bar .fb-lock { display: none; }
+  /* 접었을 때 걸린 분류 표시 (최근 7일 · 작업본) */
+  .shell.top-folded .fold-tag:not([hidden]) { display: inline-flex; }
   .shell.top-folded .hub { padding-top: 12px; }
 }
 /* 아주 좁은 휴대폰: 이름 줄에 접기 단추가 들어오도록 '새 교안' 은 + 아이콘 단추로 (글자는 화면 낭독기용으로 남김) */
@@ -298,3 +304,24 @@ body.deck-dragging .folder-card .deck-thumb { box-shadow: 0 0 0 1.5px var(--ui-b
   .shell > .rail > #btnNew.btn.ink { width: 40px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
   .shell > .rail > #btnNew.btn.ink svg { width: 20px; height: 20px; }
 }
+
+/* ---------- 떠 있는 검색 막대 (유리) — 화면 아래 가운데. 휴대폰에서는 탭 바 위 ---------- */
+.searchbox.float-search { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(560px, calc(100% - 32px)); z-index: 70; }
+.searchbox.float-search > i { left: 18px; color: color-mix(in srgb, var(--ui-fg) 60%, transparent); }
+.searchbox.float-search input[type=search] { height: 50px; padding: 0 48px 0 46px; border-radius: 999px; font-size: 16px;
+  background: color-mix(in srgb, var(--ui-bg) 45%, transparent); color: var(--ui-fg);
+  border: 1px solid color-mix(in srgb, #fff 55%, transparent);
+  box-shadow: 0 12px 34px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.55);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); }
+.searchbox.float-search input[type=search]::placeholder { color: color-mix(in srgb, var(--ui-fg) 55%, transparent); }
+.searchbox.float-search input[type=search]:focus { outline: none; border-color: color-mix(in srgb, var(--ws-dot, var(--ui-accent)) 70%, transparent); box-shadow: 0 12px 34px rgba(0,0,0,.18), 0 0 0 4px color-mix(in srgb, var(--ws-dot, var(--ui-accent)) 22%, transparent); }
+.searchbox.float-search kbd { right: 18px; }
+:root[data-theme=dark] .searchbox.float-search input[type=search] { border-color: rgba(255,255,255,.14); box-shadow: 0 12px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08); }
+.shell .hub { padding-bottom: calc(110px + env(safe-area-inset-bottom)); } /* 마지막 줄 교안이 검색 막대에 가리지 않게 */
+@media (max-width: 820px) {
+  html.has-app-nav .searchbox.float-search { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  html.has-app-nav .shell .hub { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+  .searchbox.float-search kbd { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) { .searchbox.float-search input[type=search] { background: var(--ui-bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media print { .searchbox.float-search { display: none; } }
