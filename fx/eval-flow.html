@@ -27,10 +27,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:#FFFFFF;font-family:"P
 #dots i{width:26px;height:5px;border-radius:3px;background:#E3E5E8}
 #dots i.on{background:var(--hc)}
 #note{position:absolute;right:20px;bottom:12px;font-size:13px;color:#999}
+#ann{position:absolute;inset:0;pointer-events:none;display:none}
+#ann svg{position:absolute;inset:0;width:1080px;height:420px;overflow:visible}
+#ann line{stroke:#E8A317;stroke-width:2.2;stroke-dasharray:var(--len,300);stroke-dashoffset:var(--len,300);transition:stroke-dashoffset .55s ease}
+#ann .dot{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#E8A317;border:2px solid #fff;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+#ann .dot::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:2px solid #E8A317;opacity:0}
+#ann .on .dot::after,.ann-on .dot::after{animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.8);opacity:0}}
+#ann .lb{position:absolute;padding:7px 12px 8px;border-radius:10px;background:rgba(255,255,255,.94);border:1.6px solid #E8A317;box-shadow:0 6px 18px rgba(0,0,0,.10);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;white-space:nowrap}
+#ann .lb b{display:block;font-size:15px;color:#8A5C00}
+#ann .lb span{font-size:14px;color:#333;font-weight:600}
+#ann .c.on .dot{transform:scale(1)}#ann .c.on line{stroke-dashoffset:0}#ann .c.on .lb{opacity:1;transform:none}
 </style></head><body>
 <div id="fit"><div id="cam"><div id="floor"></div></div>
 <div id="hud"><div class="p" id="hp"></div><div class="t" id="ht"></div></div><div id="dots"><i></i><i></i><i></i></div>
-<div id="note">※ 흐름 설명용 그림으로, 실제 방 배치와 다를 수 있음</div></div>
+<div id="ann"><svg><g class="c" id="l0"><line/></g><g class="c" id="l1"><line/></g><g class="c" id="l2"><line/></g></svg></div><div id="note">※ 흐름 설명용 그림으로, 실제 방 배치와 다를 수 있음</div></div>
 <script>
 (function(){
 const q=new URLSearchParams(location.search), STILL=q.get('still')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches, PH0=+(q.get('phase')||0);
@@ -60,8 +71,36 @@ function place(ph,sub){
   pos(ev,[ROOMS.B.x+ROOMS.B.w/2,ROOMS.B.y+140]);P[ev].classList.add('on');
   slots('V',rest.length,2).forEach((xy,i)=>pos(rest[i],xy));
   const inA=[].concat(...s.a.map(g=>G[g]));slots('A',inA.length,5).forEach((xy,i)=>pos(inA[i],xy));
+  if(typeof annSet==='function'){annSet(ph,ev,rest,inA,ph!==lastPh);lastPh=ph}
 }
-let ph=PH0%3,sub=0; place(ph,sub);
+
+const CALL=q.get('callout')==='1';
+const fitK=()=>{const k=Math.min(innerWidth/1080,innerHeight/420);return{k,ox:(innerWidth-1080*k)/2,oy:(innerHeight-420*k)/2}};
+let annSet=null;
+if(CALL){
+  const A=document.getElementById('ann');A.style.display='block';
+  const mk={};for(const [k,x,y] of [['V',ROOMS.V.x+ROOMS.V.w*.5,ROOMS.V.y+ROOMS.V.h-18],['A',ROOMS.A.x+70,ROOMS.A.y+ROOMS.A.h-60]]){const m=document.createElement('div');m.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:1px;height:1px`;F.appendChild(m);mk[k]=m}
+  const LB=[{x:556,y:318,ax:'top'},{x:862,y:244,ax:'top'},{x:22,y:262,ax:'right'}];
+  const parts=LB.map((c,i)=>{const g=document.getElementById('l'+i),d=document.createElement('div'),b=document.createElement('div');d.className='dot';b.className='lb';b.style.left=c.x+'px';b.style.top=c.y+'px';
+    const w=document.createElement('div');w.className='c';w.style.cssText='position:absolute;inset:0';w.appendChild(d);w.appendChild(b);A.appendChild(w);return{g,w,d,b,line:g.querySelector('line'),c}});
+  let target=[null,mk.V,mk.A];
+  annSet=(ph,ev,rest,inA,newPhase)=>{const s=PH[ph];
+    parts[0].b.innerHTML=`<b>B실 · 평가 중</b><span>${ev}번 (${s.g}조)</span>`;
+    parts[1].b.innerHTML=`<b>평가관실 · 평가관 ${rest.length}명</b><span>${rest.join(', ')}번</span>`;
+    parts[2].b.innerHTML=`<b>A실 · 영상 교육</b><span>${s.a.map(x=>x+'조').join(', ')}</span>`;
+    target[0]=P[ev].querySelector('.bb div');
+    if(newPhase){parts.forEach(p=>{p.w.classList.remove('on');p.g.classList.remove('on')});
+      parts.forEach((p,i)=>setTimeout(()=>{p.w.classList.add('on');p.g.classList.add('on')},STILL?0:350+i*450));}
+  };
+  (function tick(){const f=fitK(),fr=fit.getBoundingClientRect();
+    parts.forEach((p,i)=>{const t=target[i];if(!t)return;const r=t.getBoundingClientRect();const ax=((i===0?r.right+4:r.left+r.width/2)-fr.left)/f.k,ay=((i===0?r.bottom:r.top+r.height/2)-fr.top)/f.k;
+      p.d.style.left=ax+'px';p.d.style.top=ay+'px';
+      const bw=p.b.offsetWidth,bh=p.b.offsetHeight;let ex,ey;if(p.c.ax==='top'){ex=p.c.x+bw/2;ey=p.c.y}else{ex=p.c.x+bw;ey=p.c.y+bh/2}
+      const L=p.line;L.setAttribute('x1',ax);L.setAttribute('y1',ay);L.setAttribute('x2',ex);L.setAttribute('y2',ey);L.style.setProperty('--len',Math.hypot(ex-ax,ey-ay)+2)});
+    if(!STILL||performance.now()<3000)requestAnimationFrame(tick)})();
+
+}
+let ph=PH0%3,sub=0,lastPh=-1; place(ph,sub);
 if(!STILL){
   setInterval(()=>{sub++;const m=G[PH[ph].g].length;if(sub>=m){sub=0;ph=(ph+1)%3}place(ph,sub)},1500);
   const t0=performance.now();(function sw(t){document.documentElement.style.setProperty('--rz',(-30+6*Math.sin((t-t0)/3200))+'deg');requestAnimationFrame(sw)})(t0);
