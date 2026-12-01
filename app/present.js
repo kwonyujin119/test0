@@ -258,6 +258,7 @@ if (!window.EMBEDDED_DECK && !document.querySelector('link[href$="pres-fx.css"]'
       const op1 = e.opacity == null ? 1 : e.opacity;
       if (!o || used.has(o.id) || n.classList.contains('step-hidden')) { n.animate([{ opacity: 0 }, { opacity: op1 }], { duration: 450, delay: 350, fill: 'backwards', easing: 'ease-out' }); continue; }
       used.add(o.id);
+      if (RM) continue; // 움직임 줄이기: 짝이 있는 요소는 옮겨 가지 않고 새 자리에 그대로 (깜빡이지 않게)
       const dx = (o.x + o.w / 2) - (e.x + e.w / 2), dy = (o.y + o.h / 2) - (e.y + e.h / 2);
       n.animate([
         { transform: `translate(${dx}px, ${dy}px) scale(${o.w / e.w}, ${o.h / e.h}) rotate(${o.rotate || 0}deg)`, opacity: o.opacity == null ? 1 : o.opacity },
@@ -624,11 +625,47 @@ if (!window.EMBEDDED_DECK && !document.querySelector('link[href$="pres-fx.css"]'
   const applyFx = () => { document.body.classList.toggle('pf-bar-off', !FX.bar); document.body.classList.toggle('pf-dock-off', !FX.dock); };
   const saveFx = () => { try { localStorage.setItem('pres:fx', JSON.stringify(FX)); } catch (e) { } };
   applyFx();
-  /* 구역 찾기: 「01」 처럼 큰 두 자리 번호(100px 이상)나 「PART 2」 · 「CHAPTER 3」 글이 있는 장을 구역 첫 장으로 봄 (교안 파일은 그대로) */
+  /* 구역 찾기: 「01」 처럼 큰 두 자리 번호(100px 이상)나 「PART 2」 · 「CHAPTER 3」 글, 또는 단독 「제1절」 글이 있는 장을 구역 첫 장으로 봄 (교안 파일은 그대로) */
   function plain(h) { return String(h || '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim(); }
+  /* 한국어 구역 라벨: 글 상자 하나가 「제1절」 · 「제2장」 · 「제1부」 · 「제3편」로 시작하고 20자 이하 (「제1부 소방계획」처럼 뒤에 이름이 붙어도 됨,
+     「제1장 · 학습목표」처럼 문장부호가 이어지거나 「교재 제8편 제1장 …」처럼 앞에 말이 있으면 아님).
+     - 단위가 섞이면 가장 큰 단위 하나만 구역으로 (부 > 편 > 장 > 절): 「제1부 … 제1절 … 제2절 … 제2부」에서 절은 구역이 아님
+     - 한 장에 같은 단위의 서로 다른 번호가 둘 이상이면 목차 · 정리 장이라 구역이 아님
+     - 그 단위의 라벨 장이 서로 다른 번호로 2장 이상이고, 그 장 수가 예전 규칙(큰 번호 · PART)으로 찾은 구역 수 이상일 때만 '한국어 라벨 모드'
+       → 이 모드에서는 큰 숫자 · PART 규칙을 쓰지 않음 (「15」 · 「13」 같은 큰 통계 숫자가 구역으로 잘못 잡히지 않게). 아니면 예전 규칙 그대로
+     발표자 보기(notesView)는 이 줄보다 먼저 실행되므로 값은 모두 함수 선언 + 처음 부를 때 계산 (const 를 쓰면 TDZ 오류) */
+  function koLabels(sl) { // 이 장의 한국어 라벨들 [{ u: 단위, n: 번호, rest: 뒤에 붙은 이름, t }]
+    const out = [];
+    for (const x of textsOf(sl)) { if (x.t.length > 20) continue; const m = /^제\s*(\d{1,2})\s*(부|편|장|절)(?:\s+([가-힣A-Za-z0-9].*))?$/.exec(x.t); if (m) out.push({ u: m[2], n: +m[1], rest: m[3] || '', t: x.t }); }
+    return out;
+  }
+  function textsOf(sl) { return sl.elements.filter(e => e.html && (e.type === 'text' || e.type === 'shape')).map(e => ({ t: plain(e.html), fs: +(e.style && e.style.fontSize) || (e.role === 'title' ? 80 : e.role === 'heading' ? 56 : 32) })).filter(x => x.t); }
+  function koOne(sl, u) { const ns = new Set(koLabels(sl).filter(x => x.u === u).map(x => x.n)); return ns.size === 1 ? koLabels(sl).find(x => x.u === u) : null; } // 그 단위 라벨이 한 번호뿐인 장만
+  function koUnit() { // 한국어 라벨 모드의 단위 (아니면 '')
+    if (koUnit.v !== undefined) return koUnit.v;
+    const vis = deck.slides.filter(sl => !sl.hidden);
+    let unit = '';
+    for (const u of ['부', '편', '장', '절']) {
+      const hits = vis.map(sl => koOne(sl, u)).filter(Boolean);
+      if (new Set(hits.map(x => x.n)).size >= 2) {
+        const old = vis.map(oldDivider).filter(Boolean).filter((d, j, a) => !j || a[j - 1].no !== d.no).length; // 예전 규칙으로 찾은 구역 수
+        if (hits.length >= old) unit = u;
+        break;
+      }
+    }
+    return (koUnit.v = unit);
+  }
+  function wordy(t) { return /[가-힣A-Za-z]{2}/.test(t) && (t.match(/\d/g) || []).length / t.length < .4 ? 1 : 0; }
   function divider(sl) { // (발표자 보기에서도 씀 — 그래서 함수 안에서만 값을 만듦)
+    const u = koUnit(); if (!u) return oldDivider(sl);
+    const ko = koOne(sl, u); if (!ko) return null;
+    const labels = new Set(koLabels(sl).map(x => x.t));
+    const title = ko.rest ? { t: ko.rest } : textsOf(sl).filter(x => !labels.has(x.t) && !/^\d+$/.test(x.t) && x.t.length <= 40).sort((p, q) => wordy(q.t) - wordy(p.t) || q.fs - p.fs)[0];
+    return { no: String(ko.n).padStart(2, '0'), title: title ? title.t : '' };
+  }
+  function oldDivider(sl) { // 예전 규칙: 큰 두 자리 번호 · PART 글
     const PART_RE = /^(PART|CHAPTER|SECTION|파트)\s*0?(\d{1,2})\b/i;
-    const tx = sl.elements.filter(e => e.html && (e.type === 'text' || e.type === 'shape')).map(e => ({ t: plain(e.html), fs: +(e.style && e.style.fontSize) || (e.role === 'title' ? 80 : e.role === 'heading' ? 56 : 32) })).filter(x => x.t);
+    const tx = textsOf(sl);
     const bigs = tx.filter(x => x.fs >= 100 && /^(0[1-9]|1[0-9])$/.test(x.t));
     const big = new Set(bigs.map(x => x.t)).size === 1 ? bigs[0] : null; // 01 · 02 · 03 이 함께 크게 있는 장은 목록(정리)이지 구역 장이 아님
     const part = tx.find(x => x.t.length <= 24 && PART_RE.test(x.t));
@@ -636,7 +673,6 @@ if (!window.EMBEDDED_DECK && !document.querySelector('link[href$="pres-fx.css"]'
     const no = big ? big.t : String(+part.t.match(PART_RE)[2]).padStart(2, '0');
     const title = tx.filter(x => x !== big && x !== part && !/^\d+$/.test(x.t) && x.t.length <= 40 && !PART_RE.test(x.t))
       .sort((p, q) => wordy(q.t) - wordy(p.t) || q.fs - p.fs)[0]; // 숫자 위주(38,344건)보다 말 제목을 먼저
-    function wordy(t) { return /[가-힣A-Za-z]{2}/.test(t) && (t.match(/\d/g) || []).length / t.length < .4 ? 1 : 0; }
     return { no, title: title ? title.t : '' };
   }
   /* SEGS: 진행 막대의 칸 = 구역 (첫 구역 앞의 장들은 '시작' 칸). 구역이 둘보다 적으면 칸 하나 */
@@ -901,7 +937,7 @@ if (!window.EMBEDDED_DECK && !document.querySelector('link[href$="pres-fx.css"]'
     const $ = (id) => document.getElementById(id);
     let s = { idx: 0, step: 0, timerStart: null, pausedAt: null, mark: 0, ended: false, blank: '' };
     const last = PresTime.last(name);
-    /* 지금 구역 (발표 화면의 진행 막대와 같은 기준: 큰 두 자리 번호 · PART 글이 있는 장이 둘 이상일 때) */
+    /* 지금 구역 (발표 화면의 진행 막대와 같은 기준: 큰 두 자리 번호 · PART · 단독 「제1절」 글이 있는 장이 둘 이상일 때) */
     const DIVS = deck.slides.map((sl, i) => !sl.hidden && divider(sl)).map((d, i) => d ? Object.assign({ i }, d) : null).filter(Boolean).filter((d, j, a) => !j || a[j - 1].no !== d.no);
     const secAt = (i) => { if (DIVS.length < 2) return ''; let g = null; for (const d of DIVS) if (d.i <= i) g = d; return g ? `${g.no} ${g.title}`.trim() : ''; };
     function render() {
