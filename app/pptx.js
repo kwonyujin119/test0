@@ -126,6 +126,10 @@ const PPTX = (() => {
       else if (tag === 'font') { const c = el.getAttribute('color'); if (c && rgba(c)) s.color = c; const f = el.getAttribute('face'); if (f && faceOfCss(f)) { s.font = faceOfCss(f); s.web = f; } }
       if (cs && cs.cssText) {
         if (cs.color && rgba(cs.color)) s.color = cs.color;
+        else if (/transparent/i.test(cs.color || '') && /linear-gradient\(/i.test(cs.backgroundImage || cs.background || '')) { // 글자 그라데이션: PowerPoint 글자는 단색 — 그라데이션 첫 색으로 (해석 못 하면 그대로)
+          const c0 = (String(cs.backgroundImage || cs.background).match(/#[0-9a-f]{3,8}\b|rgba?\([^)]*\)|hsla?\([^)]*\)/i) || [])[0];
+          if (c0 && rgba(c0)) s.color = c0;
+        }
         if (cs.backgroundColor && rgba(cs.backgroundColor)) s.hl = cs.backgroundColor;
         if (cs.fontSize) { const v = parseFloat(cs.fontSize); if (v > 0) s.size = /px$/.test(cs.fontSize) ? v : /pt$/.test(cs.fontSize) ? v * 2 : /em$/.test(cs.fontSize) ? s.size * v : /%$/.test(cs.fontSize) ? s.size * v / 100 : s.size; }
         if (cs.fontWeight) s.bold = /bold/.test(cs.fontWeight) || parseInt(cs.fontWeight, 10) >= 600;

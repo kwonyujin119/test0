@@ -256,7 +256,7 @@ if (!window.EMBEDDED_DECK && !document.querySelector('link[href$="pres-fx.css"]'
       const e = to.elements.find(x => x.id === n.dataset.id); if (!e) continue;
       const o = oldByKey.get(keyOf(e));
       const op1 = e.opacity == null ? 1 : e.opacity;
-      if (!o || used.has(o.id) || n.classList.contains('step-hidden')) { n.animate([{ opacity: 0 }, { opacity: op1 }], { duration: 450, delay: 350, fill: 'backwards', easing: 'ease-out' }); continue; }
+      if (!o || RM || used.has(o.id) || n.classList.contains('step-hidden')) { /* RM(움직임 줄이기): 옮겨 가지 않고 옛 것은 사라지고 새 것은 나타남 */ n.animate([{ opacity: 0 }, { opacity: op1 }], { duration: 450, delay: 350, fill: 'backwards', easing: 'ease-out' }); continue; }
       used.add(o.id);
       const dx = (o.x + o.w / 2) - (e.x + e.w / 2), dy = (o.y + o.h / 2) - (e.y + e.h / 2);
       n.animate([
@@ -624,11 +624,22 @@ if (!window.EMBEDDED_DECK && !document.querySelector('link[href$="pres-fx.css"]'
   const applyFx = () => { document.body.classList.toggle('pf-bar-off', !FX.bar); document.body.classList.toggle('pf-dock-off', !FX.dock); };
   const saveFx = () => { try { localStorage.setItem('pres:fx', JSON.stringify(FX)); } catch (e) { } };
   applyFx();
-  /* 구역 찾기: 「01」 처럼 큰 두 자리 번호(100px 이상)나 「PART 2」 · 「CHAPTER 3」 글이 있는 장을 구역 첫 장으로 봄 (교안 파일은 그대로) */
+  /* 구역 찾기: 「01」 처럼 큰 두 자리 번호(100px 이상)나 「PART 2」 · 「CHAPTER 3」 글, 또는 단독 「제1절」 글이 있는 장을 구역 첫 장으로 봄 (교안 파일은 그대로) */
   function plain(h) { return String(h || '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim(); }
+  /* 한국어 구역 라벨: 글 상자 하나에 「제1절」 · 「제2장」 · 「제1부」 · 「제3편」만 적힌 것 (「제1절 개념」처럼 뒤에 말이 붙으면 아님).
+     숨기지 않은 장에 서로 다른 번호의 이 라벨이 둘 이상이면 이 교안은 '한국어 라벨 모드' — 이 라벨이 있는 장만 구역으로 보고,
+     큰 숫자 · PART 규칙은 쓰지 않음 (「15」 · 「13」 같은 큰 통계 숫자가 구역으로 잘못 잡히지 않게). 아니면 아래 원래 규칙 그대로 */
+  const KO_RE = /^제\s*(\d{1,2})\s*(부|절|장|편)$/;
+  const textsOf = (sl) => sl.elements.filter(e => e.html && (e.type === 'text' || e.type === 'shape')).map(e => ({ t: plain(e.html), fs: +(e.style && e.style.fontSize) || (e.role === 'title' ? 80 : e.role === 'heading' ? 56 : 32) })).filter(x => x.t);
+  const KO_MODE = new Set(deck.slides.filter(sl => !sl.hidden).flatMap(sl => textsOf(sl).filter(x => KO_RE.test(x.t)).map(x => +x.t.match(KO_RE)[1]))).size >= 2;
   function divider(sl) { // (발표자 보기에서도 씀 — 그래서 함수 안에서만 값을 만듦)
     const PART_RE = /^(PART|CHAPTER|SECTION|파트)\s*0?(\d{1,2})\b/i;
-    const tx = sl.elements.filter(e => e.html && (e.type === 'text' || e.type === 'shape')).map(e => ({ t: plain(e.html), fs: +(e.style && e.style.fontSize) || (e.role === 'title' ? 80 : e.role === 'heading' ? 56 : 32) })).filter(x => x.t);
+    const tx = textsOf(sl);
+    if (KO_MODE) {
+      const ko = tx.find(x => KO_RE.test(x.t)); if (!ko) return null;
+      const title = tx.filter(x => x !== ko && !/^\d+$/.test(x.t) && x.t.length <= 40 && !KO_RE.test(x.t)).sort((p, q) => wordy(q.t) - wordy(p.t) || q.fs - p.fs)[0];
+      return { no: String(+ko.t.match(KO_RE)[1]).padStart(2, '0'), title: title ? title.t : '' };
+    }
     const bigs = tx.filter(x => x.fs >= 100 && /^(0[1-9]|1[0-9])$/.test(x.t));
     const big = new Set(bigs.map(x => x.t)).size === 1 ? bigs[0] : null; // 01 · 02 · 03 이 함께 크게 있는 장은 목록(정리)이지 구역 장이 아님
     const part = tx.find(x => x.t.length <= 24 && PART_RE.test(x.t));
@@ -901,7 +912,7 @@ if (!window.EMBEDDED_DECK && !document.querySelector('link[href$="pres-fx.css"]'
     const $ = (id) => document.getElementById(id);
     let s = { idx: 0, step: 0, timerStart: null, pausedAt: null, mark: 0, ended: false, blank: '' };
     const last = PresTime.last(name);
-    /* 지금 구역 (발표 화면의 진행 막대와 같은 기준: 큰 두 자리 번호 · PART 글이 있는 장이 둘 이상일 때) */
+    /* 지금 구역 (발표 화면의 진행 막대와 같은 기준: 큰 두 자리 번호 · PART · 단독 「제1절」 글이 있는 장이 둘 이상일 때) */
     const DIVS = deck.slides.map((sl, i) => !sl.hidden && divider(sl)).map((d, i) => d ? Object.assign({ i }, d) : null).filter(Boolean).filter((d, j, a) => !j || a[j - 1].no !== d.no);
     const secAt = (i) => { if (DIVS.length < 2) return ''; let g = null; for (const d of DIVS) if (d.i <= i) g = d; return g ? `${g.no} ${g.title}`.trim() : ''; };
     function render() {

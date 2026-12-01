@@ -88,6 +88,9 @@ const THEMES = [
   { id: 'forest', name: '포레스트', bg: '#f0f7f2', fg: '#1f3326', title: '#14532d', accent: '#15803d', accent2: '#ca8a04', muted: '#5b7262', surface: '#dcebe0', decor: 'bar-top' },
   { id: 'ocean', name: '오션 블루', bg: '#f0f9ff', fg: '#1e3a5f', title: '#0c2a4d', accent: '#0369a1', accent2: '#f97316', muted: '#5b7a99', surface: '#dbeafe', decor: 'corner', bgGradient: 'linear-gradient(160deg, #f0f9ff 0%, #dbeafe 100%)' },
   { id: 'mint', name: '민트 그라데이션', bg: '#ecfeff', fg: '#134e4a', title: '#0f3d3a', accent: '#0d9488', accent2: '#f97316', muted: '#4b7f7a', surface: '#ccfbf1', decor: 'none', bgGradient: 'linear-gradient(160deg, #ecfeff 0%, #d1fae5 100%)' },
+  /* 밝은 바탕 · 장식 없음 · 모든 글자색이 바탕 대비 4.5:1 이상 (THEMES[0] = clean 은 모르는 테마의 대체값이라 맨 앞은 그대로 둠) */
+  { id: 'fire', name: '소방 레드 (밝게)', bg: '#f4f5f7', fg: '#374151', title: '#121826', accent: '#c4321a', accent2: '#0e7c70', muted: '#566070', surface: '#ffffff', decor: 'none' },
+  { id: 'navycalm', name: '차분한 네이비', bg: '#f6f7fa', fg: '#33405a', title: '#0f1e3a', accent: '#1f3a6e', accent2: '#9a3412', muted: '#5b6472', surface: '#ffffff', decor: 'none' },
   { id: 'navy', name: '다크 네이비', bg: '#0f172a', fg: '#e2e8f0', title: '#ffffff', accent: '#38bdf8', accent2: '#fbbf24', muted: '#94a3b8', surface: '#1e293b', decor: 'bar-left' },
   { id: 'mono', name: '모노 블랙', bg: '#0b0b0c', fg: '#e7e7e7', title: '#ffffff', accent: '#ffffff', accent2: '#f43f5e', muted: '#9a9a9a', surface: '#1c1c1f', decor: 'none' },
   { id: 'bold', name: '볼드 옐로', bg: '#111827', fg: '#e5e7eb', title: '#facc15', accent: '#facc15', accent2: '#38bdf8', muted: '#9ca3af', surface: '#1f2937', decor: 'corner', titleFont: 'blackhan' },
@@ -346,6 +349,7 @@ function newSlide(layout, fill) {
   const s = { id: uid(), bg: null, transition: '', notes: '', elements: layoutElements(layout || 'blank', fill || {}) };
   if (layout === 'heroImage') { s.bg = { color: '#111111' }; s.decor = 'none'; s.noFooter = true; }
   if (layout === 'agenda') s.decor = 'none';
+  if (layout === 'quiz') s.notes = '[1번] 정답 ③\n정답을 바꾸면 테두리 · ✓ 정답 · 흐림 덮개 3개의 위치를 맞춰 옮기세요';
   return s;
 }
 const BASE = () => ({ id: uid(), step: 0, anim: 'fade', rotate: 0, opacity: 1 });
@@ -395,6 +399,8 @@ const LAYOUTS = [
   { id: 'chart', name: '차트 + 설명' },
   { id: 'quote', name: '인용구' },
   { id: 'code', name: '코드' },
+  { id: 'chapter', name: '절 표지 (밝게)' },
+  { id: 'quiz', name: '문항 (4지선다)' },
   { id: 'closing', name: '마무리 (감사합니다)' },
   { id: 'blank', name: '빈 슬라이드' },
 ];
@@ -412,14 +418,13 @@ function layoutElements(layout, f) {
       textEl('subtitle', M, 570, SLIDE_W - M * 2, 120, f.subtitle || '부제목 · 강의자 · 날짜', { style: { align: 'center', valign: 'top' } }),
     ];
     case 'section': return [
-      textEl('caption', M, 360, 900, 60, f.caption || 'PART 1', { style: { fontSize: 30, color: '$accent', bold: true } }),
+      textEl('caption', M, 360, 900, 60, f.caption || '제1부', { style: { fontSize: 30, color: '$accent', bold: true } }),
       textEl('title', M, 430, SLIDE_W - M * 2, 240, f.title || '섹션 제목', { style: { fontSize: 96, valign: 'top' } }),
       shapeEl('rect', M, 690, 220, 12, { fill: '$accent', radius: 6 }),
       textEl('subtitle', M, 730, SLIDE_W - M * 2, 100, f.subtitle || '이 섹션에서 다룰 내용을 한 줄로'),
     ];
     case 'agenda': return [
       shapeEl('rect', 0, 0, 660, SLIDE_H, { fill: '$accent', radius: 0 }),
-      textEl('caption', M, 400, 460, 60, 'CONTENTS', { style: white({ fontSize: 30, bold: true, letterSpacing: 6 }) }),
       textEl('title', M, 460, 460, 160, f.title || '목차', { style: white({ fontSize: 110 }) }),
       textEl('body', 780, 200, 1020, 700, f.body || '<ol><li>강의 개요</li><li>핵심 개념</li><li>사례와 적용</li><li>정리와 질문</li></ol>', { style: { fontSize: 46, lineHeight: 2.1, valign: 'middle', bold: true } }),
     ];
@@ -526,15 +531,41 @@ function layoutElements(layout, f) {
     ];
     case 'quote': return [
       textEl('quote', 200, 300, SLIDE_W - 400, 360, f.quote || '“인용문을 입력하세요.”', { style: { valign: 'middle' } }),
-      textEl('caption', 200, 700, SLIDE_W - 400, 60, f.by || '— 출처', { style: { align: 'center', fontSize: 30 } }),
+      textEl('caption', 200, 700, SLIDE_W - 400, 60, f.by || '출처', { style: { align: 'center', fontSize: 30 } }),
     ];
     case 'code': return [head(), textEl('code', M, 260, SLIDE_W - M * 2, 680, f.code || 'def hello(name):\n    print(f"안녕하세요, {name}")')];
     case 'closing': return [
       textEl('title', M, 340, SLIDE_W - M * 2, 200, f.title || '감사합니다', { style: { align: 'center', valign: 'middle', fontSize: 120 } }),
       shapeEl('rect', SLIDE_W / 2 - 80, 570, 160, 10, { fill: '$accent', radius: 5 }),
-      textEl('subtitle', M, 610, SLIDE_W - M * 2, 80, 'Q & A · 질문을 환영합니다', { style: { align: 'center' } }),
+      textEl('subtitle', M, 610, SLIDE_W - M * 2, 80, '질문을 환영합니다', { style: { align: 'center' } }),
       textEl('caption', M, 720, SLIDE_W - M * 2, 60, '이름 · email@university.ac.kr', { style: { align: 'center', fontSize: 28 } }),
     ];
+    /* 절 표지 (밝게): 왼쪽 큰 번호 + 단독 「제1절」 글 상자(발표 화면 구역 진행 막대가 이 글로 나뉨) + 제목, 오른쪽 사진 자리 */
+    case 'chapter': return [
+      textEl('text', M, 150, 640, 290, f.number || '1', { style: { fontSize: 240, bold: true, color: '$accent', lineHeight: 1, valign: 'bottom', letterSpacing: -6 }, enter: true }),
+      textEl('text', M, 470, 640, 56, f.label || '제1절', { style: { fontSize: 36, color: '$muted', bold: true } }),
+      textEl('text', M, 546, 760, 200, f.title || '절 제목', { style: { fontSize: 80, bold: true, color: '$title', lineHeight: 1.2, valign: 'top' }, anim: 'up', enter: true }),
+      textEl('text', M, 770, 760, 90, f.body || '이 절에서 다룰 내용을 한 줄로', { style: { fontSize: 28, color: '$muted', lineHeight: 1.45 } }),
+      shapeEl('rect', M, 890, 80, 6, { fill: '$accent', radius: 3 }),
+      imageEl(1000, 120, 800, 840, f.image || '', { radius: 16, fit: 'cover' }),
+    ];
+    /* 문항 (4지선다): 처음엔 문항 + 보기 4칸 → 클릭 1 정답 공개(오답 흐림 · 정답 테두리 · ✓ 정답) → 클릭 2 풀이. 기본 정답 ③ (y 460) */
+    case 'quiz': {
+      const out = [
+        textEl('text', M, 40, 900, 40, '문제풀이', { style: { fontSize: 24, color: '$muted', bold: true } }),
+        textEl('text', M, 90, SLIDE_W - M * 2, 120, f.stem || '1.  문항을 입력하세요. 두 줄까지 들어갑니다.', { style: { fontSize: 40, bold: true, color: '$title', lineHeight: 1.3, valign: 'middle' } }),
+      ];
+      const Y = (i) => 240 + i * 110, ANS = 2;
+      ['①', '②', '③', '④'].forEach((n, i) => {
+        out.push(shapeEl('rect', M, Y(i), SLIDE_W - M * 2, 98, { fill: '$surface', radius: 12 }));
+        out.push(textEl('text', M + 30, Y(i), 1440, 98, n + '&nbsp;&nbsp;&nbsp;보기를 입력하세요', { style: { fontSize: 34, color: '$fg', valign: 'middle' } }));
+      });
+      [0, 1, 3].forEach((i) => out.push(shapeEl('rect', M, Y(i), SLIDE_W - M * 2, 98, { fill: '$bg', radius: 12, opacity: 0.6, step: 1, anim: 'fade' })));
+      out.push(shapeEl('rect', M, Y(ANS), SLIDE_W - M * 2, 98, { fill: 'none', stroke: '$accent2', strokeWidth: 4, radius: 12, step: 1, anim: 'fade' }));
+      out.push(textEl('text', SLIDE_W - M - 230, Y(ANS), 200, 98, '✓ 정답', { style: { fontSize: 28, bold: true, color: '$title', align: 'right', valign: 'middle' }, step: 1, anim: 'fade' })); // 글자는 제목색: 클린 테마의 강조 2(노랑)는 글자로 읽히지 않음. 정답 색은 테두리가 맡음
+      out.push(textEl('text', M, 700, SLIDE_W - M * 2, 220, f.exp || '풀이: 정답인 까닭을 한두 줄로 적습니다.', { style: { fontSize: 28, color: '$fg', lineHeight: 1.45 }, step: 2, anim: 'up' }));
+      return out;
+    }
     default: return [];
   }
 }

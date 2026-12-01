@@ -353,6 +353,13 @@ kbd { display: inline-block; padding: 0 5px; border-radius: 4px; background: var
 .icon-grid .ic:hover { border-color: var(--ui-accent); background: var(--ui-accent-soft); }
 .sym-pop { position: absolute; top: 100%; left: 0; margin-top: 6px; display: grid; grid-template-columns: repeat(12, 30px); gap: 2px; background: var(--ui-panel); border: 1px solid var(--ui-border); border-radius: 10px; padding: 6px; box-shadow: var(--ui-shadow); }
 .sym-pop .btn { padding: 3px 0; min-width: 0; justify-content: center; font-size: 15px; }
+/* 글자 그라데이션 팝업 + 편집 중 커서 (그라데이션 글자는 color:transparent 라 커서까지 투명해짐 → 제목색으로) */
+.tg-pop { position: absolute; top: 100%; left: 0; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; background: var(--ui-panel); border: 1px solid var(--ui-border); border-radius: 10px; padding: 6px; box-shadow: var(--ui-shadow); max-width: calc(100vw - 24px); }
+.tg-pop .btn { gap: 6px; padding: 4px 10px; }
+.tg-pop .tg-sw { font-style: normal; background: #f4f5f7; border-radius: 6px; padding: 3px 5px; line-height: 1; } /* 견본은 늘 밝은 바탕 위 (교안 바탕과 같게 · 어두운 화면에서도 보이게) */
+.tg-pop .btn b { font-size: 20px; font-weight: 800; line-height: 1; }
+.tg-btn span { font-weight: 800; background: linear-gradient(100deg, #B42318, #D9541A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stage [contenteditable=true] [style*="background-clip"] { caret-color: var(--title, #111); }
 .findbar { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 40; background: var(--ui-panel); border: 1px solid var(--ui-border); border-radius: 12px; padding: 8px; box-shadow: var(--ui-shadow); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 540px; max-width: calc(100% - 20px); }
 .findbar input { flex: 1; }
 .findbar .frow { display: none; width: 100%; gap: 6px; }
@@ -603,6 +610,11 @@ body.present.hide-cursor { cursor: none; }
 .p-drops { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .p-drops i { position: absolute; border-radius: 50%; background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.75), rgba(255,255,255,.1) 32%, rgba(0,0,0,.14) 72%, rgba(255,255,255,.35) 96%); -webkit-backdrop-filter: blur(2px) brightness(1.18); backdrop-filter: blur(2px) brightness(1.18); box-shadow: 0 2px 4px rgba(0,0,0,.25); }
 @media (prefers-reduced-motion: reduce) { .p-warp, .p-foam, .p-drops { display: none; } }
+/* 움직임 줄이기: 회전 · 확대 · 번짐이 있는 전환(카드 · 포털 · 블러 · 워프)은 0.3초 페이드로 (설정을 켠 사람에게만) */
+@media (prefers-reduced-motion: reduce) {
+  .t-card .layer.in, .t-portal .layer.in, .t-blur .layer.in, .t-warp .layer.in { animation: t-fade-in .3s ease-out both; }
+  .t-card .layer.out, .t-portal .layer.out, .t-blur .layer.out, .t-warp .layer.out { animation: t-fade-out .3s ease-in both; }
+}
 .pbar { position: fixed; left: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.55); z-index: 20; transition: width .3s; }
 .pnum { position: fixed; right: 18px; bottom: 14px; color: rgba(255,255,255,.55); font-size: 14px; z-index: 20; font-variant-numeric: tabular-nums; transition: opacity .3s; }
 body.hide-cursor .pnum:not(.keep) { opacity: 0; }
