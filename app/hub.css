@@ -283,3 +283,18 @@ body.deck-dragging .folder-card .deck-thumb { box-shadow: 0 0 0 1.5px var(--ui-b
 /* 카드 아무 데나 누르면 열리는 덮개는 그림 · 글 · 표식보다 위에, "이어서" 링크만 그보다 위에 (그림 배너를 넣은 뒤 글 · 그림을 누르면 열리지 않던 문제) */
 .ws-card .card-link::after { z-index: 2; }
 .ws-card .resume-link { z-index: 3; }
+
+/* ---------- 위 메뉴 접기/펴기 (좁은 화면) — 접으면 이름 줄만 남고 아래는 교안 목록만 ---------- */
+.fold-btn { display: none; }
+@media (max-width: 820px) {
+  .shell > .rail > .btn.fold-btn { display: inline-grid; order: 1; margin: 0; padding: 0; border-radius: 10px; flex: none; width: 40px; height: 40px; min-height: 40px; }
+  .shell.top-folded > .rail > :not(.brand):not(.fold-btn):not(.btn.ink):not(.rail-role):not(.app-nav) { display: none !important; } /* 아래 탭 바(.app-nav)는 남김 */
+  .shell.top-folded > .rail::after { display: none; }
+  .shell.top-folded .hub-bar, .shell.top-folded .folder-bar, .shell.top-folded .hub-notice:not(.local) { display: none !important; }
+  .shell.top-folded .hub { padding-top: 12px; }
+}
+/* 아주 좁은 휴대폰: 이름 줄에 접기 단추가 들어오도록 '새 교안' 은 + 아이콘 단추로 (글자는 화면 낭독기용으로 남김) */
+@media (max-width: 480px) {
+  .shell > .rail > #btnNew.btn.ink { width: 40px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+  .shell > .rail > #btnNew.btn.ink svg { width: 20px; height: 20px; }
+}
