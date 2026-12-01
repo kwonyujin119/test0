@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>과정평가 순환 흐름</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#FBFAF7;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2A33}
+#fit{position:absolute;left:0;top:0;width:1080px;height:420px;transform-origin:0 0}
+#cam{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 30%}
+#floor{position:absolute;left:190px;top:-6px;width:900px;height:420px;transform-style:preserve-3d;transform:rotateX(57deg) rotateZ(var(--rz,-30deg)) scale(.84);transform-origin:50% 50%}
+.room{position:absolute;transform-style:preserve-3d;background:var(--f);border-radius:2px}
+.room .w{position:absolute;background:rgba(255,255,255,.78);border:1px solid var(--b);box-sizing:border-box}
+.room .n{left:0;top:0;width:100%;height:34px;transform-origin:0 0;transform:rotateX(-90deg)}
+.room .s{left:0;bottom:0;width:100%;height:34px;transform-origin:0 100%;transform:translateY(-34px) rotateX(90deg);opacity:.35}
+.room .e{right:0;top:0;width:34px;height:100%;transform-origin:100% 0;transform:rotateY(-90deg)}
+.room .o{left:0;top:0;width:34px;height:100%;transform-origin:0 0;transform:rotateY(90deg);opacity:.35}
+.bb{position:absolute;transform-style:preserve-3d;transform-origin:50% 100%;transform:translate3d(-50%,-100%,var(--z,0px)) rotateZ(calc(-1*var(--rz,-30deg))) rotateX(-57deg);pointer-events:none}
+.lab{white-space:nowrap;text-align:center;font-weight:800;font-size:30px;line-height:1.1}
+.lab small{display:block;font-size:17px;font-weight:600;color:#6B7178}
+.pawn{position:absolute;width:0;height:0;transform-style:preserve-3d;transition:left .9s cubic-bezier(.5,0,.2,1),top .9s cubic-bezier(.5,0,.2,1),opacity .6s}
+.pawn .sh{position:absolute;left:-17px;top:-9px;width:34px;height:18px;border-radius:50%;background:rgba(31,42,51,.16)}
+.pawn .bb div{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font:800 16px/34px sans-serif;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.pawn.on .bb div{outline:3px solid #fff;box-shadow:0 0 0 6px var(--c),0 6px 14px rgba(0,0,0,.25)}
+#hud{position:absolute;left:24px;top:18px;font-weight:800}
+#hud .p{font-size:15px;color:#8A8F96;letter-spacing:.5px}
+#hud .t{font-size:28px;margin-top:4px}
+#hud .t b{color:var(--hc)}
+#dots{position:absolute;left:24px;top:96px;display:flex;gap:6px}
+#dots i{width:26px;height:5px;border-radius:3px;background:#E2DED6}
+#dots i.on{background:var(--hc)}
+#note{position:absolute;right:20px;bottom:12px;font-size:13px;color:#A3A7AD}
+</style></head><body>
+<div id="fit"><div id="cam"><div id="floor"></div></div>
+<div id="hud"><div class="p" id="hp"></div><div class="t" id="ht"></div></div><div id="dots"><i></i><i></i><i></i></div>
+<div id="note">흐름을 보여 주는 개념도 · 실제 방 배치와 다를 수 있음</div></div>
+<script>
+(function(){
+const q=new URLSearchParams(location.search), STILL=q.get('still')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches, PH0=+(q.get('phase')||0);
+const fit=document.getElementById('fit'); function rs(){const k=Math.min(innerWidth/1080,innerHeight/420);fit.style.transform=`translate(${(innerWidth-1080*k)/2}px,${(innerHeight-420*k)/2}px) scale(${k})`} addEventListener('resize',rs); rs();
+const F=document.getElementById('floor');
+const C={1:'#C2563A',2:'#2F6F8F',3:'#6F7F35'};
+const ROOMS={A:{x:0,y:20,w:400,h:380,f:'#F3EFE7',b:'#D8D0C2',t:'A실',s:'현장지휘사례 영상 교육'},
+             B:{x:470,y:150,w:190,h:200,f:'#FBEDE7',b:'#E2B3A3',t:'B실',s:'평가 1명'},
+             V:{x:690,y:150,w:210,h:200,f:'#E9F0F4',b:'#A9C7D8',t:'평가관실',s:'평가관 역할'}};
+for(const k in ROOMS){const r=ROOMS[k],d=document.createElement('div');d.className='room';d.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;--f:${r.f};--b:${r.b}`;
+  d.innerHTML='<div class="w n"></div><div class="w s"></div><div class="w e"></div><div class="w o"></div>';F.appendChild(d);
+  const l=document.createElement('div');l.className='bb lab';l.style.left=(r.x+r.w/2)+'px';l.style.top=(r.y+14)+'px';l.style.setProperty('--z','34px');
+  l.innerHTML=`${r.t}<small>${r.s}</small>`;F.appendChild(l);}
+const G={1:[1,2,3,4,5],2:[6,7,8,9],3:[10,11,12,13]};
+const P={};
+for(const g in G)for(const n of G[g]){const p=document.createElement('div');p.className='pawn';p.innerHTML=`<div class="sh"></div><div class="bb"><div style="--c:${C[g]}">${n}</div></div>`;F.appendChild(p);P[n]=p;}
+function slots(r,cnt,cols){const out=[],rr=ROOMS[r],cw=(rr.w-40)/cols,rows=Math.ceil(cnt/cols),ch=Math.min(70,(rr.h-90)/Math.max(1,rows));
+  for(let i=0;i<cnt;i++)out.push([rr.x+20+cw*(i%cols+.5),rr.y+95+ch*(Math.floor(i/cols)+.5)]);return out}
+const PH=[{g:1,a:[2,3],p:'1차 · 12.2(수) 오후 13:30 – 17:00'},{g:2,a:[1,3],p:'2차 · 12.3(목) 오전 09:00 – 11:30'},{g:3,a:[1],p:'3차 · 12.3(목) 오후 13:30 – 17:00'}];
+function place(ph,sub){
+  const s=PH[ph],m=G[s.g],ev=m[sub%m.length],rest=m.filter(n=>n!==ev);
+  document.getElementById('hp').textContent=s.p;
+  const ht=document.getElementById('ht');ht.style.setProperty('--hc',C[s.g]);ht.innerHTML=`<b>${s.g}조</b> 평가 중 · <span style="color:#6B7178;font-weight:700">A실 ${s.a.map(x=>x+'조').join(' · ')}</span>`;
+  document.querySelectorAll('#dots i').forEach((d,i)=>{d.className=i<=ph?'on':'';d.parentNode.style.setProperty('--hc',C[s.g])});
+  for(const n in P){P[n].style.opacity=0;P[n].classList.remove('on')}
+  const pos=(n,xy)=>{P[n].style.left=xy[0]+'px';P[n].style.top=xy[1]+'px';P[n].style.opacity=1};
+  pos(ev,[ROOMS.B.x+ROOMS.B.w/2,ROOMS.B.y+140]);P[ev].classList.add('on');
+  slots('V',rest.length,2).forEach((xy,i)=>pos(rest[i],xy));
+  const inA=[].concat(...s.a.map(g=>G[g]));slots('A',inA.length,5).forEach((xy,i)=>pos(inA[i],xy));
+}
+let ph=PH0%3,sub=0; place(ph,sub);
+if(!STILL){
+  setInterval(()=>{sub++;const m=G[PH[ph].g].length;if(sub>=m){sub=0;ph=(ph+1)%3}place(ph,sub)},1500);
+  const t0=performance.now();(function sw(t){document.documentElement.style.setProperty('--rz',(-30+6*Math.sin((t-t0)/3200))+'deg');requestAnimationFrame(sw)})(t0);
+}
+if(window.parent!==window){const fwd=(key,ev)=>{try{parent.document.dispatchEvent(new KeyboardEvent('keydown',{key,code:ev&&ev.code,shiftKey:ev&&ev.shiftKey,bubbles:true}));parent.focus()}catch(e){}};
+  addEventListener('keydown',ev=>{ev.preventDefault();fwd(ev.key,ev)});addEventListener('click',()=>fwd('ArrowRight'));}
+})();
+</script></body></html>
