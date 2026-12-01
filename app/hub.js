@@ -132,9 +132,16 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
   function viewFolder() { return filter.startsWith('f:') ? Folders.get(filter.slice(2)) : null; }
 
   if (API.mode === 'local') {
-    notice.style.display = 'block';
+    notice.style.display = 'block'; notice.className = 'hub-notice local'; // 저장 위치 경고는 접어도 보임
     notice.innerHTML = '서버 없이 열렸습니다. 지금은 교안이 <b>브라우저 안에만</b> 저장됩니다. 폴더의 <b>start.cmd</b> 를 실행해 열면 decks/ 폴더에 파일로 저장되고 Git 으로 관리할 수 있습니다.';
   }
+  /* 검색창: 화면 아래에 떠 있는 유리 막대로 (사용자 지시 2026-12-01) — 위 메뉴를 접어도 늘 보이게 body 로 옮김. id · 단축키(/)는 그대로 */
+  { const sb = q.closest('.searchbox'); if (sb) { sb.classList.add('float-search'); document.body.appendChild(sb); } }
+  /* 위 메뉴(분류 · 폴더 · 도구 · 검색 · 폴더 도구) 접기/펴기 — 좁은 화면(휴대폰 · 폴드)에서만 단추가 보임. 이 기기에 기억 */
+  { const shell = document.querySelector('.shell'), fb = $('btnFold'), KEY = 'gyoan:fold';
+    const set = (on, save) => { shell.classList.toggle('top-folded', on); fb.setAttribute('aria-expanded', on ? 'false' : 'true'); const t = on ? '위 메뉴 펴기' : '위 메뉴 접기'; fb.title = t; fb.setAttribute('aria-label', t); fb.innerHTML = icon(on ? 'chevronDown' : 'chevronUp'); if (save) try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) { } };
+    let on0 = false; try { on0 = localStorage.getItem(KEY) === '1'; } catch (e) { }
+    set(on0, false); fb.onclick = () => set(!shell.classList.contains('top-folded'), true); }
   const GUEST = Access.isGuest; // 보기 전용: 새 교안·가져오기·편집·⋯ 메뉴를 감추고 저장 API 는 access.js 가 막음
   /* 잠긴 폴더: 관리자만 잠그고 풀 수 있고, 게스트에게는 폴더 안 교안이 목록 · 검색 · 최근 교안 어디에도 보이지 않음 */
   const lockedFolder = (id) => { const f = id && Folders.get(id); return !!(f && f.locked); };
@@ -151,7 +158,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
     ghNotice();
   }
   if (GUEST) {
-    notice.style.display = 'block'; notice.className = 'hub-notice guest';
+    notice.style.display = 'none'; notice.className = 'hub-notice guest'; // 목록만 남김 — 게스트 안내는 머리의 '게스트' 표식으로 충분 (사용자 지시 2026-12-01)
     notice.innerHTML = `${icon('eye', 15)} <b>보기 전용(게스트)</b> 으로 들어왔습니다. 교안을 열어 발표할 수 있고, 고치거나 저장하는 일은 할 수 없습니다. <a href="index.html?mode=1">관리자로 입장</a>`;
   }
 
@@ -209,6 +216,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
     notice.style.display = 'block';
     const repo = `<b>${esc(GH.cfg.owner)}/${esc(GH.cfg.repo)}</b>`;
     if (GH.token) {
+      notice.style.display = 'none'; // 연결된 상태 안내는 빼고 목록만 (연결 해제는 왼쪽 메뉴 [GitHub 연결됨] 에서)
       notice.className = 'hub-notice ok';
       notice.innerHTML = `GitHub 저장소 ${repo} 에 바로 저장됩니다. 저장할 때마다 커밋이 하나씩 쌓이고, 내 PC 에서는 <code>git pull</code> 로 받으면 됩니다. <a href="#" id="ghOff">연결 해제</a>`;
       notice.querySelector('#ghOff').onclick = async (ev) => { ev.preventDefault(); if (await askConfirm('GitHub 연결을 해제할까요?', '이 브라우저에 저장된 GitHub 토큰을 지웁니다. 저장소의 교안은 그대로입니다.', '연결 해제')) { GH.clear(); location.reload(); } };
@@ -330,17 +338,19 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
     $('cWeek').textContent = visDecks().filter(inWeek).length || '';
     $('cDraft').textContent = visDecks().filter(d => Draft.has(d.name)).length || '';
     $('pageTitle').textContent = kw ? '검색 결과' : vf ? vf.name : (FILTER_NAMES[filter] || FILTER_NAMES.all);
+    { const ft = $('foldTag'), on = filter === 'week' || filter === 'draft'; // 위 메뉴를 접어도 지금 걸린 분류를 알 수 있게 (누르면 모든 교안)
+      ft.hidden = !on; if (on) { ft.innerHTML = `${esc(FILTER_NAMES[filter])} <span aria-hidden="true">✕</span>`; ft.title = ft.ariaLabel = FILTER_NAMES[filter] + ' — 누르면 모든 교안'; ft.onclick = () => { filter = 'all'; render(); }; } }
     $('sub').textContent = loadedOnce ? `${list.length}개` : '';
     $('nav').querySelectorAll('[data-filter]').forEach(x => { const on = x.dataset.filter === filter; x.classList.toggle('on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
     renderFolderBar(vf && !kw ? vf : null, list.length);
     renderRailFolders(vf);
 
     /* 맨 위: 가장 최근에 저장한 교안 (전체 목록에서만) */
-    const hero = grouped && pref.sort === 'recent' && all.length > 1 ? all[0] : null;
+    const hero = null; // '이어서 작업' 큰 카드는 빼고 바로 교안 목록만 (사용자 지시 2026-12-01) — 가장 최근 교안은 목록 맨 앞에 그대로 있음
     resume.innerHTML = ''; resume.style.display = hero ? '' : 'none';
     if (hero) { renderResume(hero); list = list.filter(d => d !== hero); }
     const folders = grouped ? Folders.list() : [];
-    gridHead.style.display = grouped && (hero || folders.length) && list.length ? '' : 'none';
+    gridHead.style.display = 'none';
     gridHead.textContent = hero ? '다른 교안' : '교안';
 
     grid.className = 'deck-grid' + (pref.view === 'list' ? ' list' : '');

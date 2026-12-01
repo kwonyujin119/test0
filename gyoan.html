@@ -19,6 +19,7 @@
 <div class="shell">
   <aside class="rail" aria-label="PRESENTATION 메뉴">
     <a class="brand" href="gyoan.html"><span class="mark">P</span><b>PRESENTATION</b></a>
+    <button type="button" class="btn icon ghost fold-btn" id="btnFold" aria-expanded="true" aria-controls="nav railFolders" title="위 메뉴 접기" aria-label="위 메뉴 접기"><i data-ic="chevronUp"></i></button>
     <div class="rail-role" id="roleChip"></div>
     <button class="btn ink wide" id="btnNew" data-admin><i data-ic="plus"></i>새 교안</button>
     <nav class="rail-nav" id="nav" aria-label="교안 분류">
@@ -37,7 +38,6 @@
   </aside>
 
   <main class="hub">
-    <div class="ws-hero" aria-hidden="true"><img src="assets/ui/ws-pres.webp" alt="" width="960" height="640" decoding="async"><div class="wh-t"><b>PRESENTATION</b><span>강의 교안을 만들고, 리모컨으로 바로 발표합니다</span><div class="wh-s" id="heroStats"></div></div></div>
     <header class="hub-bar">
       <h1 id="pageTitle">모든 교안</h1>
       <span class="hub-count" id="sub"></span>
@@ -59,6 +59,7 @@
     <section class="resume" id="resume" style="display:none" aria-label="이어서 작업"></section>
     <div class="folder-bar" id="folderBar" style="display:none"></div>
     <h2 class="hub-h2" id="gridHead" style="display:none">모든 교안</h2>
+    <button type="button" class="fold-tag" id="foldTag" hidden></button>
     <div class="deck-grid" id="grid"></div>
     <div class="hub-empty" id="empty" style="display:none"></div>
     <section class="folder-sec" id="folderSec" style="display:none" aria-labelledby="folderHead">
