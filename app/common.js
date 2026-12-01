@@ -274,6 +274,27 @@ const CursorSpot = {
 };
 if (typeof document !== 'undefined' && document.body) { CursorSpot.start(); window.CursorSpot = CursorSpot; }
 
+/* ---------- 작업장 목록 화면 공용: 위 메뉴 접기/펴기 · 하단 유리 검색 막대 (PRES · DOC · VIDEO, 사용자 지시 2026-12-01) ----------
+   HubCompact.init({ key: 'gyoan:fold', search: 검색 input, holder: 막대를 붙일 곳(기본 .shell) })
+   · 접기 단추는 왼쪽 메뉴의 이름(.brand) 옆에 자동으로 넣음. 좁은 화면(≤820px)에서만 보임(ui.css). 접은 상태는 이 기기에 기억
+   · 검색 칸은 hub-bar 에서 꺼내 화면 아래 가운데에 떠 있게 (위 메뉴를 접어도 늘 보임). id · 단축키는 그대로 */
+const HubCompact = {
+  init(o) {
+    o = o || {};
+    const shell = o.shell || document.querySelector('.shell'), rail = shell && shell.querySelector(':scope > .rail');
+    if (shell && rail && !rail.querySelector('.fold-btn')) {
+      const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'btn icon ghost fold-btn'; fb.id = o.btnId || 'btnFold';
+      const navs = [...rail.querySelectorAll('nav[id]')].map(n => n.id).join(' '); if (navs) fb.setAttribute('aria-controls', navs);
+      const brand = rail.querySelector('.brand'); if (brand) brand.after(fb); else rail.prepend(fb);
+      const KEY = o.key || 'hub:fold';
+      const set = (on, save) => { shell.classList.toggle('top-folded', on); fb.setAttribute('aria-expanded', on ? 'false' : 'true'); const t = on ? '위 메뉴 펴기' : '위 메뉴 접기'; fb.title = t; fb.setAttribute('aria-label', t); fb.innerHTML = icon(on ? 'chevronDown' : 'chevronUp'); if (save) try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) { } };
+      let on0 = false; try { on0 = localStorage.getItem(KEY) === '1'; } catch (e) { }
+      set(on0, false); fb.onclick = () => { set(!shell.classList.contains('top-folded'), true); if (o.onToggle) o.onToggle(); };
+    }
+    if (o.search) { const sb = o.search.closest('.searchbox'); if (sb && !sb.classList.contains('float-search')) { sb.classList.add('float-search'); (o.holder || shell || document.body).appendChild(sb); } }
+  },
+};
+
 /* ---------- 전용 커서 — DPV 창 안의 기본 화살표 · '누를 수 있는 곳' 커서를 DPV 모양으로 ----------
    · 바꾸는 것은 두 가지뿐: 기본 화살표(남색 화살표) · 누를 수 있는 곳(금색 화살표). 글자 입력(I) · 크기 조절 · 이동 · 그리기 등 기능 커서는 그대로
    · 커서 그림은 운영체제가 그림(지연 없음). 화면의 CSS 에 적힌 cursor: pointer 를 열릴 때 한 번 전용 커서로 바꿔 씀

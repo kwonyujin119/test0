@@ -447,7 +447,7 @@ const HwpHome = (() => {
     if (filter === 'draft') list = list.filter(x => x.draft);
     if (filter === 'best') list = [];
     list = sorted(list);
-    const hero = filter === 'all' && !q && pref.sort === 'recent' && list.length ? list[0] : null;
+    const hero = null; // '이어서 작업' 큰 카드는 빼고 바로 문서 목록만 (사용자 지시 2026-12-01)
     renderHero(hero); banner(hero);
     const rest = hero ? list.slice(1) : list;
     notice(renderDocs(rest, hero, q));
@@ -474,6 +474,7 @@ const HwpHome = (() => {
 
   /* ---------- 단추 · 키 ---------- */
   function init() {
+    HubCompact.init({ key: 'doc:fold', search: $('hmQ') }); // 위 메뉴 접기 · 하단 유리 검색 막대 (공용, 막대는 문서함 화면(.shell) 안에 붙어 편집기에는 안 보임)
     if (inited) return; inited = true;
     $('hmNav').onclick = $('hmFolders').onclick = e => { const b = e.target.closest('[data-filter]'); if (!b) return; goFilter(b.dataset.filter); };
     $('hmFolderNew').onclick = folderNew;

@@ -128,7 +128,7 @@
     document.querySelectorAll('#nav .rail-item').forEach(b => b.classList.toggle('on', b.dataset.filter === filter));
     $('pageTitle').textContent = kw ? '검색 결과' : FILTER_NAMES[filter]; $('sub').textContent = loaded ? `${list.length}개` : '';
 
-    const hero = filter === 'all' && !kw && pref.sort === 'recent' && list.length > 1 && list[0].p ? list[0] : null;
+    const hero = null; // '이어서 작업' 큰 카드는 빼고 바로 영상 목록만 (사용자 지시 2026-12-01)
     const resume = $('resume'); resume.innerHTML = ''; resume.style.display = hero ? '' : 'none';
     if (hero) { renderResume(hero); list = list.slice(1); }
     $('gridHead').style.display = hero ? '' : 'none';
@@ -288,6 +288,7 @@
     $('roleChip').innerHTML = Access.chip ? Access.chip() : '';
     fillIcons(document);
     $('nav').onclick = ev => { const b = ev.target.closest('[data-filter]'); if (!b) return; filter = b.dataset.filter; render(); };
+    HubCompact.init({ key: 'video:fold', search: $('q') }); // 위 메뉴 접기 · 하단 유리 검색 막대 (공용)
     $('q').oninput = render;
     addEventListener('keydown', ev => { if (ev.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { ev.preventDefault(); $('q').focus(); } });
     $('sort').value = pref.sort; $('sort').onchange = () => { pref.sort = $('sort').value; savePref(); render(); };
