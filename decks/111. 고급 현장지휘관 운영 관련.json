@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-11-25T02:44:31.000Z",
- "modified": "2026-12-01T10:35:59.000Z",
+ "modified": "2026-12-01T10:40:14.000Z",
  "footer": {
   "text": "",
   "num": false,
@@ -4291,7 +4291,7 @@
      "enter": true,
      "delay": 0.35,
      "role": "text",
-     "html": "□ 평가 방법",
+     "html": "□ 평가 장소",
      "style": {
       "fontSize": 27,
       "color": "#16202A",
@@ -4302,42 +4302,43 @@
     {
      "id": "ev6024",
      "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 260,
+     "y": 526,
+     "w": 370,
+     "h": 32,
+     "enter": true,
+     "delay": 0.4,
+     "role": "text",
+     "html": "하는 일은 오른쪽 3D 그림의 주석으로",
+     "style": {
+      "fontSize": 18,
+      "color": "#6B7480",
+      "bold": false,
+      "lineHeight": 1.3,
+      "align": "right"
+     }
+    },
+    {
+     "id": "ev6025",
+     "step": 0,
      "anim": "zoom",
      "rotate": 0,
      "opacity": 1,
      "type": "image",
      "x": 90,
      "y": 580,
-     "w": 136,
-     "h": 102,
+     "w": 176,
+     "h": 132,
      "enter": true,
      "delay": 0.4,
      "src": "assets/eval111/room-b.jpg",
      "fit": "cover",
-     "radius": 12,
+     "radius": 14,
      "shadow": false
-    },
-    {
-     "id": "ev6025",
-     "step": 0,
-     "anim": "left",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 248,
-     "y": 590,
-     "w": 380,
-     "h": 38,
-     "enter": true,
-     "delay": 0.4,
-     "role": "text",
-     "html": "B실",
-     "style": {
-      "fontSize": 26,
-      "color": "#16202A",
-      "bold": true,
-      "lineHeight": 1.3
-     }
     },
     {
      "id": "ev6026",
@@ -4346,19 +4347,19 @@
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 248,
-     "y": 628,
-     "w": 380,
-     "h": 60,
+     "x": 294,
+     "y": 622,
+     "w": 336,
+     "h": 50,
      "enter": true,
-     "delay": 0.45,
+     "delay": 0.4,
      "role": "text",
-     "html": "1명씩 돌아가며 평가",
+     "html": "B실",
      "style": {
-      "fontSize": 21,
-      "color": "#3E4954",
-      "bold": false,
-      "lineHeight": 1.35
+      "fontSize": 34,
+      "color": "#16202A",
+      "bold": true,
+      "lineHeight": 1.3
      }
     },
     {
@@ -4369,7 +4370,7 @@
      "opacity": 1,
      "type": "shape",
      "x": 90,
-     "y": 688,
+     "y": 718,
      "w": 540,
      "h": 1,
      "enter": true,
@@ -4391,14 +4392,14 @@
      "opacity": 1,
      "type": "image",
      "x": 90,
-     "y": 694,
-     "w": 136,
-     "h": 102,
+     "y": 724,
+     "w": 176,
+     "h": 132,
      "enter": true,
      "delay": 0.48000000000000004,
      "src": "assets/eval111/room-v.jpg",
      "fit": "cover",
-     "radius": 12,
+     "radius": 14,
      "shadow": false
     },
     {
@@ -4408,16 +4409,16 @@
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 248,
-     "y": 704,
-     "w": 380,
-     "h": 38,
+     "x": 294,
+     "y": 766,
+     "w": 336,
+     "h": 50,
      "enter": true,
      "delay": 0.48000000000000004,
      "role": "text",
      "html": "평가관실",
      "style": {
-      "fontSize": 26,
+      "fontSize": 34,
       "color": "#16202A",
       "bold": true,
       "lineHeight": 1.3
@@ -4426,34 +4427,12 @@
     {
      "id": "ev6030",
      "step": 0,
-     "anim": "left",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 248,
-     "y": 742,
-     "w": 380,
-     "h": 60,
-     "enter": true,
-     "delay": 0.53,
-     "role": "text",
-     "html": "같은 조 나머지 인원이 평가관<br><span style=\"color:#6B7480\">(1조 4명, 2·3조 3명)</span>",
-     "style": {
-      "fontSize": 21,
-      "color": "#3E4954",
-      "bold": false,
-      "lineHeight": 1.35
-     }
-    },
-    {
-     "id": "ev6031",
-     "step": 0,
      "anim": "fade",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
      "x": 90,
-     "y": 802,
+     "y": 862,
      "w": 540,
      "h": 1,
      "enter": true,
@@ -4468,69 +4447,47 @@
      "style": {}
     },
     {
-     "id": "ev6032",
+     "id": "ev6031",
      "step": 0,
      "anim": "zoom",
      "rotate": 0,
      "opacity": 1,
      "type": "image",
      "x": 90,
-     "y": 808,
-     "w": 136,
-     "h": 102,
+     "y": 868,
+     "w": 176,
+     "h": 132,
      "enter": true,
      "delay": 0.56,
      "src": "assets/eval111/room-a.jpg",
      "fit": "cover",
-     "radius": 12,
+     "radius": 14,
      "shadow": false
     },
     {
-     "id": "ev6033",
+     "id": "ev6032",
      "step": 0,
      "anim": "left",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 248,
-     "y": 818,
-     "w": 380,
-     "h": 38,
+     "x": 294,
+     "y": 910,
+     "w": 336,
+     "h": 50,
      "enter": true,
      "delay": 0.56,
      "role": "text",
      "html": "A실",
      "style": {
-      "fontSize": 26,
+      "fontSize": 34,
       "color": "#16202A",
       "bold": true,
       "lineHeight": 1.3
      }
     },
     {
-     "id": "ev6034",
-     "step": 0,
-     "anim": "left",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 248,
-     "y": 856,
-     "w": 380,
-     "h": 60,
-     "enter": true,
-     "delay": 0.6100000000000001,
-     "role": "text",
-     "html": "현장지휘사례 영상 교육",
-     "style": {
-      "fontSize": 21,
-      "color": "#3E4954",
-      "bold": false,
-      "lineHeight": 1.35
-     }
-    },
-    {
-     "id": "ev6035",
+     "id": "ev6033",
      "step": 0,
      "anim": "zoom",
      "rotate": 0,
@@ -4553,7 +4510,7 @@
      "glass": 26
     },
     {
-     "id": "ev6036",
+     "id": "ev6034",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4571,7 +4528,7 @@
      "shadow": false
     },
     {
-     "id": "ev6037",
+     "id": "ev6035",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4591,7 +4548,7 @@
      "dur": 0.6
     },
     {
-     "id": "ev6038",
+     "id": "ev6036",
      "step": 0,
      "anim": "zoom",
      "rotate": 0,
@@ -4614,7 +4571,7 @@
      "glass": 26
     },
     {
-     "id": "ev6039",
+     "id": "ev6037",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -4636,7 +4593,7 @@
      }
     },
     {
-     "id": "ev6040",
+     "id": "ev6038",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4658,7 +4615,7 @@
      "style": {}
     },
     {
-     "id": "ev6041",
+     "id": "ev6039",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4680,7 +4637,7 @@
      "style": {}
     },
     {
-     "id": "ev6042",
+     "id": "ev6040",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4702,7 +4659,7 @@
      "style": {}
     },
     {
-     "id": "ev6043",
+     "id": "ev6041",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4725,7 +4682,7 @@
      }
     },
     {
-     "id": "ev6044",
+     "id": "ev6042",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4748,7 +4705,7 @@
      }
     },
     {
-     "id": "ev6045",
+     "id": "ev6043",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4771,7 +4728,7 @@
      }
     },
     {
-     "id": "ev6046",
+     "id": "ev6044",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4793,7 +4750,7 @@
      "style": {}
     },
     {
-     "id": "ev6047",
+     "id": "ev6045",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4816,7 +4773,7 @@
      }
     },
     {
-     "id": "ev6048",
+     "id": "ev6046",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4839,7 +4796,7 @@
      }
     },
     {
-     "id": "ev6049",
+     "id": "ev6047",
      "step": 0,
      "anim": "wipe",
      "rotate": 0,
@@ -4861,7 +4818,7 @@
      "style": {}
     },
     {
-     "id": "ev6050",
+     "id": "ev6048",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4884,7 +4841,7 @@
      }
     },
     {
-     "id": "ev6051",
+     "id": "ev6049",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4907,7 +4864,7 @@
      }
     },
     {
-     "id": "ev6052",
+     "id": "ev6050",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4929,7 +4886,7 @@
      "style": {}
     },
     {
-     "id": "ev6053",
+     "id": "ev6051",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4952,7 +4909,7 @@
      }
     },
     {
-     "id": "ev6054",
+     "id": "ev6052",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4975,7 +4932,7 @@
      }
     },
     {
-     "id": "ev6055",
+     "id": "ev6053",
      "step": 0,
      "anim": "wipe",
      "rotate": 0,
@@ -4997,7 +4954,7 @@
      "style": {}
     },
     {
-     "id": "ev6056",
+     "id": "ev6054",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5020,7 +4977,7 @@
      }
     },
     {
-     "id": "ev6057",
+     "id": "ev6055",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5043,7 +5000,7 @@
      }
     },
     {
-     "id": "ev6058",
+     "id": "ev6056",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5065,7 +5022,7 @@
      "style": {}
     },
     {
-     "id": "ev6059",
+     "id": "ev6057",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5088,7 +5045,7 @@
      }
     },
     {
-     "id": "ev6060",
+     "id": "ev6058",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5111,7 +5068,7 @@
      }
     },
     {
-     "id": "ev6061",
+     "id": "ev6059",
      "step": 0,
      "anim": "wipe",
      "rotate": 0,
@@ -5133,7 +5090,7 @@
      "style": {}
     },
     {
-     "id": "ev6062",
+     "id": "ev6060",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5156,7 +5113,7 @@
      }
     },
     {
-     "id": "ev6063",
+     "id": "ev6061",
      "step": 0,
      "anim": "fade",
      "rotate": 0,

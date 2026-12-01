@@ -29,14 +29,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#FFFFFF;font-family:"P
 #note{position:absolute;right:20px;bottom:12px;font-size:13px;color:#999}
 #ann{position:absolute;inset:0;pointer-events:none;display:none}
 #ann svg{position:absolute;inset:0;width:1080px;height:420px;overflow:visible}
-#ann line{stroke:#E8A317;stroke-width:2.2;stroke-dasharray:var(--len,300);stroke-dashoffset:var(--len,300);transition:stroke-dashoffset .55s ease}
-#ann .dot{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#E8A317;border:2px solid #fff;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-#ann .dot::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:2px solid #E8A317;opacity:0}
+#ann line{stroke:rgba(31,42,51,.38);stroke-width:1.6;stroke-dasharray:var(--len,300);stroke-dashoffset:var(--len,300);transition:stroke-dashoffset .55s ease}
+#ann .dot{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:rgba(255,255,255,.9);border:3px solid var(--cc,#1F5AA6);box-shadow:0 2px 8px rgba(0,0,0,.18);transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+#ann .dot::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--cc,#1F5AA6);opacity:0}
 #ann .on .dot::after,.ann-on .dot::after{animation:pulse 1.6s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.8);opacity:0}}
-#ann .lb{position:absolute;padding:7px 12px 8px;border-radius:10px;background:rgba(255,255,255,.94);border:1.6px solid #E8A317;box-shadow:0 6px 18px rgba(0,0,0,.10);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;white-space:nowrap}
-#ann .lb b{display:block;font-size:15px;color:#8A5C00}
-#ann .lb span{font-size:14px;color:#333;font-weight:600}
+#ann .lb{position:absolute;padding:9px 14px 10px;border-radius:14px;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 28px rgba(20,40,80,.16),inset 0 1px 0 #fff;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;white-space:nowrap}
+#ann .lb b{display:block;font-size:15px;color:var(--cc,#1F5AA6)}
+#ann .lb span{display:block;margin-top:2px;font-size:14px;color:#2A333C;font-weight:600}
 #ann .c.on .dot{transform:scale(1)}#ann .c.on line{stroke-dashoffset:0}#ann .c.on .lb{opacity:1;transform:none}
 </style></head><body>
 <div id="fit"><div id="cam"><div id="floor"></div></div>
@@ -54,7 +54,7 @@ const ROOMS={A:{x:0,y:20,w:400,h:380,f:'#F2F3F5',b:'#C9CED6',t:'A실',s:'현장�
 for(const k in ROOMS){const r=ROOMS[k],d=document.createElement('div');d.className='room';d.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;--f:${r.f};--b:${r.b}`;
   d.innerHTML='<div class="w n"></div><div class="w s"></div><div class="w e"></div><div class="w o"></div>';F.appendChild(d);
   const l=document.createElement('div');l.className='bb lab';l.style.left=(r.x+r.w/2)+'px';l.style.top=(r.y+14)+'px';l.style.setProperty('--z','34px');
-  l.innerHTML=`${r.t}<small>${r.s}</small>`;F.appendChild(l);}
+  l.innerHTML=new URLSearchParams(location.search).get('callout')==='1'?r.t:`${r.t}<small>${r.s}</small>`;F.appendChild(l);}
 const G={1:[1,2,3,4,5],2:[6,7,8,9],3:[10,11,12,13]};
 const P={};
 for(const g in G)for(const n of G[g]){const p=document.createElement('div');p.className='pawn';p.innerHTML=`<div class="sh"></div><div class="bb"><div style="--c:${C[g]}">${n}</div></div>`;F.appendChild(p);P[n]=p;}
@@ -64,7 +64,7 @@ const PH=[{g:1,a:[2,3],p:'1차   12. 2.(수) 13:30~17:00'},{g:2,a:[1,3],p:'2차 
 function place(ph,sub){
   const s=PH[ph],m=G[s.g],ev=m[sub%m.length],rest=m.filter(n=>n!==ev);
   document.getElementById('hp').textContent=s.p;
-  const ht=document.getElementById('ht');ht.style.setProperty('--hc',C[s.g]);ht.innerHTML=`<b>${s.g}조</b> 평가 중 <span style="color:#666;font-weight:700">/ A실: ${s.a.map(x=>x+'조').join(', ')}</span>`;
+  const ht=document.getElementById('ht');ht.style.setProperty('--hc',C[s.g]);ht.innerHTML=q.get('callout')==='1'?`<b>${s.g}조</b> 평가 중`:`<b>${s.g}조</b> 평가 중 <span style="color:#666;font-weight:700">/ A실: ${s.a.map(x=>x+'조').join(', ')}</span>`;
   document.querySelectorAll('#dots i').forEach((d,i)=>{d.className=i<=ph?'on':'';d.parentNode.style.setProperty('--hc',C[s.g])});
   for(const n in P){P[n].style.opacity=0;P[n].classList.remove('on')}
   const pos=(n,xy)=>{P[n].style.left=xy[0]+'px';P[n].style.top=xy[1]+'px';P[n].style.opacity=1};
@@ -80,14 +80,15 @@ let annSet=null;
 if(CALL){
   const A=document.getElementById('ann');A.style.display='block';
   const mk={};for(const [k,x,y] of [['V',ROOMS.V.x+ROOMS.V.w*.5,ROOMS.V.y+ROOMS.V.h-18],['A',ROOMS.A.x+70,ROOMS.A.y+ROOMS.A.h-60]]){const m=document.createElement('div');m.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:1px;height:1px`;F.appendChild(m);mk[k]=m}
-  const LB=[{x:556,y:318,ax:'top'},{x:862,y:244,ax:'top'},{x:22,y:262,ax:'right'}];
+  const LB=[{x:540,y:316,ax:'top'},{x:788,y:244,ax:'top'},{x:22,y:250,ax:'right'}];
   const parts=LB.map((c,i)=>{const g=document.getElementById('l'+i),d=document.createElement('div'),b=document.createElement('div');d.className='dot';b.className='lb';b.style.left=c.x+'px';b.style.top=c.y+'px';
     const w=document.createElement('div');w.className='c';w.style.cssText='position:absolute;inset:0';w.appendChild(d);w.appendChild(b);A.appendChild(w);return{g,w,d,b,line:g.querySelector('line'),c}});
   let target=[null,mk.V,mk.A];
   annSet=(ph,ev,rest,inA,newPhase)=>{const s=PH[ph];
-    parts[0].b.innerHTML=`<b>B실 · 평가 중</b><span>${ev}번 (${s.g}조)</span>`;
-    parts[1].b.innerHTML=`<b>평가관실 · 평가관 ${rest.length}명</b><span>${rest.join(', ')}번</span>`;
-    parts[2].b.innerHTML=`<b>A실 · 영상 교육</b><span>${s.a.map(x=>x+'조').join(', ')}</span>`;
+    parts[0].w.style.setProperty('--cc',C[s.g]);parts[1].w.style.setProperty('--cc',C[s.g]);parts[2].w.style.setProperty('--cc','#4A5560');
+    parts[0].b.innerHTML=`<b>B실 · 1명씩 돌아가며 평가</b><span>지금 ${ev}번 (${s.g}조)</span>`;
+    parts[1].b.innerHTML=`<b>평가관실 · 같은 조 나머지가 평가관</b><span>${rest.join(', ')}번 (${rest.length}명)</span>`;
+    parts[2].b.innerHTML=`<b>A실 · 현장지휘사례 영상 교육</b><span>평가 중이 아닌 조: ${s.a.map(x=>x+'조').join(', ')}</span>`;
     target[0]=P[ev].querySelector('.bb div');
     if(newPhase){parts.forEach(p=>{p.w.classList.remove('on');p.g.classList.remove('on')});
       parts.forEach((p,i)=>setTimeout(()=>{p.w.classList.add('on');p.g.classList.add('on')},STILL?0:350+i*450));}
