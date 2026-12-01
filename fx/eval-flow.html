@@ -49,7 +49,7 @@ const P={};
 for(const g in G)for(const n of G[g]){const p=document.createElement('div');p.className='pawn';p.innerHTML=`<div class="sh"></div><div class="bb"><div style="--c:${C[g]}">${n}</div></div>`;F.appendChild(p);P[n]=p;}
 function slots(r,cnt,cols){const out=[],rr=ROOMS[r],cw=(rr.w-40)/cols,rows=Math.ceil(cnt/cols),ch=Math.min(70,(rr.h-90)/Math.max(1,rows));
   for(let i=0;i<cnt;i++)out.push([rr.x+20+cw*(i%cols+.5),rr.y+95+ch*(Math.floor(i/cols)+.5)]);return out}
-const PH=[{g:1,a:[2,3],p:'1차 · 12.2(수) 오후 13:30 – 17:00'},{g:2,a:[1,3],p:'2차 · 12.3(목) 오전 09:00 – 11:30'},{g:3,a:[1],p:'3차 · 12.3(목) 오후 13:30 – 17:00'}];
+const PH=[{g:1,a:[2,3],p:'1차 · 12.2(수) 오후 13:30 – 17:00'},{g:2,a:[1,3],p:'2차 · 12.3(목) 오전 09:00 – 11:30'},{g:3,a:[1,2],p:'3차 · 12.3(목) 오후 13:30 – 17:00'}];
 function place(ph,sub){
   const s=PH[ph],m=G[s.g],ev=m[sub%m.length],rest=m.filter(n=>n!==ev);
   document.getElementById('hp').textContent=s.p;
