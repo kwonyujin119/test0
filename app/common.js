@@ -284,12 +284,18 @@ const HubCompact = {
     const shell = o.shell || document.querySelector('.shell'), rail = shell && shell.querySelector(':scope > .rail');
     if (shell && rail && !rail.querySelector('.fold-btn')) {
       const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'btn icon ghost fold-btn'; fb.id = o.btnId || 'btnFold';
-      const navs = [...rail.querySelectorAll('nav[id]')].map(n => n.id).join(' '); if (navs) fb.setAttribute('aria-controls', navs);
+      const navs = [...rail.querySelectorAll('nav[id]:not(.app-nav)')].map(n => n.id).join(' '); if (navs) fb.setAttribute('aria-controls', navs);
       const brand = rail.querySelector('.brand'); if (brand) brand.after(fb); else rail.prepend(fb);
       const KEY = o.key || 'hub:fold';
       const set = (on, save) => { shell.classList.toggle('top-folded', on); fb.setAttribute('aria-expanded', on ? 'false' : 'true'); const t = on ? '위 메뉴 펴기' : '위 메뉴 접기'; fb.title = t; fb.setAttribute('aria-label', t); fb.innerHTML = icon(on ? 'chevronDown' : 'chevronUp'); if (save) try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) { } };
       let on0 = false; try { on0 = localStorage.getItem(KEY) === '1'; } catch (e) { }
       set(on0, false); fb.onclick = () => { set(!shell.classList.contains('top-folded'), true); if (o.onToggle) o.onToggle(); };
+      /* 지금 위치 표시: 접었을 때 '모든 …' 이 아니면(폴더 · 최근 7일 · 검색 결과 등) 목록 위에 제목을 보여 줌 — 누르면 위 메뉴를 폄 (나갈 길) */
+      if (o.title) { const main = shell.querySelector(':scope > .hub') || shell, tag = document.createElement('button'); tag.type = 'button'; tag.className = 'fold-where'; tag.hidden = true;
+        const bar = main.querySelector('.hub-bar'); if (bar) bar.after(tag); else main.prepend(tag);
+        tag.onclick = () => set(false, true);
+        const paint = () => { const t = (o.title.textContent || '').trim(), show = !!t && t !== o.allTitle; tag.hidden = !show; if (show) { tag.innerHTML = `<b>${esc(t)}</b><span aria-hidden="true">⌄</span>`; tag.title = t + ' — 누르면 위 메뉴를 폅니다'; tag.setAttribute('aria-label', tag.title); } };
+        paint(); new MutationObserver(paint).observe(o.title, { childList: true, characterData: true, subtree: true }); }
     }
     if (o.search) { const sb = o.search.closest('.searchbox'); if (sb && !sb.classList.contains('float-search')) { sb.classList.add('float-search'); (o.holder || shell || document.body).appendChild(sb); } }
   },

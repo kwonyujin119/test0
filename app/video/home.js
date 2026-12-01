@@ -147,7 +147,7 @@
     }
     const notice = $('notice');
     if (on && remoteErr) { notice.style.display = ''; notice.className = 'hub-notice warn'; notice.innerHTML = `${icon('cloud', 15)} 다른 기기 목록을 읽지 못했습니다: ${esc(remoteErr)} <a href="video.html?sync=1">연결 확인</a>`; }
-    else if (on && nUnsent && filter !== 'unsent') { notice.style.display = ''; notice.className = 'hub-notice'; notice.innerHTML = `${icon('cloud', 15)} 이 기기에서 고친 뒤 아직 올리지 않은 영상이 ${nUnsent}개 있습니다. ${S.state === 'busy' ? esc(S.msg) + (S.ratio != null ? ` ${Math.round(S.ratio * 100)}%` : '') : '<a href="#" id="upNow">지금 올리기</a>'}`; const u = $('upNow'); if (u) u.onclick = ev => { ev.preventDefault(); upload(); }; }
+    else if (on && nUnsent && filter !== 'unsent') { notice.style.display = ''; notice.className = 'hub-notice warn'; /* 아직 안 올라간 영상 — 접어도 보임 */ notice.innerHTML = `${icon('cloud', 15)} 이 기기에서 고친 뒤 아직 올리지 않은 영상이 ${nUnsent}개 있습니다. ${S.state === 'busy' ? esc(S.msg) + (S.ratio != null ? ` ${Math.round(S.ratio * 100)}%` : '') : '<a href="#" id="upNow">지금 올리기</a>'}`; const u = $('upNow'); if (u) u.onclick = ev => { ev.preventDefault(); upload(); }; }
     else notice.style.display = 'none';
     if (window.DPV && DPV.swap) DPV.swap(grid.parentNode, [filter, pref.view, pref.sort, loaded].join('|')); // 분류 · 보기 · 정렬이 바뀌거나 빈 카드 → 내용: 새 내용이 스며듦
   }
@@ -288,7 +288,7 @@
     $('roleChip').innerHTML = Access.chip ? Access.chip() : '';
     fillIcons(document);
     $('nav').onclick = ev => { const b = ev.target.closest('[data-filter]'); if (!b) return; filter = b.dataset.filter; render(); };
-    HubCompact.init({ key: 'video:fold', search: $('q') }); // 위 메뉴 접기 · 하단 유리 검색 막대 (공용)
+    HubCompact.init({ key: 'video:fold', search: $('q'), title: $('pageTitle'), allTitle: '모든 영상' }); // 위 메뉴 접기 · 하단 유리 검색 막대 (공용)
     $('q').oninput = render;
     addEventListener('keydown', ev => { if (ev.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { ev.preventDefault(); $('q').focus(); } });
     $('sort').value = pref.sort; $('sort').onchange = () => { pref.sort = $('sort').value; savePref(); render(); };
