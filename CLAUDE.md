@@ -9,6 +9,7 @@
 교안 목록(GitHub Pages)은 `main` 브랜치만 배포한다. 작업 브랜치에 푸시만 하면 목록에 보이지 않는다.
 그래서 변경을 마치면 매번 묻지 말고 아래 순서까지 끝낸다. PR 은 만들지 않는다.
 GitHub 로그인이나 `gh` 설치를 사용자에게 부탁하지 않는다.
+아래 1~4 는 `merge-main` 스킬(`.claude/skills/merge-main/`)로 같은 순서로 실행한다. `git add -A` · 과금 이미지 생성 · Higgsfield 도구는 `.claude/hooks/guard.py` 훅이 막거나 사용자 확인을 받는다.
 
 1. 작업 전에 `git fetch origin main` 후 최신 `main` 에서 작업 브랜치를 시작한다.
    - 교안은 웹 편집기에서도 저장된다(`교안 저장: …` 커밋). 오래된 브랜치에서 `decks/*.json` 을 고치면 웹에서 고친 내용을 덮어쓴다.
