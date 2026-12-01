@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>과정평가 진행 흐름</title>
+<style>
+@property --ba{syntax:'<angle>';inherits:false;initial-value:0deg}
+html,body{margin:0;height:100%;overflow:hidden;background:#FFFFFF;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1A1A1A}
+#fit{position:absolute;left:0;top:0;width:1080px;height:420px;transform-origin:0 0}
+#cam{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 30%}
+#floor{position:absolute;left:170px;top:-22px;width:900px;height:420px;transform-style:preserve-3d;transform:rotateX(57deg) rotateZ(var(--rz,-24deg)) scale(.8);transform-origin:50% 50%}
+.room{position:absolute;transform-style:preserve-3d;background:var(--f);border-radius:2px;box-shadow:0 0 0 1.5px var(--b)}
+.room .w{position:absolute;background:rgba(255,255,255,.78);border:1px solid var(--b);box-sizing:border-box}
+.room .n{left:0;top:0;width:100%;height:var(--wh,34px);transform-origin:0 0;transform:rotateX(-90deg)}
+.room .e{right:0;top:0;width:var(--wh,34px);height:100%;transform-origin:100% 0;transform:rotateY(-90deg)}
+.room .o{left:0;top:0;width:var(--wh,34px);height:100%;transform-origin:0 0;transform:rotateY(90deg);opacity:.35}
+.zone{position:absolute;border-radius:22px;background:color-mix(in srgb,var(--cc) 12%,transparent);transform:translateZ(1px)}
+.zone::before{content:'';position:absolute;inset:0;border-radius:inherit;border:2px solid color-mix(in srgb,var(--cc) 35%,transparent)}
+.zone::after{content:'';position:absolute;inset:-7px;border-radius:28px;padding:7px;background:conic-gradient(from var(--ba),transparent 0deg 200deg,var(--cc) 280deg,#fff 330deg,#fff 338deg,transparent 350deg 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:beam 3.2s linear infinite;filter:drop-shadow(0 0 6px var(--cc))}
+@keyframes beam{to{--ba:360deg}}
+.bb{position:absolute;transform-style:preserve-3d;transform-origin:50% 100%;transform:translate3d(-50%,-100%,var(--z,0px)) rotateZ(calc(-1*var(--rz,-24deg))) rotateX(-57deg);pointer-events:none}
+.lab{white-space:nowrap;text-align:center;font-weight:800;font-size:28px;line-height:1.1}
+.lab.dim{font-size:22px;color:#8A9099}
+.pawn{position:absolute;width:0;height:0;transform-style:preserve-3d;transition:left .9s cubic-bezier(.5,0,.2,1),top .9s cubic-bezier(.5,0,.2,1),opacity .6s}
+.pawn .sh{position:absolute;left:-17px;top:-9px;width:34px;height:18px;border-radius:50%;background:rgba(0,0,0,.14)}
+.pawn .bb div{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font:800 16px/34px sans-serif;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.pawn.wait .bb div{opacity:.55}
+.pawn.on .bb div{width:42px;height:42px;line-height:42px;font-size:19px;outline:3px solid #fff;box-shadow:0 0 0 6px var(--c),0 0 22px var(--c)}
+/* 평가 중 배너 */
+#banner .bx{display:flex;align-items:center;gap:12px;padding:10px 22px 11px 18px;border-radius:999px;background:var(--cc);color:#fff;box-shadow:0 10px 26px color-mix(in srgb,var(--cc) 45%,transparent),0 0 0 4px rgba(255,255,255,.9)}
+#banner .lv{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.9);animation:lv 1.4s ease-out infinite}
+@keyframes lv{0%{box-shadow:0 0 0 0 rgba(255,255,255,.9)}100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+#banner .tt{font-size:34px;font-weight:900;letter-spacing:-.5px;line-height:1}
+#banner .tm{font-size:16px;font-weight:700;opacity:.9;margin-left:4px}
+/* 차수 진행 */
+#steps{position:absolute;right:16px;top:12px;display:flex;gap:8px}
+#steps div{padding:6px 12px;border-radius:999px;border:1.5px solid #D5D9DF;color:#8A9099;font-size:14px;font-weight:700;background:#fff;transition:.3s}
+#steps div.on{color:#fff;border-color:var(--cc);background:var(--cc)}
+#steps div.done{color:#5A636D;border-color:#C9CED6}
+/* 주석 */
+#ann{position:absolute;inset:0;pointer-events:none}
+#ann svg{position:absolute;inset:0;width:1080px;height:420px;overflow:visible}
+#ann line{stroke:rgba(31,42,51,.4);stroke-width:1.8;stroke-dasharray:var(--len,300);stroke-dashoffset:var(--len,300);transition:stroke-dashoffset .55s ease}
+#ann .c.on line{stroke-dashoffset:0}
+#ann .dot{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:rgba(255,255,255,.92);border:3px solid var(--cc);box-shadow:0 2px 8px rgba(0,0,0,.18);transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+#ann .dot::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--cc);opacity:0;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.8);opacity:0}}
+#ann .lb{position:absolute;padding:10px 16px 11px;border-radius:14px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 28px rgba(20,40,80,.16),inset 0 1px 0 #fff;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;white-space:nowrap}
+#ann .lb b{display:block;font-size:18px;color:var(--cc)}
+#ann .lb span{display:block;margin-top:3px;font-size:17px;color:#1F2A33;font-weight:700}
+#ann .lb.sm b{font-size:15px}#ann .lb.sm span{font-size:14px;color:#4A5560}
+#ann .w.on .dot{transform:scale(1)}#ann .w.on .lb{opacity:1;transform:none}
+#note{position:absolute;right:16px;bottom:8px;font-size:12px;color:#9AA0A8}
+</style></head><body>
+<div id="fit"><div id="cam"><div id="floor"></div></div>
+<div id="steps"><div></div><div></div><div></div></div>
+<div id="ann"><svg><g class="c" id="l0"><line/></g><g class="c" id="l1"><line/></g><g class="c" id="l2"><line/></g></svg></div>
+<div id="note">※ 흐름 설명용 그림으로, 실제 방 배치와 다를 수 있음</div></div>
+<script>
+(function(){
+const q=new URLSearchParams(location.search), STILL=q.get('still')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches, PH0=+(q.get('phase')||0);
+const fit=document.getElementById('fit');
+function rs(){const k=Math.min(innerWidth/1080,innerHeight/420);fit.style.transform=`translate(${(innerWidth-1080*k)/2}px,${(innerHeight-420*k)/2}px) scale(${k})`}
+addEventListener('resize',rs); rs();
+const F=document.getElementById('floor');
+const C={1:'#D63A2F',2:'#1F5AA6',3:'#2E8A4F'};
+/* 왼쪽: 평가 구역(B실 · 평가관실) / 오른쪽: A실(작게 · 흐리게) */
+const ROOMS={B:{x:22,y:102,w:216,h:262,f:'#FFFFFF',b:'#AEB6C0',t:'B실'},
+             V:{x:262,y:102,w:226,h:262,f:'#FFFFFF',b:'#AEB6C0',t:'평가관실'},
+             A:{x:610,y:140,w:290,h:240,f:'#F4F5F7',b:'#E1E4E8',t:'A실',dim:1}};
+const Z={x:0,y:80,w:510,h:310};
+const zone=document.createElement('div');zone.className='zone';zone.style.cssText=`left:${Z.x}px;top:${Z.y}px;width:${Z.w}px;height:${Z.h}px`;F.appendChild(zone);
+for(const k in ROOMS){const r=ROOMS[k],d=document.createElement('div');d.className='room';d.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;--f:${r.f};--b:${r.b};--wh:${r.dim?22:42}px`;
+  d.innerHTML='<div class="w n"></div><div class="w e"></div><div class="w o"></div>';F.appendChild(d);
+  const l=document.createElement('div');l.className='bb lab'+(r.dim?' dim':'');l.style.left=(r.x+r.w/2)+'px';l.style.top=(r.y+12)+'px';l.style.setProperty('--z',(r.dim?26:36)+'px');l.textContent=r.t;F.appendChild(l);}
+const ban=document.createElement('div');ban.id='banner';ban.className='bb';ban.style.left=(Z.x+Z.w/2)+'px';ban.style.top=(Z.y+4)+'px';ban.style.setProperty('--z','96px');
+ban.innerHTML='<div class="bx"><i class="lv"></i><span class="tt"></span><span class="tm"></span></div>';F.appendChild(ban);
+const G={1:[1,2,3,4,5],2:[6,7,8,9],3:[10,11,12,13]};
+const P={};
+for(const g in G)for(const n of G[g]){const p=document.createElement('div');p.className='pawn';p.innerHTML=`<div class="sh"></div><div class="bb"><div style="--c:${C[g]}">${n}</div></div>`;F.appendChild(p);P[n]=p;}
+function slots(r,cnt,cols,top){const out=[],rr=ROOMS[r],cw=(rr.w-40)/cols,rows=Math.ceil(cnt/cols),ch=Math.min(64,(rr.h-top-20)/Math.max(1,rows));
+  for(let i=0;i<cnt;i++)out.push([rr.x+20+cw*(i%cols+.5),rr.y+top+ch*(Math.floor(i/cols)+.5)]);return out}
+const PH=[{g:1,a:[2,3],d:'12. 2.(수)',t:'13:30~17:00'},{g:2,a:[1,3],d:'12. 3.(목)',t:'09:00~11:30'},{g:3,a:[1,2],d:'12. 3.(목)',t:'13:30~17:00'}];
+const st=document.querySelectorAll('#steps div');PH.forEach((s,i)=>st[i].textContent=`${i+1}차 ${s.d} ${i===1?'오전':'오후'}`);
+/* 주석 */
+const A=document.getElementById('ann');
+const mk={};for(const [k,x,y] of [['V',ROOMS.V.x+ROOMS.V.w*.5,ROOMS.V.y+ROOMS.V.h-26],['A',ROOMS.A.x+ROOMS.A.w*.5,ROOMS.A.y+ROOMS.A.h-24]]){const m=document.createElement('div');m.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:1px;height:1px`;F.appendChild(m);mk[k]=m}
+const LB=[{x:20,y:292,ax:'top'},{x:330,y:322,ax:'top'},{x:800,y:300,ax:'top',sm:1}];
+const parts=LB.map((c,i)=>{const g=document.getElementById('l'+i),w=document.createElement('div'),d=document.createElement('div'),b=document.createElement('div');w.className='w';w.style.cssText='position:absolute;inset:0';d.className='dot';b.className='lb'+(c.sm?' sm':'');b.style.left=c.x+'px';b.style.top=c.y+'px';w.appendChild(d);w.appendChild(b);A.appendChild(w);return{g,w,d,b,line:g.querySelector('line'),c}});
+const target=[null,mk.V,mk.A];let lastPh=-1;
+function place(ph,sub){
+  const s=PH[ph],m=G[s.g],ev=m[sub%m.length],rest=m.filter(n=>n!==ev),cc=C[s.g];
+  document.documentElement.style.setProperty('--cc',cc);
+  ban.querySelector('.tt').textContent=`${s.g}조 평가 중`;ban.querySelector('.tm').textContent=`${s.d} ${s.t}`;
+  st.forEach((d,i)=>d.className=i===ph?'on':(i<ph?'done':''));
+  for(const n in P){P[n].style.opacity=0;P[n].classList.remove('on','wait')}
+  const pos=(n,xy)=>{P[n].style.left=xy[0]+'px';P[n].style.top=xy[1]+'px';P[n].style.opacity=1};
+  pos(ev,[ROOMS.B.x+ROOMS.B.w/2,ROOMS.B.y+ROOMS.B.h*.58]);P[ev].classList.add('on');
+  slots('V',rest.length,2,90).forEach((xy,i)=>pos(rest[i],xy));
+  const inA=[].concat(...s.a.map(g=>G[g]));slots('A',inA.length,4,80).forEach((xy,i)=>{pos(inA[i],xy);P[inA[i]].classList.add('wait')});
+  parts[2].w.style.setProperty('--cc','#6B7480');
+  parts[0].b.innerHTML=`<b>B실 · 1명씩 돌아가며 평가</b><span>지금 ${ev}번</span>`;
+  parts[1].b.innerHTML=`<b>평가관실 · 같은 조 나머지가 평가관</b><span>${rest.join(', ')}번 (${rest.length}명)</span>`;
+  parts[2].b.innerHTML=`<b>A실 · 영상 교육 (평가 대기)</b><span>${s.a.map(x=>x+'조').join(', ')}</span>`;
+  target[0]=P[ev].querySelector('.bb div');
+  if(ph!==lastPh){parts.forEach(p=>{p.w.classList.remove('on');p.g.classList.remove('on')});parts.forEach((p,i)=>setTimeout(()=>{p.w.classList.add('on');p.g.classList.add('on')},STILL?0:500+i*450));lastPh=ph}
+}
+(function tick(){const fr=fit.getBoundingClientRect(),k=fr.width/1080;
+  parts.forEach((p,i)=>{const t=target[i];if(!t)return;const r=t.getBoundingClientRect();
+    const ax=((i===0?r.right+4:r.left+r.width/2)-fr.left)/k,ay=((i===0?r.bottom:r.top+r.height/2)-fr.top)/k;
+    p.d.style.left=ax+'px';p.d.style.top=ay+'px';
+    const bw=p.b.offsetWidth,bh=p.b.offsetHeight;let ex=p.c.x+bw/2,ey=p.c.ax==='top'?p.c.y:p.c.y+bh;
+    const L=p.line;L.setAttribute('x1',ax);L.setAttribute('y1',ay);L.setAttribute('x2',ex);L.setAttribute('y2',ey);L.style.setProperty('--len',Math.hypot(ex-ax,ey-ay)+2)});
+  if(!STILL||performance.now()<3000)requestAnimationFrame(tick)})();
+let ph=PH0%3,sub=0; place(ph,sub);
+if(!STILL){
+  setInterval(()=>{sub++;const m=G[PH[ph].g].length;if(sub>=m){sub=0;ph=(ph+1)%3}place(ph,sub)},1600);
+  const t0=performance.now();(function sw(t){document.documentElement.style.setProperty('--rz',(-24+5*Math.sin((t-t0)/3400))+'deg');requestAnimationFrame(sw)})(t0);
+}
+if(window.parent!==window){const fwd=(key,ev)=>{try{parent.document.dispatchEvent(new KeyboardEvent('keydown',{key,code:ev&&ev.code,shiftKey:ev&&ev.shiftKey,bubbles:true}));parent.focus()}catch(e){}};
+  addEventListener('keydown',ev=>{ev.preventDefault();fwd(ev.key,ev)});addEventListener('click',()=>fwd('ArrowRight'));}
+})();
+</script></body></html>
