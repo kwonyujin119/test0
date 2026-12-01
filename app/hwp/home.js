@@ -129,6 +129,7 @@ const HwpHome = (() => {
     else if (!HwpStore.box.canWrite()) n.innerHTML = `${icon('info', 15)}<span>문서는 어느 기기에서나 보입니다. 이 기기에서 <b>저장</b>하려면 ${link('hmGhOn', 'GitHub 에 연결')}하세요 (한 번만).</span>`;
     else if (box.state === 'ok' || box.state === 'loading') n.innerHTML = `${icon('link', 15)}<span>문서는 GitHub 저장소 <b>${repo}</b> 의 documents/ 에 저장되어 어느 기기에서나 보입니다 (게스트는 읽기만, 잠긴 폴더는 숨김) · ${link('hmGhOff', '연결 해제')}</span>`;
     else { n.hidden = true; return; }
+    if (legacy.n || box.state === 'err' || !HwpStore.box.canWrite()) n.classList.add('warn'); // 행동이 필요한 안내 — 위 메뉴를 접어도 보임
     const on = (id, fn) => { const a = n.querySelector('#' + id); if (a) a.onclick = ev => { ev.preventDefault(); fn(); }; };
     on('hmGhOn', connect); on('hmRetry', loadBox); on('hmMigrate', migrate);
     on('hmGhOff', async () => { if (await U().askConfirm('GitHub 연결을 해제할까요?', '이 브라우저에 저장된 GitHub 토큰을 지웁니다. 저장소의 문서는 그대로입니다.', '연결 해제')) { GH.clear(); location.reload(); } });
@@ -447,7 +448,7 @@ const HwpHome = (() => {
     if (filter === 'draft') list = list.filter(x => x.draft);
     if (filter === 'best') list = [];
     list = sorted(list);
-    const hero = filter === 'all' && !q && pref.sort === 'recent' && list.length ? list[0] : null;
+    const hero = null; // '이어서 작업' 큰 카드는 빼고 바로 문서 목록만 (사용자 지시 2026-12-01)
     renderHero(hero); banner(hero);
     const rest = hero ? list.slice(1) : list;
     notice(renderDocs(rest, hero, q));
@@ -474,6 +475,7 @@ const HwpHome = (() => {
 
   /* ---------- 단추 · 키 ---------- */
   function init() {
+    HubCompact.init({ key: 'doc:fold', search: $('hmQ'), title: $('hmTitle'), allTitle: '모든 문서' }); // 위 메뉴 접기 · 하단 유리 검색 막대 (공용, 막대는 문서함 화면(.shell) 안에 붙어 편집기에는 안 보임)
     if (inited) return; inited = true;
     $('hmNav').onclick = $('hmFolders').onclick = e => { const b = e.target.closest('[data-filter]'); if (!b) return; goFilter(b.dataset.filter); };
     $('hmFolderNew').onclick = folderNew;

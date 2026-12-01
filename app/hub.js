@@ -135,13 +135,8 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
     notice.style.display = 'block'; notice.className = 'hub-notice local'; // 저장 위치 경고는 접어도 보임
     notice.innerHTML = '서버 없이 열렸습니다. 지금은 교안이 <b>브라우저 안에만</b> 저장됩니다. 폴더의 <b>start.cmd</b> 를 실행해 열면 decks/ 폴더에 파일로 저장되고 Git 으로 관리할 수 있습니다.';
   }
-  /* 검색창: 화면 아래에 떠 있는 유리 막대로 (사용자 지시 2026-12-01) — 위 메뉴를 접어도 늘 보이게 body 로 옮김. id · 단축키(/)는 그대로 */
-  { const sb = q.closest('.searchbox'); if (sb) { sb.classList.add('float-search'); document.body.appendChild(sb); } }
-  /* 위 메뉴(분류 · 폴더 · 도구 · 검색 · 폴더 도구) 접기/펴기 — 좁은 화면(휴대폰 · 폴드)에서만 단추가 보임. 이 기기에 기억 */
-  { const shell = document.querySelector('.shell'), fb = $('btnFold'), KEY = 'gyoan:fold';
-    const set = (on, save) => { shell.classList.toggle('top-folded', on); fb.setAttribute('aria-expanded', on ? 'false' : 'true'); const t = on ? '위 메뉴 펴기' : '위 메뉴 접기'; fb.title = t; fb.setAttribute('aria-label', t); fb.innerHTML = icon(on ? 'chevronDown' : 'chevronUp'); if (save) try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) { } };
-    let on0 = false; try { on0 = localStorage.getItem(KEY) === '1'; } catch (e) { }
-    set(on0, false); fb.onclick = () => set(!shell.classList.contains('top-folded'), true); }
+  /* 위 메뉴 접기/펴기 · 하단 유리 검색 막대 — 공용 부품(common.js HubCompact), PRES 는 body 에 붙임 */
+  HubCompact.init({ key: 'gyoan:fold', search: q, holder: document.body });
   const GUEST = Access.isGuest; // 보기 전용: 새 교안·가져오기·편집·⋯ 메뉴를 감추고 저장 API 는 access.js 가 막음
   /* 잠긴 폴더: 관리자만 잠그고 풀 수 있고, 게스트에게는 폴더 안 교안이 목록 · 검색 · 최근 교안 어디에도 보이지 않음 */
   const lockedFolder = (id) => { const f = id && Folders.get(id); return !!(f && f.locked); };
