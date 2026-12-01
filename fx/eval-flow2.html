@@ -100,7 +100,7 @@ function place(ph,sub){
   parts[2].w.style.setProperty('--cc','#6B7480');
   parts[0].b.innerHTML=`<b>B실 · 1명씩 돌아가며 평가</b><span>지금 ${ev}번</span>`;
   parts[1].b.innerHTML=`<b>평가관실 · 같은 조 나머지가 평가관</b><span>${rest.join(', ')}번 (${rest.length}명)</span>`;
-  parts[2].b.innerHTML=`<b>A실 · 영상 교육 (평가 대기)</b><span>${s.a.map(x=>x+'조').join(', ')}</span>`;
+  parts[2].b.innerHTML=`<b>A실 · 영상 교육</b><span>${s.a.map(x=>x+'조').join(', ')}</span>`;
   target[0]=P[ev].querySelector('.bb div');
   if(ph!==lastPh){parts.forEach(p=>{p.w.classList.remove('on');p.g.classList.remove('on')});parts.forEach((p,i)=>setTimeout(()=>{p.w.classList.add('on');p.g.classList.add('on')},STILL?0:500+i*450));lastPh=ph}
 }
