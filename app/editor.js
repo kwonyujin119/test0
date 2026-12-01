@@ -362,6 +362,14 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
     if (c === 'white') return { r: 255, g: 255, b: 255, a: 1 }; if (c === 'black') return { r: 0, g: 0, b: 0, a: 1 };
     return null;
   }
+  let _cssCv = null;
+  function cssColor(v) { // 색 이름 · hsl 까지 브라우저가 푼 값으로 (모르는 낱말이면 null)
+    const p = parseColor(v); if (p) return p;
+    if (!_cssCv) _cssCv = document.createElement('canvas').getContext('2d');
+    _cssCv.fillStyle = '#010203'; _cssCv.fillStyle = String(v); const s = _cssCv.fillStyle;
+    if (s === '#010203') return null;
+    return parseColor(s);
+  }
   function luminance(c) { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); }
   function contrast(a, b) { const x = luminance(a), y = luminance(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
   /* 배경색 후보(그라데이션이면 들어 있는 색 모두). 사진 배경은 알 수 없어 null */
@@ -413,13 +421,20 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
         /* 글자 그라데이션(한 style 안에 color:transparent + linear-gradient): 색 정지점마다 바탕과 대비.
            절 번호 · 표지 제목처럼 큰 글자가 바로 대상이라 160px+ 장식 글자 면제는 여기에 쓰지 않음 (반투명 · 문장부호만은 면제) */
         if (Array.isArray(bgs) && !(/^[\p{P}\p{S}\s]*$/u.test(txt) || (e.opacity != null && e.opacity < 0.95)) && /transparent/i.test(e.html || '')) {
-          for (const m of (e.html || '').matchAll(/style\s*=\s*(["'])([\s\S]*?)\1/gi)) {
-            const css = m[2].replace(/&quot;/g, '"'), at = css.search(/linear-gradient\(/i);
-            if (at < 0 || !/(?:^|[;\s])color:\s*transparent/i.test(css)) continue;
+          const tpl = document.createElement('template'); tpl.innerHTML = e.html || '';
+          for (const el of tpl.content.querySelectorAll('[style]')) {
+            const css = el.getAttribute('style') || '', at = css.search(/(?:repeating-)?(?:linear|radial|conic)-gradient\(/i);
+            if (at < 0 || !/(?:^|[;\s])(?:-webkit-text-fill-color|color):\s*transparent/i.test(css)) continue;
             let d = 0, end = at; for (let j = css.indexOf('(', at); j < css.length; j++) { if (css[j] === '(') d++; else if (css[j] === ')' && !--d) { end = j; break; } }
-            const stops = (css.slice(at, end + 1).match(/#[0-9a-f]{3,8}\b|rgba?\([^)]+\)/gi) || []).map(parseColor).filter(c => c && c.a > 0.5); // var(--…) 처럼 모르는 색은 건너뜀
-            const fm = css.match(/font-size:\s*(\d+(?:\.\d+)?)px/i), px = fm ? parseFloat(fm[1]) : st.fontSize;
-            const bold = st.bold || /font-weight:\s*(bold|[6-9]00)/i.test(css), need = px >= 48 || (px >= 36 && bold) ? 3 : 4.5;
+            const inner = css.slice(css.indexOf('(', at) + 1, end);
+            const stops = (inner.match(/#[0-9a-f]{3,8}\b|(?:rgba?|hsla?)\([^)]*\)|\b[a-z]{3,}\b/gi) || []).map(cssColor).filter(c => c && c.a > 0.5); // 색 이름 · hsl 도 브라우저로 풀어 봄, var(--…) 처럼 모르는 것은 건너뜀
+            let px = st.fontSize, bold = !!st.bold; // 글자 크기 · 굵기: 이 span 또는 바깥 span 에서 정한 값 (없으면 상자 값)
+            for (let q = el, gotPx = false; q && q.nodeType === 1; q = q.parentNode) {
+              const qs = q.getAttribute('style') || '';
+              if (!gotPx) { const fm = qs.match(/font-size:\s*(\d+(?:\.\d+)?)px/i); if (fm) { px = parseFloat(fm[1]); gotPx = true; } }
+              if (/font-weight:\s*(bold|[6-9]00)/i.test(qs) || /^(B|STRONG)$/.test(q.tagName)) bold = true;
+            }
+            const need = px >= 48 || (px >= 36 && bold) ? 3 : 4.5;
             let ratio = Infinity, f = null, b = null; for (const x of stops) for (const y of bgs) { const c = contrast(x, y); if (c < ratio) { ratio = c; f = x; b = y; } } // 가장 낮은 짝 하나 (일반 글자와 같은 방식)
             if (f && Math.round(ratio * 10) / 10 < need) {
               const hx = (c) => '#' + [c.r, c.g, c.b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
@@ -710,7 +725,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
   /* ---------- 슬라이드 조작 ---------- */
   function addSlide(layout, after) {
     if (S.editing) endEdit();
-    const s = newSlide(layout);
+    const s = newSlide(layout, layout === 'quiz' ? { no: nextQuizNo(S.deck) } : undefined);
     const at = (after == null ? S.cur : after) + 1;
     S.deck.slides.splice(at, 0, s); S.cur = at; S.sel = []; S.ssel = [s.id];
     commit({ all: true }); renderStage(); renderProps(); updateTop();
@@ -740,7 +755,9 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
   function applyLayout(layout) {
     const s = curSlide();
     if (s.elements.length && !confirm('현재 슬라이드의 요소를 레이아웃으로 바꿉니다. 계속할까요?')) return;
-    s.elements = layoutElements(layout); S.sel = [];
+    const no = layout === 'quiz' ? (/^\[(\d+)번/m.exec(s.notes || '') || [])[1] || nextQuizNo(S.deck) : 0; // 문항: 이미 번호가 있으면 그 번호
+    s.elements = layoutElements(layout, no ? { no } : {}); S.sel = [];
+    if (layout === 'quiz' && !(s.notes || '').trim()) s.notes = quizNote(no); // 노트가 비어 있을 때만 (문제집이 읽는 첫 줄)
     commit(); renderStage(); renderProps();
   }
   function slideMenuItems() {
@@ -1670,7 +1687,12 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
     const d = document.createElement('div'); d.innerHTML = html;
     d.querySelectorAll('.placeholder').forEach(x => x.remove());
     d.querySelectorAll('[style]').forEach(x => { // 허용된 인라인 스타일만 유지
-      if (isTextGrad(x)) { x.setAttribute('style', x.getAttribute('style').replace(/^\s+|[;\s]+$/g, '')); return; } // 글자 그라데이션 span 은 style 문자열 그대로 (배경을 빼면 color:transparent 만 남아 글자가 사라짐)
+      if (isTextGrad(x)) { // 글자 그라데이션 span: 배경까지 남겨야 함 (배경을 빼면 color:transparent 만 남아 글자가 사라짐). 허용한 것뿐이면 style 문자열 그대로
+        const ok = (d) => /^(background(-image)?:\s*(repeating-)?(linear|radial)-gradient\(|-webkit-background-clip:|background-clip:|color:|-webkit-text-fill-color:|font-size:|font-weight:|font-style:)/i.test(d);
+        const decl = x.getAttribute('style').split(';').map(d => d.trim()).filter(Boolean);
+        x.setAttribute('style', decl.every(ok) ? x.getAttribute('style').replace(/^\s+|[;\s]+$/g, '') : decl.filter(ok).join(';'));
+        return;
+      }
       const keep = ['color', 'background-color', 'font-size', 'font-weight', 'font-style', 'text-decoration'];
       const st = x.getAttribute('style') || ''; const out = st.split(';').map(s => s.trim()).filter(s => keep.some(k => s.startsWith(k + ':'))).join('; ');
       if (out) x.setAttribute('style', out); else x.removeAttribute('style');
@@ -1738,6 +1760,19 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
   const TEXT_GRADS = [['빨강', '#B42318', '#D9541A'], ['청록', '#0B5F59', '#0E8A7E'], ['잉크', '#121826', '#2F4C9A'], ['파랑', '#1E40AF', '#2F6FE0']];
   const textGradStyle = (c1, c2) => `background:linear-gradient(100deg,${c1},${c2});-webkit-background-clip:text;background-clip:text;color:transparent`;
   function isTextGrad(n) { const st = n && n.nodeType === 1 && n.tagName === 'SPAN' ? n.getAttribute('style') || '' : ''; return /background-clip:\s*text/i.test(st) && /linear-gradient\(/i.test(st) && /(?:^|[;\s])color:\s*transparent/i.test(st); }
+  /* 서식 지우기 전에: 고른 범위의 그라데이션을 풀고, 같은 글자 범위를 다시 고름 (푸는 동안 범위가 좁아지면 굵게 · 기울임 등이 남음) */
+  let imeComposing = false, afterIme = null;
+  document.addEventListener('compositionstart', () => { imeComposing = true; }, true);
+  document.addEventListener('compositionend', () => { imeComposing = false; const f = afterIme; afterIme = null; if (f) setTimeout(f, 0); }, true);
+  function ungradForClear() {
+    const r = selInEdit(); if (!r || r.collapsed) return;
+    const host = (r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentNode).closest('[contenteditable="true"]'); if (!host) return;
+    const off = (node, o) => { const pr = document.createRange(); pr.selectNodeContents(host); pr.setEnd(node, o); return pr.toString().length; };
+    const a = off(r.startContainer, r.startOffset), z = off(r.endContainer, r.endOffset);
+    if (!textGradient(null, true)) return;
+    const at = (n) => { const w = document.createTreeWalker(host, NodeFilter.SHOW_TEXT); let t, pos = 0, last = null; while ((t = w.nextNode())) { if (n <= pos + t.length) return [t, n - pos]; pos += t.length; last = t; } return last ? [last, last.length] : [host, host.childNodes.length]; };
+    const nr = document.createRange(); nr.setStart(...at(a)); nr.setEnd(...at(z)); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(nr);
+  }
   /* pair: [이름, 색1, 색2] 를 고른 글자에 (고른 글자가 없으면 상자 안 전체) · null 이면 해제. 이미 그라데이션 span 안이면 겹치지 않고 그 span 의 색만 바꿈 */
   function textGradient(pair, silent) {
     const node = S.editing && nodeOf(S.editing); if (!node) return;
@@ -1768,7 +1803,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
       // 고른 범위 안에 들어 있던 그라데이션 span 이 새 span 안에 겹치지 않았는지: 새 span 은 그라데이션 밖 글자만 감쌌으므로 겹침 없음
     }
     if (!done.size && !out.length) { if (!silent) toast(pair ? '그라데이션을 줄 글자가 없습니다' : '풀 그라데이션이 없습니다'); return false; }
-    if (out.length && out[0].parentNode && out[out.length - 1].parentNode) { const sel = window.getSelection(), nr = document.createRange(); nr.setStartBefore(out[0]); nr.setEndAfter(out[out.length - 1]); sel.removeAllRanges(); sel.addRange(nr); }
+    if (out.length && out[out.length - 1].parentNode) { const sel = window.getSelection(), nr = document.createRange(); nr.setStartAfter(out[out.length - 1]); nr.collapse(true); sel.removeAllRanges(); sel.addRange(nr); } // 커서는 바뀐 글자 뒤에 접어 둠 (이어 치는 글자가 고른 범위를 덮어쓰지 않게)
     if (!pair) host.normalize(); // 풀고 난 글 조각을 하나로 (고른 범위는 따라 옮겨짐)
     if (!silent) { markDirty(); positionTextToolbar(); }
     return true;
@@ -1831,7 +1866,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
     tb.classList.toggle('moved', !!ttbPos);
     textToolbar.addEventListener('click', (ev) => {
       const sb = ev.target.closest('[data-sym]'); if (sb) { exec('insertText', sb.dataset.sym); return; }
-      const gb = ev.target.closest('[data-tg]'); if (gb) { const k = +gb.dataset.tg; textGradient(k >= 0 ? TEXT_GRADS[k] : null); gb.parentNode.remove(); return; }
+      const gb = ev.target.closest('[data-tg]'); if (gb) { const k = +gb.dataset.tg, run = () => textGradient(k >= 0 ? TEXT_GRADS[k] : null); gb.parentNode.remove(); if (imeComposing) afterIme = run; else run(); return; } // 한글 조합 중이면 조합이 끝난 뒤에 (확정 글자가 선택을 덮어쓰지 않게)
       const b = ev.target.closest('[data-cmd]'); if (!b || b.tagName === 'INPUT') return;
       const cmd = b.dataset.cmd; const e = elById(S.editing); if (!e) return;
       if (cmd === 'size+' || cmd === 'size-') { fontSizeStep(cmd === 'size+' ? 4 : -4); return; }
@@ -1839,7 +1874,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
       if (cmd === 'tgrad') { let pop = textToolbar.querySelector('.tg-pop'); if (pop) { pop.remove(); return; } textToolbar.querySelector('.sym-pop')?.remove(); pop = document.createElement('div'); pop.className = 'tg-pop'; pop.setAttribute('role', 'menu'); pop.innerHTML = TEXT_GRADS.map(([n, a, z], k) => `<button class="btn" data-tg="${k}" role="menuitem" title="${n} ${a} → ${z}"><i class="tg-sw"><b style="${textGradStyle(a, z)}">가</b></i>${n}</button>`).join('') + '<button class="btn" data-tg="-1" role="menuitem" title="그라데이션을 풀어 원래 글자색으로">해제</button>'; textToolbar.appendChild(pop); return; }
       if (cmd === 'sym') { textToolbar.querySelector('.tg-pop')?.remove(); let pop = textToolbar.querySelector('.sym-pop'); if (pop) { pop.remove(); return; } pop = document.createElement('div'); pop.className = 'sym-pop'; pop.innerHTML = SYMBOLS.map(c => `<button class="btn" data-sym="${esc(c)}">${esc(c)}</button>`).join(''); textToolbar.appendChild(pop); return; }
       if (cmd === 'link') { const u = prompt('링크 주소'); if (u) exec('createLink', u); return; }
-      if (cmd === 'removeFormat') { const r = selInEdit(); if (r && !r.collapsed) textGradient(null, true); } // 브라우저의 서식 지우기는 글자 그라데이션을 반쯤만 지워(글자색만 빠짐) → 먼저 풀어 둠
+      if (cmd === 'removeFormat') { ungradForClear(); } // 브라우저의 서식 지우기는 글자 그라데이션을 반쯤만 지워(글자색만 빠짐) → 먼저 풀고 같은 범위를 다시 골라 둠
       if (/^(cellFillClear|cellAlign|mergeR|mergeD|split)$/.test(cmd)) { cellOp(cmd, b.dataset.val); return; }
       if (/^(row|col)(Add|Del)$/.test(cmd)) { const id = e.id; tableOp(cmd); if (S.cell && S.cell.id === id) { const c = S.cell; startEdit(id); focusCell(id, c.r, c.c); S.cell = { id, r: c.r, c: c.c }; } return; } // 하던 편집을 이어 감
       exec(cmd);
@@ -2971,7 +3006,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
       if (ctrl && key === '=' && !shift) { stop(); exec('subscript'); return; }
       if (ctrl && (key === '+' || (shift && key === '='))) { stop(); exec('superscript'); return; }
       if (ctrl && shift && low === 'c') { stop(); copyStyle(); return; }
-      if (ctrl && key === ' ') { stop(); if (S.editing) { const r = selInEdit(); if (r && !r.collapsed) textGradient(null, true); } exec('removeFormat'); return; }      // Ctrl+Space 서식 지우기 (PPT)
+      if (ctrl && key === ' ') { stop(); if (S.editing) ungradForClear(); exec('removeFormat'); return; }      // Ctrl+Space 서식 지우기 (PPT)
       if (ctrl && shift && low === 'l') { stop(); exec('insertUnorderedList'); return; }
       if (ctrl && shift && low === 'h') { stop(); exec('hiliteColor', '#fde68a'); return; }
       return; // 나머지(Ctrl+B/I/U, Ctrl+Z 등)는 브라우저 기본 동작

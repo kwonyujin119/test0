@@ -80,6 +80,9 @@ function fontCss(id) { const f = FONTS.find(f => f.id === id); if (!f) return FO
 /* ---------- 테마 ---------- */
 const THEMES = [
   { id: 'clean', name: '클린 화이트', bg: '#ffffff', fg: '#1f2937', title: '#111827', accent: '#2563eb', accent2: '#f59e0b', muted: '#6b7280', surface: '#f3f4f6', decor: 'bar-left' },
+  /* 밝은 바탕 · 장식 없음 · 모든 글자색이 바탕 대비 4.5:1 이상 — 눈에 띄게 clean 바로 뒤 (THEMES[0] = clean 은 모르는 테마의 대체값이라 맨 앞은 그대로 둠) */
+  { id: 'fire', name: '소방 레드 (밝게)', bg: '#f4f5f7', fg: '#374151', title: '#121826', accent: '#c4321a', accent2: '#0e7c70', muted: '#566070', surface: '#ffffff', decor: 'none' },
+  { id: 'navycalm', name: '밝은 네이비', bg: '#f6f7fa', fg: '#33405a', title: '#0f1e3a', accent: '#1f3a6e', accent2: '#9a3412', muted: '#5b6472', surface: '#ffffff', decor: 'none' },
   { id: 'academic', name: '아카데믹 네이비', bg: '#ffffff', fg: '#1e293b', title: '#1e3a8a', accent: '#1e3a8a', accent2: '#c2410c', muted: '#64748b', surface: '#eef2ff', decor: 'bar-top' },
   { id: 'slate', name: '슬레이트 비즈니스', bg: '#f8fafc', fg: '#334155', title: '#0f172a', accent: '#0f766e', accent2: '#6366f1', muted: '#64748b', surface: '#e2e8f0', decor: 'bar-top', titleFont: 'ibm', bodyFont: 'ibm' },
   { id: 'paper', name: '종이 노트', bg: '#fbfaf6', fg: '#33302a', title: '#1d1b17', accent: '#b45309', accent2: '#2563eb', muted: '#8a8377', surface: '#f1ede2', decor: 'frame', titleFont: 'serif' },
@@ -88,9 +91,6 @@ const THEMES = [
   { id: 'forest', name: '포레스트', bg: '#f0f7f2', fg: '#1f3326', title: '#14532d', accent: '#15803d', accent2: '#ca8a04', muted: '#5b7262', surface: '#dcebe0', decor: 'bar-top' },
   { id: 'ocean', name: '오션 블루', bg: '#f0f9ff', fg: '#1e3a5f', title: '#0c2a4d', accent: '#0369a1', accent2: '#f97316', muted: '#5b7a99', surface: '#dbeafe', decor: 'corner', bgGradient: 'linear-gradient(160deg, #f0f9ff 0%, #dbeafe 100%)' },
   { id: 'mint', name: '민트 그라데이션', bg: '#ecfeff', fg: '#134e4a', title: '#0f3d3a', accent: '#0d9488', accent2: '#f97316', muted: '#4b7f7a', surface: '#ccfbf1', decor: 'none', bgGradient: 'linear-gradient(160deg, #ecfeff 0%, #d1fae5 100%)' },
-  /* 밝은 바탕 · 장식 없음 · 모든 글자색이 바탕 대비 4.5:1 이상 (THEMES[0] = clean 은 모르는 테마의 대체값이라 맨 앞은 그대로 둠) */
-  { id: 'fire', name: '소방 레드 (밝게)', bg: '#f4f5f7', fg: '#374151', title: '#121826', accent: '#c4321a', accent2: '#0e7c70', muted: '#566070', surface: '#ffffff', decor: 'none' },
-  { id: 'navycalm', name: '차분한 네이비', bg: '#f6f7fa', fg: '#33405a', title: '#0f1e3a', accent: '#1f3a6e', accent2: '#9a3412', muted: '#5b6472', surface: '#ffffff', decor: 'none' },
   { id: 'navy', name: '다크 네이비', bg: '#0f172a', fg: '#e2e8f0', title: '#ffffff', accent: '#38bdf8', accent2: '#fbbf24', muted: '#94a3b8', surface: '#1e293b', decor: 'bar-left' },
   { id: 'mono', name: '모노 블랙', bg: '#0b0b0c', fg: '#e7e7e7', title: '#ffffff', accent: '#ffffff', accent2: '#f43f5e', muted: '#9a9a9a', surface: '#1c1c1f', decor: 'none' },
   { id: 'bold', name: '볼드 옐로', bg: '#111827', fg: '#e5e7eb', title: '#facc15', accent: '#facc15', accent2: '#38bdf8', muted: '#9ca3af', surface: '#1f2937', decor: 'corner', titleFont: 'blackhan' },
@@ -349,9 +349,12 @@ function newSlide(layout, fill) {
   const s = { id: uid(), bg: null, transition: '', notes: '', elements: layoutElements(layout || 'blank', fill || {}) };
   if (layout === 'heroImage') { s.bg = { color: '#111111' }; s.decor = 'none'; s.noFooter = true; }
   if (layout === 'agenda') s.decor = 'none';
-  if (layout === 'quiz') s.notes = '[1번] 정답 ③\n정답을 바꾸면 테두리 · ✓ 정답 · 흐림 덮개 3개의 위치를 맞춰 옮기세요';
+  if (layout === 'quiz') s.notes = quizNote((fill && fill.no) || 1);
   return s;
 }
+/* 문항 장 노트: quiz.html 이 첫 줄 「[n번 …] 정답 ③」 이 있는 장만 문제로 읽음. 번호는 교안의 문항 번호 다음 (겹치면 문제집에서 답이 섞임) */
+function quizNote(no) { return `[${no}번] 정답 ③\n정답을 바꾸면 테두리 · ✓ 정답 · 흐림 덮개 3개의 위치를 맞춰 옮기세요`; }
+function nextQuizNo(deck) { let m = 0; for (const s of (deck && deck.slides) || []) { const r = /^\[(\d+)번/m.exec(s.notes || ''); if (r) m = Math.max(m, +r[1]); } return m + 1; }
 const BASE = () => ({ id: uid(), step: 0, anim: 'fade', rotate: 0, opacity: 1 });
 function textEl(role, x, y, w, h, html, extra) {
   return Object.assign(BASE(), { type: 'text', role, x, y, w, h, html: html || '', style: {} }, extra || {});
@@ -553,7 +556,7 @@ function layoutElements(layout, f) {
     case 'quiz': {
       const out = [
         textEl('text', M, 40, 900, 40, '문제풀이', { style: { fontSize: 24, color: '$muted', bold: true } }),
-        textEl('text', M, 90, SLIDE_W - M * 2, 120, f.stem || '1.  문항을 입력하세요. 두 줄까지 들어갑니다.', { style: { fontSize: 40, bold: true, color: '$title', lineHeight: 1.3, valign: 'middle' } }),
+        textEl('text', M, 90, SLIDE_W - M * 2, 120, f.stem || `${f.no || 1}.  문항을 입력하세요. 두 줄까지 들어갑니다.`, { style: { fontSize: 40, bold: true, color: '$title', lineHeight: 1.3, valign: 'middle' } }),
       ];
       const Y = (i) => 240 + i * 110, ANS = 2;
       ['①', '②', '③', '④'].forEach((n, i) => {
