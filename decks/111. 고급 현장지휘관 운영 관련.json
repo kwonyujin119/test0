@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-11-25T02:44:31.000Z",
- "modified": "2026-12-01T09:54:56.000Z",
+ "modified": "2026-12-01T09:56:41.000Z",
  "footer": {
   "text": "",
   "num": false,
@@ -2260,7 +2260,7 @@
   {
    "id": "eval03",
    "bg": {
-    "color": "#0B0E12"
+    "color": "#FBFAF7"
    },
    "transition": "fade",
    "elements": [
@@ -2278,7 +2278,7 @@
      "enter": true,
      "delay": 0,
      "shape": "rect",
-     "fill": "#F04E23",
+     "fill": "#C2563A",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 3,
@@ -2303,7 +2303,7 @@
      "html": "COURSE EVALUATION",
      "style": {
       "fontSize": 22,
-      "color": "#B4BCC8",
+      "color": "#4A5560",
       "bold": true,
       "lineHeight": 1.25,
       "letterSpacing": 4
@@ -2326,7 +2326,7 @@
      "html": "고급현장지휘관 과정평가 안내",
      "style": {
       "fontSize": 56,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "bold": true,
       "lineHeight": 1.25,
       "letterSpacing": -1
@@ -2349,7 +2349,7 @@
      "html": "3개 조 · 13명 · 12.2(수) ~ 12.3(목)",
      "style": {
       "fontSize": 26,
-      "color": "#7D8796",
+      "color": "#8A8F96",
       "bold": false,
       "lineHeight": 1.25,
       "align": "right"
@@ -2369,7 +2369,7 @@
      "enter": true,
      "delay": 0.05,
      "shape": "rect",
-     "fill": "#151A21",
+     "fill": "#F1EEE8",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 18,
@@ -2391,10 +2391,10 @@
      "enter": true,
      "delay": 0.05,
      "role": "text",
-     "html": "<b style=\"color:#F04E23\">01</b>&nbsp;&nbsp;·&nbsp;&nbsp;조 편성",
+     "html": "<b style=\"color:#C2563A\">01</b>&nbsp;&nbsp;·&nbsp;&nbsp;조 편성",
      "style": {
       "fontSize": 22,
-      "color": "#B4BCC8",
+      "color": "#4A5560",
       "bold": true,
       "lineHeight": 1.25,
       "letterSpacing": 2
@@ -2414,7 +2414,7 @@
      "enter": true,
      "delay": 0.1,
      "shape": "rect",
-     "fill": "#1E242D",
+     "fill": "#FFFFFF",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 14,
@@ -2436,7 +2436,7 @@
      "enter": true,
      "delay": 0.1,
      "shape": "rect",
-     "fill": "#F04E23",
+     "fill": "#C2563A",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 4,
@@ -2461,7 +2461,7 @@
      "html": "1조",
      "style": {
       "fontSize": 60,
-      "color": "#F04E23",
+      "color": "#C2563A",
       "bold": true,
       "lineHeight": 1.1
      }
@@ -2483,7 +2483,7 @@
      "html": "1번 ~ 4번 · 4명",
      "style": {
       "fontSize": 24,
-      "color": "#B4BCC8",
+      "color": "#4A5560",
       "bold": true,
       "lineHeight": 1.25
      }
@@ -2502,15 +2502,15 @@
      "enter": true,
      "delay": 0.1,
      "shape": "rect",
-     "fill": "rgba(255,255,255,.05)",
-     "stroke": "#F04E23",
+     "fill": "#FFFFFF",
+     "stroke": "#C2563A",
      "strokeWidth": 2,
      "radius": 25,
      "shadow": false,
      "html": "<b>1</b>",
      "style": {
       "fontSize": 22,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "align": "center",
       "valign": "middle"
      }
@@ -2529,15 +2529,15 @@
      "enter": true,
      "delay": 0.13,
      "shape": "rect",
-     "fill": "rgba(255,255,255,.05)",
-     "stroke": "#F04E23",
+     "fill": "#FFFFFF",
+     "stroke": "#C2563A",
      "strokeWidth": 2,
      "radius": 25,
      "shadow": false,
      "html": "<b>2</b>",
      "style": {
       "fontSize": 22,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "align": "center",
       "valign": "middle"
      }
@@ -2556,15 +2556,15 @@
      "enter": true,
      "delay": 0.16,
      "shape": "rect",
-     "fill": "rgba(255,255,255,.05)",
-     "stroke": "#F04E23",
+     "fill": "#FFFFFF",
+     "stroke": "#C2563A",
      "strokeWidth": 2,
      "radius": 25,
      "shadow": false,
      "html": "<b>3</b>",
      "style": {
       "fontSize": 22,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "align": "center",
       "valign": "middle"
      }
@@ -2583,15 +2583,15 @@
      "enter": true,
      "delay": 0.19,
      "shape": "rect",
-     "fill": "rgba(255,255,255,.05)",
-     "stroke": "#F04E23",
+     "fill": "#FFFFFF",
+     "stroke": "#C2563A",
      "strokeWidth": 2,
      "radius": 25,
      "shadow": false,
      "html": "<b>4</b>",
      "style": {
       "fontSize": 22,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "align": "center",
       "valign": "middle"
      }
@@ -2613,7 +2613,7 @@
      "html": "1명씩 차례로 평가",
      "style": {
       "fontSize": 20,
-      "color": "#7D8796",
+      "color": "#8A8F96",
       "bold": false,
       "lineHeight": 1.25
      }
@@ -2632,7 +2632,7 @@
      "enter": true,
      "delay": 0.18,
      "shape": "rect",
-     "fill": "#1E242D",
+     "fill": "#FFFFFF",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 14,
@@ -2654,7 +2654,7 @@
      "enter": true,
      "delay": 0.18,
      "shape": "rect",
-     "fill": "#36B3E0",
+     "fill": "#2F6F8F",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 4,
@@ -2679,7 +2679,7 @@
      "html": "2조",
      "style": {
       "fontSize": 60,
-      "color": "#36B3E0",
+      "color": "#2F6F8F",
       "bold": true,
       "lineHeight": 1.1
      }
@@ -2701,7 +2701,7 @@
      "html": "5번 ~ 8번 · 4명",
      "style": {
       "fontSize": 24,
-      "color": "#B4BCC8",
+      "color": "#4A5560",
       "bold": true,
       "lineHeight": 1.25
      }
@@ -2720,15 +2720,15 @@
      "enter": true,
      "delay": 0.18,
      "shape": "rect",
-     "fill": "rgba(255,255,255,.05)",
-     "stroke": "#36B3E0",
+     "fill": "#FFFFFF",
+     "stroke": "#2F6F8F",
      "strokeWidth": 2,
      "radius": 25,
      "shadow": false,
      "html": "<b>5</b>",
      "style": {
       "fontSize": 22,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "align": "center",
       "valign": "middle"
      }
@@ -2747,15 +2747,15 @@
      "enter": true,
      "delay": 0.21,
      "shape": "rect",
-     "fill": "rgba(255,255,255,.05)",
-     "stroke": "#36B3E0",
+     "fill": "#FFFFFF",
+     "stroke": "#2F6F8F",
      "strokeWidth": 2,
      "radius": 25,
      "shadow": false,
      "html": "<b>6</b>",
      "style": {
       "fontSize": 22,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "align": "center",
       "valign": "middle"
      }
@@ -2774,15 +2774,15 @@
      "enter": true,
      "delay": 0.24,
      "shape": "rect",
-     "fill": "rgba(255,255,255,.05)",
-     "stroke": "#36B3E0",
+     "fill": "#FFFFFF",
+     "stroke": "#2F6F8F",
      "strokeWidth": 2,
      "radius": 25,
      "shadow": false,
      "html": "<b>7</b>",
      "style": {
       "fontSize": 22,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "align": "center",
       "valign": "middle"
      }
@@ -2801,15 +2801,15 @@
      "enter": true,
      "delay": 0.27,
      "shape": "rect",
-     "fill": "rgba(255,255,255,.05)",
-     "stroke": "#36B3E0",
+     "fill": "#FFFFFF",
+     "stroke": "#2F6F8F",
      "strokeWidth": 2,
      "radius": 25,
      "shadow": false,
      "html": "<b>8</b>",
      "style": {
       "fontSize": 22,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "align": "center",
       "valign": "middle"
      }
@@ -2831,7 +2831,7 @@
      "html": "1명씩 차례로 평가",
      "style": {
       "fontSize": 20,
-      "color": "#7D8796",
+      "color": "#8A8F96",
       "bold": false,
       "lineHeight": 1.25
      }
@@ -2850,7 +2850,7 @@
      "enter": true,
      "delay": 0.26,
      "shape": "rect",
-     "fill": "#1E242D",
+     "fill": "#FFFFFF",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 14,
@@ -2872,7 +2872,7 @@
      "enter": true,
      "delay": 0.26,
      "shape": "rect",
-     "fill": "#F7A35C",
+     "fill": "#6F7F35",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 4,
@@ -2897,7 +2897,7 @@
      "html": "3조",
      "style": {
       "fontSize": 60,
-      "color": "#F7A35C",
+      "color": "#6F7F35",
       "bold": true,
       "lineHeight": 1.1
      }
@@ -2919,7 +2919,7 @@
      "html": "9번 ~ 13번 · 5명",
      "style": {
       "fontSize": 24,
-      "color": "#B4BCC8",
+      "color": "#4A5560",
       "bold": true,
       "lineHeight": 1.25
      }
@@ -2938,15 +2938,15 @@
      "enter": true,
      "delay": 0.26,
      "shape": "rect",
-     "fill": "rgba(255,255,255,.05)",
-     "stroke": "#F7A35C",
+     "fill": "#FFFFFF",
+     "stroke": "#6F7F35",
      "strokeWidth": 2,
      "radius": 25,
      "shadow": false,
      "html": "<b>9</b>",
      "style": {
       "fontSize": 22,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "align": "center",
       "valign": "middle"
      }
@@ -2965,15 +2965,15 @@
      "enter": true,
      "delay": 0.29000000000000004,
      "shape": "rect",
-     "fill": "rgba(255,255,255,.05)",
-     "stroke": "#F7A35C",
+     "fill": "#FFFFFF",
+     "stroke": "#6F7F35",
      "strokeWidth": 2,
      "radius": 25,
      "shadow": false,
      "html": "<b>10</b>",
      "style": {
       "fontSize": 22,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "align": "center",
       "valign": "middle"
      }
@@ -2992,15 +2992,15 @@
      "enter": true,
      "delay": 0.32,
      "shape": "rect",
-     "fill": "rgba(255,255,255,.05)",
-     "stroke": "#F7A35C",
+     "fill": "#FFFFFF",
+     "stroke": "#6F7F35",
      "strokeWidth": 2,
      "radius": 25,
      "shadow": false,
      "html": "<b>11</b>",
      "style": {
       "fontSize": 22,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "align": "center",
       "valign": "middle"
      }
@@ -3019,15 +3019,15 @@
      "enter": true,
      "delay": 0.35,
      "shape": "rect",
-     "fill": "rgba(255,255,255,.05)",
-     "stroke": "#F7A35C",
+     "fill": "#FFFFFF",
+     "stroke": "#6F7F35",
      "strokeWidth": 2,
      "radius": 25,
      "shadow": false,
      "html": "<b>12</b>",
      "style": {
       "fontSize": 22,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "align": "center",
       "valign": "middle"
      }
@@ -3046,15 +3046,15 @@
      "enter": true,
      "delay": 0.38,
      "shape": "rect",
-     "fill": "rgba(255,255,255,.05)",
-     "stroke": "#F7A35C",
+     "fill": "#FFFFFF",
+     "stroke": "#6F7F35",
      "strokeWidth": 2,
      "radius": 25,
      "shadow": false,
      "html": "<b>13</b>",
      "style": {
       "fontSize": 22,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "align": "center",
       "valign": "middle"
      }
@@ -3076,7 +3076,7 @@
      "html": "1명씩 차례로 평가",
      "style": {
       "fontSize": 20,
-      "color": "#7D8796",
+      "color": "#8A8F96",
       "bold": false,
       "lineHeight": 1.25
      }
@@ -3095,7 +3095,7 @@
      "enter": true,
      "delay": 0.3,
      "shape": "rect",
-     "fill": "#151A21",
+     "fill": "#F1EEE8",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 18,
@@ -3117,10 +3117,10 @@
      "enter": true,
      "delay": 0.3,
      "role": "text",
-     "html": "<b style=\"color:#F04E23\">02</b>&nbsp;&nbsp;·&nbsp;&nbsp;평가 중인 조 — 한 조씩",
+     "html": "<b style=\"color:#C2563A\">02</b>&nbsp;&nbsp;·&nbsp;&nbsp;평가 중인 조 — 한 조씩",
      "style": {
       "fontSize": 22,
-      "color": "#B4BCC8",
+      "color": "#4A5560",
       "bold": true,
       "lineHeight": 1.25,
       "letterSpacing": 2
@@ -3140,8 +3140,8 @@
      "enter": true,
      "delay": 0.35,
      "shape": "rect",
-     "fill": "#1B1410",
-     "stroke": "#F04E23",
+     "fill": "#FBEEE8",
+     "stroke": "#C2563A",
      "strokeWidth": 2,
      "radius": 14,
      "shadow": false,
@@ -3165,7 +3165,7 @@
      "html": "B실",
      "style": {
       "fontSize": 44,
-      "color": "#F04E23",
+      "color": "#C2563A",
       "bold": true,
       "lineHeight": 1.25
      }
@@ -3184,10 +3184,10 @@
      "enter": true,
      "delay": 0.35,
      "role": "text",
-     "html": "평가 대상 <b style=\"color:#FFFFFF;font-size:40px\">1명</b>",
+     "html": "평가 대상 <b style=\"color:#1F2A33;font-size:40px\">1명</b>",
      "style": {
       "fontSize": 26,
-      "color": "#B4BCC8",
+      "color": "#4A5560",
       "bold": false,
       "lineHeight": 1.2
      }
@@ -3209,7 +3209,7 @@
      "html": "현장지휘 평가를 받음",
      "style": {
       "fontSize": 24,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "bold": true,
       "lineHeight": 1.25
      }
@@ -3231,7 +3231,7 @@
      "html": "⇄",
      "style": {
       "fontSize": 48,
-      "color": "#7D8796",
+      "color": "#8A8F96",
       "bold": true,
       "lineHeight": 1.25,
       "align": "center"
@@ -3251,8 +3251,8 @@
      "enter": true,
      "delay": 0.45,
      "shape": "rect",
-     "fill": "#0F1B22",
-     "stroke": "#36B3E0",
+     "fill": "#EAF1F5",
+     "stroke": "#2F6F8F",
      "strokeWidth": 2,
      "radius": 14,
      "shadow": false,
@@ -3276,7 +3276,7 @@
      "html": "평가관실",
      "style": {
       "fontSize": 44,
-      "color": "#36B3E0",
+      "color": "#2F6F8F",
       "bold": true,
       "lineHeight": 1.25
      }
@@ -3295,10 +3295,10 @@
      "enter": true,
      "delay": 0.45,
      "role": "text",
-     "html": "같은 조 나머지 <b style=\"color:#FFFFFF;font-size:40px\">3명</b>",
+     "html": "같은 조 나머지 <b style=\"color:#1F2A33;font-size:40px\">3명</b>",
      "style": {
       "fontSize": 26,
-      "color": "#B4BCC8",
+      "color": "#4A5560",
       "bold": false,
       "lineHeight": 1.2
      }
@@ -3317,10 +3317,10 @@
      "enter": true,
      "delay": 0.45,
      "role": "text",
-     "html": "평가관 역할 <span style=\"color:#7D8796;font-weight:400\">(3조는 4명)</span>",
+     "html": "평가관 역할 <span style=\"color:#8A8F96;font-weight:400\">(3조는 4명)</span>",
      "style": {
       "fontSize": 24,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "bold": true,
       "lineHeight": 1.25
      }
@@ -3339,7 +3339,7 @@
      "enter": true,
      "delay": 0.55,
      "shape": "rect",
-     "fill": "#151A21",
+     "fill": "#F1EEE8",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 18,
@@ -3361,10 +3361,10 @@
      "enter": true,
      "delay": 0.55,
      "role": "text",
-     "html": "<b style=\"color:#36B3E0\">03</b>&nbsp;&nbsp;·&nbsp;&nbsp;기다리는 조",
+     "html": "<b style=\"color:#2F6F8F\">03</b>&nbsp;&nbsp;·&nbsp;&nbsp;기다리는 조",
      "style": {
       "fontSize": 22,
-      "color": "#B4BCC8",
+      "color": "#4A5560",
       "bold": true,
       "lineHeight": 1.25,
       "letterSpacing": 2
@@ -3387,7 +3387,7 @@
      "html": "A실",
      "style": {
       "fontSize": 52,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "bold": true,
       "lineHeight": 1.25
      }
@@ -3409,7 +3409,7 @@
      "html": "현장지휘사례 영상 교육",
      "style": {
       "fontSize": 30,
-      "color": "#36B3E0",
+      "color": "#2F6F8F",
       "bold": true,
       "lineHeight": 1.25
      }
@@ -3428,10 +3428,10 @@
      "enter": true,
      "delay": 0.65,
      "role": "text",
-     "html": "1조가 평가받는 동안<br><b style=\"color:#FFFFFF\">2조 · 3조</b>가 A실에서 교육",
+     "html": "1조가 평가받는 동안<br><b style=\"color:#1F2A33\">2조 · 3조</b>가 A실에서 교육",
      "style": {
       "fontSize": 24,
-      "color": "#B4BCC8",
+      "color": "#4A5560",
       "bold": false,
       "lineHeight": 1.45
      }
@@ -3450,7 +3450,7 @@
      "enter": true,
      "delay": 0.7,
      "shape": "rect",
-     "fill": "#151A21",
+     "fill": "#F1EEE8",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 18,
@@ -3472,10 +3472,10 @@
      "enter": true,
      "delay": 0.7,
      "role": "text",
-     "html": "<b style=\"color:#F04E23\">04</b>&nbsp;&nbsp;·&nbsp;&nbsp;순환 순서",
+     "html": "<b style=\"color:#C2563A\">04</b>&nbsp;&nbsp;·&nbsp;&nbsp;순환 순서",
      "style": {
       "fontSize": 22,
-      "color": "#B4BCC8",
+      "color": "#4A5560",
       "bold": true,
       "lineHeight": 1.25,
       "letterSpacing": 2
@@ -3495,7 +3495,7 @@
      "enter": true,
      "delay": 0.75,
      "shape": "rect",
-     "fill": "#1E242D",
+     "fill": "#FFFFFF",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 14,
@@ -3517,7 +3517,7 @@
      "enter": true,
      "delay": 0.75,
      "shape": "rect",
-     "fill": "#F04E23",
+     "fill": "#C2563A",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 3,
@@ -3539,10 +3539,10 @@
      "enter": true,
      "delay": 0.75,
      "role": "text",
-     "html": "1차 · <b style=\"color:#FFFFFF\">12.2(수)</b>",
+     "html": "1차 · <b style=\"color:#1F2A33\">12.2(수)</b>",
      "style": {
       "fontSize": 21,
-      "color": "#7D8796",
+      "color": "#8A8F96",
       "bold": false,
       "lineHeight": 1.25
      }
@@ -3561,10 +3561,10 @@
      "enter": true,
      "delay": 0.75,
      "role": "text",
-     "html": "<span style=\"color:#F04E23\">1조</span> 평가 <span style=\"font-size:22px;color:#7D8796;font-weight:400\">4명</span>",
+     "html": "<span style=\"color:#C2563A\">1조</span> 평가 <span style=\"font-size:22px;color:#8A8F96;font-weight:400\">4명</span>",
      "style": {
       "fontSize": 36,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "bold": true,
       "lineHeight": 1.25
      }
@@ -3583,10 +3583,10 @@
      "enter": true,
      "delay": 0.75,
      "role": "text",
-     "html": "<span style=\"font-size:18px;color:#7D8796;font-weight:400\">오후</span> 13:30 – 17:00",
+     "html": "<span style=\"font-size:18px;color:#8A8F96;font-weight:400\">오후</span> 13:30 – 17:00",
      "style": {
       "fontSize": 30,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "bold": true,
       "lineHeight": 1.25,
       "align": "right"
@@ -3606,10 +3606,10 @@
      "enter": true,
      "delay": 0.75,
      "role": "text",
-     "html": "A실 영상 교육 · <b style=\"color:#B4BCC8\">2조 · 3조</b>",
+     "html": "A실 영상 교육 · <b style=\"color:#4A5560\">2조 · 3조</b>",
      "style": {
       "fontSize": 18,
-      "color": "#7D8796",
+      "color": "#8A8F96",
       "bold": false,
       "lineHeight": 1.25,
       "align": "right"
@@ -3632,7 +3632,7 @@
      "html": "→",
      "style": {
       "fontSize": 40,
-      "color": "#F04E23",
+      "color": "#C2563A",
       "bold": true,
       "lineHeight": 1.25,
       "align": "center"
@@ -3652,7 +3652,7 @@
      "enter": true,
      "delay": 0.85,
      "shape": "rect",
-     "fill": "#1E242D",
+     "fill": "#FFFFFF",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 14,
@@ -3674,7 +3674,7 @@
      "enter": true,
      "delay": 0.85,
      "shape": "rect",
-     "fill": "#36B3E0",
+     "fill": "#2F6F8F",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 3,
@@ -3696,10 +3696,10 @@
      "enter": true,
      "delay": 0.85,
      "role": "text",
-     "html": "2차 · <b style=\"color:#FFFFFF\">12.3(목)</b>",
+     "html": "2차 · <b style=\"color:#1F2A33\">12.3(목)</b>",
      "style": {
       "fontSize": 21,
-      "color": "#7D8796",
+      "color": "#8A8F96",
       "bold": false,
       "lineHeight": 1.25
      }
@@ -3718,10 +3718,10 @@
      "enter": true,
      "delay": 0.85,
      "role": "text",
-     "html": "<span style=\"color:#36B3E0\">2조</span> 평가 <span style=\"font-size:22px;color:#7D8796;font-weight:400\">4명</span>",
+     "html": "<span style=\"color:#2F6F8F\">2조</span> 평가 <span style=\"font-size:22px;color:#8A8F96;font-weight:400\">4명</span>",
      "style": {
       "fontSize": 36,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "bold": true,
       "lineHeight": 1.25
      }
@@ -3740,10 +3740,10 @@
      "enter": true,
      "delay": 0.85,
      "role": "text",
-     "html": "<span style=\"font-size:18px;color:#7D8796;font-weight:400\">오전</span> 09:00 – 11:30",
+     "html": "<span style=\"font-size:18px;color:#8A8F96;font-weight:400\">오전</span> 09:00 – 11:30",
      "style": {
       "fontSize": 30,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "bold": true,
       "lineHeight": 1.25,
       "align": "right"
@@ -3763,10 +3763,10 @@
      "enter": true,
      "delay": 0.85,
      "role": "text",
-     "html": "A실 영상 교육 · <b style=\"color:#B4BCC8\">3조</b>",
+     "html": "A실 영상 교육 · <b style=\"color:#4A5560\">3조</b>",
      "style": {
       "fontSize": 18,
-      "color": "#7D8796",
+      "color": "#8A8F96",
       "bold": false,
       "lineHeight": 1.25,
       "align": "right"
@@ -3789,7 +3789,7 @@
      "html": "→",
      "style": {
       "fontSize": 40,
-      "color": "#36B3E0",
+      "color": "#2F6F8F",
       "bold": true,
       "lineHeight": 1.25,
       "align": "center"
@@ -3809,7 +3809,7 @@
      "enter": true,
      "delay": 0.95,
      "shape": "rect",
-     "fill": "#1E242D",
+     "fill": "#FFFFFF",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 14,
@@ -3831,7 +3831,7 @@
      "enter": true,
      "delay": 0.95,
      "shape": "rect",
-     "fill": "#F7A35C",
+     "fill": "#6F7F35",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 3,
@@ -3853,10 +3853,10 @@
      "enter": true,
      "delay": 0.95,
      "role": "text",
-     "html": "3차 · <b style=\"color:#FFFFFF\">12.3(목)</b>",
+     "html": "3차 · <b style=\"color:#1F2A33\">12.3(목)</b>",
      "style": {
       "fontSize": 21,
-      "color": "#7D8796",
+      "color": "#8A8F96",
       "bold": false,
       "lineHeight": 1.25
      }
@@ -3875,10 +3875,10 @@
      "enter": true,
      "delay": 0.95,
      "role": "text",
-     "html": "<span style=\"color:#F7A35C\">3조</span> 평가 <span style=\"font-size:22px;color:#7D8796;font-weight:400\">5명</span>",
+     "html": "<span style=\"color:#6F7F35\">3조</span> 평가 <span style=\"font-size:22px;color:#8A8F96;font-weight:400\">5명</span>",
      "style": {
       "fontSize": 36,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "bold": true,
       "lineHeight": 1.25
      }
@@ -3897,10 +3897,10 @@
      "enter": true,
      "delay": 0.95,
      "role": "text",
-     "html": "<span style=\"font-size:18px;color:#7D8796;font-weight:400\">오후</span> 13:30 – 17:00",
+     "html": "<span style=\"font-size:18px;color:#8A8F96;font-weight:400\">오후</span> 13:30 – 17:00",
      "style": {
       "fontSize": 30,
-      "color": "#FFFFFF",
+      "color": "#1F2A33",
       "bold": true,
       "lineHeight": 1.25,
       "align": "right"
@@ -3923,7 +3923,7 @@
      "html": "마지막 순서",
      "style": {
       "fontSize": 18,
-      "color": "#7D8796",
+      "color": "#8A8F96",
       "bold": false,
       "lineHeight": 1.25,
       "align": "right"
