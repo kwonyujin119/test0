@@ -276,6 +276,17 @@ const CursorSpot = {
   },
 };
 if (typeof document !== 'undefined' && document.body) { CursorSpot.start(); window.CursorSpot = CursorSpot; }
+/* 색 고르는 동안은 커서 포인트를 숨김(사용자 지시 2026-12-02): 화면 스포이트(EyeDropper)는 화면 그림을 그대로 읽으므로
+   마지막 자리에 멈춰 있는 포인트 색이 잡힐 수 있음. 색상 입력(input[type=color]) 창의 스포이트도 같음 */
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  const pick = (on) => { const el = document.getElementById('dpvSpot'); if (el) el.classList.toggle('picking', on); };
+  if (window.EyeDropper && !window.EyeDropper.prototype._dpvWrap) {
+    const open0 = window.EyeDropper.prototype.open;
+    window.EyeDropper.prototype.open = function (...a) { pick(true); return Promise.resolve(open0.apply(this, a)).finally(() => pick(false)); };
+    window.EyeDropper.prototype._dpvWrap = true;
+  }
+  document.addEventListener('click', (e) => { const t = e.target; if (t && t.matches && t.matches('input[type=color]')) { pick(true); const done = () => { pick(false); t.removeEventListener('change', done); t.removeEventListener('blur', done); }; t.addEventListener('change', done); t.addEventListener('blur', done); } }, true);
+}
 
 /* ---------- 작업장 목록 화면 공용: 위 메뉴 접기/펴기 · 하단 유리 검색 막대 (PRES · DOC · VIDEO, 사용자 지시 2026-12-01) ----------
    HubCompact.init({ key: 'gyoan:fold', search: 검색 input, holder: 막대를 붙일 곳(기본 .shell) })

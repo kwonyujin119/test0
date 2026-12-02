@@ -1490,13 +1490,14 @@ body > .app-nav { display: none; }
 @media (prefers-reduced-motion: reduce) { .ws-hero img { transition: none; } }
 
 /* ---------- 커서 포인트 (common.js CursorSpot) — 마우스 끝을 따라다니는 작은 빛점. 클릭을 막지 않음 ----------
-   작게 모인 빛: 가운데는 거의 비치게(누를 곳을 가리지 않게) + 얇은 빛 테 + 바로 둘레만 번지는 빛. 작업장 색(--ws-dot) */
+   작게 모인 빛: 가운데는 완전히 비게(색 고르기 · 스포이트가 커서 끝의 원래 색을 집도록, 사용자 지시 2026-12-02) + 얇은 빛 테 + 둘레 빛. 작업장 색(--ws-dot) */
 #dpvSpot { --c: var(--ws-dot, #5b8de0); position: fixed; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px;
   border-radius: 50%; pointer-events: none; z-index: 2147483000; opacity: 0; will-change: transform;
-  background: radial-gradient(circle, color-mix(in srgb, var(--c) 22%, transparent) 0 34%, transparent 36%);
-  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 75%, transparent), 0 0 10px 2px color-mix(in srgb, var(--c) 45%, transparent);
+  background: transparent;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 75%, transparent), 0 0 10px 2px color-mix(in srgb, var(--c) 45%, transparent), inset 0 0 3px 1px color-mix(in srgb, var(--c) 35%, transparent);
   transition: opacity .25s ease, width .15s, height .15s, margin .15s, box-shadow .15s; }
 #dpvSpot.show { opacity: 1; }
+#dpvSpot.picking { display: none; } /* 스포이트 · 색상 선택 창이 열린 동안 */
 #dpvSpot.press { width: 12px; height: 12px; margin: -6px 0 0 -6px; box-shadow: 0 0 0 2px var(--c), 0 0 14px 4px color-mix(in srgb, var(--c) 60%, transparent); }
 :root[data-theme=dark] #dpvSpot { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 85%, white), 0 0 12px 3px color-mix(in srgb, var(--c) 55%, transparent); }
 @media (prefers-reduced-motion: reduce) { #dpvSpot { display: none; } }
