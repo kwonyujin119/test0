@@ -35,7 +35,7 @@ function fitPh(){const vw=innerWidth,vh=innerHeight;let h=vh*.84,w=h*AR;if(w>vw*
 const pos=q.get('pos')||'bl', cap=document.getElementById('cap'); cap.style.setProperty('--c',C);
 const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 if(q.get('cap')){cap.innerHTML=(q.get('tag')?`<div class="tag">${esc(q.get('tag'))}</div>`:'')+`<div class="t">${esc(q.get('cap'))}</div>`+(q.get('sub')?`<div class="s">${esc(q.get('sub'))}</div>`:'');
-  const m='4.5vh 4vw';cap.style[pos[0]==='t'?'top':'bottom']=pos[0]==='t'?'5vh':'7vh';cap.style[pos[1]==='r'?'right':'left']='4vw';setTimeout(()=>cap.classList.add('on'),STILL?0:500);}
+  const m='4.5vh 4vw';cap.style[pos[0]==='t'?'top':'bottom']=pos[0]==='t'?'5vh':'7vh';cap.style[pos[1]==='r'?'right':'left']='4vw';setTimeout(()=>cap.classList.add('on'),STILL?0:+(q.get('capd')||500));}
 else cap.remove();
 /* 거품 */
 const st=document.getElementById('stage');
