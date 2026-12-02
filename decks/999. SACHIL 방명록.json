@@ -55,7 +55,7 @@
    "id": "gb1",
    "bg": null,
    "transition": "",
-   "notes": "방명록 1–1번째 글(자동 저장)",
+   "notes": "방명록 1–2번째 글(자동 저장)",
    "gb": true,
    "elements": [
     {
@@ -82,7 +82,7 @@
      "y": 58,
      "w": 400,
      "h": 80,
-     "html": "1 / 1 · 모두 1개",
+     "html": "1 / 1 · 모두 2개",
      "style": {
       "align": "right",
       "valign": "middle",
@@ -95,6 +95,27 @@
      "role": "body",
      "step": 0,
      "x": 80,
+     "y": 180,
+     "w": 332,
+     "h": 270,
+     "html": "파이팅<br><span style=\"font-size:15px;opacity:.6\">2026. 12. 2. 09:03</span>",
+     "style": {
+      "fontSize": 32,
+      "lineHeight": 1.45,
+      "color": "#1e293b",
+      "bg": "#ffffff",
+      "radius": 18,
+      "padding": 22,
+      "shadow": true,
+      "valign": "top"
+     }
+    },
+    {
+     "id": "gb1c2",
+     "type": "text",
+     "role": "body",
+     "step": 0,
+     "x": 436,
      "y": 180,
      "w": 332,
      "h": 270,
