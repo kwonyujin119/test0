@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>응급처치 효과</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#fff}
+#fit{position:absolute;left:0;top:0;transform-origin:0 0}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.big{font-family:"Black Han Sans",sans-serif;line-height:1}
+.glass{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);border-radius:26px;box-shadow:0 20px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+/* metro */
+#chest{position:absolute;left:60px;top:70px;width:520px;height:460px;perspective:900px}
+#torso{position:absolute;left:40px;top:210px;width:440px;height:200px;border-radius:50% 50% 40% 40%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 30%,#3a4a63,#1c2638 70%);transform:rotateX(58deg);box-shadow:0 40px 60px rgba(0,0,0,.5)}
+#ring{position:absolute;left:210px;top:258px;width:100px;height:50px;border-radius:50%;border:3px solid #FF3B4E;transform:rotateX(58deg);opacity:.9}
+#arms{position:absolute;left:170px;top:-20px;width:180px;height:300px;transform-origin:50% 100%}
+#arms .a{position:absolute;bottom:40px;width:56px;height:250px;border-radius:28px;background:linear-gradient(90deg,#c9d3e3,#eef3fb 50%,#b9c4d6)}
+#arms .h{position:absolute;bottom:0;left:30px;width:120px;height:62px;border-radius:30px 30px 24px 24px;background:linear-gradient(180deg,#ffd7c2,#f1b39a);box-shadow:0 8px 16px rgba(0,0,0,.35)}
+#cnt{position:absolute;left:640px;top:90px;width:420px;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#cnt .n{font-size:220px;color:#fff;text-shadow:0 0 40px rgba(255,59,78,.6)}
+#cnt .l{font-size:34px;font-weight:800;color:#FFB3BB;margin-top:6px}
+#gauge{position:absolute;left:1120px;top:90px;width:180px;height:420px}
+#gauge .bar{position:absolute;left:62px;top:30px;width:56px;height:330px;border-radius:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);overflow:hidden}
+#gauge .fill{position:absolute;left:0;right:0;top:0;height:0;background:linear-gradient(180deg,#FF3B4E,#FF8A4C)}
+#gauge .t{position:absolute;left:0;right:0;top:372px;text-align:center;font-size:30px;font-weight:800}
+#gauge .mk{position:absolute;left:130px;top:24px;font-size:20px;color:#ccd;line-height:1}
+#bpm{position:absolute;left:640px;top:520px;width:660px;text-align:center;font-size:28px;font-weight:800;color:#cfe}
+/* brain / aed */
+.lab{position:absolute;font-weight:800}
+</style></head><body><div id="fit"></div>
+<script>
+(function(){
+const q=new URLSearchParams(location.search),M=q.get('m')||'ecg',STILL=q.get('still')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SZ={ecg:[1920,1080],metro:[1360,600],brain:[1360,520],aed:[1360,640]}[M]||[1920,1080];
+const fit=document.getElementById('fit');fit.style.width=SZ[0]+'px';fit.style.height=SZ[1]+'px';
+function rs(){const k=Math.min(innerWidth/SZ[0],innerHeight/SZ[1]);fit.style.transform=`translate(${(innerWidth-SZ[0]*k)/2}px,${(innerHeight-SZ[1]*k)/2}px) scale(${k})`}addEventListener('resize',rs);rs();
+document.body.style.background=q.get('bg')==='none'?'transparent':'#'+(q.get('bg')||'0B1424').replace(/[^0-9a-fA-F]/g,'');
+const T0=performance.now(),now=()=>STILL?+(q.get('t')||3):(performance.now()-T0)/1000;
+if(M==='ecg'){ /* 심전도 줄 (배경) */
+  const cv=document.createElement('canvas');cv.width=1920;cv.height=1080;cv.style.width='1920px';cv.style.height='1080px';fit.appendChild(cv);const g=cv.getContext('2d');
+  const Y=+(q.get('y')||0.62)*1080,COL=q.get('c')?'#'+q.get('c'):'#39FF88',BPM=+(q.get('bpm')||72),AMP=+(q.get('amp')||1);
+  const beat=x=>{const p=((x%240)+240)%240;if(p<20)return 0;if(p<30)return -10*Math.sin((p-20)/10*Math.PI);if(p<40)return 0;if(p<46)return 14*(p-40)/6;if(p<54)return 14-160*((p-46)/8);if(p<62)return -146+186*((p-54)/8);if(p<68)return 40-40*((p-62)/6);if(p<110)return -14*Math.sin((p-80)/30*Math.PI)*(p>80);return 0};
+  function f(){const t=now(),sp=BPM/60*240,head=(t*sp)%2160-120;g.clearRect(0,0,1920,1080);
+    g.lineWidth=4;g.lineJoin='round';
+    for(let x=0;x<1920;x+=3){const age=((head-x)%2160+2160)%2160;if(age>1500)continue;const a=Math.max(0,1-age/1500);
+      g.strokeStyle=COL;g.globalAlpha=a;g.shadowColor=COL;g.shadowBlur=18*a;g.beginPath();g.moveTo(x,Y+beat(x)*AMP);g.lineTo(x+3,Y+beat(x+3)*AMP);g.stroke()}
+    g.globalAlpha=1;g.shadowBlur=30;g.fillStyle='#fff';const hx=((head%2160)+2160)%2160;if(hx<1920){g.beginPath();g.arc(hx,Y+beat(hx)*AMP,7,0,7);g.fill()}
+    g.shadowBlur=0;if(!STILL)requestAnimationFrame(f)}f();
+}
+if(M==='metro'){ /* 가슴압박 박자 1~30, 분당 110회, 깊이 5cm */
+  fit.innerHTML=`<div id="chest" class="glass"><div id="torso"></div><div id="ring"></div><div id="arms"><div class="a" style="left:22px"></div><div class="a" style="left:102px"></div><div class="h"></div></div></div>
+  <div id="cnt" class="glass"><div class="n big">1</div><div class="l">가슴압박 30회</div></div>
+  <div id="gauge" class="glass"><div class="bar"><div class="fill"></div></div><div class="mk" style="top:24px">0</div><div class="mk" style="top:338px">5cm</div><div class="t">5 cm</div></div>
+  <div id="bpm">분당 <b style="color:#FF6B7A;font-size:40px">100~120</b>회 · 이완은 완전히</div>`;
+  const arms=fit.querySelector('#arms'),N=fit.querySelector('.n'),L=fit.querySelector('.l'),F=fit.querySelector('.fill'),R=fit.querySelector('#ring'),P=60/110;
+  function f(){const t=now(),cyc=30*P+3.2,u=t%cyc;
+    if(u<30*P){const k=Math.floor(u/P),ph=(u%P)/P,d=ph<.5?Math.sin(ph*Math.PI*2/1)*1:0,dep=Math.max(0,Math.sin(Math.min(ph,.5)*2*Math.PI/2*2))*(ph<.5?1:0);
+      const push=ph<.5?Math.sin(ph*2*Math.PI/2*2)*1:0;const y=Math.max(0,Math.sin(ph*Math.PI*2)*(ph<.5?1:0));
+      arms.style.transform=`translateY(${y*58}px)`;F.style.height=(y*100)+'%';R.style.boxShadow=`0 0 ${30*y}px #FF3B4E`;N.textContent=k+1;L.textContent='가슴압박 30회';N.style.color='#fff'}
+    else{const b=u-30*P;arms.style.transform='translateY(0)';F.style.height='0';N.textContent=b<1.6?'1':'2';N.style.color='#7FD8FF';L.textContent='인공호흡 2회 (1초씩)'}
+    if(!STILL)requestAnimationFrame(f)}f();
+}
+if(M==='brain'){ /* 심정지 후 시간과 뇌손상 */
+  fit.innerHTML=`<div class="glass" style="position:absolute;inset:0"></div>`;
+  const cv=document.createElement('canvas');cv.width=1360;cv.height=520;cv.style.width='1360px';cv.style.height='520px';fit.appendChild(cv);const g=cv.getContext('2d');
+  const Z=[[0,4,'#39D98A','뇌손상 거의 없음'],[4,6,'#FFD23F','뇌손상 가능'],[6,10,'#FF8A4C','뇌손상 확실'],[10,12,'#FF3B4E','뇌사 가능']],X0=80,W=1200,mx=m=>X0+W*m/12;
+  function f(){const t=now(),m=Math.min(12,(t%14)*1.0);g.clearRect(0,0,1360,520);
+    for(const [a,b,c,l] of Z){g.fillStyle=c;g.globalAlpha=.22;g.fillRect(mx(a),250,mx(b)-mx(a),90);g.globalAlpha=1;g.fillStyle=c;g.fillRect(mx(a),250,mx(b)-mx(a),8);
+      g.font='800 26px sans-serif';g.textAlign='center';g.fillText(l,(mx(a)+mx(b))/2,310)}
+    g.fillStyle='#fff';g.font='700 24px sans-serif';for(const k of [0,4,6,10]){g.fillText(k+'분',mx(k),385);g.fillRect(mx(k)-1,240,2,110)}
+    g.fillStyle='rgba(255,255,255,.9)';g.fillRect(mx(0),236,mx(m)-mx(0),6);
+    g.shadowColor='#fff';g.shadowBlur=25;g.beginPath();g.arc(mx(m),239,13,0,7);g.fill();g.shadowBlur=0;
+    const mm=Math.floor(m),ss=Math.floor((m-mm)*60),col=m<4?'#39D98A':m<6?'#FFD23F':m<10?'#FF8A4C':'#FF3B4E';
+    g.font='64px "Black Han Sans",sans-serif';g.textAlign='left';g.fillStyle=col;g.fillText(`심정지 후 ${mm}:${String(ss).padStart(2,'0')}`,80,150);
+    g.font='800 30px sans-serif';g.fillStyle='#fff';g.textAlign='right';g.fillText(m<4?'지금 가슴압박을 시작하면 뇌를 지킬 수 있어요':'4분이 지나면 뇌손상이 시작됩니다',1280,140);
+    g.textAlign='left';g.font='600 20px sans-serif';g.fillStyle='rgba(255,255,255,.55)';g.fillText('교육용 개념도',80,470);
+    if(!STILL)requestAnimationFrame(f)}f();
+}
+if(M==='aed'){ /* 전기충격까지 걸린 시간과 생존율 (교안 수치 기준 개념도) */
+  fit.innerHTML=`<div class="glass" style="position:absolute;inset:0"></div>`;
+  const cv=document.createElement('canvas');cv.width=1360;cv.height=640;cv.style.width='1360px';cv.style.height='640px';fit.appendChild(cv);const g=cv.getContext('2d');
+  const P=[[0,92],[1,86],[2,80],[3,68],[4,55],[5,43],[6,32],[7,22],[8,13],[9,6],[10,0]],X0=140,Y0=540,W=1100,H=420,px=m=>X0+W*m/10,py=v=>Y0-H*v/100;
+  function f(){const t=now(),u=Math.min(1,(t%9)/5);g.clearRect(0,0,1360,640);
+    g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=1;g.fillStyle='rgba(255,255,255,.7)';g.font='600 22px sans-serif';
+    for(let v=0;v<=100;v+=20){g.beginPath();g.moveTo(X0,py(v));g.lineTo(X0+W,py(v));g.stroke();g.textAlign='right';g.fillText(v+'%',X0-14,py(v)+8)}
+    g.textAlign='center';for(let m=0;m<=10;m+=2)g.fillText(m+'분',px(m),Y0+36);
+    const end=u*10;g.lineWidth=7;g.strokeStyle='#FF3B4E';g.shadowColor='#FF3B4E';g.shadowBlur=20;g.beginPath();
+    for(let i=0;i<P.length;i++){const [m,v]=P[i];if(m>end){const [m0,v0]=P[i-1],k=(end-m0)/(m-m0);g.lineTo(px(end),py(v0+(v-v0)*k));break}i?g.lineTo(px(m),py(v)):g.moveTo(px(m),py(v))}g.stroke();g.shadowBlur=0;
+    const dot=(m,v,txt,col)=>{if(end<m)return;g.fillStyle=col;g.beginPath();g.arc(px(m),py(v),14,0,7);g.fill();g.font='54px "Black Han Sans",sans-serif';const r=m>6;g.textAlign=r?'right':'left';g.fillText(txt,px(m)+(r?-26:26),py(v)-(r?40:14))};
+    dot(2,80,'2분 · 80%','#39D98A');dot(10,0,'10분 · 0%','#FF8A4C');
+    g.font='600 20px sans-serif';g.fillStyle='rgba(255,255,255,.55)';g.textAlign='left';g.fillText('전기충격까지 걸린 시간에 따른 생존율 · 교안 수치를 잇는 교육용 개념도',X0,40);
+    if(!STILL)requestAnimationFrame(f)}f();
+}
+if(window.parent!==window){const fwd=(key,ev)=>{try{parent.document.dispatchEvent(new KeyboardEvent('keydown',{key,code:ev&&ev.code,shiftKey:ev&&ev.shiftKey,bubbles:true}));parent.focus()}catch(e){}};
+  addEventListener('keydown',ev=>{ev.preventDefault();fwd(ev.key,ev)});addEventListener('click',()=>fwd('ArrowRight'))}
+})();
+</script></body></html>
