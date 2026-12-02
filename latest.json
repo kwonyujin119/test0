@@ -1,31 +1,36 @@
 {
  "date": "2026-12-03",
- "generatedAt": "2026-12-03T02:48+09:00",
+ "generatedAt": "2026-12-03T03:18+09:00",
  "feedsOk": 19,
  "feeds": 19,
- "articles": 1429,
- "issues": 998,
+ "articles": 1425,
+ "issues": 997,
  "method": "여러 언론이 함께 다룬 정도 + 시장 핵심어 + 최신순 (AI 사용 안 함)",
  "items": [
   {
    "rank": 1,
-   "title": "코스피, 5거래일 연속 상승",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4wVFFUVVhtc2dBOHdNOGVKclJNUkVOYk4wYkhMSmVYM1VfYmZiQTVWck5GemU5SjZLRW9Ra010dHNUODg4OV9nWFpWaldZSW05T3dKVk1lalNxSVUzTFo1StIBYEFVX3lxTE4wVFFUVVhtc2dBOHdNOGVKclJNUkVOYk4wYkhMSmVYM1VfYmZiQTVWck5GemU5SjZLRW9Ra010dHNUODg4OV9nWFpWaldZSW05T3dKVk1lalNxSVUzTFo1Sg?oc=5",
+   "title": "[코스피] 64.28p(1.22%) 오른 5,348.86(장종료)",
+   "link": "https://www.yna.co.kr/view/AKR20261202140400008",
    "source": "연합뉴스",
-   "time": "2026-12-02T15:45+09:00",
+   "time": "2026-12-02T15:33+09:00",
    "category": "국내 증시",
-   "sources": 29,
-   "articles": 34,
+   "sources": 32,
+   "articles": 39,
    "keywords": [
+    "환율",
+    "달러",
     "코스피",
     "코스닥",
     "증시",
-    "급등",
-    "반도체",
-    "외국인"
+    "주가"
    ],
-   "score": 135,
+   "score": 149,
    "related": [
+    {
+     "title": "코스피, 5거래일 연속 상승…2%대 강세로 5,400선 회복(종합)",
+     "source": "연합뉴스",
+     "link": "https://www.yna.co.kr/view/AKR20261202046100008"
+    },
     {
      "title": "[마켓뷰] 5거래일 연속 상승? 숨고르기?…코스피 향배 주목",
      "source": "연합뉴스",
@@ -40,52 +45,47 @@
      "title": "코스피 1.22% 올라 5,300선 회복...5거래일 연속 상승",
      "source": "YTN",
      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBuZVBIc0pRbDhEUWt5R3BRMEtlVXg0cGZLTE1FNVhLRmxsbmRkanB3eGMyZEU4M0RqSUZVWS1ZNEplbGFDdUVZdUFnUUZfWlppWm53bDlMV2l0cWJUTkE?oc=5"
-    },
-    {
-     "title": "속보 코스피, 5300선 마감...5거래일 연속 상승세",
-     "source": "YTN",
-     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9aSF9mRjU4NjAzV1pKWG9oaldmbGRwOE1pWXhkODhGNzNzYlFzZFBzY0dmY3RvVDhlVTNkaVViN3VfcGhNOG1XTTJuZjJhVE53dEdnWWQwc1hNUWF2OGc?oc=5"
     }
    ]
   },
   {
    "rank": 2,
-   "title": "[뉴욕마감] AI주 랠리에 상승…나스닥 1.31%↑·반도체지수 4.71% 급등",
-   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE04ZGdwaGhPX19hdDh4RzlOd1FMODlIeWNBQ0V5M3V6T3NyM2hzbURGaWZnVGk5WDZpTmw4RWRMYi1HWjlPSjNoWnFMRVhGcUFzMFB3V0Y0VVg?oc=5",
-   "source": "뉴스1",
-   "time": "2026-12-02T06:26+09:00",
-   "category": "해외 증시",
-   "sources": 19,
-   "articles": 21,
+   "title": "美 국채금리 일제히 상승…10년물 5% 다시 돌파",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5OeHJyUXByWXhKVTFDWWFLWFRVdXBIeE51WWszNjRwZ1BFYlFfNnpkUDdRZFlqeDZmenJSVm9nZklxNFVpZDhvNDE4ZjJmNFhjNWROa0xENkxQNV9vQW5NadIBYEFVX3lxTE5OeHJyUXByWXhKVTFDWWFLWFRVdXBIeE51WWszNjRwZ1BFYlFfNnpkUDdRZFlqeDZmenJSVm9nZklxNFVpZDhvNDE4ZjJmNFhjNWROa0xENkxQNV9vQW5NaQ?oc=5",
+   "source": "연합뉴스",
+   "time": "2026-12-02T08:39+09:00",
+   "category": "가상자산",
+   "sources": 27,
+   "articles": 29,
    "keywords": [
-    "나스닥",
-    "다우",
-    "증시",
-    "뉴욕증시",
-    "급등",
-    "반도체"
+    "금리",
+    "연준",
+    "국채",
+    "달러",
+    "유가",
+    "금값"
    ],
-   "score": 90,
+   "score": 124,
    "related": [
     {
-     "title": "[뉴욕증시포커스] 반도체주 강세에 3거래일째 상승…나스닥 1.31%↑",
-     "source": "굿모닝경제",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1obHFoMWpoU1F1TTFTSTlLQ1NKZS1EZE5pMHhpS2VMZ2phM2ROYWI4anBGU0JzUmdKNEdHVmEtOWVNYThBdF8zTmdYemozcEt1OE5oLXF0Q1pPVDd1cHhaMGdSbEdPaUNBc21DWQ?oc=5"
+     "title": "[뉴욕채권] 연준 압박 재료 총공세에 빅스텝 베팅…10년물 5% 돌파",
+     "source": "연합인포맥스",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAwcVItNlFTdERZamJtVjAyUmtNbkhBNG5ienREalBZOVN3NkZ4bzJPNDJPNG81cUtPa3JwbVF2WW9zVnZUSEN3dldLTW1lQXpCbmRRQXRkRGJkcHFUQV91NER5Zm43QUh3cGJ6eEdyVFI?oc=5"
     },
     {
-     "title": "반도체주 강세에 나스닥 1.31%↑...3대 지수 사흘째 상승 [뉴욕증시]",
-     "source": "매일일보",
-     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBTMWtPRHdmRjBNVzJUZmkyOXVZQVluMlVKSDQ0cmsyblp6WWRtb2RmLThiRTFtSXlXVlItNlVucGpKb05FTm1mY2hQdUVhMkZqWU1TN1NxazlMOGR3UTVleHpXVUw?oc=5"
+     "title": "AI주 반등에 나스닥100 1.7%↑…美 국채금리 5% 돌파 [월가 업&다운]",
+     "source": "한국경제",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBrdVM0cEs2OWpBbk9LRnpWY3hXbUc4OTFLaTZDTlZ0N3RIaU9zMmg5TVFtRE9UZVlIelBac0pLLVhJazVhdzcxb2l6NVgxaVhkbkU1amxmeWVSUQ?oc=5"
     },
     {
-     "title": "뉴욕증시, 기술주 매수세 회복…3대 지수 상승…나스닥 1.31% ↑",
-     "source": "스페셜경제",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1wbkx4OEotb01fQldqNXJ6b2xRbG9aTUR5Rm93UUlxTWQ0eVo3QlE4V3JYeExyeVgzTEJhUXVxNTdDa3FTSFExb3psRnFXMElwOGFMSm5kLW52S0JadnZSQ2dkSmVMUVhPTWNWQQ?oc=5"
+     "title": "[뉴욕마감] AI주 랠리에 상승…나스닥 1.31%↑·반도체지수 4.71% 급등",
+     "source": "뉴스1",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE04ZGdwaGhPX19hdDh4RzlOd1FMODlIeWNBQ0V5M3V6T3NyM2hzbURGaWZnVGk5WDZpTmw4RWRMYi1HWjlPSjNoWnFMRVhGcUFzMFB3V0Y0VVg?oc=5"
     },
     {
-     "title": "뉴욕증시, AI 기술주 강세에 3거래일 연속 상승…나스닥 1.3%↑",
-     "source": "서울경제TV",
-     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5ucEkxV1l1OTY4U3B0dEhITXg5cmJyQUJ2Y2h1VHVVNTlPaFNLaldTeFM0SEJDMWlUR2JvS1VvQ0pxWUJSQVJITHNUS2piMnh5MkhlU0MtanMwUURTYjNxMEp2TUs?oc=5"
+     "title": "뉴욕증시, AI주 강세에 상승…나스닥 1.31% ↑",
+     "source": "뉴시스",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAyVmFBYzlLVVJRdjl3RE9oRjRnMVpRaklTaW9hNzV0Yllzajl3WmJ3aWNGNGVudXlSRF9IX0hscnhZRGduUURFbXNDSnlWSkFyN211ajA2bXR1S3o5UDZqMdIBeEFVX3lxTE9hYjNQUjQ4czN3Y04yMlUxRVFhVEpxWjBrR0xhY0xaR2I0RnNYR29xR1RGak9DdWJkQm9zXzRaekxNYjY1bEx2VFMyR1JoQ21YeUxSeHI0dC1JVWVXdW5GVFVxMkZ2elR6b0F0Vzlkc2FjWHdNUGpQVg?oc=5"
     }
    ]
   },
@@ -132,41 +132,42 @@
   },
   {
    "rank": 4,
-   "title": "삼전닉스, 1~2% 상승…장중 한때 '20만전자·130만닉스'(종합2보)",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE84OHllYWI5aWk1SWNwSFQ4ME9qREpVSTkzenN0M2o0VUdBem83cGhhanV1enlNWnpoTnR0ZUxjMDFrSnJQUDJBdjBuSlh1UldyN3ktclZNNWhQejB2X3FNM9IBYEFVX3lxTE84OHllYWI5aWk1SWNwSFQ4ME9qREpVSTkzenN0M2o0VUdBem83cGhhanV1enlNWnpoTnR0ZUxjMDFrSnJQUDJBdjBuSlh1UldyN3ktclZNNWhQejB2X3FNMw?oc=5",
-   "source": "연합뉴스",
-   "time": "2026-12-02T15:52+09:00",
-   "category": "국내 증시",
-   "sources": 16,
-   "articles": 18,
+   "title": "ETF 10거래일째 이탈…비트코인 ‘6만 달러’ 베팅",
+   "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5hUFZEc0lxY19GUjluV1drNHhRZGRjNjdmWGh3amdVc0dvOUtPYXM3RzRlRDZaRzZpR0puaTFsX290b1EwUkV4YkFB?oc=5",
+   "source": "코인리더스",
+   "time": "2026-12-03T00:51+09:00",
+   "category": "가상자산",
+   "sources": 13,
+   "articles": 15,
    "keywords": [
-    "코스피",
-    "급등",
-    "반도체",
-    "외국인",
-    "순매수"
+    "금리",
+    "달러",
+    "뉴욕증시",
+    "급락",
+    "폭락",
+    "기관"
    ],
-   "score": 76,
+   "score": 68,
    "related": [
     {
-     "title": "[특징주] 삼전닉스, 3%·4%대↑…장중 '20만전자·130만닉스' 회복(종합)",
-     "source": "연합뉴스",
-     "link": "https://www.yna.co.kr/view/AKR20261202045151008"
+     "title": "비트코인 $6만 밑돌다…로버트 기요사키, 2008 리먼 경고 재점화",
+     "source": "BeInCrypto",
+     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE10OEtsN1BLZ09sUG9fNEowbHJuS1FjTFBvTnZqT25lVDlwc2hqcjdBZlN1Tjh1RjV6cWlyRlFicHowSWd0ZUFDWEJxQTU3TmtxVmxxazNJcElremtjQjhyZE11VFRwZ3NOY2c0dlNkdllOZTlhUXpBSHdB?oc=5"
     },
     {
-     "title": "초고수, SK하이닉스 쓸어담고 ‘20만 전자’·삼성전기는 팔았다 [주식 초고수는 지금]",
-     "source": "서울경제",
-     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4tUnNRSzdfdlRVR1lRY1ZXYlJSdF9SdmJSaThoYXp0dVY4cDlsVE1LX0tVX01vNkNqS0UzZGhsdmVrX21LODVXSGl6VktSLVlJN0HSAVNBVV95cUxQYUpWQkppTDlJZU11UC1rZk5EN1k5SWRtZzN5SkZfR2NyaE5uRmRwQzJtODcxLWY2VDM1bGFBWXZ0T2ZJQjFZWUdSVnR6Y2RoVzR3NA?oc=5"
+     "title": "비트코인 6만달러선 지킬까…바닥 지표 살펴보니",
+     "source": "디지털투데이",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1lQm05a2s5cEh4emRDV0Q1a09mR3F2Wkh6alV2cmNXX3JXcUhEaTVTcUw2LURiXzRTUWFmREVZNDZXSTFOSW1nbDJ6a0FVVzEyYm1KY3AySEpoN2E1bl9BN3VmQ2lIQnNLa0dMSDRvd1llTW8?oc=5"
     },
     {
-     "title": "130만 닉스·20만 전자 복귀할까… 장초 반도체 강세에 코스피 5400 돌파 [이런국장 저런주식]",
-     "source": "서울경제",
-     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE42VmZ6NWE3TE84QkRhbjdXNlZGSmdzRjBQdURJNGhMTGpUcVBVV3ItSlRMOFhMYmRXM3RvWjNGQ1NRSVpsWFJJNHZLNTJFUzJRYmfSAVNBVV95cUxPZ3JVTTBtVnBscGRyUXE1ZmZ3X1hpU1JVYVhXVkNNeXlydmZ4ZVV1bnF1NTFham1TaXJXRU5TRnFXMmJDNkc2UkdfMFc1TXNwSWZmZw?oc=5"
+     "title": "[속보]비트코인(BTC) 6만 달러선 붕괴…5만8000달러 방어 여부에 촉각",
+     "source": "CBC뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAzQ1hKWGJSbHd4V1d3MGowVVF6dU1iZm10TTRYUjFEZTVMRlJVRVQ4bkZCbXN3dXdwb0ViZi14dVI2QTczazZrTWFwNi1NTmlkZnZTNmNBdDR6dlRDUXdZS2o0OHQ1d2pl?oc=5"
     },
     {
-     "title": "[속보]삼성전자, 12거래일 만에 20만원 회복",
-     "source": "머니투데이",
-     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9iOVpfdVAxdUJIVVV6eE1jUU5nX0R3UnZibVB2MGNHMm53OWl5cTNmSGRsZi00TjZKY0FlNVhSVk5xNGU1dmMydExCSnZrSVpHQ3R3VEVTOEMybnNaR01pTUNUSXV6RGtZ0gFuQVVfeXFMTXNTRXNRNURLd1N5R0dQcmE1TzJFaG5uQzVScjYzQWNiTzg0TXludG9tUFhZcGxPQ1hFMG9OMFI3eGVyeGRvXzB3d1E3T2xqdUhCdVhVSVhDTGs2ZnN0U2I5Mmx0N09VU3htUVYwdlE?oc=5"
+     "title": "답답한 비트코인...6만 달러선 ‘공방전’｜Global Money Club",
+     "source": "중앙일보",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5PNnUzZG1qM2pveWdsV3E5UTJ6WWhmUFFkQXF3dk1wMmN2cTdVYjhHeG80X1d5RjhMU1Q4Q3ZMQ0NzY0RyNDNhSzFmd2VXbk1SWVFCYkFRMjVXemM?oc=5"
     }
    ]
   },
@@ -177,17 +178,17 @@
    "source": "연합뉴스",
    "time": "2026-12-02T07:04+09:00",
    "category": "해외 증시",
-   "sources": 15,
-   "articles": 17,
+   "sources": 11,
+   "articles": 12,
    "keywords": [
-    "금리",
-    "유가",
     "나스닥",
-    "증시",
     "뉴욕증시",
-    "급등"
+    "급등",
+    "반도체",
+    "AI",
+    "인수"
    ],
-   "score": 75,
+   "score": 56,
    "related": [
     {
      "title": "뉴욕증시, AI 투자심리 회복에 상승…나스닥 1.3%↑",
@@ -213,139 +214,54 @@
   },
   {
    "rank": 6,
-   "title": "美 국채금리 일제히 상승…10년물 5% 다시 돌파",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5OeHJyUXByWXhKVTFDWWFLWFRVdXBIeE51WWszNjRwZ1BFYlFfNnpkUDdRZFlqeDZmenJSVm9nZklxNFVpZDhvNDE4ZjJmNFhjNWROa0xENkxQNV9vQW5NadIBYEFVX3lxTE5OeHJyUXByWXhKVTFDWWFLWFRVdXBIeE51WWszNjRwZ1BFYlFfNnpkUDdRZFlqeDZmenJSVm9nZklxNFVpZDhvNDE4ZjJmNFhjNWROa0xENkxQNV9vQW5NaQ?oc=5",
-   "source": "연합뉴스",
-   "time": "2026-12-02T08:39+09:00",
-   "category": "가상자산",
-   "sources": 15,
-   "articles": 15,
+   "title": "美서 반가운 소식 날아왔다…'19만전자·131만닉스' 동반 질주",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE92dmVmYTF2eF9yeFdMM2NlMjVyMm5lWXpIaHNXa1RSZWU2Z3NNTFMycTRQNW1ycE5zM3gzZTN1eGtENlNEekhXaGo3bzdsLVY3R2NFUWhaaUtMdw?oc=5",
+   "source": "한국경제",
+   "time": "2026-12-02T09:31+09:00",
+   "category": "해외 증시",
+   "sources": 11,
+   "articles": 11,
    "keywords": [
-    "금리",
-    "연준",
-    "국채",
-    "달러",
-    "금값",
-    "나스닥"
+    "코스피",
+    "나스닥",
+    "급등",
+    "반도체"
    ],
-   "score": 74,
+   "score": 55,
    "related": [
     {
-     "title": "[뉴욕채권] 연준 압박 재료 총공세에 빅스텝 베팅…10년물 5% 돌파",
-     "source": "연합인포맥스",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAwcVItNlFTdERZamJtVjAyUmtNbkhBNG5ienREalBZOVN3NkZ4bzJPNDJPNG81cUtPa3JwbVF2WW9zVnZUSEN3dldLTW1lQXpCbmRRQXRkRGJkcHFUQV91NER5Zm43QUh3cGJ6eEdyVFI?oc=5"
+     "title": "130만 닉스·20만 전자 복귀할까… 장초 반도체 강세에 코스피 5400 돌파 [이런국장 저런주식]",
+     "source": "서울경제",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE42VmZ6NWE3TE84QkRhbjdXNlZGSmdzRjBQdURJNGhMTGpUcVBVV3ItSlRMOFhMYmRXM3RvWjNGQ1NRSVpsWFJJNHZLNTJFUzJRYmfSAVNBVV95cUxPZ3JVTTBtVnBscGRyUXE1ZmZ3X1hpU1JVYVhXVkNNeXlydmZ4ZVV1bnF1NTFham1TaXJXRU5TRnFXMmJDNkc2UkdfMFc1TXNwSWZmZw?oc=5"
     },
     {
-     "title": "AI주 반등에 나스닥100 1.7%↑…美 국채금리 5% 돌파 [월가 업&다운]",
-     "source": "한국경제",
-     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBrdVM0cEs2OWpBbk9LRnpWY3hXbUc4OTFLaTZDTlZ0N3RIaU9zMmg5TVFtRE9UZVlIelBac0pLLVhJazVhdzcxb2l6NVgxaVhkbkU1amxmeWVSUQ?oc=5"
+     "title": "[속보]삼성전자, 12거래일 만에 20만원 회복",
+     "source": "머니투데이",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9iOVpfdVAxdUJIVVV6eE1jUU5nX0R3UnZibVB2MGNHMm53OWl5cTNmSGRsZi00TjZKY0FlNVhSVk5xNGU1dmMydExCSnZrSVpHQ3R3VEVTOEMybnNaR01pTUNUSXV6RGtZ0gFuQVVfeXFMTXNTRXNRNURLd1N5R0dQcmE1TzJFaG5uQzVScjYzQWNiTzg0TXludG9tUFhZcGxPQ1hFMG9OMFI3eGVyeGRvXzB3d1E3T2xqdUhCdVhVSVhDTGs2ZnN0U2I5Mmx0N09VU3htUVYwdlE?oc=5"
     },
     {
-     "title": "[뉴욕증시]AI 랠리에 나스닥 1.31% 상승 마감…美 10년물 5%",
-     "source": "아시아경제",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBGS3NhSkpPdExMSmc5TjQ1eDZ1Y1NBTElkdklrVXg1Ukd6NG84TW5Hdi00MlpKMWVGVW9qenE5SjE0cW9sdkQ3YzZRaVA1UDNJenhRTmtyTjRSSnl2RXVncA?oc=5"
+     "title": "美 반도체주 반등에 장 초반 삼전 3%↑SK하이닉스 5%↑[핫스탁]",
+     "source": "뉴시스",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5JdEE0ZFZVNklhMXVkVG5IVnZKSFhSNnlPMHl2c1pxQzh5VnhjRVAzX01sMldYcDh6c1ZkeUxNQ05pY1k0VkZGOFhDNUlNOGFNaVZzMDlyd2Vyazk5RHE3VtIBeEFVX3lxTE9OMVhxeHA5bGlsZ1kzRUNCejhrVDZQa3J3cFNNRFVyN25OQmF2ektOSE9sbnpLdFNVSm5QeGlMV29LZEkzM3dRZXRVaEtla0JhbGtESGtXU3p3U3NZVjdrSjJlZjZuZE1RNGRsTm1KZHpQa2FrZGthMg?oc=5"
     },
     {
-     "title": "미 10년물 국채금리 5% 돌파에 비트코인 약세…나스닥·엔비디아 안정세",
-     "source": "CoinDesk",
-     "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOM0VjdmE1WWRBZmN0c1plMDB6cGZ3bm13Yk0zaEk1bVJlNGNmWFJ2YndxR09JdUF2TXU0SjFLSDNMN19rX3lBSHdxLU9kYXUzQjhaXzdnRUNVOVgyZnFhNU9vMDIzUERIS1RjOERQcVg5ZEowbFpFV1pmYzlJZXlnNXNjM2RXUmlDM1IyX0xzdV9fQjg1WE1wWVg0bGh1TU44bVBPQm1YcXYxb1A3eUVqNTJLdFlndGlY?oc=5"
+     "title": "삼성전자 20만원 회복·SK하이닉스 5%↑…美 반도체 훈풍 [종목NOW]",
+     "source": "파이낸셜뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9kdDNLSi1xM2l4dTg5d2FPc0JtYjU4UkEzblJNNTI0RmQ5S1NGd1M5eGVYZG41WW5qZVRNbFo4bTdqMGN5WkNmTmhqdnFOMUk5LTNyVUVJSEtFZw?oc=5"
     }
    ]
   },
   {
    "rank": 7,
-   "title": "ETF 10거래일째 이탈…비트코인 ‘6만 달러’ 베팅",
-   "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5hUFZEc0lxY19GUjluV1drNHhRZGRjNjdmWGh3amdVc0dvOUtPYXM3RzRlRDZaRzZpR0puaTFsX290b1EwUkV4YkFB?oc=5",
-   "source": "코인리더스",
-   "time": "2026-12-03T00:51+09:00",
-   "category": "가상자산",
-   "sources": 12,
-   "articles": 14,
-   "keywords": [
-    "금리",
-    "달러",
-    "뉴욕증시",
-    "급락",
-    "폭락",
-    "기관"
-   ],
-   "score": 64,
-   "related": [
-    {
-     "title": "비트코인 $6만 밑돌다…로버트 기요사키, 2008 리먼 경고 재점화",
-     "source": "BeInCrypto",
-     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE10OEtsN1BLZ09sUG9fNEowbHJuS1FjTFBvTnZqT25lVDlwc2hqcjdBZlN1Tjh1RjV6cWlyRlFicHowSWd0ZUFDWEJxQTU3TmtxVmxxazNJcElremtjQjhyZE11VFRwZ3NOY2c0dlNkdllOZTlhUXpBSHdB?oc=5"
-    },
-    {
-     "title": "비트코인 6만달러선 지킬까…바닥 지표 살펴보니",
-     "source": "디지털투데이",
-     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1lQm05a2s5cEh4emRDV0Q1a09mR3F2Wkh6alV2cmNXX3JXcUhEaTVTcUw2LURiXzRTUWFmREVZNDZXSTFOSW1nbDJ6a0FVVzEyYm1KY3AySEpoN2E1bl9BN3VmQ2lIQnNLa0dMSDRvd1llTW8?oc=5"
-    },
-    {
-     "title": "[속보]비트코인(BTC) 6만 달러선 붕괴…5만8000달러 방어 여부에 촉각",
-     "source": "CBC뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAzQ1hKWGJSbHd4V1d3MGowVVF6dU1iZm10TTRYUjFEZTVMRlJVRVQ4bkZCbXN3dXdwb0ViZi14dVI2QTczazZrTWFwNi1NTmlkZnZTNmNBdDR6dlRDUXdZS2o0OHQ1d2pl?oc=5"
-    },
-    {
-     "title": "답답한 비트코인...6만 달러선 ‘공방전’｜Global Money Club",
-     "source": "중앙일보",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5PNnUzZG1qM2pveWdsV3E5UTJ6WWhmUFFkQXF3dk1wMmN2cTdVYjhHeG80X1d5RjhMU1Q4Q3ZMQ0NzY0RyNDNhSzFmd2VXbk1SWVFCYkFRMjVXemM?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 8,
-   "title": "[코스피] 64.28p(1.22%) 오른 5,348.86(장종료)",
-   "link": "https://www.yna.co.kr/view/AKR20261202140400008",
+   "title": "삼전닉스, 1~2% 상승…장중 한때 '20만전자·130만닉스'(종합2보)",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE84OHllYWI5aWk1SWNwSFQ4ME9qREpVSTkzenN0M2o0VUdBem83cGhhanV1enlNWnpoTnR0ZUxjMDFrSnJQUDJBdjBuSlh1UldyN3ktclZNNWhQejB2X3FNM9IBYEFVX3lxTE84OHllYWI5aWk1SWNwSFQ4ME9qREpVSTkzenN0M2o0VUdBem83cGhhanV1enlNWnpoTnR0ZUxjMDFrSnJQUDJBdjBuSlh1UldyN3ktclZNNWhQejB2X3FNMw?oc=5",
    "source": "연합뉴스",
-   "time": "2026-12-02T15:33+09:00",
-   "category": "환율 · 원자재",
-   "sources": 12,
-   "articles": 13,
-   "keywords": [
-    "환율",
-    "원·달러",
-    "달러",
-    "코스피",
-    "코스닥",
-    "반도체"
-   ],
-   "score": 62,
-   "related": [
-    {
-     "title": "원/달러 환율, 0.1원 오른 1326.2원 마감",
-     "source": "머니투데이",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE00RTVwb3VoSlRsbVZXT3NjSmxaemJMdW1IQkV4SXVndlBrb2pka0p6czVoNkdSOG1vaGlqU0VxYWtUbjhHckU4Z05rQ2FJdGplYmYtX1NzTWw0T0hKMkZWeG15T0l5blMyWUtJ0gFwQVVfeXFMUHFEaUNlUEFCWXFjMlZuN0ZEOFY1SHZZRlZQRzhwRmxCUm81WXdtZG9zaE1jUzNSWHd1Z0M4TXNYSnUtM0dLVHBwNFBXSWJBX21UZTh2dmExc3VaUnBmMEtpN2JiVS1LU0ZPbWFMN2paSQ?oc=5"
-    },
-    {
-     "title": "달러·원 환율, 0.1원 오른 1326.2원 마감…제한적 반등(종합)",
-     "source": "뉴스1",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4xWDJEQTExVlUzSUdNZkg4VVZWd1RCNS01RjZRVmprUmMwLUpZRTBXNVJDX1ZUSzdkQ1haRm1pbE1EYVAxYkhobERRLS1oNlNDZnU3X3V3TEFfVk0?oc=5"
-    },
-    {
-     "title": "[달러·원] 환율 0.1원 오른 1326.2원 (15:30 기준)",
-     "source": "뉴스1",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1YZWpOSWJpTXNFOEdKN3poaVNFRF83cGRTTEJyXzNab0VKeFV6cFVFMFJMZHVFdzBZRWo5cUE3R1BoWlptTWkzdzVtelVGU1dIZGJuNjZwRnlIM3M?oc=5"
-    },
-    {
-     "title": "[마감] 코스피, 美 반도체 훈풍에 1.22% 상승…닷새째 올라 5340선 By 알파경제 alphabiz",
-     "source": "Investing.com 한국어",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1JS1A2NGo2dWtlMHVlNFFZMnk3WFQzRGFEdlZaTXVVLTNuVUY3bmRWc1ItVnhtVlliVjJncW1lU2JlTnFpT0ZadEpqUkdxdWk0cHVGYTV4UnJvcUd3d2YwLWZ3WFZUenpyWUIxak1NX3I?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 9,
-   "title": "코스피, 2%대 오르며 5,400선 등락…외인, 1조원 이상 순매수",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9ib3ljeXowUl9pQmgxeTRtT2pPREtxYUN6NmxQdHdFd2xqd25SYjBFU3NjUjZPOXJUaWdLZkMyVmhfNGVmU0lEVHJuX2JFNkZTUi0xNDBZSElWY2tXaWRLRdIBYEFVX3lxTE9ib3ljeXowUl9pQmgxeTRtT2pPREtxYUN6NmxQdHdFd2xqd25SYjBFU3NjUjZPOXJUaWdLZkMyVmhfNGVmU0lEVHJuX2JFNkZTUi0xNDBZSElWY2tXaWRLRQ?oc=5",
-   "source": "연합뉴스",
-   "time": "2026-12-02T11:18+09:00",
+   "time": "2026-12-02T15:52+09:00",
    "category": "국내 증시",
-   "sources": 10,
+   "sources": 11,
    "articles": 12,
    "keywords": [
     "코스피",
-    "코스닥",
     "급등",
     "반도체",
     "외국인",
@@ -354,19 +270,60 @@
    "score": 55,
    "related": [
     {
-     "title": "코스피, 5거래일 연속 상승…2%대 강세로 5,400선 회복",
+     "title": "[특징주] 삼전닉스, 3%·4%대↑…장중 '20만전자·130만닉스' 회복(종합)",
      "source": "연합뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBnNWVNNEV3U1h4N08tSE9OSzJJc0RWaHJoS2hwcDBPMWVIV0Y4ZG1DZmwtRTVEU09OT1JSUUZMLWVubDlxaTFQRlBaSVI5ZUxIVUlFLUhMczJzS2lhbkZVU9IBYEFVX3lxTFBnNWVNNEV3U1h4N08tSE9OSzJJc0RWaHJoS2hwcDBPMWVIV0Y4ZG1DZmwtRTVEU09OT1JSUUZMLWVubDlxaTFQRlBaSVI5ZUxIVUlFLUhMczJzS2lhbkZVUw?oc=5"
+     "link": "https://www.yna.co.kr/view/AKR20261202045151008"
     },
+    {
+     "title": "초고수, SK하이닉스 쓸어담고 ‘20만 전자’·삼성전기는 팔았다 [주식 초고수는 지금]",
+     "source": "서울경제",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4tUnNRSzdfdlRVR1lRY1ZXYlJSdF9SdmJSaThoYXp0dVY4cDlsVE1LX0tVX01vNkNqS0UzZGhsdmVrX21LODVXSGl6VktSLVlJN0HSAVNBVV95cUxQYUpWQkppTDlJZU11UC1rZk5EN1k5SWRtZzN5SkZfR2NyaE5uRmRwQzJtODcxLWY2VDM1bGFBWXZ0T2ZJQjFZWUdSVnR6Y2RoVzR3NA?oc=5"
+    },
+    {
+     "title": "‘20만전자, 얼마만이냐’ SK하이닉스도 ‘130만닉스’ 탈환…“내년에도 반도체 부족” [종목Pick]",
+     "source": "헤럴드경제",
+     "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFB0YlEycUFEbUNJcEpvMlRpOUY0SzJTRndjMW1qaXpHSW9kSTVNbEZUWXpOMzg5WjItNFlWREI1dWVUYnVOaFdBOU5MeXlrdzNnNzF1UGhDZw?oc=5"
+    },
+    {
+     "title": "코스피 장중 3% 급등...20만 전자·130만 닉스 회복",
+     "source": "YTN",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1ZZkU0cUZvTi0yRkVuZ3lPaXlQSnd2WkRQWHNFeHVrc2dxc0E1LUttZ2dQcXdSS0E3MkE1XzIwbm4wbkZWR29xQ0ktYnVBbThOMFhKNkVwdk5VYXF1a1E?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "title": "코스피, 2%대 오르며 5,400선 등락…외인, 1조원 이상 순매수",
+   "link": "https://www.yna.co.kr/view/AKR20261202089100008",
+   "source": "연합뉴스",
+   "time": "2026-12-02T11:18+09:00",
+   "category": "국내 증시",
+   "sources": 9,
+   "articles": 9,
+   "keywords": [
+    "코스피",
+    "코스닥",
+    "급등",
+    "반도체",
+    "외국인",
+    "순매수"
+   ],
+   "score": 48,
+   "related": [
     {
      "title": "코스피, 2.7% 급등하며 5,400선 돌파…외국인 순매수",
      "source": "연합인포맥스",
      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5GRHhLeTR4YUN6RUx4LW83elVIS2J4Vk9PdGJvOVZaVDZOSXhpYm5vaXZBaGVDUTlrNHRRNnliRjBhTUVZNnVyQ0Z6cl95cm9ESFFSOHRITGhFT211d3R1Qm43ZVA2eU1MNTVqZm1ZdmI?oc=5"
     },
     {
-     "title": "삼성전자 외국인, 사흘간 1조7847억원 순매수",
-     "source": "비건뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE14SlpSemppX2ZMbkNGY3AxMklDVHpmNGxzWDRzR3lJSkRDY2RPdDZPZTIzVHlVOUJfSnpGV0lla2JsWVRpNE5oS3RUYUZKeGhQX1FlR2ZWRF9pclJoNmx0SzNhUmhudw?oc=5"
+     "title": "외국인 1조 가까이 샀다…코스피, 5일째 상승해 5300선 회복",
+     "source": "뉴시안",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1iT2N6UXF2TG5VcFh5bE5zNVY5Z1ZLaXVVWk1RLXRJT0NRNXpVZFdaT3h4WWEzaThEVEJoZXdiT1JLLTlMVUt5T29TSFhqM0hCSG1ZNDVoZ3UwMG50N29XY0g2RmpQN0NPVGhONw?oc=5"
+    },
+    {
+     "title": "외국인 1조 샀다…코스피, 5300선 마감",
+     "source": "전자신문",
+     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5wZW1pSmRyZDlaVVhvUTRKaXhSejA2enU4V2lrdzBQeUU4cm9DM0NyUm1mek9TTGhpZVRuMDFyQlhPeV81VWJMRS01dVFKZw?oc=5"
     },
     {
      "title": "코스피 5400선 안착 시도…외국인 1조원 넘게 순매수",
@@ -376,7 +333,7 @@
    ]
   },
   {
-   "rank": 10,
+   "rank": 9,
    "title": "국제유가 5% 급등…호르무즈 유조선 3척 기뢰 충돌·수요 회복",
    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE83cDFjclU3MnE4b3Y1XzRGUG5oQUEycURzd2ZNRVZXRWlORmVya2tHdDJTLVNqSWJqNUdwY21IYUIwSEpyeHVOUWtuRjlpVmpwelpnZ3RZS1BJOFBPeGlCMC0yc0hpQzQ?oc=5",
    "source": "뉴스1",
@@ -408,6 +365,44 @@
      "title": "국제유가, 5% 급등 후 보합세…호르무즈해협 긴장 고조",
      "source": "블루밍비트",
      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE02SFUzSHpYUW4xRWUwelA4ZW9RdnFCdFZ0VDd3ZjBBSWI4Xy1udDBLcGJKVVpGYTVHYWxObzdDaXh6aTRjOWdpNnYzWVVudEk4?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "title": "코스피 5300 터치…4거래일 연속 상승 출발",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAxTklLRHpMMnc4VzdncXAtVk1xRWNIT2JBSlF6eDl4X3A4eV9CWENLcTNUMFpjTWdDNks5Y1dkd29xMXZMZ2FVRzFLTTZqY1lxOVQxdXM1TFNiYzN4TV8tQ084cWlIanFH0gFuQVVfeXFMTXNKQU9rOUl0MW5CS1VudFJUbS10WWlRQjc4UWRpQXNWZU05THp2OXJ0MWxWczJRTzdXSWp2NjlIQWRSVnhhRG9icGZIczVrdTFvek1hSkVobHowaWgxQjhaSFQxTmtsN1FKRUZFVFE?oc=5",
+   "source": "머니투데이",
+   "time": "2026-12-02T20:01+09:00",
+   "category": "국내 증시",
+   "sources": 9,
+   "articles": 9,
+   "keywords": [
+    "코스피",
+    "반도체",
+    "외국인"
+   ],
+   "score": 43,
+   "related": [
+    {
+     "title": "코스피, 외국인 ’사자’에 5거래일 연속 상승",
+     "source": "연합뉴스TV",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE41RTV0YzNaenpsVDZuWE4yck9qU3BDUVpCUjlSTG9Mak5RS3A4dnhpVTgtN1NqZjJiZzVONnFXYkVyY2RSRDR0R21sVGs4S3hoYlk0LS1zNEFQOXF0QjV6Vmx4cDRSbkU?oc=5"
+    },
+    {
+     "title": "[경제·증권] 외국인 매수에 코스피 5거래일 연속 상승…전력·반도체주 강세",
+     "source": "데일리25",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5iM0FtZ3NMQ2lTcGZDanZtZURVTjAwMEVBMnowLVJabjhvQXFVZ3FZcnlBZzVWV3ZWT0F5ZXpCR2tKbnUzN04tS0tzaGMtMGt6T0VzZTFaUlBOUERFWUhWVURQLUthbjB3MGZhYQ?oc=5"
+    },
+    {
+     "title": "[포토뉴스]5300선 회복한 코스피…5거래일 연속 상승",
+     "source": "경향신문",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9HZVQtMkNQaHJEVzM0Q0VLTF85eUMwMEE3ZHo2STZqampIREJqNnQ1eHo2U25tMkJnS3RRbHhfUjFCNWlYNnk1LUJucDNyZFFBaDluOEd1N21DQdIBX0FVX3lxTFAzUV9hWnJJNGQ2YnhveTdzb09YVXk2YjFPZUcxRS1STnh2R3FfRXZmT1ZsSmFBZHBNRGJFVFdRVkdvY3NvRm11NnpGbHVoSHY0ejY2NG44X05hVWNTZmRJ?oc=5"
+    },
+    {
+     "title": "코스피 5거래일 연속 상승…외국인 매수에 '5300선' 회복",
+     "source": "코리아리포트",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBLR0JESWlZVERJd2xFRDVOZjJFRVhQOXgzNTZ3aTZlNFZOVlB0RG5sT0QzWGN6R3lfQVh5MXU4OWNRbzRodmFZRXdQNm8xVURLTlRKUUZSaU9GR0JILU51MTRmMWl6UDJPLU9pNF9LSjM?oc=5"
     }
    ]
   },
@@ -452,57 +447,20 @@
   },
   {
    "rank": 12,
-   "title": "미래에셋운용 \"美3개지수액티브 상장 첫날 180억 개인순매수\"",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB5OGpPZ2stdnIta3hOOEItYUc4NUotWXlKaDdway1rZUtZb0pOb0lMaVB1UmlTWTNqdVVkbVlETVJUcFFCN2UtbFVXUDBSWU9sMnhvdG9VbUdpWEdNYkdjY9IBYEFVX3lxTFB5OGpPZ2stdnIta3hOOEItYUc4NUotWXlKaDdway1rZUtZb0pOb0lMaVB1UmlTWTNqdVVkbVlETVJUcFFCN2UtbFVXUDBSWU9sMnhvdG9VbUdpWEdNYkdjYw?oc=5",
-   "source": "연합뉴스",
-   "time": "2026-12-02T10:00+09:00",
-   "category": "국내 증시",
-   "sources": 9,
-   "articles": 9,
-   "keywords": [
-    "순매수",
-    "상장"
-   ],
-   "score": 40,
-   "related": [
-    {
-     "title": "TIGER 미국3개지수액티브,상장 첫날 개인투자 몰렸다…\"장기투자 공략 통해\"",
-     "source": "머니투데이",
-     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5IRTB5LXl6T0l6M2QzR3I2OXhwck45Ym9ZVWtBYnJ6U21oMWp5akwzY2puVFpKWVREZUFxYUktM0VCdFZzUWdFTGthLVVQUG0xM1dBckNzV05WV2k3c3ppcjNKaTJtVjhJ0gFuQVVfeXFMTlptTUlGaTRpTGVUaGtycmh2ZkRyUHp4MkFQcmZtR2F3bjJ4WlVtOWRPd0EyeEFxZllXMC1vSER3WWFwSzNzd1pURzkwYUFJek53V0YwVWFkZ1ctZU9oMl8tNVY3Tm5kUkhlcjVHcHc?oc=5"
-    },
-    {
-     "title": "미래에셋자산운용 'TIGER 미국3개지수액티브 ETF' 상장 기념 현장 행사 진행",
-     "source": "마일드경제",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBhaUtWYkhXOUJnb0JDOHk1d3FjLWJkbk1wcGdtY2g0TGhHTXFTWHdhdy03c2VraTJQV0RieHhXd1Y1T3FNdTBrb3QwdTZlVFRoREFLSFJaanZoalRMcEZjTEFjVEN3U3N5N21j?oc=5"
-    },
-    {
-     "title": "미래에셋자산운용, 'TIGER 미국3개지수액티브 ETF' 상장 첫날 180억원 순매수",
-     "source": "kjtimes",
-     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1vbWptOWNvMGZmUHF4b3BfUjAtZHFLblZWazJ2WTB4RngwcGs5M1JHVk1sVktXRlpHVXB2T0J5SU1FYjQ4RU82VzJrYkFBWFJMc2UyY29xTGsyWXo0WFhF?oc=5"
-    },
-    {
-     "title": "미래에셋운용 美 3대 지수 ETF, 상장 첫날 개인 순매수 180억원",
-     "source": "PRESS9",
-     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAzV3FlbHZPSzRhVG5RckltUkZBNE54bGVFeDZrVnVxZzU0eXpMRXQyZXpHSUh4ckRJM0RQbTVqVUpqeEl4djV4bzZzc3FhTlQxREF2SnJvX2FwUmhGWHVzWUFRV0k?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 13,
    "title": "[장중수급포착] 애니플러스, 외국인 6일 연속 순매수행진... 주가 +10.24%",
    "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBkNkdwLXlRUjB1cUFEZTZwNkl4MXhFY3pYRHhvQ2tkb1dlUDhqTXJZenZOaVEzemE5M0E4VWFlSURzTTJHWXg1NXdzTFdIS19ZeUF6ZVNrcjBYSTQ1?oc=5",
    "source": "뉴스핌",
    "time": "2026-12-02T13:30+09:00",
    "category": "국내 증시",
    "sources": 1,
-   "articles": 32,
+   "articles": 31,
    "keywords": [
     "주가",
     "AI",
     "외국인",
     "순매수"
    ],
-   "score": 39,
+   "score": 38,
    "related": [
     {
      "title": "[장중수급포착] 피에스케이, 외국인 6일 연속 순매수행진... 주가 +6.28%",
@@ -527,7 +485,7 @@
    ]
   },
   {
-   "rank": 14,
+   "rank": 13,
    "title": "더코디, 30억원 제3자배정 유상증자",
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0tcHY0dWhBa29jdWYxMWR1ek16SUY1RWpKLTJhZy1hYVpaVzR4VzdIRTFic1ZmTVVPaTJqbkJ6LVZZVGc3U3JHeDBHd0JQMGkxZ280VzVHUGswZzDSAWBBVV95cUxPZXNKQ0Q5clpQR2toN0hxQ0p4QWEwemRzSHJOZDRWZ3l1ZER3V01DbE1xZEQ4elVpUl91Sks1TnR5RHlsWHR3UkJlVDM3QjVOcHlOU21SZlB6Wm1JNHNUMDg?oc=5",
    "source": "연합뉴스",
@@ -564,7 +522,7 @@
    ]
   },
   {
-   "rank": 15,
+   "rank": 14,
    "title": "원·달러 환율 1320원대 중반 등락… 美 경제지표 호조",
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBrWFRCZ0Z3SVg1XzhfeVd0VUYzSXRwNEpsc2tUVVhuZzdWVmlTeWZRQ2hwUnJ1NEVEOER3WmlaWm9UNC1GSENUaGstTEdNemFPQmdXM1NtNEtrbmt0dFV0c1lWMWRBcGtFNGt0TXdya3DSAXRBVV95cUxPV1p2VFNDa2syY05BRmNWcm5pWHBRRnZmUGZJZ3J5S3N6bV9aR0dBWFBfWnVfbVVjQWdJel9LOG5GSXMzZjl6NkhSZTFUVEdnS3NyeGFXdzY3TWdGRHEzaGdxbUxtbkhuRzZLZ3llUGN1dXZiMA?oc=5",
    "source": "뉴스클레임",
@@ -603,6 +561,43 @@
      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9ETklRUDU0cDhaWkFSRjZHUXhDOVJSQjBJcjF0dEQ0OG0xeWM1Z042bk9aWTlSbW03ODlHLVdnUmtFdEUxeG9pZll1Sy1mRnBVcHpQS1pWZEJUcTI4?oc=5"
     }
    ]
+  },
+  {
+   "rank": 15,
+   "title": "주택금융공사, 12월 보금자리론 금리 동결…연 5.0∼5.3%",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1SbmhPT1FoaEo4MkRJT2hIUFVrZlVXYkJRWVVjVzBjNG9MdlREenMxV0lFQXUyZ0tVbFBoTUd6b28zbjBLQ0JPYlFLc1BkSEFTUF9MX0FoRjk5cFHSAWBBVV95cUxOZnZqeUs2Ry1mQnlmRGZxV2xrVEViVUNyYTR5Z2dMZHM4WmxWNHNhTWFJcGg5ZHBKU2ZWTFdJbjY0WGpmYlFBRmFGcDFtTk5leFdqR0VuYTdSM3c3c24yN2I?oc=5",
+   "source": "연합뉴스",
+   "time": "2026-12-02T14:55+09:00",
+   "category": "거시 · 금리",
+   "sources": 7,
+   "articles": 7,
+   "keywords": [
+    "금리",
+    "최저"
+   ],
+   "score": 34,
+   "related": [
+    {
+     "title": "주금공, 12월 보금자리론 금리 동결…연 5.00~5.30% |",
+     "source": "연합인포맥스",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1MZXdiVnNqeGdhU1Zxd2NjSWNTVnZtcUhJTzQ2MHlVdEhiRlRyaDFQN1VNSDU0emp4U2ZVVUhoR0dtNWx4WlFyRHBEN1VNNXVPQ3NDYUVLV3UtREpwVlViSFJiSU5tOW1vV1RnMzRmLTU4aWtZ?oc=5"
+    },
+    {
+     "title": "12월 보금자리론 금리 동결…연 5.0~5.3%",
+     "source": "머니투데이",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9XTGtHSVl0RXlua2o4SFlLeTFjS0xTa3RFb0JpQW5qZk1xVzBEZHA5S0FnVFpKOTlPQlFpblFIM1RObFpUZ2dhcl9IMExyZDQzNmNsUXNydDFOeU1ET05KdnhYUy1EN0tETUQ1WFBIR3HSAXBBVV95cUxPV0xrR0lZdEV5bmtqOEhZS3kxY0tMU2t0RW9CaUFuamZNcVcwRGRwOUtBZ1RaSjk5T0JRaW5RSDNUTmxaVGdnYXJfSDBMcmQ0MzZjbFFzcnQxTnlNRE9OSnZ4WFMtRDdLRE1ENVhQSEdx?oc=5"
+    },
+    {
+     "title": "주금공 12월 보금자리론 금리 동결…연 5%대 유지",
+     "source": "주간한국",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RendSQ3FkWTFxaFVQZXJ2WDBMRmZSMTR5WmhvRW52eTVYallNUW1vZTFPMkl3endsdzNJM1JmMkhHaWdFSnZySUxXRmJub29RaXV5STZfeG9wcThidTgyX1J4b3VmZldfY2dISmNUbTPSAXRBVV95cUxOVHNpTkxUcjE0YUNEWlREUXhZOUNyV2g1UjJPNnp4ZTZPMzU1ejJuaHdPX2tUazh4TkpXSDZObW9kVG5NZGYwckV0U0JBQkdCR1Y4Uk5JQnZZai1rWWR6dzJnY3RKdGZYVHU3NnRiZzlGeHQ5eg?oc=5"
+    },
+    {
+     "title": "보금자리론 12월 금리 동결‥연 5~5.3% 유지",
+     "source": "MBC 뉴스",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBPNVpjNUUwZDF5dl9KMXgwdDJKYnVfcWxYOW5EYWNzRDhXZmk1OUhXeGNHYVVQRlpQbmU1WWRMMUU5RmstbkE5X1JSVmtveGM5RG55di1oc0VjMWxGckY4R3FYRVFnb01fWmJMcWNHNFNFSmRn0gF0QVVfeXFMT04xSUVBRmVCVEdRaVFCajZ3OTN6ZlphbW56dE1OWGhjd091MU94ZlFnZ0JXcU9YOHl4V1YwR2RrSjV0WmtsbHNhLWFud2NlZXJOSENwMW1aVDNhTTY4eXBKRzVEUDFZRUNTRF9DbGxKeEozaE4?oc=5"
+    }
+   ]
   }
  ],
  "feedItems": 95,
@@ -616,9 +611,9 @@
      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9iOVpfdVAxdUJIVVV6eE1jUU5nX0R3UnZibVB2MGNHMm53OWl5cTNmSGRsZi00TjZKY0FlNVhSVk5xNGU1dmMydExCSnZrSVpHQ3R3VEVTOEMybnNaR01pTUNUSXV6RGtZ0gFuQVVfeXFMTXNTRXNRNURLd1N5R0dQcmE1TzJFaG5uQzVScjYzQWNiTzg0TXludG9tUFhZcGxPQ1hFMG9OMFI3eGVyeGRvXzB3d1E3T2xqdUhCdVhVSVhDTGs2ZnN0U2I5Mmx0N09VU3htUVYwdlE?oc=5",
      "source": "머니투데이",
      "time": "2026-12-02T09:42+09:00",
-     "category": "국내 증시",
-     "sources": 16,
-     "score": 76
+     "category": "해외 증시",
+     "sources": 11,
+     "score": 55
     },
     {
      "rank": 2,
@@ -628,36 +623,36 @@
      "time": "2026-12-02T21:10+09:00",
      "category": "기업 · 실적",
      "sources": 6,
-     "score": 27
+     "score": 26
     },
     {
      "rank": 3,
-     "title": "엔달러 환율 160엔대 후반으로 상승…日당국 \"필요시 단호 조치\"",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9ETi1HSkFZaHV3WldIWEl2SDBxa21oNkVSRjY3VFdPWEptNVN4eHRFaHBhbkVmcXltSVByWXBPWUY3b2czNk03aUd2Y0p4Q3NQeFJqS011aHFmTDTSAWBBVV95cUxQZTFSZXlGS21Gc2N2WnR6TmZ0cVNVQm5GOUM4Q0dyZzFXell2WDA2S1gwbHJVZjdNQWFCTUpoa1I5LTZLd0pFVDdGZVd5WE1ROXBncWY5V3UzTGx1UXE1eFM?oc=5",
-     "source": "연합뉴스",
-     "time": "2026-12-02T10:37+09:00",
-     "category": "환율 · 원자재",
-     "sources": 4,
-     "score": 20
-    },
-    {
-     "rank": 4,
-     "title": "성호전자 미공개 정보로 200억대 차익 혐의…11명 조사",
-     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5JZktQbzRicjJfUjBNRHFYdmk3UmpnRjlqMmdsQ1hmVzEzdndLZE5fd0FKVDJMc0lCaDBhOWVvdDFsWHpoUU9oeEZlbFNNTnNNU19wb1cyd216aWExRXFFVzIzU3JvRlJiQTNOaVBBd9IBc0FVX3lxTE12TzB1MWlKdWdwTkd1X3l5bEJpYlhBXzA4aFRiZnBRdC04LU5Ld1c3NTdpTDVpUjNrZ3h3U3BDTkZ3djVzT0ZEc3BNWndaZTVVWEVVaC1QcTVrRTBiOU1OMHpVUjJ0bFNFR2YzeDRpbVBITHc?oc=5",
-     "source": "시사저널",
-     "time": "2026-12-02T16:59+09:00",
+     "title": "코스닥 상장사 임원, M&A 정보 유출…11명 200억대 부당이득 혐의",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9oWWxOdkNWaGNiOGFNTlNuWi1hSXcxNzE3b2sxOHg5SS1FM2NXTDFtMWlmNERTalpQd2xEVmo1UDNLajJNTm5xOHdBYWY0YjdmaU9fZVNaTDJoX1VlemJORU1sRUpFYmN1VnkwTE5UTEo?oc=5",
+     "source": "연합인포맥스",
+     "time": "2026-12-02T11:59+09:00",
      "category": "기업 · 실적",
      "sources": 3,
      "score": 19
     },
     {
-     "rank": 5,
+     "rank": 4,
      "title": "반도체·이차전지부터 설탕까지‥내년 88개 품목 관세 낮춘다",
      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9VdmJHS291ZVdldTFFOTBhX01vN3hFY3FLdFNVMDVMM3JybUxHRGJ4ODJmTXJ1UFpidk1HaEh0Zld1RWxYQlBhMWd4cW9aNHJKVExEbS1uVWJjeEs2cHJNRmpmOV9kdU5aa1Y3emRlb1lYclhy0gF0QVVfeXFMUGhSMWFqZDBhdFNLZ2F3cHp5cndxeXptVDNKcC05OG9zVm45azZwZU16MlZYQU1oV3A3T29XbnV1ZW1YZEhTQzVVREc0Tmw4d2Rrdk9RNjZvXzBpeTJ6TzRvZDI4Z0VZbktwTFIwUEFPMkVJbHI?oc=5",
      "source": "MBC 뉴스",
      "time": "2026-12-02T10:42+09:00",
      "category": "정책 · 무역",
      "sources": 3,
+     "score": 19
+    },
+    {
+     "rank": 5,
+     "title": "엔달러 환율 160엔대 후반으로 상승…日당국 \"필요시 단호 조치\"",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9ETi1HSkFZaHV3WldIWEl2SDBxa21oNkVSRjY3VFdPWEptNVN4eHRFaHBhbkVmcXltSVByWXBPWUY3b2czNk03aUd2Y0p4Q3NQeFJqS011aHFmTDTSAWBBVV95cUxQZTFSZXlGS21Gc2N2WnR6TmZ0cVNVQm5GOUM4Q0dyZzFXell2WDA2S1gwbHJVZjdNQWFCTUpoa1I5LTZLd0pFVDdGZVd5WE1ROXBncWY5V3UzTGx1UXE1eFM?oc=5",
+     "source": "연합뉴스",
+     "time": "2026-12-02T10:37+09:00",
+     "category": "환율 · 원자재",
+     "sources": 4,
      "score": 19
     }
    ]
@@ -667,26 +662,16 @@
    "items": [
     {
      "rank": 1,
-     "title": "코스피, 외국인 ’사자’에 5거래일 연속 상승",
-     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE41RTV0YzNaenpsVDZuWE4yck9qU3BDUVpCUjlSTG9Mak5RS3A4dnhpVTgtN1NqZjJiZzVONnFXYkVyY2RSRDR0R21sVGs4S3hoYlk0LS1zNEFQOXF0QjV6Vmx4cDRSbkU?oc=5",
-     "source": "연합뉴스TV",
-     "time": "2026-12-02T21:09+09:00",
+     "title": "코스피, 전일대비 1.22% 오른 5348.86 마감…코스닥 0.07% 상승에 그쳐",
+     "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5pOUdVMXBCOWQ5bXBqRnBlUm9ueXp2b0NZTk05em93ZjhXd0hHaS1fZ3M2VGQ1SmVDRU1uR2ZNSE5qUQ?oc=5",
+     "source": "신문고뉴스",
+     "time": "2026-12-02T22:43+09:00",
      "category": "국내 증시",
-     "sources": 29,
-     "score": 135
+     "sources": 32,
+     "score": 149
     },
     {
      "rank": 2,
-     "title": "[글로벌증시] 뉴욕증시, 일제히 상승 마감…AI 반도체주 반등",
-     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1oWXhIQW5RNjdjcnRXa3lmZ3BSaG4yLUROSTFGMVZnMDJyLXF1bVNoNEtLMjNVZlhNV01LbllfVmFxbHV1aV9LekprLTRBQXkyOTJqbXZlYzhEZ200N0djdC1KMWxzd2c?oc=5",
-     "source": "연합뉴스TV",
-     "time": "2026-12-02T06:46+09:00",
-     "category": "해외 증시",
-     "sources": 19,
-     "score": 90
-    },
-    {
-     "rank": 3,
      "title": "‘수출 1조달러 시대’ 코스닥은 코로나19 때보다 힘들다",
      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA4aVpFV3dHcWcyQ254RWJuMVMtN0JReDdGRkVIN2xuUjFNMm44NXZpcFJlbnRFSEZnNnJnbkd4WlhfUkZZMFhkODRyNXFoakRGdHR6bU92UFpjcGJxc1VaSDhSQ0tuNms?oc=5",
      "source": "한겨레",
@@ -696,24 +681,34 @@
      "score": 80
     },
     {
-     "rank": 4,
-     "title": "코스피 장중 3% 급등...20만 전자·130만 닉스 회복",
-     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1ZZkU0cUZvTi0yRkVuZ3lPaXlQSnd2WkRQWHNFeHVrc2dxc0E1LUttZ2dQcXdSS0E3MkE1XzIwbm4wbkZWR29xQ0ktYnVBbThOMFhKNkVwdk5VYXF1a1E?oc=5",
-     "source": "YTN",
-     "time": "2026-12-02T14:48+09:00",
-     "category": "국내 증시",
-     "sources": 16,
-     "score": 76
-    },
-    {
-     "rank": 5,
+     "rank": 3,
      "title": "[중국증시-마감] 기술주 강세에 상승",
      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA1UWY4QU5SZkNGUzFZMmhkRXlWUWVoalZJM1VIQnVpTi1tbkhFdFJlTl9TZjl0RHBLQUhmQndPUmEzWmlsTTlLUUZ0dGZyNGtQeUtoNEpSbnctemNOVFVZTUZVWWI4ZGQyajVQU2hlSWw?oc=5",
      "source": "연합인포맥스",
      "time": "2026-12-02T18:18+09:00",
      "category": "해외 증시",
-     "sources": 15,
-     "score": 75
+     "sources": 11,
+     "score": 56
+    },
+    {
+     "rank": 4,
+     "title": "코스피, 1.2% 올라 5,300선…장중 '20만전자' '130만닉스' 터치",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE80MkJEQkFTd1QwTXdGUml4SDBzT0p1Nk82NDVmbERqYWFyNHZ6R2x2T1NXcXRpbXQ5QWJqODVNcjNtNlBsa1ItN2J2ZFlLRHFrVEJUVkxwcmc4dlpXdlpRRlJHblEwaGg5T0FCbl9R?oc=5",
+     "source": "서울이코노미뉴스",
+     "time": "2026-12-02T16:01+09:00",
+     "category": "국내 증시",
+     "sources": 11,
+     "score": 55
+    },
+    {
+     "rank": 5,
+     "title": "외국인 1조 샀다…코스피, 5300선 마감",
+     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5wZW1pSmRyZDlaVVhvUTRKaXhSejA2enU4V2lrdzBQeUU4cm9DM0NyUm1mek9TTGhpZVRuMDFyQlhPeV81VWJMRS01dVFKZw?oc=5",
+     "source": "전자신문",
+     "time": "2026-12-02T16:14+09:00",
+     "category": "국내 증시",
+     "sources": 9,
+     "score": 48
     }
    ]
   },
@@ -727,48 +722,48 @@
      "source": "매일경제 마켓",
      "time": "2026-12-02T16:15+09:00",
      "category": "국내 증시",
-     "sources": 29,
-     "score": 135
+     "sources": 32,
+     "score": 149
     },
     {
      "rank": 2,
-     "title": "[뉴욕증시포커스] 반도체주 강세에 3거래일째 상승…나스닥 1.31%↑",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1obHFoMWpoU1F1TTFTSTlLQ1NKZS1EZE5pMHhpS2VMZ2phM2ROYWI4anBGU0JzUmdKNEdHVmEtOWVNYThBdF8zTmdYemozcEt1OE5oLXF0Q1pPVDd1cHhaMGdSbEdPaUNBc21DWQ?oc=5",
-     "source": "굿모닝경제",
-     "time": "2026-12-02T10:13+09:00",
-     "category": "해외 증시",
-     "sources": 19,
-     "score": 90
-    },
-    {
-     "rank": 3,
-     "title": "[뉴욕증시 1일] AI 기술주 강세에 3일째 상승",
-     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1SX3VvTmpaU0JBODR6TWZVVllFbi10SlJMSnZIU1kwU2Q2MVY4LUhwaUFCOWcxMkFjdXdYT25jRXRuVE03cDEtMmtnQUNmSWNsMUFYLTd3V3FyWmVqLUdndXF3d0JIZWwzVWEzUlFzdHhqNzZyNmc?oc=5",
-     "source": "미주조선일보",
-     "time": "2026-12-02T15:16+09:00",
-     "category": "해외 증시",
-     "sources": 15,
-     "score": 75
-    },
-    {
-     "rank": 4,
      "title": "미 10년물 국채금리 5% 돌파에 비트코인 약세…나스닥·엔비디아 안정세",
      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOM0VjdmE1WWRBZmN0c1plMDB6cGZ3bm13Yk0zaEk1bVJlNGNmWFJ2YndxR09JdUF2TXU0SjFLSDNMN19rX3lBSHdxLU9kYXUzQjhaXzdnRUNVOVgyZnFhNU9vMDIzUERIS1RjOERQcVg5ZEowbFpFV1pmYzlJZXlnNXNjM2RXUmlDM1IyX0xzdV9fQjg1WE1wWVg0bGh1TU44bVBPQm1YcXYxb1A3eUVqNTJLdFlndGlY?oc=5",
      "source": "CoinDesk",
      "time": "2026-12-02T21:45+09:00",
      "category": "가상자산",
-     "sources": 15,
-     "score": 74
+     "sources": 27,
+     "score": 124
     },
     {
-     "rank": 5,
+     "rank": 3,
      "title": "11월에 24% 급락한 비트코인…뉴욕증시 훈풍에 6만달러 회복",
      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBLMTRNRjF6cTRHUG9BU291UE5nVHBLaXJRbDU4ZHdJbDZHMjY2Tk9iTk83ZWNGNWhyM2p5dWVMby1Jek1hMFJkR3doVi1idFZ5eFo1Y2ttZFczb1VwRHBiNV9NUWhkZE0?oc=5",
      "source": "강원도민일보",
      "time": "2026-12-02T09:09+09:00",
      "category": "가상자산",
-     "sources": 12,
-     "score": 64
+     "sources": 13,
+     "score": 68
+    },
+    {
+     "rank": 4,
+     "title": "[뉴욕증시 1일] AI 기술주 강세에 3일째 상승",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1SX3VvTmpaU0JBODR6TWZVVllFbi10SlJMSnZIU1kwU2Q2MVY4LUhwaUFCOWcxMkFjdXdYT25jRXRuVE03cDEtMmtnQUNmSWNsMUFYLTd3V3FyWmVqLUdndXF3d0JIZWwzVWEzUlFzdHhqNzZyNmc?oc=5",
+     "source": "미주조선일보",
+     "time": "2026-12-02T15:16+09:00",
+     "category": "해외 증시",
+     "sources": 11,
+     "score": 56
+    },
+    {
+     "rank": 5,
+     "title": "美 나스닥 SK하이닉스 5% 상승…마이크론도 메모리 공급난 경고",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPeS1TX1Jmanc5cGIxcmVkMnhab2QxUmJLQ2lockZIUW5Ob1Z6RDJCbUZYb1o5Z1lRc21IU2haTUM3LUhlSG5ob3dUYlFqc3lyWHk2RWI5TUxMQTc2WVV4NFhuaC1LUThKMENBWGtCQkpMOS1zaXpUUHVLZG14Y01PaWl4T2NWbnN2?oc=5",
+     "source": "글로벌이코노믹",
+     "time": "2026-12-03T03:00+09:00",
+     "category": "해외 증시",
+     "sources": 11,
+     "score": 55
     }
    ]
   },
@@ -782,48 +777,48 @@
      "source": "CoinDesk",
      "time": "2026-12-02T21:45+09:00",
      "category": "가상자산",
-     "sources": 15,
-     "score": 74
+     "sources": 27,
+     "score": 124
     },
     {
      "rank": 2,
-     "title": "주택금융공사, 12월 보금자리론 금리 동결",
-     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1YMGh4dGNhaFRYX0xLZmlvR0doX2xpOG5ETXlUWnR6Z01OOUpKVlFuejFlWlk1TmtlZWtwc1JvZ2hYWFFENFVQZ2JWRWVtRnVYV1B1blhzMDlyTURNRVdnZ0sxVTRLNXZhc2JMX1F2c2ZYU21L?oc=5",
-     "source": "글로벌뉴스통신GNA",
-     "time": "2026-12-02T21:14+09:00",
+     "title": "주금공 12월 보금자리론 금리 동결…연 5%대 유지",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RendSQ3FkWTFxaFVQZXJ2WDBMRmZSMTR5WmhvRW52eTVYallNUW1vZTFPMkl3endsdzNJM1JmMkhHaWdFSnZySUxXRmJub29RaXV5STZfeG9wcThidTgyX1J4b3VmZldfY2dISmNUbTPSAXRBVV95cUxOVHNpTkxUcjE0YUNEWlREUXhZOUNyV2g1UjJPNnp4ZTZPMzU1ejJuaHdPX2tUazh4TkpXSDZObW9kVG5NZGYwckV0U0JBQkdCR1Y4Uk5JQnZZai1rWWR6dzJnY3RKdGZYVHU3NnRiZzlGeHQ5eg?oc=5",
+     "source": "주간한국",
+     "time": "2026-12-02T23:02+09:00",
      "category": "거시 · 금리",
      "sources": 7,
-     "score": 33
+     "score": 34
     },
     {
      "rank": 3,
-     "title": "[뉴욕 증시] 美 국채금리 5%도 못 막아 … AI 기술주 강세에 3대 지수 상승 마감",
-     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFB5bmtPZ2thR05HWDlsS3Q0a2xXNVlUWTNKcGNPZTNab2ZPSVpsWFNJRzBTVlhFcEk4dVlVLWIyRFZtR1ZkZF9IYm5uXzE2TlZsYVpXMlh6empsYlFKaHJ5V0hIYnZCTmplaXh5VnpYSnI0UQ?oc=5",
-     "source": "한양경제",
-     "time": "2026-12-02T09:54+09:00",
+     "title": "여신금융협회, ‘금리인하요구권 통합 신청시스템’ 오픈",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBPd1ZQTzVwSlZuWm0tRzJ0TDMxZ1ZBMkpBb2lOUUpUQVBMaFZidWdEelJYMHM3dkhQLWM3RE5Fd1hwZ05nTnRvTXZPZmpQR1lyRFFfZ1U5LUNqMUdqc3lKc25mUlJkYkwydEJN?oc=5",
+     "source": "비즈월드",
+     "time": "2026-12-02T14:13+09:00",
      "category": "거시 · 금리",
-     "sources": 2,
-     "score": 18
+     "sources": 4,
+     "score": 19
     },
     {
      "rank": 4,
+     "title": "여전업권, 사잇돌대출 출시…“금리 단층 해소 기대”",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1XNXRsSGRUd2xJWTBUTTR3S1lrdXhSMWh4T0hOQTYyNjc2X3NEd1d0VjlGTGdWMW0xS1hFY0dmVmh5YkQ3ZHFCZnpYVmVCN2JfbjVEZTBkdVd0aHlaSDRaZTNLdG0tUVNSQnVReTMtS0VOYWM?oc=5",
+     "source": "대한경제",
+     "time": "2026-12-02T15:26+09:00",
+     "category": "거시 · 금리",
+     "sources": 3,
+     "score": 16
+    },
+    {
+     "rank": 5,
      "title": "금리 상승에 기업 자금난 우려…'100조+α' 시장안정책 연장",
      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9jbzFBZml6U0dhenJKYU55bXVoclRTZE01cW10ak9SY0U2ZUVpYkF0MklKdDdOSDlHQkdzR1VxWnIxYUt4M3A4MkgwNFhCbG1VbXY3MmlWai1mN0ExN2s1Z2Z4b0ZhWkx4Zmc?oc=5",
      "source": "비즈워치",
      "time": "2026-12-02T11:02+09:00",
      "category": "거시 · 금리",
      "sources": 3,
-     "score": 17
-    },
-    {
-     "rank": 5,
-     "title": "10년 국채선물, 美 금리 급등 충격에 반빅 가까이 급락 출발",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAtVjNkeVlCWmxwRi1Fek1xY2hkZVEzWk01TGdHWU1oUUdmRUxFcWlWcU45OG5XcER5a0J2LUY1cEhHdDJjRGREa0dfM0h5RThXdzB6R3EtdlpjdDQwYXhiYk1OZHJJbXBjd2tvVUpKbGnSAXRBVV95cUxOSjcyUElFREE1NnNmUFhFWXp5TXVpT3JsR19IQ0lNRzVnRURSSDBwQVRJYmQ0Tmk5TDA4a1hkcVdsY3Zwck9NOHphZVV1OVJ3R3lBRmRnRTRoVWxaTGt6N3ZvMFFMeFRfdlNfYUptUy1oUnBXRQ?oc=5",
-     "source": "연합인포맥스",
-     "time": "2026-12-02T10:46+09:00",
-     "category": "거시 · 금리",
-     "sources": 2,
-     "score": 17
+     "score": 16
     }
    ]
   },
@@ -832,31 +827,31 @@
    "items": [
     {
      "rank": 1,
-     "title": "코스피 5거래일 연속 상승…외국인 매수에 '5300선' 회복",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBLR0JESWlZVERJd2xFRDVOZjJFRVhQOXgzNTZ3aTZlNFZOVlB0RG5sT0QzWGN6R3lfQVh5MXU4OWNRbzRodmFZRXdQNm8xVURLTlRKUUZSaU9GR0JILU51MTRmMWl6UDJPLU9pNF9LSjM?oc=5",
-     "source": "코리아리포트",
-     "time": "2026-12-02T18:04+09:00",
-     "category": "국내 증시",
-     "sources": 29,
-     "score": 135
-    },
-    {
-     "rank": 2,
      "title": "달러·원 환율, 소폭 상승해 1326.2원 마감…코스피는 1.22% 올라 5348선",
      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE10Uzc5ZXEwV1NmbmdpLUxlTDZBNzdsX2lSc19uUy1udHI1NGpuLWdzVElra2dCUS1TRGREN2RKOFNhWlV5bDVMaVhDY0RIZ1lMc0JDRE9FU0JEaTBmNF9LQjV2bnFXeWdF?oc=5",
      "source": "https://www.2news.co.kr/",
      "time": "2026-12-02T16:06+09:00",
-     "category": "환율 · 원자재",
-     "sources": 12,
-     "score": 62
+     "category": "국내 증시",
+     "sources": 32,
+     "score": 149
     },
     {
-     "rank": 3,
+     "rank": 2,
      "title": "원/엔 19년만 최저치",
      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBmQUVIcHkxdklRMU1MSUx1bnM1azFTNXNFQzQzczFIMjAyelBHVld6MVo3Vkx3N0JIMlAySEE3cnBsTC1DTmoycklERTBVRmlKWXgxTHlTVlRHcXBHWmd5RTBVRkpnYzFSN1NfMmxob9IBc0FVX3lxTE1FcEpmdEVWb2hTNm1WQVVWQ21kQkx2dUZjV3J5RThSUjRHa005dFctQUc4QXZBQTNOdUhBb2lFV0I1a3JEUWdEVEVDSXh4Nktqbm8zdkpvVlhwU0w2YmRaaEZMbkF4R2Fkbm1mVEhmSTY1UUk?oc=5",
      "source": "데일리한국",
      "time": "2026-12-02T19:45+09:00",
      "category": "환율 · 원자재",
+     "sources": 9,
+     "score": 43
+    },
+    {
+     "rank": 3,
+     "title": "코스피 5거래일 연속 상승…외국인 매수에 '5300선' 회복",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBLR0JESWlZVERJd2xFRDVOZjJFRVhQOXgzNTZ3aTZlNFZOVlB0RG5sT0QzWGN6R3lfQVh5MXU4OWNRbzRodmFZRXdQNm8xVURLTlRKUUZSaU9GR0JILU51MTRmMWl6UDJPLU9pNF9LSjM?oc=5",
+     "source": "코리아리포트",
+     "time": "2026-12-02T18:04+09:00",
+     "category": "국내 증시",
      "sources": 9,
      "score": 43
     },
@@ -872,13 +867,13 @@
     },
     {
      "rank": 5,
-     "title": "엔달러 환율 160.90엔까지 치솟아...日 “필요시 단호 조치”",
-     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBEX0J2MHg5bEpRZlRMT1F3QVdFU0hjcVFHQXNsbmJQWFFGc1U2ZHE0dm5GZXJwckQxTjE2aHdvWlZTOGs4VHNNWkc4ZXUzOU54Z0J0WURseVpvMGFFbXZqRUdzNVY?oc=5",
-     "source": "https://www.ppss.kr/",
-     "time": "2026-12-02T15:06+09:00",
+     "title": "원·달러 환율 1326.2원 보합 마감…엔화 약세에 원·엔 환율 19년 만에 최저",
+     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5leXVxRDlTNm1XaVY0Q2lqZmpRbGNOZXVuS3dac29wcG5HNHowLXVwQ0dRa0hiVWtJRUU5enJ6LXFZRWMtV2tIVG03cTJUNTZGZ3VkVmRyaHREUnpta3NBTWNpY18?oc=5",
+     "source": "베타뉴스",
+     "time": "2026-12-02T17:22+09:00",
      "category": "환율 · 원자재",
-     "sources": 4,
-     "score": 20
+     "sources": 6,
+     "score": 33
     }
    ]
   },
@@ -887,26 +882,16 @@
    "items": [
     {
      "rank": 1,
-     "title": "뉴욕증시, AI 기술주 강세·나스닥 1.31%↑...국제유가 WTI 4.87% 급등",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBkWjIzLS0wdnl3YV9GQ1ljUjJUeUdFalU5eUxRc1V6ZDhuUERZYkl5eFcyT3Y3V1EyNWxEbHRBdm5TSEpCN2RibGNLWDlwbVpRNEp4UGM2WmJjYlpXUDFfU3Y0Y3lGeTV3LWfSAW5BVV95cUxQX2p1cjFIOXd3cDA1TjVqeWpxRGJEMlVMU1pCRWtValZYcFFxbU13MFJxeHhpQUlrWC1DbmhIQWNWZUktcHdjSkdrRm5CejZiVDkzOGp5cGw1WHo4Zl85T2YycWdKQ3BDOWpFaTNJQQ?oc=5",
-     "source": "퍼블릭타임스",
-     "time": "2026-12-02T07:31+09:00",
-     "category": "해외 증시",
-     "sources": 19,
-     "score": 90
-    },
-    {
-     "rank": 2,
      "title": "[오늘 금시세]美 국채금리 5% 돌파에 금값 ‘주춤’…국내 금 0.57% ↓",
      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1maUg5OV8yX0xqV1B5WjZSMWMwdHI3aGdsVUFJZlRBVF9CTUp5M1lpZzF5NEtETnVFU1ZsN3BpRzlkT0o3NU9QZHk5SDRvX2hUZTFKQ2hjOGZLUjNNNXVmeVhBeHBERFQ0ZV9laNIBcEFVX3lxTE1ZeUd6TFUzZWp6TjlWRzZJNVcxSzNScUFPVGhMeG84OUV2b2VLODBhbEREUGloblBVNWRzbVoyTGRCejd5eHhCSFg5MndraURYY3FxSlBLMndtWXNweWZycXFSaHdsNnFaYmNRRnUtdTQ?oc=5",
      "source": "남도일보",
      "time": "2026-12-02T09:14+09:00",
      "category": "가상자산",
-     "sources": 15,
-     "score": 74
+     "sources": 27,
+     "score": 124
     },
     {
-     "rank": 3,
+     "rank": 2,
      "title": "호르무즈 해협 긴장 고조…국제유가 5% 가까이 급등",
      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1Rc0tBMHVtZXlNTE9KR2w5TGMwNm5CLWxtRG9pcTBRbHdWb05NdkMzcXhGZUo1YTNIbVdBT0JmVDRYUlNOT1NjWFk2X19qUXJuVDd0aG5RalB0RjBlWi1YR1pXRUVZWVdxd0RV?oc=5",
      "source": "애드뉴스인천",
@@ -916,24 +901,34 @@
      "score": 46
     },
     {
+     "rank": 3,
+     "title": "[국제유가] 트럼프 대이란 강경 발언·중동 긴장 고조에 WTI 4.87% 급등",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBUSGtFRzkxVjV0cE0wdlo4SGRGZFU5WFBmMlVYRUJkaUEtUXhxV2xoZElhUms4WkdNUG9vbU5wbEJHZ0ZZbXlHb3RicWs3ekFJVVMzWkZFUVllaGQ2M0w4dUhkcHIwMkpZdEtNZw?oc=5",
+     "source": "굿모닝경제",
+     "time": "2026-12-02T10:10+09:00",
+     "category": "기타",
+     "sources": 2,
+     "score": 11
+    },
+    {
      "rank": 4,
+     "title": "미 국채 금리·국제유가 동반 상승에 국내 금리 부담",
+     "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE93Vm92UjlldThhekRoLS0zZlZHVmxKakRlYUpmc0JrVndVdXMzbVhDaUI5bkg1emtKVGR5MmZkTUs3eEZFT2lobTl2NzVOeDhRcG1v?oc=5",
+     "source": "شبكة تواصل الإخبارية",
+     "time": "2026-12-02T17:43+09:00",
+     "category": "거시 · 금리",
+     "sources": 1,
+     "score": 10
+    },
+    {
+     "rank": 5,
      "title": "호르무즈 해협 둘러싼 긴장에 국제유가 상승···USO 펀드 4%↑",
      "link": "https://news.google.com/rss/articles/CBMixAJBVV95cUxNcGlSdnNUYnBQc3ZSY3duUzdxZVNMdUNVMnQtVHJuaFZDY0lyN2lJOGRBNFZtZ0M0QmRxTkN6OUI1d3p0dmlJWmZVaXJ6UXdfRC00UkRiN3NERElrUUdJZHV3REluYVBKTkppN1gwbVZ3b0hVMGp3NDhLTFBRV1ZCeTJmREVldVg4UXh3d3FCcmNxSzRVbm1jbDRHZzEzVzF4QmlPX0p2YVJUWG15dnpZaW9vYjFOdDF3ZXhVQmJybnBaT3ZETDNxd0NzOEV1WmZiQ0N2QkFiN0R5UW9CSUpQdk9xdEpremVZU2gxNnQ4ZW9kOVM3Q3ZGR3REMTd5UDNGdlpUenRpQ1BsZ1ZjSU53aGxLRjZZc3VSOHZiSUhuVUVZZzlXWXpORUZ0RUM1dHJwQ0hlVVFhRGpraF9zQUxvQkVJVDA?oc=5",
      "source": "Benzinga",
      "time": "2026-12-02T13:04+09:00",
      "category": "기타",
-     "sources": 3,
-     "score": 14
-    },
-    {
-     "rank": 5,
-     "title": "국제금값, 강달러ㆍ美 금리 인상 전망에 하락⋯금 선물 1%↓",
-     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5PN0wtRnV5Yzg5VlRtX19tNnkxX0ROd0NSWDBpYzZrRDV5VW1lLTRnUHNMUmZSYVJHWnRULXotSER2RDJEN1pDZGpaOTVUZVFIQU1kSg?oc=5",
-     "source": "이투데이",
-     "time": "2026-12-02T08:01+09:00",
-     "category": "거시 · 금리",
      "sources": 2,
-     "score": 12
+     "score": 10
     }
    ]
   },
@@ -947,8 +942,8 @@
      "source": "Investing.com 한국어",
      "time": "2026-12-03T00:14+09:00",
      "category": "기업 · 실적",
-     "sources": 4,
-     "score": 25
+     "sources": 3,
+     "score": 21
     },
     {
      "rank": 2,
@@ -997,13 +992,13 @@
    "items": [
     {
      "rank": 1,
-     "title": "코스피, 5거래일 연속 상승...반도체 강세에 5,340선 회복",
-     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1ZSzJkTzdzTW5SSEd3dGpVUkxtZWNLRVJqM19Ha1VaWEJmX21wa1Z6VVZGOXpfVTYwQ1dKNG05el91UTJVX2RET1lBcUV6ek5kUHpuMnktWEFxd3p2ckZCdHVLN3lKMTA?oc=5",
-     "source": "M이코노미뉴스",
-     "time": "2026-12-02T15:57+09:00",
+     "title": "[마감] 코스피, 美 반도체 훈풍에 1.22% 상승…닷새째 올라 5340선",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5aSHg0S1hjWEp5RXdFdVNjRVEwbnBqNFdYT3l4TGZGcEt2aHprX1d0bW44elYxTllQaUYxZmxqdzQtY3hHSGM5NDBEWENkdGJUb1paTkJZOFdCWlZMYWxKRUVWbkd2WHUtZmMwUQ?oc=5",
+     "source": "메디컬투데이",
+     "time": "2026-12-02T16:36+09:00",
      "category": "국내 증시",
-     "sources": 29,
-     "score": 135
+     "sources": 32,
+     "score": 149
     },
     {
      "rank": 2,
@@ -1011,9 +1006,9 @@
      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8tdnFOV0hmaXRxM2w2OU1sSHJnTVpPYm90Z0pxanhkSTkyNmR6SWlUOFh6YlRTbVNob3M0TDBjNm9Ia1N0eVUzWUs3bGZyOWljdDA4aVlSWkc0Tm1GNkIxWDFLRjk0bFN4YXdOdg?oc=5",
      "source": "프리진경제",
      "time": "2026-12-02T07:57+09:00",
-     "category": "해외 증시",
-     "sources": 19,
-     "score": 90
+     "category": "가상자산",
+     "sources": 27,
+     "score": 124
     },
     {
      "rank": 3,
@@ -1022,28 +1017,28 @@
      "source": "연합뉴스",
      "time": "2026-12-02T15:52+09:00",
      "category": "국내 증시",
-     "sources": 16,
-     "score": 76
+     "sources": 11,
+     "score": 55
     },
     {
      "rank": 4,
-     "title": "美 증시, AI 반도체 반등에 나스닥 1.3%↑…유가 5% 급등에 금리 부담 재부상",
-     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBTQTRrRzVBNHR5ZFppaTR0MnFJVjJhQUdjY1FKa1hlSm9fN2hwanh2MjdXanFlWWphRlU3Y3pDbHQ2R0JQbnFqUkZyZnFzaF9RXzg5U0oyM3FkZk8tanZrZ0FXcGk?oc=5",
-     "source": "디지털데일리",
-     "time": "2026-12-02T06:41+09:00",
+     "title": "삼성전자 20만원 회복·SK하이닉스 5%↑…美 반도체 훈풍 [종목NOW]",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9kdDNLSi1xM2l4dTg5d2FPc0JtYjU4UkEzblJNNTI0RmQ5S1NGd1M5eGVYZG41WW5qZVRNbFo4bTdqMGN5WkNmTmhqdnFOMUk5LTNyVUVJSEtFZw?oc=5",
+     "source": "파이낸셜뉴스",
+     "time": "2026-12-02T10:28+09:00",
      "category": "해외 증시",
-     "sources": 15,
-     "score": 75
+     "sources": 11,
+     "score": 55
     },
     {
      "rank": 5,
-     "title": "美 반도체지수 3거래일 새 12.6% 반등…국채 10년물 금리 다시 5%대",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5EWEZTMVBRT1dxMlRGTkpUMnR5VjdjV1pBWFBuRjFya3hSWExOem45eWNEai1MX2JtSHV0UF9Ub0hoWGFTaTdDTHhzLTFlLTljdEdYMUcwS3hoS0RBRmZkaXNXODZCb04wZ1dtOE11TFM?oc=5",
-     "source": "비즈중앙",
-     "time": "2026-12-02T06:30+09:00",
-     "category": "가상자산",
-     "sources": 15,
-     "score": 74
+     "title": "코스피, 美 반도체 훈풍에 2%대 급등…13거래일 만에 5,400선 회복",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1uM0FsNEY1ZlJqNWJDWnphWi1nUHViTGRySmdWWkNGalZuQ3NXdklwdW1QcHM1VjBKTEVlTGpwaTBEd1JFeTA3WU9uVWx5TEF6ZkJES1lUZWt5VlR5RU9nTjRxamw4OWdvR2NPSQ?oc=5",
+     "source": "서울뉴스통신",
+     "time": "2026-12-02T09:58+09:00",
+     "category": "국내 증시",
+     "sources": 9,
+     "score": 48
     }
    ]
   },
@@ -1092,13 +1087,13 @@
     },
     {
      "rank": 5,
-     "title": "韓 11월 수출 1216억 달러 ‘역대 최대’…반도체 264.9% 급증",
-     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5ZMnlQNl9VQ2hUOW80eDkwTTZPbmdaSU9tYVRzZGNrS3NudGVieGN3RG9pblp6dnk3SjQ3cmExLTVaazNXSUVUbDZUWEFocFdFUlBDWHM3SUtvX3NFVmlN?oc=5",
-     "source": "헬로티",
-     "time": "2026-12-02T15:12+09:00",
-     "category": "환율 · 원자재",
+     "title": "엔비디아, 반도체 중국 우회 수출 논란에 주가 2%↓",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE41X255ZmhIcldBamxhN0pucDZvNURhSU1POXpOWnNZR2Vvdzl0SzlNQlJvdGFqOEN6UFA5djRLRDFGeEZSXzRIZlNmUUlJOThFd19wYWxtOEtFWUVyNGZUb0RNMktPa245V2M2eDNlX1pDcGM?oc=5",
+     "source": "마켓인",
+     "time": "2026-12-03T02:57+09:00",
+     "category": "정책 · 무역",
      "sources": 1,
-     "score": 10
+     "score": 11
     }
    ]
   },
@@ -1107,13 +1102,13 @@
    "items": [
     {
      "rank": 1,
-     "title": "[경제·증권] 외국인 매수에 코스피 5거래일 연속 상승…전력·반도체주 강세",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5iM0FtZ3NMQ2lTcGZDanZtZURVTjAwMEVBMnowLVJabjhvQXFVZ3FZcnlBZzVWV3ZWT0F5ZXpCR2tKbnUzN04tS0tzaGMtMGt6T0VzZTFaUlBOUERFWUhWVURQLUthbjB3MGZhYQ?oc=5",
-     "source": "데일리25",
-     "time": "2026-12-02T20:54+09:00",
+     "title": "[마감시황] 코스피 1.22% 오른 5348.86 마감…외국인 8055억원 순매수에 5거래일 연속 상승",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBIVGpGb2VOUEpwMXZmMGhGLUlmZ0UtQk9XZGpkdktIMG1GTi1NeV95Z1A1Qm5HdUxKRTlDTmw1RWllMkNtSHdXNWJfVFVvSjVzT20zSTFIRGVCY29OSXI4U2x1ZVZXOGhwbnVUVVJB?oc=5",
+     "source": "폴리뉴스 Polinews",
+     "time": "2026-12-02T17:15+09:00",
      "category": "국내 증시",
-     "sources": 29,
-     "score": 135
+     "sources": 32,
+     "score": 149
     },
     {
      "rank": 2,
@@ -1122,21 +1117,31 @@
      "source": "경향신문",
      "time": "2026-12-02T16:55+09:00",
      "category": "국내 증시",
-     "sources": 16,
-     "score": 76
-    },
-    {
-     "rank": 3,
-     "title": "삼성전자 외국인, 사흘간 1조7847억원 순매수",
-     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE14SlpSemppX2ZMbkNGY3AxMklDVHpmNGxzWDRzR3lJSkRDY2RPdDZPZTIzVHlVOUJfSnpGV0lla2JsWVRpNE5oS3RUYUZKeGhQX1FlR2ZWRF9pclJoNmx0SzNhUmhudw?oc=5",
-     "source": "비건뉴스",
-     "time": "2026-12-02T21:46+09:00",
-     "category": "국내 증시",
-     "sources": 10,
+     "sources": 11,
      "score": 55
     },
     {
+     "rank": 3,
+     "title": "외국인 1조 가까이 샀다…코스피, 5일째 상승해 5300선 회복",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1iT2N6UXF2TG5VcFh5bE5zNVY5Z1ZLaXVVWk1RLXRJT0NRNXpVZFdaT3h4WWEzaThEVEJoZXdiT1JLLTlMVUt5T29TSFhqM0hCSG1ZNDVoZ3UwMG50N29XY0g2RmpQN0NPVGhONw?oc=5",
+     "source": "뉴시안",
+     "time": "2026-12-02T16:43+09:00",
+     "category": "국내 증시",
+     "sources": 9,
+     "score": 48
+    },
+    {
      "rank": 4,
+     "title": "[경제·증권] 외국인 매수에 코스피 5거래일 연속 상승…전력·반도체주 강세",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5iM0FtZ3NMQ2lTcGZDanZtZURVTjAwMEVBMnowLVJabjhvQXFVZ3FZcnlBZzVWV3ZWT0F5ZXpCR2tKbnUzN04tS0tzaGMtMGt6T0VzZTFaUlBOUERFWUhWVURQLUthbjB3MGZhYQ?oc=5",
+     "source": "데일리25",
+     "time": "2026-12-02T20:54+09:00",
+     "category": "국내 증시",
+     "sources": 9,
+     "score": 43
+    },
+    {
+     "rank": 5,
      "title": "달러 강세에도 원/달러 환율 보합권…원/엔 또 최저치",
      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB1b0xIYlp3YnBfdmFhN2NoeXV4bzR1N0dCOWNHOGJldW1EbjlkR3dfQzhwZ0hPTTRFdWM5MnBmLWd1YlBkUkc5QW1NVXUtQnAweXUxQ3BnTlZWT2PSAWBBVV95cUxQbWx2UVY0QWltbUs3ZFdINTlOQ0NkUV96aENhY3V0WHpkMkZwQzNLUDVkdUVJRHNIWl96RENNZnBGdk5mWHp1RldsYmtxUmsxMDZtOHBhWDJkaWpQdkh3cG8?oc=5",
      "source": "연합뉴스",
@@ -1144,16 +1149,6 @@
      "category": "환율 · 원자재",
      "sources": 9,
      "score": 43
-    },
-    {
-     "rank": 5,
-     "title": "[장중수급포착] 애니플러스, 외국인 6일 연속 순매수행진... 주가 +10.24%",
-     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBkNkdwLXlRUjB1cUFEZTZwNkl4MXhFY3pYRHhvQ2tkb1dlUDhqTXJZenZOaVEzemE5M0E4VWFlSURzTTJHWXg1NXdzTFdIS19ZeUF6ZVNrcjBYSTQ1?oc=5",
-     "source": "뉴스핌",
-     "time": "2026-12-02T13:30+09:00",
-     "category": "국내 증시",
-     "sources": 1,
-     "score": 39
     }
    ]
   },
@@ -1178,7 +1173,7 @@
      "time": "2026-12-02T21:10+09:00",
      "category": "기업 · 실적",
      "sources": 6,
-     "score": 27
+     "score": 26
     },
     {
      "rank": 3,
@@ -1222,8 +1217,8 @@
      "source": "CoinDesk",
      "time": "2026-12-02T21:45+09:00",
      "category": "가상자산",
-     "sources": 15,
-     "score": 74
+     "sources": 27,
+     "score": 124
     },
     {
      "rank": 2,
@@ -1232,8 +1227,8 @@
      "source": "코인리더스",
      "time": "2026-12-03T00:51+09:00",
      "category": "가상자산",
-     "sources": 12,
-     "score": 64
+     "sources": 13,
+     "score": 68
     },
     {
      "rank": 3,
@@ -1257,13 +1252,13 @@
     },
     {
      "rank": 5,
-     "title": "비트코인 '삼중 악재' 덮쳤다…기관 자금 탈출에 美 추가 긴축·중동 긴장까지",
-     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5uRWVoby1IMnotNFJtTmUtSnFBY0ZMWTJpTnVXcjZCOUVLZldpY01tcnp1SFlGMTBQQThxVEJTNjZ1Vk9GM3JBSm9B?oc=5",
-     "source": "코인리더스",
-     "time": "2026-12-02T20:59+09:00",
+     "title": "비트코인, 2022년 6월 이후 최악의 한 달",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1IQnlXWlFCMXo2TVdrYUs5dFhNQUdYd3c1a3RCRF9KTjFvS1ZRT1pxTU5xaW1pc3pYWUE0TUhkdVYtVzBkdjRCMlh3d2NydEJ0ckx5NjRNRlBNZi1VbHZvV1o0TGtFb0xMR2RWSw?oc=5",
+     "source": "경향게임스",
+     "time": "2026-12-03T01:47+09:00",
      "category": "가상자산",
      "sources": 1,
-     "score": 8
+     "score": 7
     }
    ]
   },
@@ -1277,8 +1272,8 @@
      "source": "마일드경제",
      "time": "2026-12-02T21:51+09:00",
      "category": "국내 증시",
-     "sources": 9,
-     "score": 40
+     "sources": 8,
+     "score": 36
     },
     {
      "rank": 2,
@@ -1332,8 +1327,8 @@
      "source": "YTN",
      "time": "2026-12-02T16:32+09:00",
      "category": "국내 증시",
-     "sources": 29,
-     "score": 135
+     "sources": 32,
+     "score": 149
     },
     {
      "rank": 2,
@@ -1352,28 +1347,28 @@
      "source": "연합뉴스",
      "time": "2026-12-02T15:52+09:00",
      "category": "국내 증시",
-     "sources": 16,
-     "score": 76
+     "sources": 11,
+     "score": 55
     },
     {
      "rank": 4,
-     "title": "원·달러 환율, 0.1원 오른 1326.2원",
-     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPdnJVQVNkZDJKU2ZiUF9IR1hfYnA1bEJUdnk4MjBSbWk0cXYxVVhLc0EyVXF4S2JxRWF3MEJ4M2l0TWNTU2tXQTRSNWxzWUxHUU1nclp1U0dEZXFtdEozb0tBYlpIdFRwTzFsNkhQY2E1NVVqbFZfMVlrVWFGQ1k4Q04xMVBXZ9IBmgFBVV95cUxNdk9ubTNIcWRSMzhST0Raa1pKNWxFNXJmZHVSYWQ1cjgwcFRIR2kwTjRndlVHcHZZeTI3cVJObC1IR1ZTelg3RHR3TzIyV1dsSUxrNHVSbXh1SmdGREV5WEo5R2lIVkZBekRYS2dqRTVJVng2WUlGV0FqYmFONmxuWHdFYm1PWU9WQ0R5YzFGeXBFUXR1cmJLS0xn?oc=5",
-     "source": "Chosunbiz",
-     "time": "2026-12-02T15:44+09:00",
-     "category": "환율 · 원자재",
-     "sources": 12,
-     "score": 62
-    },
-    {
-     "rank": 5,
      "title": "코스피, 2%대 오르며 5,400선 등락…외인, 1조원 이상 순매수",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9ib3ljeXowUl9pQmgxeTRtT2pPREtxYUN6NmxQdHdFd2xqd25SYjBFU3NjUjZPOXJUaWdLZkMyVmhfNGVmU0lEVHJuX2JFNkZTUi0xNDBZSElWY2tXaWRLRdIBYEFVX3lxTE9ib3ljeXowUl9pQmgxeTRtT2pPREtxYUN6NmxQdHdFd2xqd25SYjBFU3NjUjZPOXJUaWdLZkMyVmhfNGVmU0lEVHJuX2JFNkZTUi0xNDBZSElWY2tXaWRLRQ?oc=5",
+     "link": "https://www.yna.co.kr/view/AKR20261202089100008",
      "source": "연합뉴스",
      "time": "2026-12-02T11:18+09:00",
      "category": "국내 증시",
-     "sources": 10,
-     "score": 55
+     "sources": 9,
+     "score": 48
+    },
+    {
+     "rank": 5,
+     "title": "달러 강세에도 원/달러 환율 보합권…원/엔 또 최저치",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB1b0xIYlp3YnBfdmFhN2NoeXV4bzR1N0dCOWNHOGJldW1EbjlkR3dfQzhwZ0hPTTRFdWM5MnBmLWd1YlBkUkc5QW1NVXUtQnAweXUxQ3BnTlZWT2PSAWBBVV95cUxQbWx2UVY0QWltbUs3ZFdINTlOQ0NkUV96aENhY3V0WHpkMkZwQzNLUDVkdUVJRHNIWl96RENNZnBGdk5mWHp1RldsYmtxUmsxMDZtOHBhWDJkaWpQdkh3cG8?oc=5",
+     "source": "연합뉴스",
+     "time": "2026-12-02T15:51+09:00",
+     "category": "환율 · 원자재",
+     "sources": 9,
+     "score": 43
     }
    ]
   },
@@ -1387,48 +1382,48 @@
      "source": "YTN",
      "time": "2026-12-02T16:32+09:00",
      "category": "국내 증시",
-     "sources": 29,
-     "score": 135
+     "sources": 32,
+     "score": 149
     },
     {
      "rank": 2,
-     "title": "삼전닉스, 1~2% 상승…장중 한때 '20만전자·130만닉스'(종합2보)",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE84OHllYWI5aWk1SWNwSFQ4ME9qREpVSTkzenN0M2o0VUdBem83cGhhanV1enlNWnpoTnR0ZUxjMDFrSnJQUDJBdjBuSlh1UldyN3ktclZNNWhQejB2X3FNM9IBYEFVX3lxTE84OHllYWI5aWk1SWNwSFQ4ME9qREpVSTkzenN0M2o0VUdBem83cGhhanV1enlNWnpoTnR0ZUxjMDFrSnJQUDJBdjBuSlh1UldyN3ktclZNNWhQejB2X3FNMw?oc=5",
-     "source": "연합뉴스",
-     "time": "2026-12-02T15:52+09:00",
-     "category": "국내 증시",
-     "sources": 16,
-     "score": 76
-    },
-    {
-     "rank": 3,
-     "title": "뉴욕증시, AI 기술주 강세에 3일째 상승…나스닥 1.3%↑(종합)",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5NUWhlT1ZwaVVRMnFPWjZReDR1cHZLMlJFOGVlaXNwUWZkeXpRSDlsV1RaWVhQMUxTRzBpYnIxVEhzSG9SQ01YZnYxYk9fZm1CWEtLNHdFc2VwRTDSAWBBVV95cUxNMTE0RGsxSTlrZHhTUFFiVnJlRGNLUE4zNnBpcHgwS3hnUml6RE1fYzJDNWNxdS1xcmI4c2l5UVRCSVpQZ2hUS1A1SkN2MFBGdFI4NmpxR1RrRHB2bXBJb0k?oc=5",
-     "source": "연합뉴스",
-     "time": "2026-12-02T07:04+09:00",
-     "category": "해외 증시",
-     "sources": 15,
-     "score": 75
-    },
-    {
-     "rank": 4,
      "title": "美 국채금리 일제히 상승…10년물 5% 다시 돌파",
      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5OeHJyUXByWXhKVTFDWWFLWFRVdXBIeE51WWszNjRwZ1BFYlFfNnpkUDdRZFlqeDZmenJSVm9nZklxNFVpZDhvNDE4ZjJmNFhjNWROa0xENkxQNV9vQW5NadIBYEFVX3lxTE5OeHJyUXByWXhKVTFDWWFLWFRVdXBIeE51WWszNjRwZ1BFYlFfNnpkUDdRZFlqeDZmenJSVm9nZklxNFVpZDhvNDE4ZjJmNFhjNWROa0xENkxQNV9vQW5NaQ?oc=5",
      "source": "연합뉴스",
      "time": "2026-12-02T08:39+09:00",
      "category": "가상자산",
-     "sources": 15,
-     "score": 74
+     "sources": 27,
+     "score": 124
     },
     {
-     "rank": 5,
+     "rank": 3,
      "title": "비트코인, '4년만에 최악의 달' 딛고 6만 달러 안팎 거래",
      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBoclRTYUx6aEx2bzB0S2NQUTd5WEtHS0d1M294V3drUjF3V0QwNmNUU0pTZFpWc1RvTnh5YWdIZ2NkTEVNOVJWem5OSUZCNC1jeHdySVhRd3I2S1hQUTZUU2NMbXc4cnpEOUtaMVZfQ1FiQVZ5?oc=5",
      "source": "MBC 뉴스",
      "time": "2026-12-02T12:19+09:00",
      "category": "가상자산",
-     "sources": 12,
-     "score": 64
+     "sources": 13,
+     "score": 68
+    },
+    {
+     "rank": 4,
+     "title": "뉴욕증시, AI 기술주 강세에 3일째 상승…나스닥 1.3%↑(종합)",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5NUWhlT1ZwaVVRMnFPWjZReDR1cHZLMlJFOGVlaXNwUWZkeXpRSDlsV1RaWVhQMUxTRzBpYnIxVEhzSG9SQ01YZnYxYk9fZm1CWEtLNHdFc2VwRTDSAWBBVV95cUxNMTE0RGsxSTlrZHhTUFFiVnJlRGNLUE4zNnBpcHgwS3hnUml6RE1fYzJDNWNxdS1xcmI4c2l5UVRCSVpQZ2hUS1A1SkN2MFBGdFI4NmpxR1RrRHB2bXBJb0k?oc=5",
+     "source": "연합뉴스",
+     "time": "2026-12-02T07:04+09:00",
+     "category": "해외 증시",
+     "sources": 11,
+     "score": 56
+    },
+    {
+     "rank": 5,
+     "title": "삼전닉스, 1~2% 상승…장중 한때 '20만전자·130만닉스'(종합2보)",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE84OHllYWI5aWk1SWNwSFQ4ME9qREpVSTkzenN0M2o0VUdBem83cGhhanV1enlNWnpoTnR0ZUxjMDFrSnJQUDJBdjBuSlh1UldyN3ktclZNNWhQejB2X3FNM9IBYEFVX3lxTE84OHllYWI5aWk1SWNwSFQ4ME9qREpVSTkzenN0M2o0VUdBem83cGhhanV1enlNWnpoTnR0ZUxjMDFrSnJQUDJBdjBuSlh1UldyN3ktclZNNWhQejB2X3FNMw?oc=5",
+     "source": "연합뉴스",
+     "time": "2026-12-02T15:52+09:00",
+     "category": "국내 증시",
+     "sources": 11,
+     "score": 55
     }
    ]
   },
@@ -1552,8 +1547,8 @@
      "source": "매일경제 마켓",
      "time": "2026-12-02T16:15+09:00",
      "category": "국내 증시",
-     "sources": 29,
-     "score": 135
+     "sources": 32,
+     "score": 149
     },
     {
      "rank": 2,
@@ -1562,8 +1557,8 @@
      "source": "매일경제 마켓",
      "time": "2026-12-02T09:28+09:00",
      "category": "국내 증시",
-     "sources": 10,
-     "score": 55
+     "sources": 9,
+     "score": 48
     },
     {
      "rank": 3,
@@ -1587,13 +1582,13 @@
     },
     {
      "rank": 5,
-     "title": "“한 돈 7640원” 급락 뒤 반등, 다시 주춤한 은값…금리 부담에 다시 밀려",
-     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1qWk9WSGFlVlFUTEtZal95YVRQeW1mcHAtZlBWblZURkRxSVRab0tDWkdLaUp1NU1GZFgycFdOWjUwUFNvM3ZKSXdCSTFCQnNxWUE?oc=5",
+     "title": "코스피 나흘째 상승 중인데…외국인, 장바구니에 뭘 담았나",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE00a29hYUxpdFVhaUNkajlQeWwtc3RRTXhuNkJlb1V0NnI5UzF5ZW9haG44WlJWajQ2cWc1eUpNR1JfdEFhMzZhUEIzNDZ6NkpVV2c?oc=5",
      "source": "매일경제 마켓",
-     "time": "2026-12-02T14:54+09:00",
-     "category": "거시 · 금리",
+     "time": "2026-12-02T15:24+09:00",
+     "category": "국내 증시",
      "sources": 1,
-     "score": 10
+     "score": 9
     }
    ]
   },
@@ -1618,37 +1613,37 @@
      "time": "2026-12-02T14:55+09:00",
      "category": "거시 · 금리",
      "sources": 3,
-     "score": 17
+     "score": 16
     },
     {
      "rank": 3,
-     "title": "韓잠재성장률 2.3%→2.4%…반도체 덕에 26년만에 반등",
-     "link": "https://www.mk.co.kr/news/economy/12224243",
-     "source": "매일경제",
-     "time": "2026-12-02T17:36+09:00",
-     "category": "거시 · 금리",
-     "sources": 2,
-     "score": 11
-    },
-    {
-     "rank": 4,
      "title": "“한 돈 7640원” 급락 뒤 반등, 다시 주춤한 은값…금리 부담에 다시 밀려",
      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1qWk9WSGFlVlFUTEtZal95YVRQeW1mcHAtZlBWblZURkRxSVRab0tDWkdLaUp1NU1GZFgycFdOWjUwUFNvM3ZKSXdCSTFCQnNxWUE?oc=5",
      "source": "매일경제 마켓",
      "time": "2026-12-02T14:54+09:00",
      "category": "거시 · 금리",
      "sources": 1,
-     "score": 10
+     "score": 9
     },
     {
-     "rank": 5,
+     "rank": 4,
      "title": "“20년 뒤 원금의 두 배 반 확정”…내 연금계좌에 국채 담아볼까 [신환종의 채권&자산배분]",
      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBLQ1pxTDBqRnU1MHotb05wS1c1UGlUY3ktb0ticHNKbXBQaGhRRWE3SUV1T2VpNWJubk95a2syREdlYi05RWl4Ym02VHZPcEFCdnc?oc=5",
      "source": "매일경제 마켓",
      "time": "2026-12-02T21:06+09:00",
      "category": "거시 · 금리",
      "sources": 1,
-     "score": 8
+     "score": 7
+    },
+    {
+     "rank": 5,
+     "title": "“물가 잡히나” 싶었더니 착시였네요…들쑥날쑥 식료품·기름값 뺐더니",
+     "link": "https://www.mk.co.kr/news/economy/12224423",
+     "source": "매일경제",
+     "time": "2026-12-02T20:12+09:00",
+     "category": "거시 · 금리",
+     "sources": 1,
+     "score": 7
     }
    ]
   }
