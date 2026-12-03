@@ -3,8 +3,8 @@
  "theme": "clean",
  "transition": "fade",
  "decor": "none",
- "created": "2026-12-03T00:22:57.000Z",
- "modified": "2026-12-03T00:22:57.000Z",
+ "created": "2026-12-03T00:29:19.000Z",
+ "modified": "2026-12-03T00:29:19.000Z",
  "footer": {
   "text": "",
   "num": true,
@@ -348,7 +348,7 @@
      "y": 222,
      "w": 496,
      "h": 696,
-     "src": "assets/cpr502/teacher.jpg",
+     "src": "assets/cpr502/rest0.jpg",
      "fit": "cover",
      "radius": 12,
      "shadow": false,
@@ -388,7 +388,7 @@
      "y": 192,
      "w": 596,
      "h": 756,
-     "src": "assets/cpr502/rest0.jpg",
+     "src": "assets/cpr502/teacher.jpg",
      "fit": "cover",
      "radius": 12,
      "shadow": false,
@@ -685,7 +685,7 @@
      "delay": 1.35
     }
    ],
-   "notes": "강사 소개. 클릭하면 원본처럼 두 번째 사진이 날아 들어옵니다."
+   "notes": "강사 소개. 군인 사진이 먼저 보이고, 클릭하면 흰 옷 사진이 날아 들어옵니다."
   },
   {
    "id": "e03",
