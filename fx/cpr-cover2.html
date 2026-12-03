@@ -35,7 +35,7 @@ for(let i=0;i<2600;i++){const t=R()*Math.PI*2,r=Math.sqrt(R());const hx=16*Math.
 let mode='vf',tm=0,last=performance.now(),rotY=0,mx=0,my=0,beat=0,shockT=-9;
 const ST=document.getElementById('st').children,hint=document.getElementById('hint'),fl=document.getElementById('flash'),bpmN=document.querySelector('#bpm .n'),rl=document.getElementById('rl');
 function setMode(m){mode=m;tm=0;ST[0].className='vf'+(m==='vf'?' on':'');ST[1].className='sh'+(m==='shock'?' on':'');ST[2].className='ok'+(m==='ok'?' on':'');hint.style.display=m==='vf'?'':'none';
-  rl.textContent=m==='vf'?'심실세동 — 심장이 떨기만 해요':m==='shock'?'전기충격!':'정상 리듬 — 다시 뛰어요';rl.style.color=m==='vf'?'#E0262F':m==='shock'?'#E89B0C':'#169B62'}
+  rl.textContent=m==='vf'?'심실세동: 심장이 떨기만 해요':m==='shock'?'전기충격!':'정상 리듬: 다시 뛰어요';rl.style.color=m==='vf'?'#E0262F':m==='shock'?'#E89B0C':'#169B62'}
 function shock(){if(mode!=='vf')return;setMode('shock');shockT=0;fl.style.transition='none';fl.style.opacity=1;requestAnimationFrame(()=>{fl.style.transition='opacity .9s';fl.style.opacity=0});setTimeout(()=>setMode('ok'),900)}
 setMode('vf');
 addEventListener('pointermove',e=>{const k=fit._k||1;mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
