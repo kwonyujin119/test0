@@ -3,8 +3,8 @@
  "theme": "clean",
  "transition": "fade",
  "decor": "none",
- "created": "2026-12-03T00:44:34.000Z",
- "modified": "2026-12-03T00:44:34.000Z",
+ "created": "2026-12-03T00:46:05.000Z",
+ "modified": "2026-12-03T00:46:05.000Z",
  "footer": {
   "text": "",
   "num": true,
@@ -241,8 +241,9 @@
   {
    "id": "e02",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 98% 6%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-team.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -688,8 +689,9 @@
   {
    "id": "e03",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 96% 4%, #1F6FD114, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-ecg.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -1181,8 +1183,9 @@
   {
    "id": "e04",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 79% -1%, #1F6FD114, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-ecg.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -1547,8 +1550,9 @@
   {
    "id": "e05",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 85% 1%, #1F6FD114, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-ecg.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -2157,8 +2161,9 @@
   {
    "id": "e06",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 87% -9%, #1F6FD114, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-ecg.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -2744,8 +2749,9 @@
   {
    "id": "e07",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 93% -4%, #1F6FD114, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-ecg.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -3197,8 +3203,9 @@
   {
    "id": "e08",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 91% -9%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-street.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -3925,8 +3932,9 @@
   {
    "id": "e09",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 75% 7%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-edu.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "portal",
    "decor": "none",
@@ -4083,8 +4091,9 @@
   {
    "id": "e09",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 90% -2%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-edu.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -4469,8 +4478,9 @@
   {
    "id": "e10",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 85% 0%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-vit.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -4830,8 +4840,9 @@
   {
    "id": "e11",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 77% -10%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-amb.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -5362,8 +5373,9 @@
   {
    "id": "e12",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 91% 6%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-edu.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -6178,8 +6190,9 @@
   {
    "id": "e13",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 77% -9%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-team.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -6776,8 +6789,9 @@
   {
    "id": "e14",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 97% 2%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-hand.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -7141,8 +7155,9 @@
   {
    "id": "e15",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 95% -13%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-amb.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -7412,8 +7427,9 @@
   {
    "id": "e16",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 78% 3%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-vit.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -7758,8 +7774,9 @@
   {
    "id": "e17",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 79% 9%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-edu.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -7964,8 +7981,9 @@
   {
    "id": "e18",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 77% -6%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-edu.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -8214,8 +8232,9 @@
   {
    "id": "e19",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 78% 0%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-edu.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "zoom",
    "decor": "none",
@@ -8514,8 +8533,9 @@
   {
    "id": "e20",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 81% 0%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-edu.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -8964,8 +8984,9 @@
   {
    "id": "e21",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 82% -6%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-edu.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -9285,8 +9306,9 @@
   {
    "id": "e22",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 82% 1%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-edu.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -9735,8 +9757,9 @@
   {
    "id": "e24",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 82% -8%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-edu.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -10123,8 +10146,9 @@
   {
    "id": "e25",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 81% -15%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-team.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "zoom",
    "decor": "none",
@@ -10238,8 +10262,9 @@
   {
    "id": "e26",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 83% -14%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-edu.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -10608,8 +10633,9 @@
   {
    "id": "e27",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 92% -2%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-street.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -10728,8 +10754,9 @@
   {
    "id": "e28",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 93% 6%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-rhy.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "portal",
    "decor": "none",
@@ -10886,8 +10913,9 @@
   {
    "id": "e29",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 88% 2%, #E89B0C14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-rhy.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -11327,8 +11355,9 @@
   {
    "id": "e30",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 98% -1%, #E89B0C14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-vit.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -11651,8 +11680,9 @@
   {
    "id": "e31",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 75% -9%, #E89B0C14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-ecg.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -11949,8 +11979,9 @@
   {
    "id": "e32",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 85% -12%, #E89B0C14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-rhy.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -12243,8 +12274,9 @@
   {
    "id": "e33",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 76% -13%, #E89B0C14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-rhy.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -12913,8 +12945,9 @@
   {
    "id": "e34",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 84% -9%, #E89B0C14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-check.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -13166,8 +13199,9 @@
   {
    "id": "e35",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 97% -15%, #E89B0C14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-rhy.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -13581,8 +13615,9 @@
   {
    "id": "e36",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 78% 6%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-hand.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "portal",
    "decor": "none",
@@ -13739,8 +13774,9 @@
   {
    "id": "e37",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 82% -3%, #169B6214, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-hand.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -14172,8 +14208,9 @@
   {
    "id": "e38",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 86% -8%, #169B6214, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-team.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -14677,8 +14714,9 @@
   {
    "id": "e39",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 86% -8%, #169B6214, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-hand.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "fade",
    "decor": "none",
@@ -14885,8 +14923,9 @@
   {
    "id": "e41",
    "bg": {
-    "color": "#F7F8FA",
-    "gradient": "radial-gradient(ellipse at 89% -3%, #E0262F14, transparent 42%), repeating-linear-gradient(0deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(224,38,47,.035) 0 1px, transparent 1px 48px), linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 100%)"
+    "image": "assets/d38-bg-amb.jpg",
+    "fit": "cover",
+    "color": "#FFFFFF"
    },
    "transition": "portal",
    "decor": "none",
