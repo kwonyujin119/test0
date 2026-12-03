@@ -78,7 +78,7 @@ if(M==='brain'){ /* 4분 타이머 — [가슴압박 시작!] 을 누르면 그 
     const mm=Math.floor(m),ss=Math.floor((m-mm)*60),col=m<4?'#169B62':m<6?'#E89B0C':m<10?'#F26B1D':'#E0262F';
     g.font='66px "Black Han Sans",sans-serif';g.textAlign='left';g.fillStyle=col;g.fillText(`심정지 후 ${mm}:${String(ss).padStart(2,'0')}`,80,150);
     g.font='800 30px sans-serif';g.fillStyle='#141A22';g.textAlign='right';
-    g.fillText(stop!=null?(m<4?'잘했어요! 뇌를 지킬 수 있는 시간이에요':'늦었어요 — 4분 안에 시작해야 해요'):'버튼을 눌러 가슴압박을 시작하세요',1280,140);
+    g.fillText(stop!=null?(m<4?'잘했어요! 뇌를 지킬 수 있는 시간이에요':'늦었어요! 4분 안에 시작해야 해요'):'버튼을 눌러 가슴압박을 시작하세요',1280,140);
     g.textAlign='left';g.font='600 20px sans-serif';g.fillStyle='#9CA3AF';g.fillText('교육용 개념도',80,500);
     if(!STILL)requestAnimationFrame(f)}f();
 }
