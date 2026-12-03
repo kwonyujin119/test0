@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>응급처치 실습 화면 (밝은 판)</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#FFFFFF;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#141A22;user-select:none}
+#fit{position:absolute;left:0;top:0;transform-origin:0 0}
+.big{font-family:"Black Han Sans",sans-serif;line-height:1}
+.card{position:absolute;background:#fff;border:1px solid #E3E6EA;border-radius:18px;box-shadow:0 10px 30px rgba(20,30,50,.08)}
+.btn{position:absolute;border:0;border-radius:14px;font:800 26px "Pretendard",sans-serif;padding:16px 28px;cursor:pointer;color:#fff;background:#E0262F;box-shadow:0 6px 0 #A9161D;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #A9161D}
+/* metro */
+#chest{left:20px;top:20px;width:560px;height:480px;perspective:900px;cursor:pointer;overflow:hidden}
+#torso{position:absolute;left:60px;top:250px;width:440px;height:190px;border-radius:50% 50% 40% 40%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 30%,#F3D3C1,#DFAE95 75%);transform:rotateX(58deg);box-shadow:0 30px 40px rgba(0,0,0,.12)}
+#ring{position:absolute;left:230px;top:296px;width:100px;height:50px;border-radius:50%;border:4px solid #E0262F;transform:rotateX(58deg)}
+#arms{position:absolute;left:190px;top:0;width:180px;height:300px}
+#arms .a{position:absolute;bottom:40px;width:56px;height:250px;border-radius:28px;background:linear-gradient(90deg,#1F3A6B,#2E5596 50%,#1F3A6B)}
+#arms .h{position:absolute;bottom:0;left:30px;width:120px;height:62px;border-radius:30px 30px 24px 24px;background:linear-gradient(180deg,#FFD9C5,#F2B49B);box-shadow:0 8px 16px rgba(0,0,0,.18)}
+#tapHint{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-weight:800;font-size:22px;color:#E0262F}
+#cnt{left:610px;top:20px;width:400px;height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#cnt .n{font-size:210px;color:#141A22}
+#cnt .l{font-size:30px;font-weight:800;color:#E0262F;margin-top:6px}
+#my{left:1040px;top:20px;width:300px;height:480px;text-align:center}
+#my .h{margin-top:34px;font-size:22px;font-weight:800;color:#6B7280}
+#my .v{margin-top:16px;font-size:110px;color:#1F6FD1}
+#my .u{font-size:22px;font-weight:800;color:#6B7280}
+#my .j{margin:30px 20px 0;padding:14px;border-radius:14px;font-size:26px;font-weight:800;background:#F3F4F6;color:#4B5563}
+#foot{position:absolute;left:20px;right:20px;top:520px;text-align:center;font-size:28px;font-weight:800;color:#4B5563}
+</style></head><body><div id="fit"></div>
+<script>
+(function(){
+const q=new URLSearchParams(location.search),M=q.get('m')||'ecg',STILL=q.get('still')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SZ={ecg:[1920,300],metro:[1360,580],brain:[1360,560],aed:[1360,660]}[M];
+const fit=document.getElementById('fit');fit.style.width=SZ[0]+'px';fit.style.height=SZ[1]+'px';
+function rs(){const k=Math.min(innerWidth/SZ[0],innerHeight/SZ[1]);fit.style.transform=`translate(${(innerWidth-SZ[0]*k)/2}px,${(innerHeight-SZ[1]*k)/2}px) scale(${k})`;fit._k=k;fit._ox=(innerWidth-SZ[0]*k)/2;fit._oy=(innerHeight-SZ[1]*k)/2}addEventListener('resize',rs);rs();
+if(q.get('bg'))document.body.style.background='#'+q.get('bg').replace(/[^0-9a-fA-F]/g,'');
+const T0=performance.now(),now=()=>STILL?+(q.get('t')||3):(performance.now()-T0)/1000;
+const local=(e)=>[(e.clientX-fit._ox)/fit._k,(e.clientY-fit._oy)/fit._k];
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.style.cssText=`position:absolute;left:0;top:0;width:${w}px;height:${h}px`;fit.appendChild(c);return c.getContext('2d')};
+if(M==='ecg'){ /* 밝은 바탕 심전도 띠 */
+  const g=mk(1920,300),COL='#'+(q.get('c')||'E0262F'),Y=150;
+  const beat=x=>{const p=((x%240)+240)%240;if(p<20)return 0;if(p<30)return -10*Math.sin((p-20)/10*Math.PI);if(p<40)return 0;if(p<46)return 14*(p-40)/6;if(p<54)return 14-120*((p-46)/8);if(p<62)return -106+136*((p-54)/8);if(p<68)return 30-30*((p-62)/6);if(p<110)return -12*Math.sin((p-80)/30*Math.PI)*(p>80);return 0};
+  function f(){const t=now(),head=(t*288)%2160-120;g.clearRect(0,0,1920,300);
+    g.strokeStyle='rgba(224,38,47,.08)';g.lineWidth=1;for(let x=0;x<1920;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,300);g.stroke()}for(let y=0;y<300;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(1920,y);g.stroke()}
+    g.lineWidth=5;g.lineJoin='round';for(let x=0;x<1920;x+=3){const age=((head-x)%2160+2160)%2160;if(age>1500)continue;g.strokeStyle=COL;g.globalAlpha=Math.max(0,1-age/1500);g.beginPath();g.moveTo(x,Y+beat(x));g.lineTo(x+3,Y+beat(x+3));g.stroke()}
+    g.globalAlpha=1;const hx=((head%2160)+2160)%2160;if(hx<1920){g.fillStyle=COL;g.beginPath();g.arc(hx,Y+beat(hx),8,0,7);g.fill()}
+    if(!STILL)requestAnimationFrame(f)}f();
+}
+if(M==='metro'){ /* 박자 시연 + 직접 눌러 보기 (누른 간격으로 분당 횟수 판정) */
+  fit.innerHTML=`<div id="chest" class="card"><div id="torso"></div><div id="ring"></div><div id="arms"><div class="a" style="left:22px"></div><div class="a" style="left:102px"></div><div class="h"></div></div><div id="tapHint">👆 가슴을 눌러 직접 박자를 맞춰 보세요</div></div>
+  <div id="cnt" class="card"><div class="n big">1</div><div class="l">가슴압박 30회</div></div>
+  <div id="my" class="card"><div class="h">내 압박 속도</div><div class="v big">--</div><div class="u">회 / 분</div><div class="j">눌러 보세요</div></div>
+  <div id="foot">목표 <b style="color:#E0262F">분당 100~120회</b> · 깊이 5cm · 누른 뒤 완전히 이완</div>`;
+  const arms=fit.querySelector('#arms'),N=fit.querySelector('.n'),L=fit.querySelector('.l'),R=fit.querySelector('#ring'),V=fit.querySelector('#my .v'),J=fit.querySelector('#my .j'),P=60/110;
+  let taps=[],lastTap=-9,cnt=0;
+  fit.querySelector('#chest').addEventListener('pointerdown',e=>{e.stopPropagation();const t=performance.now()/1000;taps.push(t);taps=taps.filter(x=>t-x<4);lastTap=t;cnt=cnt%30+1;
+    arms.animate([{transform:'translateY(58px)'},{transform:'translateY(0)'}],{duration:240,easing:'ease-out'});
+    if(taps.length>=3){const iv=(taps[taps.length-1]-taps[0])/(taps.length-1),bpm=Math.round(60/iv);V.textContent=bpm;
+      const ok=bpm>=100&&bpm<=120;J.textContent=ok?'좋아요! 이 속도로':bpm<100?'조금 더 빠르게':'조금 천천히';J.style.background=ok?'#E7F6EE':'#FDECEE';J.style.color=ok?'#169B62':'#E0262F';V.style.color=ok?'#169B62':'#E0262F'}});
+  fit.querySelector('#chest').addEventListener('click',e=>e.stopPropagation());
+  function f(){const t=now(),mine=performance.now()/1000-lastTap<3;
+    if(mine){N.textContent=cnt;L.textContent='내가 누른 횟수';R.style.boxShadow='none'}
+    else{const cyc=30*P+3.2,u=t%cyc;
+      if(u<30*P){const k=Math.floor(u/P),ph=(u%P)/P,y=Math.max(0,Math.sin(ph*Math.PI*2)*(ph<.5?1:0));
+        arms.style.transform=`translateY(${y*58}px)`;R.style.boxShadow=`0 0 ${24*y}px #E0262F`;N.textContent=k+1;N.style.color='#141A22';L.textContent='가슴압박 30회'}
+      else{arms.style.transform='translateY(0)';N.textContent=(u-30*P)<1.6?'1':'2';N.style.color='#1F6FD1';L.textContent='인공호흡 2회 (1초씩)'}}
+    if(!STILL)requestAnimationFrame(f)}f();
+}
+if(M==='brain'){ /* 4분 타이머 — [가슴압박 시작!] 을 누르면 그 순간의 결과 */
+  fit.innerHTML=`<div class="card" style="left:0;top:0;width:1360px;height:560px"></div><button class="btn" id="go" style="left:980px;top:440px">가슴압박 시작!</button>`;
+  const g=mk(1360,560),go=fit.querySelector('#go');let stop=null,base=0;
+  const Z=[[0,4,'#169B62','뇌손상 거의 없음'],[4,6,'#E89B0C','뇌손상 가능'],[6,10,'#F26B1D','뇌손상 확실'],[10,12,'#E0262F','뇌사 가능']],X0=80,W=1200,mx=m=>X0+W*m/12;
+  go.addEventListener('click',e=>{e.stopPropagation();if(stop==null){stop=Math.min(12,((now()-base)%14))}else{stop=null;base=now()}go.textContent=stop==null?'가슴압박 시작!':'다시 해 보기'});
+  function f(){const m=stop!=null?stop:Math.min(12,((now()-base)%14));g.clearRect(0,0,1360,560);
+    for(const [a,b,c,l] of Z){g.fillStyle=c;g.globalAlpha=.14;g.fillRect(mx(a),250,mx(b)-mx(a),90);g.globalAlpha=1;g.fillRect(mx(a),250,mx(b)-mx(a),8);g.font='800 25px sans-serif';g.textAlign='center';g.fillText(l,(mx(a)+mx(b))/2,310)}
+    g.fillStyle='#4B5563';g.font='700 24px sans-serif';for(const k of [0,4,6,10]){g.fillText(k+'분',mx(k),385);g.fillRect(mx(k)-1,240,2,110)}
+    g.fillStyle='#141A22';g.fillRect(mx(0),236,mx(m)-mx(0),6);g.beginPath();g.arc(mx(m),239,14,0,7);g.fill();
+    const mm=Math.floor(m),ss=Math.floor((m-mm)*60),col=m<4?'#169B62':m<6?'#E89B0C':m<10?'#F26B1D':'#E0262F';
+    g.font='66px "Black Han Sans",sans-serif';g.textAlign='left';g.fillStyle=col;g.fillText(`심정지 후 ${mm}:${String(ss).padStart(2,'0')}`,80,150);
+    g.font='800 30px sans-serif';g.fillStyle='#141A22';g.textAlign='right';
+    g.fillText(stop!=null?(m<4?'잘했어요! 뇌를 지킬 수 있는 시간이에요':'늦었어요 — 4분 안에 시작해야 해요'):'버튼을 눌러 가슴압박을 시작하세요',1280,140);
+    g.textAlign='left';g.font='600 20px sans-serif';g.fillStyle='#9CA3AF';g.fillText('교육용 개념도',80,500);
+    if(!STILL)requestAnimationFrame(f)}f();
+}
+if(M==='aed'){ /* 생존율 그래프 — 마우스를 올리면 그 시간의 값 */
+  fit.innerHTML=`<div class="card" style="left:0;top:0;width:1360px;height:660px"></div>`;
+  const g=mk(1360,660);let hv=null;
+  const P=[[0,92],[1,86],[2,80],[3,68],[4,55],[5,43],[6,32],[7,22],[8,13],[9,6],[10,0]],X0=140,Y0=560,W=1100,H=430,px=m=>X0+W*m/10,py=v=>Y0-H*v/100;
+  const val=m=>{const i=Math.min(9,Math.floor(m)),k=m-i;return P[i][1]+(P[i+1][1]-P[i][1])*k};
+  addEventListener('pointermove',e=>{const [x,y]=local(e);const m=(x-X0)/W*10;hv=m>=0&&m<=10&&y>60&&y<Y0+20?m:null});
+  addEventListener('pointerleave',()=>hv=null);
+  function f(){const t=now(),u=Math.min(1,(t%9)/5),end=hv!=null?10:u*10;g.clearRect(0,0,1360,660);
+    g.strokeStyle='#E5E7EB';g.lineWidth=1;g.fillStyle='#6B7280';g.font='600 22px sans-serif';
+    for(let v=0;v<=100;v+=20){g.beginPath();g.moveTo(X0,py(v));g.lineTo(X0+W,py(v));g.stroke();g.textAlign='right';g.fillText(v+'%',X0-14,py(v)+8)}
+    g.textAlign='center';for(let m=0;m<=10;m+=2)g.fillText(m+'분',px(m),Y0+36);
+    g.lineWidth=7;g.strokeStyle='#E0262F';g.beginPath();
+    for(let i=0;i<P.length;i++){const [m,v]=P[i];if(m>end){const [m0,v0]=P[i-1],k=(end-m0)/(m-m0);g.lineTo(px(end),py(v0+(v-v0)*k));break}i?g.lineTo(px(m),py(v)):g.moveTo(px(m),py(v))}g.stroke();
+    const dot=(m,v,txt,col)=>{if(end<m)return;g.fillStyle=col;g.beginPath();g.arc(px(m),py(v),14,0,7);g.fill();g.font='52px "Black Han Sans",sans-serif';const r=m>6;g.textAlign=r?'right':'left';g.fillText(txt,px(m)+(r?-26:26),py(v)-(r?40:14))};
+    dot(2,80,'2분 · 80%','#169B62');dot(10,0,'10분 · 0%','#E0262F');
+    if(hv!=null){const v=val(hv),x=px(hv),y=py(v);g.strokeStyle='#1F6FD1';g.lineWidth=2;g.setLineDash([6,6]);g.beginPath();g.moveTo(x,Y0);g.lineTo(x,y);g.stroke();g.setLineDash([]);
+      g.fillStyle='#1F6FD1';g.beginPath();g.arc(x,y,10,0,7);g.fill();const bx=Math.min(x+20,X0+W-240);g.fillStyle='#1F6FD1';g.beginPath();g.roundRect(bx,y-90,230,70,12);g.fill();
+      g.fillStyle='#fff';g.font='800 28px sans-serif';g.textAlign='left';g.fillText(`${hv.toFixed(1)}분 → ${Math.round(v)}%`,bx+18,y-45)}
+    g.font='600 20px sans-serif';g.fillStyle='#9CA3AF';g.textAlign='left';g.fillText('마우스를 그래프 위에 올려 보세요 · 교안 수치를 잇는 교육용 개념도',X0,40);
+    if(!STILL)requestAnimationFrame(f)}f();
+}
+if(window.parent!==window){const fwd=(key,ev)=>{try{parent.document.dispatchEvent(new KeyboardEvent('keydown',{key,code:ev&&ev.code,shiftKey:ev&&ev.shiftKey,bubbles:true}));parent.focus()}catch(e){}};
+  addEventListener('keydown',ev=>{ev.preventDefault();fwd(ev.key,ev)});addEventListener('click',()=>fwd('ArrowRight'))}
+})();
+</script></body></html>
