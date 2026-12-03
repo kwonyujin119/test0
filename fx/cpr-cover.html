@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>응급처치 표지 — 3D 심장</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#070B14;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#fff;user-select:none}
+#fit{position:absolute;left:0;top:0;width:1040px;height:1080px;transform-origin:0 0}
+canvas{position:absolute;left:0;top:0}
+#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.95),rgba(140,200,255,.55) 30%,transparent 65%);opacity:0;pointer-events:none}
+#st{position:absolute;left:50%;top:70px;transform:translateX(-50%);display:flex;gap:10px}
+#st div{padding:10px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.25);font-weight:800;font-size:22px;color:rgba(255,255,255,.55);background:rgba(255,255,255,.04);transition:.4s}
+#st div.on{color:#070B14;border-color:transparent}
+#st .vf.on{background:#FF3B4E}#st .sh.on{background:#FFD23F}#st .ok.on{background:#39D98A}
+#hint{position:absolute;left:0;right:0;top:640px;text-align:center;font-size:24px;font-weight:800;color:#fff;opacity:.85;animation:bl 1.6s ease-in-out infinite}
+@keyframes bl{50%{opacity:.35}}
+#mon{position:absolute;left:60px;right:60px;top:740px;height:250px;border-radius:26px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.15);overflow:hidden}
+#bpm{position:absolute;right:90px;top:760px;text-align:right}
+#bpm .n{font-family:"Black Han Sans",sans-serif;font-size:76px;line-height:1}
+#bpm .l{font-size:18px;font-weight:800;opacity:.7}
+#rl{position:absolute;left:92px;top:762px;font-size:22px;font-weight:800}
+</style></head><body><div id="fit">
+<canvas id="hc" width="1040" height="720"></canvas><div id="flash"></div>
+<div id="st"><div class="vf">심실세동</div><div class="sh">전기충격</div><div class="ok">정상 리듬</div></div>
+<div id="hint">♥ 심장을 눌러 전기충격!</div>
+<div id="mon"><canvas id="ec" width="920" height="250"></canvas></div><div id="rl"></div><div id="bpm"><div class="n">0</div><div class="l">BPM</div></div>
+</div>
+<script>
+(function(){
+const q=new URLSearchParams(location.search),STILL=q.get('still')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fit=document.getElementById('fit');function rs(){const k=Math.min(innerWidth/1040,innerHeight/1080);fit.style.transform=`translate(${(innerWidth-1040*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`;fit._k=k}addEventListener('resize',rs);rs();
+/* 3D 심장 입자 */
+const hc=document.getElementById('hc'),g=hc.getContext('2d'),P=[];let sd=7;const R=()=>((sd=sd*16807%2147483647)/2147483647);
+for(let i=0;i<2600;i++){const t=R()*Math.PI*2,r=Math.sqrt(R());const hx=16*Math.pow(Math.sin(t),3),hy=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+  const z=(R()*2-1)*Math.sqrt(1-r*r)*7;P.push([hx*r,-hy*r+2,z,R()])}
+let mode='vf',tm=0,last=performance.now(),rotY=0,mx=0,my=0,beat=0,shockT=-9;
+const ST=document.getElementById('st').children,hint=document.getElementById('hint'),fl=document.getElementById('flash'),bpmN=document.querySelector('#bpm .n'),rl=document.getElementById('rl');
+function setMode(m){mode=m;tm=0;ST[0].className='vf'+(m==='vf'?' on':'');ST[1].className='sh'+(m==='shock'?' on':'');ST[2].className='ok'+(m==='ok'?' on':'');hint.style.display=m==='vf'?'':'none';
+  rl.textContent=m==='vf'?'심실세동 — 심장이 떨기만 해요':m==='shock'?'전기충격!':'정상 리듬 — 다시 뛰어요';rl.style.color=m==='vf'?'#FF6B7A':m==='shock'?'#FFD23F':'#39D98A'}
+function shock(){if(mode!=='vf')return;setMode('shock');shockT=0;fl.style.transition='none';fl.style.opacity=1;requestAnimationFrame(()=>{fl.style.transition='opacity .9s';fl.style.opacity=0});setTimeout(()=>setMode('ok'),900)}
+setMode('vf');
+addEventListener('pointermove',e=>{const k=fit._k||1;mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
+hc.addEventListener('click',e=>{e.stopPropagation();shock()});
+/* 심전도 */
+const ec=document.getElementById('ec'),eg=ec.getContext('2d'),buf=new Array(920).fill(125);let ex=0,ph=0;
+function ecgY(dt){if(mode==='vf'){ph+=dt;return 125+Math.sin(ph*31)*38*Math.sin(ph*3.1)+Math.sin(ph*47+1)*22+(Math.random()-.5)*10}
+  if(mode==='shock')return 125+(Math.random()-.5)*200;ph+=dt;const p=(ph%(60/78))/(60/78)*240;
+  if(p<20)return 125;if(p<30)return 125-10*Math.sin((p-20)/10*Math.PI);if(p<40)return 125;if(p<46)return 125+14*(p-40)/6;if(p<54)return 139-150*((p-46)/8);if(p<62)return -11+176*((p-54)/8);if(p<68)return 165-40*((p-62)/6);if(p>80&&p<110)return 125-14*Math.sin((p-80)/30*Math.PI);return 125}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;tm+=dt;
+  if(mode==='vf'&&tm>7)shock(); if(mode==='ok'&&tm>9)setMode('vf');
+  const bp=mode==='ok'?((tm*78/60)%1):0;beat=mode==='ok'?Math.exp(-bp*7):0;
+  rotY+=dt*(mode==='vf'?.25:.5);const ay=rotY+mx*1.2,ax=-my*.8+.15;
+  g.clearRect(0,0,1040,720);g.globalCompositeOperation='lighter';
+  const sc=17*(1+beat*.12),cx=520,cy=360,ca=Math.cos(ay),sa=Math.sin(ay),cb=Math.cos(ax),sb=Math.sin(ax);
+  for(const p of P){let x=p[0],y=p[1],z=p[2];
+    if(mode==='vf'){x+=Math.sin(now*.02+p[3]*40)*.6;y+=Math.cos(now*.023+p[3]*31)*.6}
+    if(mode==='shock'){x*=1.1;y*=1.1}
+    const x1=x*ca+z*sa,z1=-x*sa+z*ca,y1=y*cb-z1*sb,z2=y*sb+z1*cb,pr=600/(600+z2*sc);
+    const X=cx+x1*sc*pr,Y=cy+y1*sc*pr,a=mode==='vf'?.5+.3*p[3]:.7+.3*beat;
+    g.fillStyle=mode==='shock'?`rgba(255,240,170,${a})`:`rgba(255,${60+80*p[3]*beat|0},${80+40*p[3]|0},${a})`;const s=(1.9+p[3]*2.2)*pr;g.fillRect(X-s/2,Y-s/2,s,s)}
+  g.globalCompositeOperation='source-over';
+  const gr=g.createRadialGradient(cx,cy,10,cx,cy,330);gr.addColorStop(0,`rgba(255,59,78,${.10+beat*.25})`);gr.addColorStop(1,'rgba(255,59,78,0)');g.fillStyle=gr;g.fillRect(0,0,1040,720);
+  // 심전도 그리기
+  for(let k=0;k<4;k++){buf[ex]=ecgY(dt/4);ex=(ex+1)%920}
+  eg.clearRect(0,0,920,250);eg.strokeStyle=mode==='vf'?'#FF6B7A':mode==='shock'?'#FFD23F':'#39D98A';eg.lineWidth=3.5;eg.shadowColor=eg.strokeStyle;eg.shadowBlur=14;eg.beginPath();
+  for(let i=0;i<920;i++){const j=(ex+i)%920;i?eg.lineTo(i,buf[j]):eg.moveTo(i,buf[j])}eg.stroke();eg.shadowBlur=0;
+  bpmN.textContent=mode==='ok'?78:mode==='vf'?'--':'⚡';bpmN.style.color=eg.strokeStyle;
+  if(!STILL)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+if(window.parent!==window){const fwd=(key,ev)=>{try{parent.document.dispatchEvent(new KeyboardEvent('keydown',{key,code:ev&&ev.code,shiftKey:ev&&ev.shiftKey,bubbles:true}));parent.focus()}catch(e){}};
+  addEventListener('keydown',ev=>{ev.preventDefault();fwd(ev.key,ev)});addEventListener('click',()=>fwd('ArrowRight'))}
+})();
+</script></body></html>
