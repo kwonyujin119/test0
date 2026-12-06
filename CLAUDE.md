@@ -47,7 +47,7 @@ GitHub 로그인이나 `gh` 설치를 사용자에게 부탁하지 않는다.
     | 구급대원 | **흰색**(가벼운 안전모형) | `3-role-colors-table.png` |
   - 소방청 2021 보도자료 표는 지휘관을 「청색」, 형광오렌지를 「구조」로 적었지만 **교관 기준이 우선**한다(지휘관 청록, 형광오렌지 = 운전원 · 생활안전대 · 특수차).
   - 그림을 만들 때 해당 직무의 기준 그림을 `reference_images` 로 함께 넘긴다.
-  - **복장 · 계급장 · 심벌 · 부착물 전체 기준은 `docs/fire-ref.md` 를 먼저 읽는다**(그림 `assets/fire-ref/` 64장, 데이터 `assets/fire-ref/index.json`, 교안 `001. 소방 레퍼런스`). 이 자료의 지휘관 헬멧 시안은 청색이므로 색은 위 표(청록)를 따른다.
+  - **복장 · 계급장 · 심벌 · 부착물 전체 기준은 `docs/fire-ref.md` 를 먼저 읽는다**(그림 `assets/fire-ref/` 64장, 데이터 `assets/fire-ref/index.json`, 교안 `001. 소방 레퍼런스`). 지휘관 헬멧 그림은 청록으로 바꾼 `assets/fire-ref/helmet-cmd*-teal.webp` · `coat-lead-teal.webp` 를 쓴다(-teal 이 없는 원본은 청색이라 넘기지 않는다).
 
 ## 에이전트 구성
 
