@@ -15,6 +15,8 @@
 
 ### HTML v2 와 교관 기준이 다른 곳 (꼭 지킬 것)
 
+> 2026-12-06 사용자 지시: 헬멧 형태 기준은 `001. 소방 레퍼런스` 8쪽 시안(`helmet4-*-sheet.webp`)이다. 아래 `helmet-cmd*` · `helmet-fire*` · `helmet-rescue*` 4방향 시안(안면렌즈형)은 이전 자료로만 남긴다.
+
 | 항목 | HTML v2 | 따를 기준 |
 |---|---|---|
 | 지휘관 헬멧 색 | 청색(로열블루, `#1f4fa8`) — 원본 `helmet-cmd*.webp`, `coat-lead.webp` 는 청색. 2026-12-06 청록으로 색을 바꾼 `*-teal.webp` 를 만들어 교안 · 표에는 이것을 씀 | **청록(하늘색에 가까운 청록)**. 형태는 `helmet-cmd*` 를 보되, 색은 `assets/fire-ref/ref-cmd-teal.png` 를 `reference_images` 로 함께 넘기고 프롬프트에 `teal (sky-blue-leaning)` 으로 적는다. 청색 시안만 넘기면 청색 헬멧이 나온다 |
@@ -25,9 +27,9 @@
 
 | 직무 | 헬멧 | 방화복 반사띠 | 기준 그림(`reference_images`) |
 |---|---|---|---|
-| 지휘관(현장대응단장 · 지휘팀장 · 센터장 · 선착대장) | 청록 · 투명 안면보호구 · 황갈색 목 덮개 | 형광주황 | `assets/fire-ref/ref-cmd-teal.png` (+ 형태 · 색 `helmet-cmd-teal.webp`) |
-| 화재진압대원 | 검정 유광 | 형광연두 | `assets/fire-ref/helmet-fire.webp`, `coat-crew.webp` |
-| 구조대원 | 빨강 · 목 덮개 황색(황갈색) | 형광연두 | `assets/fire-ref/helmet-rescue.webp` |
+| 지휘관(현장대응단장 · 지휘팀장 · 센터장 · 선착대장) | 청록 · 황갈색 목 덮개 | 형광주황 | `assets/fire-ref/helmet4-teal-sheet.webp` (+ 색 `ref-cmd-teal.png`) |
+| 화재진압대원 | 검정 유광 | 형광연두 | `assets/fire-ref/helmet4-black-sheet.webp`, `coat-crew.webp` |
+| 구조대원 | 빨강 · 목 덮개 황색(황갈색) | 형광연두 | `assets/fire-ref/helmet4-red-sheet.webp` |
 | 운전원 · 생활안전 · 특수차 | 형광오렌지, 고글형(Dräger HPS 3500 형태) | 형광연두 | `assets/fire-ref/helmet-special.webp` |
 | 구급대원 | 흰색, 가벼운 안전모형(SCA1205XR 형태) | — | `assets/fire-ref/helmet-ems.webp` |
 
@@ -39,7 +41,7 @@
 ### 영어 프롬프트 기본 문장 (교관 기준 반영)
 
 ```
-Helmet: Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent yellow-green reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.
+Helmet: Korean fire service helmet, NO brim, rounded glossy shell with a raised ridge running front-to-back over the crown and molded ribs, no visible face visor, gold eagle-wing Korean fire service emblem at the front center (shape only, no readable text), fluorescent yellow-green reflective strips: one short strip on each side of the emblem at the front, two horizontal strips across the back, three slanted strips on each side, black side bracket at ear level, tan fabric neck curtain hanging to the shoulders, black chin strap with buckle. Shape reference: assets/fire-ref/helmet4-teal-sheet.webp.
 Helmet color by role: incident commander = glossy TEAL (sky-blue-leaning teal, not royal blue); fire suppression = glossy black; rescue = glossy red; driver / community safety / special vehicle crew = fluorescent orange technical-rescue helmet with goggles; EMS = white lightweight safety helmet.
 Turnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots. Reflective bands: fluorescent orange for commanders, fluorescent yellow-green for crew.
 Avoid: American brimmed helmet, construction hard hat, yellow American turnout gear, royal-blue commander helmet, the word FIRE or any readable text, logos of real companies, aged or weathered faces.
