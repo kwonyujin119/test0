@@ -1,0 +1,217 @@
+{
+ "title": "307. 현장 지휘 훈련",
+ "theme": "clean",
+ "transition": "fade",
+ "decor": "none",
+ "created": "2026-12-06T13:00:00.000Z",
+ "modified": "2026-12-06T13:00:00.000Z",
+ "footer": {
+  "text": "현장 지휘 훈련",
+  "num": false,
+  "total": false,
+  "skipFirst": true
+ },
+ "titleFont": "sans",
+ "bodyFont": "sans",
+ "colors": {
+  "accent": "#FF8A4C",
+  "accent2": "#2457D6",
+  "title": "#E8ECF4",
+  "fg": "#E8ECF4",
+  "muted": "#9AA3B2",
+  "surface": "#131926",
+  "bg": "#090C14"
+ },
+ "slides": [
+  {
+   "id": "fcs01",
+   "notes": "[1분] 현장 지휘 훈련 — 인천 서부산업단지 공장 화재(SCN-01).\n「예고 영상 보기」: 약 1분 예고(v.opening). 「훈련 시작」: 현장 지휘 훈련 본편(v.b6).\n두 버튼 모두 새 창으로 열립니다. 소리를 켜고 시작하세요.",
+   "elements": [
+    {
+     "id": "fc0001",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/field-command/cover.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "fc0002",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 0.62,
+     "type": "shape",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "shape": "rect",
+     "fill": "#090C14",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "fc0003",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 250,
+     "w": 1400,
+     "h": 50,
+     "role": "text",
+     "html": "FIELD COMMAND TRAINING · SCN-01",
+     "style": {
+      "fontSize": 30,
+      "color": "#FF8A4C",
+      "bold": true,
+      "lineHeight": 1.3
+     }
+    },
+    {
+     "id": "fc0004",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 310,
+     "w": 1400,
+     "h": 170,
+     "role": "text",
+     "html": "현장 지휘 훈련",
+     "style": {
+      "fontSize": 110,
+      "color": "#E8ECF4",
+      "bold": true,
+      "lineHeight": 1.3,
+      "anim": "rise",
+      "enter": true,
+      "delay": 0.2
+     }
+    },
+    {
+     "id": "fc0005",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 124,
+     "y": 478,
+     "w": 220,
+     "h": 10,
+     "shape": "rect",
+     "fill": "#FF8A4C",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "fc0006",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 520,
+     "w": 1400,
+     "h": 120,
+     "role": "text",
+     "html": "인천 서부산업단지 공장 화재<br>예고 영상으로 상황을 보고, 훈련에서 직접 지휘합니다",
+     "style": {
+      "fontSize": 38,
+      "color": "#E8ECF4",
+      "bold": false,
+      "lineHeight": 1.5
+     }
+    },
+    {
+     "id": "fc0007",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 720,
+     "w": 620,
+     "h": 110,
+     "role": "text",
+     "html": "<a href=\"https://kwonyujin119.github.io/test0/sim/field-command/opening.html\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:rgba(232,236,244,.12);color:#E8ECF4;text-decoration:none;font-weight:900;padding:18px 40px;border-radius:999px;box-shadow:inset 0 0 0 2px #E8ECF4\">▶ 예고 영상 보기</a>",
+     "style": {
+      "fontSize": 38,
+      "color": "#E8ECF4",
+      "bold": true,
+      "lineHeight": 1.2
+     }
+    },
+    {
+     "id": "fc0008",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 700,
+     "y": 720,
+     "w": 700,
+     "h": 110,
+     "role": "text",
+     "html": "<a href=\"https://kwonyujin119.github.io/test0/sim/field-command/b6.html\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#FF8A4C;color:#1A0C04;text-decoration:none;font-weight:900;padding:18px 40px;border-radius:999px;box-shadow:0 10px 30px rgba(255,138,76,.45)\">▶ 훈련 시작</a>",
+     "style": {
+      "fontSize": 38,
+      "color": "#1A0C04",
+      "bold": true,
+      "lineHeight": 1.2
+     }
+    },
+    {
+     "id": "fc0009",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 880,
+     "w": 1500,
+     "h": 90,
+     "role": "text",
+     "html": "새 창으로 열립니다 · 소리를 켜고 보세요 · 휴대폰도 같은 주소<br>훈련 화면의 「전체 화면으로 보기」로 화면을 꽉 채울 수 있습니다",
+     "style": {
+      "fontSize": 24,
+      "color": "#9AA3B2",
+      "bold": false,
+      "lineHeight": 1.5
+     }
+    }
+   ],
+   "bg": {
+    "color": "#090C14"
+   },
+   "transition": "fade",
+   "decor": "none"
+  }
+ ]
+}
