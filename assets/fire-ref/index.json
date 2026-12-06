@@ -1,0 +1,1992 @@
+{
+ "title": "소방 이미지 기준 v2",
+ "source": "소방_이미지_기준_v2.html (2026-12-05 사용자 제공)",
+ "status": {
+  "ok": "확정",
+  "photo": "사진 확정",
+  "check": "확인 필요",
+  "bad": "틀린 예",
+  "generated": "생성 시안"
+ },
+ "sections": [
+  {
+   "no": 1,
+   "key": "symbol",
+   "title": "심벌",
+   "lead": "앱 화면(홈·메뉴·보고서)에만 씁니다. 장면 이미지 안에는 기관 로고를 넣지 않고, 헬멧·모자·흉장의 금색 소방 휘장만 작게 형태로 그립니다(글자 없음).",
+   "cards": [
+    {
+     "id": "sym-ictc",
+     "name": "지휘역량강화센터",
+     "status": "ok",
+     "fit": "contain",
+     "spec": [
+      [
+       "쓰는 곳",
+       "홈 화면 중앙 심벌, 앱 아이콘"
+      ],
+      [
+       "원본",
+       "로고 자료(v2) 1-1 ~ 1-3"
+      ]
+     ],
+     "img": "assets/fire-ref/sym-ictc.png",
+     "statusLabel": "확정"
+    },
+    {
+     "id": "sym-ifa",
+     "name": "인천소방학교",
+     "status": "ok",
+     "fit": "contain",
+     "spec": [
+      [
+       "쓰는 곳",
+       "홈 화면 하단 기관 표기"
+      ],
+      [
+       "원본",
+       "로고 자료(v2) 2-1 ~ 2-3"
+      ]
+     ],
+     "img": "assets/fire-ref/sym-ifa.png",
+     "statusLabel": "확정"
+    },
+    {
+     "id": "sym-hq",
+     "name": "인천소방본부",
+     "status": "ok",
+     "fit": "contain",
+     "spec": [
+      [
+       "쓰는 곳",
+       "홈 화면 하단 기관 표기"
+      ],
+      [
+       "원본",
+       "로고 자료(v2) 3-1 ~ 3-3"
+      ]
+     ],
+     "img": "assets/fire-ref/sym-hq.png",
+     "statusLabel": "확정"
+    },
+    {
+     "id": "sym-badge",
+     "name": "소방 마크(새매)",
+     "status": "photo",
+     "fit": "contain",
+     "swatch": "#f0c419",
+     "spec": [
+      [
+       "형태",
+       "금색 새매와 펼친 날개, 중앙 횃불 문양, 아래 관창 두 개"
+      ],
+      [
+       "쓰는 곳",
+       "헬멧 정면 중앙, 활동모 정면, 기동복 가슴 흉장 — 작게"
+      ],
+      [
+       "이미지 규칙",
+       "형태만, 세부 문양은 읽히지 않을 만큼 작게"
+      ],
+      [
+       "원본",
+       "사용자 첨부 이미지"
+      ]
+     ],
+     "img": "assets/fire-ref/sym-badge.png",
+     "statusLabel": "사진 확정"
+    },
+    {
+     "id": "sym-kfs",
+     "name": "대한민국 소방 마크(119)",
+     "status": "photo",
+     "fit": "contain",
+     "swatch": "#2b2f8f",
+     "spec": [
+      [
+       "형태",
+       "은색 육각 별 테두리 + 남색 육각 판 + 주황 원(대한민국소방 / KOREA FIRE SERVICE) + 가운데 119"
+      ],
+      [
+       "대조 기준",
+       "별표 5 소매표장. 원형 안에 대한민국소방 글자와 119 도안. 규격 75 × 88 mm"
+      ],
+      [
+       "이미지 규칙",
+       "패치·차량에 작게, 글자는 읽히지 않게"
+      ],
+      [
+       "원본",
+       "사용자 첨부 이미지"
+      ]
+     ],
+     "img": "assets/fire-ref/sym-kfs.png",
+     "statusLabel": "사진 확정"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "key": "helmet",
+   "title": "헬멧",
+   "lead": "청색 지휘관·검정 진압대원·적색 구조대원은 프로젝트의 방화헬멧 형태로 표현합니다. 흰색 구급대원과 형광주황 생활안전대·특수차는 비화재 현장용 안전헬멧으로 모델별 셸과 부품을 구분했습니다. 장비 모델은 조달 규격서와 제품 자료에서 확인한 제작 참고 사례입니다. 각 모델의 정면·후면·좌측면·우측면 순서이며 방향은 착용자 기준입니다. 방화헬멧의 후면 스티커와 부품 배치는 훈련용 재구성입니다.",
+   "common": [
+    [
+     "방화헬멧",
+     "청색·검정·적색 시안에 적용. 깊게 내려오는 셸, 큰 안면 보호렌즈, 아라미드계 목덮개, 턱끈"
+    ],
+    [
+     "구급 안전헬멧",
+     "흰색 SCA1205XR 참고. 얕은 폴리카보네이트 셸, 개폐형 통기구, 반사표시, 4점 턱끈 및 턱받침"
+    ],
+    [
+     "기술구조 안전헬멧",
+     "형광주황 Dräger HPS 3500 참고. 짧은 물받이형 앞턱, 환기부, 눈을 보호하는 고글 및 조절식 턱끈"
+    ],
+    [
+     "소속기관별 장비",
+     "특정 생활안전대·특수차의 지급 모델은 공개 자료로 확인되지 않았습니다. 형광주황은 훈련 프로젝트 기준입니다."
+    ]
+   ],
+   "cards": [
+    {
+     "id": "helmet-rescue",
+     "name": "구조대원 — 적색 · 정면",
+     "status": "generated",
+     "swatch": "#d8322a",
+     "spec": [
+      [
+       "방향·디테일",
+       "금색 새매 표장, 좌우 반사표시, 투명 곡면 안면렌즈"
+      ],
+      [
+       "셸",
+       "적색 유광"
+      ],
+      [
+       "목 덮개",
+       "황갈색(기본)"
+      ],
+      [
+       "방화복 띠",
+       "구조대원은 형광연두"
+      ]
+     ],
+     "prompts": [
+      [
+       "단독 상반신",
+       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (rescue team member, late 20s), calm and focused.\nHelmet: glossy red shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent yellow-green.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-rescue.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-rescue-view-1",
+     "name": "구조대원 — 적색 · 후면",
+     "status": "generated",
+     "swatch": "#d8322a",
+     "spec": [
+      [
+       "방향·디테일",
+       "셸 뒤쪽, 후두부 조절부와 황갈색 목덮개"
+      ],
+      [
+       "셸",
+       "적색 유광"
+      ],
+      [
+       "목 덮개",
+       "황갈색(기본)"
+      ],
+      [
+       "방화복 띠",
+       "구조대원은 형광연두"
+      ]
+     ],
+     "prompts": [
+      [
+       "단독 상반신",
+       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (rescue team member, late 20s), calm and focused.\nHelmet: glossy red shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent yellow-green.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-rescue-view-1.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-rescue-view-2",
+     "name": "구조대원 — 적색 · 좌측면",
+     "status": "generated",
+     "swatch": "#d8322a",
+     "spec": [
+      [
+       "방향·디테일",
+       "바이저 힌지, 측면 반사표시와 목덮개"
+      ],
+      [
+       "셸",
+       "적색 유광"
+      ],
+      [
+       "목 덮개",
+       "황갈색(기본)"
+      ],
+      [
+       "방화복 띠",
+       "구조대원은 형광연두"
+      ]
+     ],
+     "prompts": [
+      [
+       "단독 상반신",
+       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (rescue team member, late 20s), calm and focused.\nHelmet: glossy red shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent yellow-green.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-rescue-view-2.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-rescue-view-3",
+     "name": "구조대원 — 적색 · 우측면",
+     "status": "generated",
+     "swatch": "#d8322a",
+     "spec": [
+      [
+       "방향·디테일",
+       "바이저 힌지, 측면 반사표시와 턱끈"
+      ],
+      [
+       "셸",
+       "적색 유광"
+      ],
+      [
+       "목 덮개",
+       "황갈색(기본)"
+      ],
+      [
+       "방화복 띠",
+       "구조대원은 형광연두"
+      ]
+     ],
+     "prompts": [
+      [
+       "단독 상반신",
+       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (rescue team member, late 20s), calm and focused.\nHelmet: glossy red shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent yellow-green.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-rescue-view-3.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-cmd",
+     "name": "지휘관 — 청색 · 정면",
+     "status": "generated",
+     "swatch": "#1f4fa8",
+     "spec": [
+      [
+       "방향·디테일",
+       "금색 새매 표장, 좌우 반사표시, 투명 곡면 안면렌즈"
+      ],
+      [
+       "셸",
+       "청색 유광"
+      ],
+      [
+       "나머지",
+       "구조대원 헬멧과 같음"
+      ],
+      [
+       "적용",
+       "현장지휘관·지휘대장·선착대장(P02)"
+      ],
+      [
+       "방화복 띠",
+       "형광주황"
+      ]
+     ],
+     "prompts": [
+      [
+       "사진 색만 바꾸기",
+       "Edit the attached reference photo (Korean rescue firefighters saluting). Keep composition, people, faces, pose, lighting and every piece of equipment exactly the same. Change ONLY: helmet shell color to glossy blue (royal/navy blue); turnout reflective bands to fluorescent orange. Role: incident commanders.\n\nHelmet rule: Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout rule: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ],
+      [
+       "단독 상반신",
+       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (incident commander, late 30s), calm and focused.\nHelmet: glossy blue shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent orange.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-cmd.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-cmd-view-1",
+     "name": "지휘관 — 청색 · 후면",
+     "status": "generated",
+     "swatch": "#1f4fa8",
+     "spec": [
+      [
+       "방향·디테일",
+       "셸 뒤쪽과 목덮개"
+      ],
+      [
+       "셸",
+       "청색 유광"
+      ],
+      [
+       "나머지",
+       "구조대원 헬멧과 같음"
+      ],
+      [
+       "적용",
+       "현장지휘관·지휘대장·선착대장(P02)"
+      ],
+      [
+       "방화복 띠",
+       "형광주황"
+      ]
+     ],
+     "prompts": [
+      [
+       "사진 색만 바꾸기",
+       "Edit the attached reference photo (Korean rescue firefighters saluting). Keep composition, people, faces, pose, lighting and every piece of equipment exactly the same. Change ONLY: helmet shell color to glossy blue (royal/navy blue); turnout reflective bands to fluorescent orange. Role: incident commanders.\n\nHelmet rule: Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout rule: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ],
+      [
+       "단독 상반신",
+       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (incident commander, late 30s), calm and focused.\nHelmet: glossy blue shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent orange.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-cmd-view-1.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-cmd-view-2",
+     "name": "지휘관 — 청색 · 좌측면",
+     "status": "generated",
+     "swatch": "#1f4fa8",
+     "spec": [
+      [
+       "방향·디테일",
+       "안면렌즈 힌지, 측면 반사표시"
+      ],
+      [
+       "셸",
+       "청색 유광"
+      ],
+      [
+       "나머지",
+       "구조대원 헬멧과 같음"
+      ],
+      [
+       "적용",
+       "현장지휘관·지휘대장·선착대장(P02)"
+      ],
+      [
+       "방화복 띠",
+       "형광주황"
+      ]
+     ],
+     "prompts": [
+      [
+       "사진 색만 바꾸기",
+       "Edit the attached reference photo (Korean rescue firefighters saluting). Keep composition, people, faces, pose, lighting and every piece of equipment exactly the same. Change ONLY: helmet shell color to glossy blue (royal/navy blue); turnout reflective bands to fluorescent orange. Role: incident commanders.\n\nHelmet rule: Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout rule: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ],
+      [
+       "단독 상반신",
+       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (incident commander, late 30s), calm and focused.\nHelmet: glossy blue shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent orange.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-cmd-view-2.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-cmd-view-3",
+     "name": "지휘관 — 청색 · 우측면",
+     "status": "generated",
+     "swatch": "#1f4fa8",
+     "spec": [
+      [
+       "방향·디테일",
+       "안면렌즈 힌지, 측면 반사표시"
+      ],
+      [
+       "셸",
+       "청색 유광"
+      ],
+      [
+       "나머지",
+       "구조대원 헬멧과 같음"
+      ],
+      [
+       "적용",
+       "현장지휘관·지휘대장·선착대장(P02)"
+      ],
+      [
+       "방화복 띠",
+       "형광주황"
+      ]
+     ],
+     "prompts": [
+      [
+       "사진 색만 바꾸기",
+       "Edit the attached reference photo (Korean rescue firefighters saluting). Keep composition, people, faces, pose, lighting and every piece of equipment exactly the same. Change ONLY: helmet shell color to glossy blue (royal/navy blue); turnout reflective bands to fluorescent orange. Role: incident commanders.\n\nHelmet rule: Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout rule: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ],
+      [
+       "단독 상반신",
+       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (incident commander, late 30s), calm and focused.\nHelmet: glossy blue shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent orange.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-cmd-view-3.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-fire",
+     "name": "진압대원 — 검정 · 정면",
+     "status": "generated",
+     "swatch": "#16181b",
+     "spec": [
+      [
+       "방향·디테일",
+       "금색 새매 표장, 좌우 반사표시, 투명 곡면 안면렌즈"
+      ],
+      [
+       "셸",
+       "검정 유광"
+      ],
+      [
+       "나머지",
+       "구조대원 헬멧과 같음"
+      ],
+      [
+       "적용",
+       "진압대원"
+      ],
+      [
+       "방화복 띠",
+       "형광연두"
+      ]
+     ],
+     "prompts": [
+      [
+       "사진 색만 바꾸기",
+       "Edit the attached reference photo (Korean rescue firefighters saluting). Keep composition, people, faces, pose, lighting and every piece of equipment exactly the same. Change ONLY: helmet shell color to glossy black; turnout reflective bands to fluorescent yellow-green. Role: fire suppression crew.\n\nHelmet rule: Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout rule: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ],
+      [
+       "단독 상반신",
+       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (fire suppression crew member, late 20s), calm and focused.\nHelmet: glossy black shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent yellow-green.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-fire.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-fire-view-1",
+     "name": "진압대원 — 검정 · 후면",
+     "status": "generated",
+     "swatch": "#16181b",
+     "spec": [
+      [
+       "방향·디테일",
+       "셸 뒤쪽과 목덮개"
+      ],
+      [
+       "셸",
+       "검정 유광"
+      ],
+      [
+       "나머지",
+       "구조대원 헬멧과 같음"
+      ],
+      [
+       "적용",
+       "진압대원"
+      ],
+      [
+       "방화복 띠",
+       "형광연두"
+      ]
+     ],
+     "prompts": [
+      [
+       "사진 색만 바꾸기",
+       "Edit the attached reference photo (Korean rescue firefighters saluting). Keep composition, people, faces, pose, lighting and every piece of equipment exactly the same. Change ONLY: helmet shell color to glossy black; turnout reflective bands to fluorescent yellow-green. Role: fire suppression crew.\n\nHelmet rule: Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout rule: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ],
+      [
+       "단독 상반신",
+       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (fire suppression crew member, late 20s), calm and focused.\nHelmet: glossy black shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent yellow-green.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-fire-view-1.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-fire-view-2",
+     "name": "진압대원 — 검정 · 좌측면",
+     "status": "generated",
+     "swatch": "#16181b",
+     "spec": [
+      [
+       "방향·디테일",
+       "안면렌즈 힌지, 측면 반사표시"
+      ],
+      [
+       "셸",
+       "검정 유광"
+      ],
+      [
+       "나머지",
+       "구조대원 헬멧과 같음"
+      ],
+      [
+       "적용",
+       "진압대원"
+      ],
+      [
+       "방화복 띠",
+       "형광연두"
+      ]
+     ],
+     "prompts": [
+      [
+       "사진 색만 바꾸기",
+       "Edit the attached reference photo (Korean rescue firefighters saluting). Keep composition, people, faces, pose, lighting and every piece of equipment exactly the same. Change ONLY: helmet shell color to glossy black; turnout reflective bands to fluorescent yellow-green. Role: fire suppression crew.\n\nHelmet rule: Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout rule: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ],
+      [
+       "단독 상반신",
+       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (fire suppression crew member, late 20s), calm and focused.\nHelmet: glossy black shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent yellow-green.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-fire-view-2.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-fire-view-3",
+     "name": "진압대원 — 검정 · 우측면",
+     "status": "generated",
+     "swatch": "#16181b",
+     "spec": [
+      [
+       "방향·디테일",
+       "안면렌즈 힌지, 측면 반사표시"
+      ],
+      [
+       "셸",
+       "검정 유광"
+      ],
+      [
+       "나머지",
+       "구조대원 헬멧과 같음"
+      ],
+      [
+       "적용",
+       "진압대원"
+      ],
+      [
+       "방화복 띠",
+       "형광연두"
+      ]
+     ],
+     "prompts": [
+      [
+       "사진 색만 바꾸기",
+       "Edit the attached reference photo (Korean rescue firefighters saluting). Keep composition, people, faces, pose, lighting and every piece of equipment exactly the same. Change ONLY: helmet shell color to glossy black; turnout reflective bands to fluorescent yellow-green. Role: fire suppression crew.\n\nHelmet rule: Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout rule: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ],
+      [
+       "단독 상반신",
+       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (fire suppression crew member, late 20s), calm and focused.\nHelmet: glossy black shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent yellow-green.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-fire-view-3.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-ems",
+     "name": "구급대원 — 흰색 · 정면",
+     "status": "generated",
+     "swatch": "#f2f2ee",
+     "spec": [
+      [
+       "방향·디테일",
+       "흰색 셸과 전면 랜턴"
+      ],
+      [
+       "형태 참고",
+       "한컴라이프케어 SCA1205XR"
+      ],
+      [
+       "근거",
+       "흰색 구급대원용으로 제시된 나라장터 조달 모델"
+      ],
+      [
+       "세부",
+       "짧은 앞쪽 턱, 개폐식 통기 슬롯, 4점 턱끈 및 턱받침, 반사 스티커. 조달 규격서상 고글은 선택 사항"
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-ems.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-ems-view-1",
+     "name": "구급대원 — 흰색 · 후면",
+     "status": "generated",
+     "swatch": "#f2f2ee",
+     "spec": [
+      [
+       "방향·디테일",
+       "후두부 조절부, 후면 반사표시"
+      ],
+      [
+       "형태 참고",
+       "한컴라이프케어 SCA1205XR"
+      ],
+      [
+       "근거",
+       "흰색 구급대원용으로 제시된 나라장터 조달 모델"
+      ],
+      [
+       "세부",
+       "짧은 앞쪽 턱, 개폐식 통기 슬롯, 4점 턱끈 및 턱받침, 반사 스티커. 조달 규격서상 고글은 선택 사항"
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-ems-view-1.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-ems-view-2",
+     "name": "구급대원 — 흰색 · 좌측면",
+     "status": "generated",
+     "swatch": "#f2f2ee",
+     "spec": [
+      [
+       "방향·디테일",
+       "통기구, 턱끈, 반사표시"
+      ],
+      [
+       "형태 참고",
+       "한컴라이프케어 SCA1205XR"
+      ],
+      [
+       "근거",
+       "흰색 구급대원용으로 제시된 나라장터 조달 모델"
+      ],
+      [
+       "세부",
+       "짧은 앞쪽 턱, 개폐식 통기 슬롯, 4점 턱끈 및 턱받침, 반사 스티커. 조달 규격서상 고글은 선택 사항"
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-ems-view-2.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-ems-view-3",
+     "name": "구급대원 — 흰색 · 우측면",
+     "status": "generated",
+     "swatch": "#f2f2ee",
+     "spec": [
+      [
+       "방향·디테일",
+       "통기구, 턱끈, 반사표시"
+      ],
+      [
+       "형태 참고",
+       "한컴라이프케어 SCA1205XR"
+      ],
+      [
+       "근거",
+       "흰색 구급대원용으로 제시된 나라장터 조달 모델"
+      ],
+      [
+       "세부",
+       "짧은 앞쪽 턱, 개폐식 통기 슬롯, 4점 턱끈 및 턱받침, 반사 스티커. 조달 규격서상 고글은 선택 사항"
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-ems-view-3.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-special",
+     "name": "생활안전대·특수차 — 형광주황 · 정면",
+     "status": "generated",
+     "swatch": "#ff6a13",
+     "spec": [
+      [
+       "방향·디테일",
+       "형광주황 셸과 눈 보호용 고글"
+      ],
+      [
+       "형태 참고",
+       "Dräger HPS 3500"
+      ],
+      [
+       "근거",
+       "형광주황 제품 규격이 확인되는 기술구조용 참고 모델"
+      ],
+      [
+       "세부",
+       "짧은 앞챙과 배수 가장자리, 환기부, 눈 보호용 고글, 측면 액세서리 연결부. 목 보호대는 선택 사항"
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-special.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-special-view-1",
+     "name": "생활안전대·특수차 — 형광주황 · 후면",
+     "status": "generated",
+     "swatch": "#ff6a13",
+     "spec": [
+      [
+       "방향·디테일",
+       "고글 밴드, 후두부 조절부"
+      ],
+      [
+       "형태 참고",
+       "Dräger HPS 3500"
+      ],
+      [
+       "근거",
+       "형광주황 제품 규격이 확인되는 기술구조용 참고 모델"
+      ],
+      [
+       "세부",
+       "짧은 앞챙과 배수 가장자리, 환기부, 눈 보호용 고글, 측면 액세서리 연결부. 목 보호대는 선택 사항"
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-special-view-1.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-special-view-2",
+     "name": "생활안전대·특수차 — 형광주황 · 좌측면",
+     "status": "generated",
+     "swatch": "#ff6a13",
+     "spec": [
+      [
+       "방향·디테일",
+       "환기부, 고글 밴드 및 턱끈"
+      ],
+      [
+       "형태 참고",
+       "Dräger HPS 3500"
+      ],
+      [
+       "근거",
+       "형광주황 제품 규격이 확인되는 기술구조용 참고 모델"
+      ],
+      [
+       "세부",
+       "짧은 앞챙과 배수 가장자리, 환기부, 눈 보호용 고글, 측면 액세서리 연결부. 목 보호대는 선택 사항"
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-special-view-2.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-special-view-3",
+     "name": "생활안전대·특수차 — 형광주황 · 우측면",
+     "status": "generated",
+     "swatch": "#ff6a13",
+     "spec": [
+      [
+       "방향·디테일",
+       "환기부, 고글 밴드 및 턱끈"
+      ],
+      [
+       "형태 참고",
+       "Dräger HPS 3500"
+      ],
+      [
+       "근거",
+       "형광주황 제품 규격이 확인되는 기술구조용 참고 모델"
+      ],
+      [
+       "세부",
+       "짧은 앞챙과 배수 가장자리, 환기부, 눈 보호용 고글, 측면 액세서리 연결부. 목 보호대는 선택 사항"
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/helmet-special-view-3.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "helmet-ref",
+     "name": "참고 — 헬멧 색 구분표",
+     "status": "ok",
+     "fit": "contain",
+     "spec": [
+      [
+       "출처",
+       "사용자 제공 참고 이미지(2026-12-05)"
+      ]
+     ],
+     "img": "assets/fire-ref/helmet-ref.png",
+     "statusLabel": "확정"
+    },
+    {
+     "id": "helmet-wrong",
+     "name": "틀린 예 — 챙 달린 헬멧",
+     "status": "bad",
+     "spec": [
+      [
+       "문제",
+       "챙 있는 미국식 형태"
+      ],
+      [
+       "교정",
+       "선착대장(P02)은 청색 헬멧과 주황 반사띠 적용"
+      ]
+     ],
+     "img": "assets/fire-ref/helmet-wrong.png",
+     "statusLabel": "틀린 예"
+    }
+   ],
+   "links": [
+    [
+     "대한민국 정책브리핑 · 방화헬멧과 비화재 현장용 안전헬멧 구분",
+     "https://www.korea.kr/briefing/policyBriefingView.do?newsId=148888615"
+    ],
+    [
+     "나라장터 · 방화헬멧 안면렌즈·목덮개·턱끈 조달 규격",
+     "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01524543&bidPbancOrd=000&fileSeq=4&fileType=&prcmBsneSeCd=01#page=1"
+    ],
+    [
+     "나라장터 · SCA1205XR 구급용 흰색 및 구성품",
+     "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01457600&bidPbancOrd=000&fileSeq=2&fileType=&prcmBsneSeCd=01#page=20"
+    ],
+    [
+     "한컴라이프케어 · SCA1205XR 제조사 제품 사진",
+     "https://www.hancomlifecare.com/user/product/detail.do?prctSeq=108&searchCat1Cd=1&searchCat2Cd=28"
+    ],
+    [
+     "국내 공급사 · Dräger HPS 3500 형광주황 제품 사진·규격",
+     "https://www.sgt.ne.kr/img_up/shop_pds/kp631/contents/myboard/sub0303/an-jeondrgerhps3500-gyu-gyeok-seo_250407.pdf"
+    ],
+    [
+     "Dräger · HPS 3500 제조사 사용설명서",
+     "https://www.draeger.com/Content/Documents/Products/hps-ifu-9301050-fr-me.pdf"
+    ]
+   ]
+  },
+  {
+   "no": 3,
+   "key": "turnout",
+   "title": "방화복",
+   "lead": "방화복은 모두 공통(황갈색)이고 반사띠 색으로만 구분합니다. 구조대원 방화복도 진압대원과 같습니다.",
+   "cards": [
+    {
+     "id": "coat-crew",
+     "name": "대원(진압·구조) — 형광연두 띠",
+     "status": "generated",
+     "swatch": "#c6f000",
+     "spec": [
+      [
+       "색",
+       "황갈색 방화복 상하의"
+      ],
+      [
+       "띠 위치",
+       "소매 2줄, 가슴·등 1줄, 상의 밑단 1줄, 무릎 아래 1줄"
+      ],
+      [
+       "장비",
+       "검정 공기호흡기 하네스, 가슴에 매단 면체, 어깨끈 주황 직각 랜턴, 검정 장갑·장화, 방화두건"
+      ],
+      [
+       "얼굴",
+       "20~30대"
+      ],
+      [
+       "근거",
+       "훈련 프로젝트의 반사띠 및 장비 배치 기준"
+      ]
+     ],
+     "prompts": [
+      [
+       "대원 전신",
+       "Photorealistic 3D render, full body, 3/4 view, plain light-gray studio background. A Korean firefighter (fire suppression crew member, late 20s), calm and focused.\nHelmet: glossy black shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent yellow-green.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/coat-crew.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "coat-lead",
+     "name": "지휘관·대장 — 형광주황 띠",
+     "status": "generated",
+     "swatch": "#ff7a1a",
+     "spec": [
+      [
+       "대상",
+       "현장지휘관·지휘대장·선착대장"
+      ],
+      [
+       "색",
+       "황갈색 방화복과 형광주황 반사띠"
+      ],
+      [
+       "헬멧",
+       "청색"
+      ],
+      [
+       "지휘대장",
+       "조끼 없이 표현"
+      ],
+      [
+       "근거",
+       "훈련 프로젝트 배색"
+      ]
+     ],
+     "fit": "contain",
+     "img": "assets/fire-ref/coat-lead.webp",
+     "statusLabel": "생성 시안"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "key": "activity",
+   "title": "활동복",
+   "lead": "스탠드칼라와 앞지퍼가 있는 주황 상의에 검회색 하의를 맞춥니다. 긴팔 첨부 실사로 배색을 보완했습니다.",
+   "cards": [
+    {
+     "id": "act-long",
+     "name": "활동복 긴팔 · 정면",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "부착물 기준",
+       "왼가슴 금색 새매 자수, 오른가슴 자수 이름표"
+      ],
+      [
+       "하의",
+       "검회색 바지"
+      ],
+      [
+       "근거",
+       "별표 1 공식 앞·뒤 도식 참고"
+      ]
+     ],
+     "prompts": [
+      [
+       "복종과 방향",
+       "활동복 긴팔 · 정면. 왼가슴 금색 새매 자수, 오른가슴 자수 이름표. 동일 제복의 4방향을 착용자 기준으로 제작."
+      ]
+     ],
+     "img": "assets/fire-ref/act-long.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "act-long-1",
+     "name": "활동복 긴팔 · 후면",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "부착물 기준",
+       "뒷목 중심에서 13cm 아래 검정 119 프린트(20 × 8.7cm)"
+      ],
+      [
+       "하의",
+       "검회색 바지"
+      ],
+      [
+       "근거",
+       "별표 1 공식 앞·뒤 도식 참고"
+      ]
+     ],
+     "prompts": [
+      [
+       "복종과 방향",
+       "활동복 긴팔 · 후면. 뒷목 중심에서 13cm 아래 검정 119 프린트(20 × 8.7cm). 동일 제복의 4방향을 착용자 기준으로 제작."
+      ]
+     ],
+     "img": "assets/fire-ref/act-long-1.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "act-long-2",
+     "name": "활동복 긴팔 · 좌측면",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "부착물 기준",
+       "왼쪽 어깨 끝에서 3cm 아래 대한민국소방 소매표장. 표장 하단 0.5cm 아래 검정 고무 계급장"
+      ],
+      [
+       "하의",
+       "검회색 바지"
+      ],
+      [
+       "근거",
+       "공식 앞·뒤 도식과 첨부 실사에 근거한 측면 재구성(착용자 기준)"
+      ],
+      [
+       "표장 규격",
+       "대한민국소방 119 소매표장 75 × 88mm. 소방사시보~소방정 고무 계급장 바탕 75 × 27mm"
+      ],
+      [
+       "웹 대조",
+       "국가법령정보센터 제복별 부착 위치표 별표 2 및 나라장터 조달 규격서"
+      ]
+     ],
+     "prompts": [
+      [
+       "복종과 방향",
+       "활동복 긴팔 · 좌측면. 왼쪽 어깨 끝에서 3cm 아래 대한민국소방 소매표장. 표장 하단 0.5cm 아래 검정 고무 계급장. 동일 제복의 4방향을 착용자 기준으로 제작."
+      ]
+     ],
+     "img": "assets/fire-ref/act-long-2.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "act-long-3",
+     "name": "활동복 긴팔 · 우측면",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "부착물 기준",
+       "오른쪽 어깨 끝에서 3cm 아래 태극기장(8 × 6.4cm)"
+      ],
+      [
+       "하의",
+       "검회색 바지"
+      ],
+      [
+       "근거",
+       "공식 앞·뒤 도식과 첨부 실사에 근거한 측면 재구성(착용자 기준)"
+      ],
+      [
+       "태극기장 세부",
+       "가로 80 × 세로 64mm, 청색 테두리에 흰색 영문 국명 자수"
+      ],
+      [
+       "웹 대조",
+       "국가법령정보센터 제복별 부착 위치표 별표 2 및 나라장터 조달 규격서"
+      ]
+     ],
+     "prompts": [
+      [
+       "복종과 방향",
+       "활동복 긴팔 · 우측면. 오른쪽 어깨 끝에서 3cm 아래 태극기장(8 × 6.4cm). 동일 제복의 4방향을 착용자 기준으로 제작."
+      ]
+     ],
+     "img": "assets/fire-ref/act-long-3.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "act-long-ref",
+     "name": "활동복 긴팔 · 첨부 실사",
+     "fit": "contain",
+     "status": "photo",
+     "spec": [
+      [
+       "출처",
+       "사용자 첨부 사진"
+      ]
+     ],
+     "img": "assets/fire-ref/act-long-ref.png",
+     "statusLabel": "사진 확정"
+    },
+    {
+     "id": "act-short",
+     "name": "활동복 반팔",
+     "status": "check",
+     "spec": [
+      [
+       "상태",
+       "사진 없음 — 긴팔과 같은 배색 반팔로 추정"
+      ]
+     ],
+     "img": null,
+     "statusLabel": "확인 필요"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "key": "mobile",
+   "title": "기동복",
+   "lead": "진한 주황색·군청색의 지퍼 여밈 셔츠입니다. 긴팔 도식과 첨부 반팔 실사를 대조했습니다.",
+   "cards": [
+    {
+     "id": "mobile-short",
+     "name": "기동복 반팔",
+     "status": "photo",
+     "swatch": "#f58a2c",
+     "spec": [
+      [
+       "상의",
+       "주황 반팔 셔츠(카라, 앞여밈)"
+      ],
+      [
+       "배색",
+       "감청 어깨 요크·견장, 옆구리 감청 패널"
+      ],
+      [
+       "주머니",
+       "양가슴 덮개 주머니"
+      ],
+      [
+       "표지",
+       "착용자 오른가슴 이름표, 오른소매 태극기, 왼소매 소방 패치(첨부 실사)"
+      ],
+      [
+       "하의",
+       "감청 바지"
+      ],
+      [
+       "신발",
+       "검정 기동화"
+      ]
+     ],
+     "prompts": [],
+     "fit": "contain",
+     "img": "assets/fire-ref/mobile-short.png",
+     "statusLabel": "사진 확정"
+    },
+    {
+     "id": "mobile-long",
+     "name": "기동복 긴팔 · 정면",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "부착물 기준",
+       "진한 군청색 어깨견장에 자수 계급장. 왼가슴 주머니 상단 0.5cm 위 새매 자수, 오른가슴 주머니 상단 0.5cm 위 이름표"
+      ],
+      [
+       "하의",
+       "진한 군청색 카고 바지"
+      ],
+      [
+       "근거",
+       "별표 1 공식 앞·뒤 도식 참고"
+      ]
+     ],
+     "prompts": [
+      [
+       "복종과 방향",
+       "기동복 긴팔 · 정면. 진한 군청색 어깨견장에 자수 계급장. 왼가슴 주머니 상단 0.5cm 위 새매 자수, 오른가슴 주머니 상단 0.5cm 위 이름표. 동일 제복의 4방향을 착용자 기준으로 제작."
+      ]
+     ],
+     "img": "assets/fire-ref/mobile-long.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "mobile-long-1",
+     "name": "기동복 긴팔 · 후면",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "부착물 기준",
+       "등 상단 119(조달 규격서 도식). 활동복과 동일한 크기·부착 높이는 확인되지 않음"
+      ],
+      [
+       "하의",
+       "진한 군청색 카고 바지"
+      ],
+      [
+       "근거",
+       "별표 1 공식 앞·뒤 도식 참고"
+      ]
+     ],
+     "prompts": [
+      [
+       "복종과 방향",
+       "기동복 긴팔 · 후면. 등 상단 119(조달 규격서 도식). 활동복과 동일한 크기·부착 높이는 확인되지 않음. 동일 제복의 4방향을 착용자 기준으로 제작."
+      ]
+     ],
+     "img": "assets/fire-ref/mobile-long-1.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "mobile-long-2",
+     "name": "기동복 긴팔 · 좌측면",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "부착물 기준",
+       "착용자 왼쪽 어깨 끝에서 3cm 아래 대한민국소방 119 소매표장. 첨부 원본의 은회색 외곽, 군청 육각형, 주황 원형 띠 사용"
+      ],
+      [
+       "하의",
+       "진한 군청색 카고 바지"
+      ],
+      [
+       "근거",
+       "공식 앞·뒤 도식과 첨부 실사에 근거한 측면 재구성(착용자 기준)"
+      ]
+     ],
+     "prompts": [
+      [
+       "복종과 방향",
+       "기동복 긴팔 · 좌측면. 착용자 왼쪽 어깨 끝에서 3cm 아래 대한민국소방 119 소매표장. 첨부 원본의 은회색 외곽, 군청 육각형, 주황 원형 띠 사용. 동일 제복의 4방향을 착용자 기준으로 제작."
+      ]
+     ],
+     "img": "assets/fire-ref/mobile-long-2.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "mobile-long-3",
+     "name": "기동복 긴팔 · 우측면",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "부착물 기준",
+       "오른쪽 어깨 끝에서 3cm 아래 태극기장(8 × 6.4cm)"
+      ],
+      [
+       "하의",
+       "진한 군청색 카고 바지"
+      ],
+      [
+       "근거",
+       "공식 앞·뒤 도식과 첨부 실사에 근거한 측면 재구성(착용자 기준)"
+      ]
+     ],
+     "prompts": [
+      [
+       "복종과 방향",
+       "기동복 긴팔 · 우측면. 오른쪽 어깨 끝에서 3cm 아래 태극기장(8 × 6.4cm). 동일 제복의 4방향을 착용자 기준으로 제작."
+      ]
+     ],
+     "img": "assets/fire-ref/mobile-long-3.webp",
+     "statusLabel": "생성 시안"
+    }
+   ]
+  },
+  {
+   "key": "duty",
+   "title": "근무복",
+   "lead": "별표 1의 연모래색 긴소매 셔츠와 검회색 하의를 기준으로 제작했습니다. 첨부 실사는 착용 형태를 참고했습니다.",
+   "cards": [
+    {
+     "id": "duty-long",
+     "name": "근무복 긴팔 · 정면",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "부착물 기준",
+       "군청색 어깨견장에 자수 계급장. 왼가슴 가슴표장, 오른가슴 이름표"
+      ],
+      [
+       "하의",
+       "검회색 정장 바지"
+      ],
+      [
+       "근거",
+       "별표 1 공식 앞·뒤 도식 참고"
+      ]
+     ],
+     "prompts": [
+      [
+       "복종과 방향",
+       "근무복 긴팔 · 정면. 군청색 어깨견장에 자수 계급장. 왼가슴 가슴표장, 오른가슴 이름표. 동일 제복의 4방향을 착용자 기준으로 제작."
+      ]
+     ],
+     "img": "assets/fire-ref/duty-long.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "duty-long-1",
+     "name": "근무복 긴팔 · 후면",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "부착물 기준",
+       "어깨견장과 등판 재단"
+      ],
+      [
+       "하의",
+       "검회색 정장 바지"
+      ],
+      [
+       "근거",
+       "별표 1 공식 앞·뒤 도식 참고"
+      ]
+     ],
+     "prompts": [
+      [
+       "복종과 방향",
+       "근무복 긴팔 · 후면. 어깨견장과 등판 재단. 동일 제복의 4방향을 착용자 기준으로 제작."
+      ]
+     ],
+     "img": "assets/fire-ref/duty-long-1.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "duty-long-2",
+     "name": "근무복 긴팔 · 좌측면",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "부착물 기준",
+       "군청색 어깨견장에 자수 계급장. 왼쪽 어깨 끝에서 3cm 아래 소매표장. 동복 커프스에 소방표장 자수"
+      ],
+      [
+       "하의",
+       "검회색 정장 바지"
+      ],
+      [
+       "근거",
+       "공식 앞·뒤 도식과 첨부 실사에 근거한 측면 재구성(착용자 기준)"
+      ]
+     ],
+     "prompts": [
+      [
+       "복종과 방향",
+       "근무복 긴팔 · 좌측면. 군청색 어깨견장에 자수 계급장. 왼쪽 어깨 끝에서 3cm 아래 소매표장. 동복 커프스에 소방표장 자수. 동일 제복의 4방향을 착용자 기준으로 제작."
+      ]
+     ],
+     "img": "assets/fire-ref/duty-long-2.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "duty-long-3",
+     "name": "근무복 긴팔 · 우측면",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "부착물 기준",
+       "군청색 어깨견장에 자수 계급장. 동복 커프스에 소방표장 자수"
+      ],
+      [
+       "하의",
+       "검회색 정장 바지"
+      ],
+      [
+       "근거",
+       "공식 앞·뒤 도식과 첨부 실사에 근거한 측면 재구성(착용자 기준)"
+      ]
+     ],
+     "prompts": [
+      [
+       "복종과 방향",
+       "근무복 긴팔 · 우측면. 군청색 어깨견장에 자수 계급장. 동복 커프스에 소방표장 자수. 동일 제복의 4방향을 착용자 기준으로 제작."
+      ]
+     ],
+     "img": "assets/fire-ref/duty-long-3.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "duty-long-ref",
+     "name": "근무복 긴팔 · 첨부 실사",
+     "fit": "contain",
+     "status": "photo",
+     "spec": [
+      [
+       "출처",
+       "사용자 첨부 사진"
+      ]
+     ],
+     "img": "assets/fire-ref/duty-long-ref.png",
+     "statusLabel": "사진 확정"
+    }
+   ],
+   "no": 6
+  },
+  {
+   "no": 7,
+   "key": "formal",
+   "title": "정복 상의",
+   "lead": "복제 규칙 별표 1에서 남성용·여성용 정복 상의의 앞면과 뒷면을 확인했습니다.",
+   "cards": [
+    {
+     "id": "formal",
+     "name": "남녀 정복 상의 · 공식 앞·뒤 도식",
+     "status": "ok",
+     "fit": "contain",
+     "spec": [
+      [
+       "색상",
+       "검회색"
+      ],
+      [
+       "앞면",
+       "벌림깃과 중앙의 은색 금속 단추 4개. 양쪽 가슴과 배에 덮개 주머니가 각각 2개"
+      ],
+      [
+       "뒷면",
+       "등판 중앙선과 몸판 절개선. 여성용은 허리선이 들어간 형태"
+      ],
+      [
+       "어깨",
+       "계급장용 견장 고리. 예장 예시에는 금색 자수 견장 계급장 사용"
+      ],
+      [
+       "출처",
+       "국가법령정보센터 별표 1. 아래 소방청 제복 안내 및 공개 착용 사례 참조"
+      ]
+     ],
+     "img": "assets/fire-ref/formal.webp",
+     "statusLabel": "확정"
+    }
+   ],
+   "links": [
+    [
+     "국가법령정보센터 · 복제 규칙 별표 1 정복 상의 공식 앞·뒤 도식",
+     "https://www.law.go.kr/flDownload.do?flSeq=166452801#page=1"
+    ],
+    [
+     "소방청 · 소방제복 안내",
+     "https://www.nfa.go.kr/nfa/introduce/classinfo/uniform/"
+    ],
+    [
+     "연합뉴스 · 남녀 정복 착용 사례(전국소방기술경연대회)",
+     "https://v.daum.net/v/20240603150648543"
+    ]
+   ]
+  },
+  {
+   "no": 8,
+   "key": "ai47",
+   "title": "47 AI 캐릭터",
+   "lead": "보조·주변 인물로만 등장하는 로봇 소방관입니다. 반사띠 색으로 이름을 구분합니다. 사람 헬멧 색 규칙은 적용하지 않습니다(흰 로봇 헬멧 고정).",
+   "common": [
+    [
+     "체형",
+     "아담한 2.5등신 로봇"
+    ],
+    [
+     "헬멧",
+     "둥근 흰색 헬멧, 정수리 작은 빨간 경광등, 양쪽 노란 귀덮개"
+    ],
+    [
+     "얼굴",
+     "검은 유리 화면에 빛나는 하늘색 눈 두 개"
+    ],
+    [
+     "복장",
+     "황갈색 방화복, 검은 장갑·안전화"
+    ],
+    [
+     "역할 제한",
+     "지휘관이 아님 — 지휘대장보다 한 발 뒤, 보조 동작만"
+    ]
+   ],
+   "cards": [
+    {
+     "id": "ai47-base",
+     "name": "47 AI 캐릭터 — 노란 반사띠",
+     "status": "ok",
+     "fit": "contain",
+     "swatch": "#ffd400",
+     "spec": [
+      [
+       "등장인물",
+       "P06 현장 보조 요원"
+      ],
+      [
+       "반사띠",
+       "노랑"
+      ],
+      [
+       "하는 일",
+       "드론 운용, 자원관리, 의료소 보조, 가스 측정"
+      ],
+      [
+       "기준 그림",
+       "sachil47 AI 프로필 ai-agent 그림(얼굴 기준)"
+      ]
+     ],
+     "prompts": [
+      [
+       "턴어라운드 시트",
+       "Character turnaround sheet, pure white background, four views (front, 3/4, side, back). '47 AI' small 2.5-head-tall robot firefighter: round white helmet with a small red beacon on top, yellow ear covers on both sides, black glass face screen with two glowing sky-blue eyes, tan turnout coat and trousers with fluorescent YELLOW reflective bands, black gloves and safety boots. Friendly, compact, clean 3D render. No text, no logos."
+      ]
+     ],
+     "img": "assets/fire-ref/ai47-base.png",
+     "statusLabel": "확정"
+    },
+    {
+     "id": "ai47-vcom",
+     "name": "47 AI 캐릭터vCOM — 주황 반사띠",
+     "status": "ok",
+     "fit": "contain",
+     "swatch": "#ff7a1a",
+     "spec": [
+      [
+       "등장인물",
+       "P07 지휘보조 AI·훈련 코치"
+      ],
+      [
+       "반사띠",
+       "주황(COM = Command)"
+      ],
+      [
+       "자리",
+       "지휘차 안, 지휘대장 한 발 뒤"
+      ],
+      [
+       "코치 표정",
+       "조언(무전) · 정답(엄지) · 오답(설명) · 위기 경고(멈춤 손, 경광등 점등)"
+      ],
+      [
+       "기준 그림",
+       "워게임 47ai-back(뒷모습) — 앞모습 그림은 이 칸에 붙여넣기"
+      ]
+     ],
+     "prompts": [
+      [
+       "턴어라운드 시트",
+       "Character turnaround sheet, pure white background, four views (front, 3/4, side, back). '47 AI vCOM' — the same small 2.5-head-tall robot firefighter (round white helmet, small red beacon, yellow ear covers, black glass face screen with two glowing sky-blue eyes, tan turnout gear, black gloves and boots) but with fluorescent ORANGE reflective bands, holding a rugged tablet. Calm assistant posture. Clean 3D render. No text, no logos."
+      ]
+     ],
+     "img": null,
+     "statusLabel": "확정"
+    }
+   ]
+  },
+  {
+   "key": "attachments",
+   "title": "부착물 검증",
+   "lead": "방향은 착용자 기준입니다. 아래 카드의 부착 위치는 국가법령정보센터 부착 위치표와 나라장터 조달 규격서를 대조했습니다. 확대 사진은 첨부 실사입니다.",
+   "cards": [
+    {
+     "id": "activity-labels",
+     "name": "활동복 긴팔 · 부착물 확대",
+     "fit": "contain",
+     "status": "photo",
+     "spec": [
+      [
+       "가슴",
+       "왼쪽 금색 새매 자수, 오른쪽 검정 바탕 자수 이름표"
+      ],
+      [
+       "소매",
+       "왼쪽 대한민국소방 119 소매표장, 오른쪽 태극기장. 양쪽 어깨 끝에서 3cm 아래"
+      ],
+      [
+       "계급장",
+       "왼소매 표장 하단에서 0.5cm 아래 검정 고무 계급장"
+      ],
+      [
+       "등판",
+       "뒷목 중심 아래 13cm, 검정 119 프린트 20 × 8.7cm"
+      ]
+     ],
+     "img": "assets/fire-ref/activity-labels.png",
+     "statusLabel": "사진 확정"
+    },
+    {
+     "id": "duty-labels",
+     "name": "근무복 긴팔 · 부착물 확대",
+     "fit": "contain",
+     "status": "photo",
+     "spec": [
+      [
+       "첨부 실사 확인",
+       "어깨 계급장, 착용자 왼가슴 주머니의 금속 가슴표장, 오른가슴 쪽 이름표, 감청 넥타이"
+      ],
+      [
+       "법령 확인",
+       "별표 1은 동복 커프스 소방표장 자수와 가슴주머니 은색 금속 단추 규정. 별표 5는 근무복 가슴표장의 강선 고리 규정"
+      ],
+      [
+       "착용 조건",
+       "제11조의 지휘관표장은 지휘관만 착용. 넥타이는 제10조제2항에 준하는 경우 착용"
+      ],
+      [
+       "생성 시안 대조",
+       "금속 가슴표장·이름표·커프스 자수는 실사 수준으로 표현되지 않음"
+      ],
+      [
+       "계급장",
+       "군청색 바탕 자수계급장, 양쪽 어깨 견장에 고리로 부착"
+      ]
+     ],
+     "img": "assets/fire-ref/duty-labels.png",
+     "statusLabel": "사진 확정"
+    },
+    {
+     "id": "mobile-labels",
+     "name": "기동복 긴팔 · 부착물 확대",
+     "fit": "contain",
+     "status": "photo",
+     "spec": [
+      [
+       "가슴",
+       "왼쪽 주머니 위 금색 새매 자수, 오른쪽 주머니 위 자수 이름표. 각각 주머니 상단 0.5cm 위"
+      ],
+      [
+       "소매",
+       "왼쪽 대한민국소방 119 소매표장, 오른쪽 태극기장. 양쪽 어깨 끝에서 3cm 아래"
+      ],
+      [
+       "계급장",
+       "진한 군청색 자수 계급장을 양쪽 어깨 견장에 고리로 부착"
+      ],
+      [
+       "등판",
+       "규격서 도식에 등 상단 119 표기. 상의의 정확한 인쇄 크기와 위치 수치는 확인 자료 부족"
+      ]
+     ],
+     "img": "assets/fire-ref/mobile-labels.png",
+     "statusLabel": "사진 확정"
+    },
+    {
+     "id": "mobile-119-original",
+     "name": "기동복 왼소매 · 대한민국소방 119 원본",
+     "status": "photo",
+     "fit": "contain",
+     "spec": [
+      [
+       "부착 위치",
+       "착용자 왼쪽 어깨 끝에서 3cm 아래 대한민국소방 119 소매표장. 첨부 원본의 은회색 외곽, 군청 육각형, 주황 원형 띠 사용"
+      ],
+      [
+       "도안",
+       "첨부 원본을 표장 도안의 기준으로 사용"
+      ]
+     ],
+     "img": "assets/fire-ref/sym-kfs.png",
+     "statusLabel": "사진 확정"
+    }
+   ],
+   "common": [
+    [
+     "금색 새매",
+     "별표 5 소방표장은 40 × 18 mm. 근무모·훈련모·정글모 모자표장은 60 × 28 mm. 용도에 따라 규격이 다름"
+    ],
+    [
+     "대한민국소방",
+     "별표 5 소매표장은 75 × 88 mm. 119 문양이 들어간 근무복 금속 가슴표장은 별도 형상(53 × 63 mm)"
+    ],
+    [
+     "헬멧·방화복",
+     "헬멧 중앙 새매·형광 반사 스티커, 방화복 반사띠·공기호흡기·직각 랜턴은 프로젝트 참조 형상. 역할별 실제 장비 모델과 부착 위치의 상세 규격은 확인 자료 부족"
+    ]
+   ],
+   "no": 9
+  },
+  {
+   "key": "rank",
+   "title": "계급장",
+   "lead": "2026-12-05 대조. 첨부 7종의 문양 구성은 복제 규칙 별표 4와 일치합니다. 생성 시안의 계급은 소방교를 예시로 지정했으며 문양의 형태와 개수는 첨부 원본을 기준으로 확인하세요.",
+   "common": [
+    [
+     "활동복",
+     "왼소매 대한민국소방 소매표장 하단 0.5cm 아래에 검정 고무 계급장"
+    ],
+    [
+     "근무복",
+     "군청색 바탕 자수 계급장을 양쪽 어깨 견장에 고리로 부착"
+    ],
+    [
+     "기동복",
+     "진한 군청색 바탕 자수 계급장을 양쪽 어깨 견장에 고리로 부착"
+    ],
+    [
+     "고무 계급장",
+     "소방사~소방정 기준 검정 바탕 75 × 27mm, 흰색 문양. 문양은 금속 계급장 규격의 80%"
+    ],
+    [
+     "자수 계급장",
+     "흰색 레이온사. 문양은 금속 계급장 규격의 90%. 기본 견장 고리 105 × 45mm"
+    ]
+   ],
+   "cards": [
+    {
+     "id": "rank-junior",
+     "name": "소방사 · 소방교 · 소방장 · 소방위",
+     "status": "photo",
+     "fit": "contain",
+     "spec": [
+      [
+       "소방사·소방교·소방장",
+       "받침 위 육각수 각각 2·3·4개"
+      ],
+      [
+       "소방위",
+       "태극을 육각수 6개가 둘러싼 문양 1개"
+      ]
+     ],
+     "img": "assets/fire-ref/rank-junior.png",
+     "statusLabel": "사진 확정"
+    },
+    {
+     "id": "rank-mids",
+     "name": "소방경 · 소방령 · 소방정",
+     "status": "photo",
+     "fit": "contain",
+     "spec": [
+      [
+       "소방경·소방령·소방정",
+       "소방위 문양 각각 2·3·4개"
+      ]
+     ],
+     "img": "assets/fire-ref/rank-mids.png",
+     "statusLabel": "사진 확정"
+    }
+   ],
+   "no": 10
+  },
+  {
+   "key": "dress-rank",
+   "title": "예장계급장",
+   "lead": "예장계급장 12종을 소방사시보부터 소방총감까지 순서대로 배열했습니다. 이미지의 바깥 배경은 투명합니다. 중앙 금속 문양은 별표 4를 참고했습니다.",
+   "common": [
+    [
+     "부착 위치",
+     "정복 상의의 양쪽 어깨 견장. 좁은 쪽이 목을 향하도록 착용"
+    ],
+    [
+     "구성",
+     "바탕에 금색 금속사 자수를 놓고 중앙에 해당 계급의 금속 계급장을 부착"
+    ]
+   ],
+   "cards": [
+    {
+     "id": "dress-rank-1",
+     "name": "소방사시보",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "중앙 금속 계급장",
+       "받침 위 육각수 1개"
+      ]
+     ],
+     "img": "assets/fire-ref/dress-rank-1.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "dress-rank-2",
+     "name": "소방사",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "중앙 금속 계급장",
+       "받침 위 육각수 2개"
+      ]
+     ],
+     "img": "assets/fire-ref/dress-rank-2.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "dress-rank-3",
+     "name": "소방교",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "중앙 금속 계급장",
+       "받침 위 육각수 3개"
+      ]
+     ],
+     "img": "assets/fire-ref/dress-rank-3.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "dress-rank-4",
+     "name": "소방장",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "중앙 금속 계급장",
+       "받침 위 육각수 4개"
+      ]
+     ],
+     "img": "assets/fire-ref/dress-rank-4.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "dress-rank-5",
+     "name": "소방위",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "중앙 금속 계급장",
+       "중앙 태극을 둘러싼 육각수 6개로 이루어진 문양 1개"
+      ]
+     ],
+     "img": "assets/fire-ref/dress-rank-5.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "dress-rank-6",
+     "name": "소방경",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "중앙 금속 계급장",
+       "소방위 문양 2개"
+      ]
+     ],
+     "img": "assets/fire-ref/dress-rank-6.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "dress-rank-7",
+     "name": "소방령",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "중앙 금속 계급장",
+       "소방위 문양 3개"
+      ]
+     ],
+     "img": "assets/fire-ref/dress-rank-7.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "dress-rank-8",
+     "name": "소방정",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "중앙 금속 계급장",
+       "소방위 문양 4개"
+      ]
+     ],
+     "img": "assets/fire-ref/dress-rank-8.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "dress-rank-9",
+     "name": "소방준감",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "중앙 금속 계급장",
+       "중앙 태극 둘레에 소방위 문양 5개를 오각형으로 배열한 문양 1개"
+      ]
+     ],
+     "img": "assets/fire-ref/dress-rank-9.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "dress-rank-10",
+     "name": "소방감",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "중앙 금속 계급장",
+       "소방준감 문양 2개"
+      ]
+     ],
+     "img": "assets/fire-ref/dress-rank-10.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "dress-rank-11",
+     "name": "소방정감",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "중앙 금속 계급장",
+       "소방준감 문양 3개"
+      ]
+     ],
+     "img": "assets/fire-ref/dress-rank-11.webp",
+     "statusLabel": "생성 시안"
+    },
+    {
+     "id": "dress-rank-12",
+     "name": "소방총감",
+     "status": "generated",
+     "fit": "contain",
+     "spec": [
+      [
+       "중앙 금속 계급장",
+       "소방준감 문양 4개"
+      ]
+     ],
+     "img": "assets/fire-ref/dress-rank-12.webp",
+     "statusLabel": "생성 시안"
+    }
+   ],
+   "links": [
+    [
+     "국가법령정보센터 · 별표 4 계급장",
+     "https://www.law.go.kr/LSW/flDownload.do?flSeq=38503476"
+    ],
+    [
+     "소방청 · 정복 부착물 위치 안내",
+     "https://jnsbgijang.go.kr/sub/sub31.php"
+    ]
+   ],
+   "no": 11
+  },
+  {
+   "key": "sources",
+   "title": "출처·검증 범위",
+   "lead": "자료 확인 2026-12-05. 4방향 이미지는 훈련용 생성 시안입니다. 정면·후면은 공식 형상도를 참고했고, 좌·우 측면은 착용자 기준으로 재구성했습니다. 생성 이미지의 작은 표장 문양과 자수·봉제 디테일은 아래 원문과 첨부 실사를 우선 확인하세요.",
+   "cards": [],
+   "links": [
+    [
+     "국가법령정보센터 · 소방공무원 복제 규칙(2026-07-01 시행)",
+     "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=287815"
+    ],
+    [
+     "국가법령정보센터 · 별표 1 소방복의 형상·제작 양식·재질",
+     "https://www.law.go.kr/flDownload.do?flSeq=166452801"
+    ],
+    [
+     "국가법령정보센터 · 별표 5 소방공무원 휘장",
+     "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=131619715"
+    ],
+    [
+     "대한민국 정책브리핑 · 소방 임무별 헬멧 색상",
+     "https://www.korea.kr/briefing/policyBriefingView.do?newsId=148888615"
+    ],
+    [
+     "국가법령정보센터 · 별표 4 계급장 형상과 규격",
+     "https://www.law.go.kr/LSW/flDownload.do?flSeq=38503476"
+    ],
+    [
+     "국가법령정보센터 · 별표 2 제복별 부착물의 종류 및 부착 위치",
+     "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=200201&flSeq=132772061"
+    ],
+    [
+     "나라장터 · 계급장 등 부속품 규격서 및 제복 도식",
+     "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01586135&bidPbancOrd=000&fileSeq=2&fileType=&prcmBsneSeCd=01"
+    ]
+   ],
+   "no": 12
+  }
+ ],
+ "instructorOverrides": {
+  "priority": "사용자 이번 지시 > CLAUDE.md 「그림 속 소방 복장 기준」 > 이 자료(HTML v2)",
+  "commanderHelmet": "청록(하늘색에 가까운 청록). HTML v2 의 helmet-cmd* 시안은 청색(로열블루)이라 색은 쓰지 않고 형태만 참고. 색 기준 그림: assets/fire-ref/ref-cmd-teal.png (원본 assets/ref/helmets/4-commander-teal.png)",
+  "fluorescentOrangeHelmet": "운전원 · 생활안전대 · 특수차 대원",
+  "ai47Bands": "자료마다 다름(HTML v2 기본 노랑·vCOM 주황 / CLAUDE.md 형광주황 / docs/47-ai.md 노랑·은색) — 사용자 결정 대기"
+ }
+}
