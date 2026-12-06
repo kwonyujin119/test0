@@ -2790,6 +2790,178 @@
    "decor": "none"
   },
   {
+   "id": "frs07b",
+   "notes": "파일: assets/fire-ref/helmet-cmd-4view-user.webp (사용자 제공, 우측 아래 생성 표식 제거)",
+   "bg": {
+    "color": "$bg"
+   },
+   "transition": "fade",
+   "decor": "none",
+   "elements": [
+    {
+     "id": "fr0354",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 64,
+     "w": 1680,
+     "h": 80,
+     "role": "text",
+     "html": "지휘관 헬멧 4방향 시안(사용자 제공)",
+     "style": {
+      "fontSize": 56,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.2,
+      "align": "left"
+     }
+    },
+    {
+     "id": "fr0355",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 150,
+     "w": 1680,
+     "h": 44,
+     "role": "text",
+     "html": "정면 · 후면 · 좌측면 · 우측면을 한 장에 담았습니다",
+     "style": {
+      "fontSize": 28,
+      "color": "$muted",
+      "bold": false,
+      "lineHeight": 1.35,
+      "align": "left"
+     }
+    },
+    {
+     "id": "fr0350",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 108,
+     "y": 212,
+     "w": 1084,
+     "h": 736,
+     "shape": "rect",
+     "fill": "$surface",
+     "stroke": "#DDE2E9",
+     "strokeWidth": 1.5,
+     "radius": 12,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "fr0349",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 120,
+     "y": 224,
+     "w": 1060,
+     "h": 712,
+     "src": "assets/fire-ref/helmet-cmd-4view-user.webp",
+     "fit": "contain",
+     "radius": 8,
+     "shadow": false
+    },
+    {
+     "id": "fr0351",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1220,
+     "y": 224,
+     "w": 580,
+     "h": 712,
+     "shape": "rect",
+     "fill": "#FDEDE9",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 12,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "fr0352",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1250,
+     "y": 250,
+     "w": 520,
+     "h": 560,
+     "role": "text",
+     "html": "<ul><li>셸: 하늘색에 가까운 청록 유광, 정수리에 앞뒤로 이어진 능선(리브)</li><li>정면: 금색 새매 휘장 가운데, 좌우에 짧은 형광연두 반사띠</li><li>후면: 형광연두 반사띠 두 줄을 가로로</li><li>측면: 사선 반사띠 3개, 귀 위치에 검정 고정 브래킷</li><li>목 덮개: 황갈색 천, 어깨까지 · 검정 턱끈과 버클</li></ul>",
+     "style": {
+      "fontSize": 28,
+      "color": "$title",
+      "bold": false,
+      "lineHeight": 1.55,
+      "align": "left"
+     }
+    },
+    {
+     "id": "fr0353",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1250,
+     "y": 816,
+     "w": 520,
+     "h": 100,
+     "role": "text",
+     "html": "<b>다른 점</b>: 7쪽 시안과 달리 안면렌즈가 보이지 않습니다",
+     "style": {
+      "fontSize": 24,
+      "color": "$title",
+      "bold": false,
+      "lineHeight": 1.45,
+      "align": "left"
+     }
+    },
+    {
+     "id": "fr0356",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 968,
+     "w": 1680,
+     "h": 34,
+     "role": "text",
+     "html": "사용자 제공 생성 시안(2026-12-06)",
+     "style": {
+      "fontSize": 24,
+      "color": "$muted",
+      "bold": false,
+      "lineHeight": 1.35,
+      "align": "left"
+     }
+    }
+   ]
+  },
+  {
    "id": "frs08",
    "notes": "파일: assets/fire-ref/helmet-special.webp, assets/fire-ref/helmet-special-view-1.webp, assets/fire-ref/helmet-special-view-2.webp, assets/fire-ref/helmet-special-view-3.webp",
    "elements": [
