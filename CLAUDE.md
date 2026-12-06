@@ -40,14 +40,15 @@ GitHub 로그인이나 `gh` 설치를 사용자에게 부탁하지 않는다.
   - 헬멧(직무별 색 · 기준 그림 `assets/ref/helmets/`):
     | 직무 | 헬멧 | 기준 그림 |
     |---|---|---|
-    | 지휘관(현장대응단장 · 지휘팀장 · 센터장) | **청록색**(하늘색에 가까운 청록) · 연두 반사띠 · 투명 안면보호구 · 황갈색 목 덮개 | `4-commander-teal.png` |
-    | 화재진압대원 | **검정**(짙은 남색에 가까운 검정) · 연두 반사띠 · 투명 안면보호구 · 황갈색 목 덮개 | `2-suppression-black.png` |
-    | 구조대원 | **빨강** · 연두/노랑 반사띠 · 투명 안면보호구 · 목 덮개는 보통 **황색**(황갈색) | `1-rescue-red.png` · `5-rescue-red-2.png` |
+    | 지휘관(현장대응단장 · 지휘팀장 · 센터장) | **청록색**(하늘색에 가까운 청록) · 연두 반사띠 · 황갈색 목 덮개 | `4-commander-teal.png`(색) · `assets/fire-ref/helmet4-teal-sheet.webp`(형태) |
+    | 화재진압대원 | **검정**(짙은 남색에 가까운 검정) · 연두 반사띠 · 황갈색 목 덮개 | `assets/fire-ref/helmet4-black-sheet.webp` |
+    | 구조대원 | **빨강** · 연두 반사띠 · 목 덮개는 보통 **황색**(황갈색) | `assets/fire-ref/helmet4-red-sheet.webp` |
     | 운전원 · 생활안전대원 · 특수차 대원 | **형광오렌지**(형광연두 띠, 고글형) | `3-role-colors-table.png` |
     | 구급대원 | **흰색**(가벼운 안전모형) | `3-role-colors-table.png` |
   - 소방청 2021 보도자료 표는 지휘관을 「청색」, 형광오렌지를 「구조」로 적었지만 **교관 기준이 우선**한다(지휘관 청록, 형광오렌지 = 운전원 · 생활안전대 · 특수차).
+  - **헬멧 형태 기준(2026-12-06, 사용자 지시): `001. 소방 레퍼런스` 8쪽 시안.** 정수리 능선이 있는 둥근 셸, 정면 가운데 금색 새매 휘장(`assets/fire-ref/sym-badge.png`), 반사띠는 정면 좌우 짧게 · 후면 가로 두 줄 · 측면 사선 3개, 귀 위치 검정 브래킷, 황갈색 목 덮개. 지휘관 · 진압 · 구조는 이 형태에 색만 다르다. 안면렌즈가 달린 이전 시안(`helmet-cmd*`, `helmet-fire*`, `helmet-rescue*`)은 형태 기준으로 쓰지 않는다.
   - 그림을 만들 때 해당 직무의 기준 그림을 `reference_images` 로 함께 넘긴다.
-  - **복장 · 계급장 · 심벌 · 부착물 전체 기준은 `docs/fire-ref.md` 를 먼저 읽는다**(그림 `assets/fire-ref/` 64장, 데이터 `assets/fire-ref/index.json`, 교안 `001. 소방 레퍼런스`). 지휘관 헬멧 그림은 청록으로 바꾼 `assets/fire-ref/helmet-cmd*-teal.webp` · `coat-lead-teal.webp` 를 쓴다(-teal 이 없는 원본은 청색이라 넘기지 않는다).
+  - **복장 · 계급장 · 심벌 · 부착물 전체 기준은 `docs/fire-ref.md` 를 먼저 읽는다**(그림 `assets/fire-ref/` 64장, 데이터 `assets/fire-ref/index.json`, 교안 `001. 소방 레퍼런스`). 헬멧 그림은 `assets/fire-ref/helmet4-{teal,black,red}-*.webp` 를 쓴다. 방화복 전신 그림은 `coat-lead-teal.webp` 를 쓰되 헬멧 형태는 위 기준을 따른다.
 
 ## 에이전트 구성
 
