@@ -283,7 +283,7 @@
     },
     {
      "id": "helmet-cmd",
-     "name": "지휘관 — 청색 · 정면",
+     "name": "지휘관 — 청록 · 정면",
      "status": "generated",
      "swatch": "#1f4fa8",
      "spec": [
@@ -293,7 +293,7 @@
       ],
       [
        "셸",
-       "청색 유광"
+       "청록 유광"
       ],
       [
        "나머지",
@@ -315,16 +315,17 @@
       ],
       [
        "단독 상반신",
-       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (incident commander, late 30s), calm and focused.\nHelmet: glossy blue shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent orange.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (incident commander, late 30s), calm and focused.\nHelmet: glossy teal (sky-blue-leaning) shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent orange.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
       ]
      ],
      "fit": "contain",
-     "img": "assets/fire-ref/helmet-cmd.webp",
-     "statusLabel": "생성 시안"
+     "img": "assets/fire-ref/helmet-cmd-teal.webp",
+     "statusLabel": "생성 시안",
+     "original_blue": "assets/fire-ref/helmet-cmd.webp"
     },
     {
      "id": "helmet-cmd-view-1",
-     "name": "지휘관 — 청색 · 후면",
+     "name": "지휘관 — 청록 · 후면",
      "status": "generated",
      "swatch": "#1f4fa8",
      "spec": [
@@ -334,7 +335,7 @@
       ],
       [
        "셸",
-       "청색 유광"
+       "청록 유광"
       ],
       [
        "나머지",
@@ -356,16 +357,17 @@
       ],
       [
        "단독 상반신",
-       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (incident commander, late 30s), calm and focused.\nHelmet: glossy blue shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent orange.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (incident commander, late 30s), calm and focused.\nHelmet: glossy teal (sky-blue-leaning) shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent orange.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
       ]
      ],
      "fit": "contain",
-     "img": "assets/fire-ref/helmet-cmd-view-1.webp",
-     "statusLabel": "생성 시안"
+     "img": "assets/fire-ref/helmet-cmd-view-1-teal.webp",
+     "statusLabel": "생성 시안",
+     "original_blue": "assets/fire-ref/helmet-cmd-view-1.webp"
     },
     {
      "id": "helmet-cmd-view-2",
-     "name": "지휘관 — 청색 · 좌측면",
+     "name": "지휘관 — 청록 · 좌측면",
      "status": "generated",
      "swatch": "#1f4fa8",
      "spec": [
@@ -375,7 +377,7 @@
       ],
       [
        "셸",
-       "청색 유광"
+       "청록 유광"
       ],
       [
        "나머지",
@@ -397,16 +399,17 @@
       ],
       [
        "단독 상반신",
-       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (incident commander, late 30s), calm and focused.\nHelmet: glossy blue shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent orange.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (incident commander, late 30s), calm and focused.\nHelmet: glossy teal (sky-blue-leaning) shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent orange.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
       ]
      ],
      "fit": "contain",
-     "img": "assets/fire-ref/helmet-cmd-view-2.webp",
-     "statusLabel": "생성 시안"
+     "img": "assets/fire-ref/helmet-cmd-view-2-teal.webp",
+     "statusLabel": "생성 시안",
+     "original_blue": "assets/fire-ref/helmet-cmd-view-2.webp"
     },
     {
      "id": "helmet-cmd-view-3",
-     "name": "지휘관 — 청색 · 우측면",
+     "name": "지휘관 — 청록 · 우측면",
      "status": "generated",
      "swatch": "#1f4fa8",
      "spec": [
@@ -416,7 +419,7 @@
       ],
       [
        "셸",
-       "청색 유광"
+       "청록 유광"
       ],
       [
        "나머지",
@@ -438,12 +441,13 @@
       ],
       [
        "단독 상반신",
-       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (incident commander, late 30s), calm and focused.\nHelmet: glossy blue shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent orange.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
+       "Photorealistic 3D render, waist-up, 3/4 view, plain light-gray studio background. A Korean firefighter (incident commander, late 30s), calm and focused.\nHelmet: glossy teal (sky-blue-leaning) shell. Korean fire service structural helmet, European jet style: NO brim at all, rounded glossy shell that covers the ears and back of the head, a slight ridge on the crown, large clear full-face visor (can be raised inside the shell), short fluorescent-yellow reflective strips on the front (both sides of the emblem) and on each side, a small gold Korean fire service emblem at the front center (shape only, no readable text), tan fabric neck curtain hanging to the shoulders, black chin strap.\nTurnout: tan/khaki aramid turnout coat and trousers (identical for every firefighter), wide reflective trim: two bands on each sleeve, one band across chest and back, one band at the hem, one band below each knee; black SCBA harness, SCBA face mask hanging on the chest, orange right-angle flashlight on the shoulder strap, black gloves, black fire boots; reflective bands are fluorescent orange.\nAvoid: American brimmed helmet, construction hard hat, yellow American turnout gear, the word FIRE or any readable text, logos of real companies, aged or weathered faces."
       ]
      ],
      "fit": "contain",
-     "img": "assets/fire-ref/helmet-cmd-view-3.webp",
-     "statusLabel": "생성 시안"
+     "img": "assets/fire-ref/helmet-cmd-view-3-teal.webp",
+     "statusLabel": "생성 시안",
+     "original_blue": "assets/fire-ref/helmet-cmd-view-3.webp"
     },
     {
      "id": "helmet-fire",
@@ -943,7 +947,7 @@
       ],
       [
        "헬멧",
-       "청색"
+       "청록"
       ],
       [
        "지휘대장",
@@ -955,8 +959,9 @@
       ]
      ],
      "fit": "contain",
-     "img": "assets/fire-ref/coat-lead.webp",
-     "statusLabel": "생성 시안"
+     "img": "assets/fire-ref/coat-lead-teal.webp",
+     "statusLabel": "생성 시안",
+     "original_blue": "assets/fire-ref/coat-lead.webp"
     }
    ]
   },

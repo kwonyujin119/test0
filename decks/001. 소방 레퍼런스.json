@@ -404,7 +404,7 @@
   },
   {
    "id": "frs02",
-   "notes": "우선순위: 사용자의 이번 지시 > CLAUDE.md 「그림 속 소방 복장 기준」 > 이 자료(HTML v2).\nHTML v2 의 지휘관 헬멧 시안은 청색(로열블루)이라 교관 기준(청록)과 다릅니다. 7쪽에서 다시 표시합니다.",
+   "notes": "우선순위: 사용자의 이번 지시 > CLAUDE.md 「그림 속 소방 복장 기준」 > 이 자료(HTML v2).\n지휘관 헬멧 시안은 교관 기준(청록)으로 색을 맞췄습니다(2026-12-06). HTML v2 원본 시안은 청색(로열블루)이었습니다.",
    "elements": [
     {
      "id": "fr0020",
@@ -2385,7 +2385,7 @@
      "w": 1680,
      "h": 80,
      "role": "text",
-     "html": "지휘관 헬멧은 형태만 이 시안을 보고, 색은 청록으로 바꿉니다",
+     "html": "지휘관 헬멧은 청록입니다",
      "style": {
       "fontSize": 56,
       "color": "$title",
@@ -2406,7 +2406,7 @@
      "w": 1680,
      "h": 44,
      "role": "text",
-     "html": "이 4방향 시안은 청색(로열블루)입니다. 교관 기준 청록과 다르므로 색은 아래 기준 그림을 따릅니다",
+     "html": "4방향 시안을 교관 기준 청록으로 바꿨습니다. 색은 아래 기준 그림과 같습니다",
      "style": {
       "fontSize": 28,
       "color": "$muted",
@@ -2446,7 +2446,7 @@
      "y": 252,
      "w": 292,
      "h": 324,
-     "src": "assets/fire-ref/helmet-cmd.webp",
+     "src": "assets/fire-ref/helmet-cmd-teal.webp",
      "fit": "contain",
      "radius": 8,
      "shadow": false
@@ -2503,7 +2503,7 @@
      "y": 252,
      "w": 292,
      "h": 324,
-     "src": "assets/fire-ref/helmet-cmd-view-1.webp",
+     "src": "assets/fire-ref/helmet-cmd-view-1-teal.webp",
      "fit": "contain",
      "radius": 8,
      "shadow": false
@@ -2560,7 +2560,7 @@
      "y": 252,
      "w": 292,
      "h": 324,
-     "src": "assets/fire-ref/helmet-cmd-view-2.webp",
+     "src": "assets/fire-ref/helmet-cmd-view-2-teal.webp",
      "fit": "contain",
      "radius": 8,
      "shadow": false
@@ -2617,7 +2617,7 @@
      "y": 252,
      "w": 292,
      "h": 324,
-     "src": "assets/fire-ref/helmet-cmd-view-3.webp",
+     "src": "assets/fire-ref/helmet-cmd-view-3-teal.webp",
      "fit": "contain",
      "radius": 8,
      "shadow": false
@@ -2752,7 +2752,7 @@
      "w": 1600,
      "h": 150,
      "role": "text",
-     "html": "<b>주의</b>: 이 시안을 그대로 reference_images 로 넘기면 청색 헬멧이 나옵니다.<br>색은 기준 그림(청록)을 함께 넘기고 프롬프트에 teal(sky-blue-leaning) 로 적습니다.",
+     "html": "<b>주의</b>: 청색 원본(helmet-cmd.webp)을 넘기면 청색 헬멧이 나옵니다. -teal 그림을 넘깁니다.<br>프롬프트에도 teal(sky-blue-leaning) 로 적습니다.",
      "style": {
       "fontSize": 32,
       "color": "$title",
@@ -3841,7 +3841,7 @@
      "y": 242,
      "w": 416,
      "h": 610,
-     "src": "assets/fire-ref/coat-lead.webp",
+     "src": "assets/fire-ref/coat-lead-teal.webp",
      "fit": "contain",
      "radius": 8,
      "shadow": false
@@ -3966,7 +3966,7 @@
      "w": 660,
      "h": 120,
      "role": "text",
-     "html": "지휘관 시안의 헬멧은 청색입니다. 새로 그릴 때는 청록으로 적습니다",
+     "html": "지휘관 헬멧은 청록(교관 기준)으로 맞췄습니다",
      "style": {
       "fontSize": 28,
       "color": "$title",
