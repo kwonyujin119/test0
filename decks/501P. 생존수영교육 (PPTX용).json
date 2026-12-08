@@ -6216,7 +6216,7 @@
      "strokeWidth": 0,
      "radius": 65,
      "shadow": false,
-     "html": "<b>1</b>",
+     "html": "<b>ㄱ</b>",
      "style": {
       "fontSize": 64,
       "color": "#06243F",
@@ -6234,41 +6234,20 @@
      "opacity": 1,
      "type": "text",
      "x": 300,
-     "y": 294,
+     "y": 315,
      "w": 950,
-     "h": 64,
+     "h": 100,
      "role": "text",
-     "html": "들어가기 전에는",
+     "html": "<span style=\"color:#FFC145\">구명조끼</span>를 활용해요",
      "style": {
-      "fontSize": 46,
-      "color": "#FFC145",
+      "fontSize": 52,
+      "color": "#FFFFFF",
       "bold": true,
-      "lineHeight": 1.35
+      "lineHeight": 1.35,
+      "valign": "middle"
      },
      "enter": false,
      "delay": 0.12
-    },
-    {
-     "id": "sw0277",
-     "step": 1,
-     "anim": "left",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 300,
-     "y": 370,
-     "w": 950,
-     "h": 80,
-     "role": "text",
-     "html": "안전한 장소와 구명조끼를 확인해요.",
-     "style": {
-      "fontSize": 36,
-      "color": "#FFFFFF",
-      "bold": true,
-      "lineHeight": 1.35
-     },
-     "enter": false,
-     "delay": 0.18
     },
     {
      "id": "sw0278",
@@ -6309,7 +6288,7 @@
      "strokeWidth": 0,
      "radius": 65,
      "shadow": false,
-     "html": "<b>2</b>",
+     "html": "<b>ㄴ</b>",
      "style": {
       "fontSize": 64,
       "color": "#06243F",
@@ -6327,41 +6306,20 @@
      "opacity": 1,
      "type": "text",
      "x": 300,
-     "y": 534,
+     "y": 555,
      "w": 950,
-     "h": 64,
+     "h": 100,
      "role": "text",
-     "html": "물속에서는",
+     "html": "<span style=\"color:#3BE3FF\">누워떠서</span> 기다려요",
      "style": {
-      "fontSize": 46,
-      "color": "#3BE3FF",
+      "fontSize": 52,
+      "color": "#FFFFFF",
       "bold": true,
-      "lineHeight": 1.35
+      "lineHeight": 1.35,
+      "valign": "middle"
      },
      "enter": false,
      "delay": 0.12
-    },
-    {
-     "id": "sw0281",
-     "step": 2,
-     "anim": "left",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 300,
-     "y": 610,
-     "w": 950,
-     "h": 80,
-     "role": "text",
-     "html": "떠서 기다리며 구조를 요청해요.",
-     "style": {
-      "fontSize": 36,
-      "color": "#FFFFFF",
-      "bold": true,
-      "lineHeight": 1.35
-     },
-     "enter": false,
-     "delay": 0.18
     },
     {
      "id": "sw0282",
@@ -6402,7 +6360,7 @@
      "strokeWidth": 0,
      "radius": 65,
      "shadow": false,
-     "html": "<b>3</b>",
+     "html": "<b>ㄷ</b>",
      "style": {
       "fontSize": 64,
       "color": "#06243F",
@@ -6420,41 +6378,20 @@
      "opacity": 1,
      "type": "text",
      "x": 300,
-     "y": 774,
+     "y": 795,
      "w": 950,
-     "h": 64,
+     "h": 100,
      "role": "text",
-     "html": "물 밖에서는",
+     "html": "<span style=\"color:#FF7B6B\">도움</span>은 밖에서 도구를 사용해요",
      "style": {
-      "fontSize": 46,
-      "color": "#FF7B6B",
+      "fontSize": 52,
+      "color": "#FFFFFF",
       "bold": true,
-      "lineHeight": 1.35
+      "lineHeight": 1.35,
+      "valign": "middle"
      },
      "enter": false,
      "delay": 0.12
-    },
-    {
-     "id": "sw0285",
-     "step": 3,
-     "anim": "left",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 300,
-     "y": 850,
-     "w": 950,
-     "h": 80,
-     "role": "text",
-     "html": "어른과 119에 알리고 안전하게 도와요.",
-     "style": {
-      "fontSize": 36,
-      "color": "#FFFFFF",
-      "bold": true,
-      "lineHeight": 1.35
-     },
-     "enter": false,
-     "delay": 0.18
     },
     {
      "id": "sw0286",
