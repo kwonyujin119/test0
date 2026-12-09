@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-12-08T09:00:00.000Z",
- "modified": "2026-12-08T00:51:27.379Z",
+ "modified": "2026-12-09T05:43:07.275Z",
  "footer": {
   "text": "503. 현장지휘관 설문조사 · 인천소방학교 지휘역량강화센터",
   "num": true,
@@ -139,8 +139,8 @@
      "opacity": 1,
      "type": "text",
      "role": "title",
-     "x": 120,
-     "y": 350,
+     "x": 320,
+     "y": 616,
      "w": 1000,
      "h": 280,
      "html": "2026년<br>현장지휘관 양성반<br>설문조사 결과",
@@ -190,10 +190,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "image",
-     "x": 250,
-     "y": 858,
-     "w": 104,
-     "h": 112,
+     "x": 380,
+     "y": 245,
+     "w": 414,
+     "h": 445,
      "src": "assets/image-sgehbon.png",
      "fit": "contain",
      "radius": 0,
@@ -217,6 +217,22 @@
       "color": "$fg",
       "lineHeight": 1.45
      }
+    },
+    {
+     "id": "l2lbl62nx",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 810,
+     "y": 390,
+     "w": 300,
+     "h": 300,
+     "src": "assets/symbol-c2nvt57.png",
+     "fit": "contain",
+     "radius": 0,
+     "shadow": false
     }
    ],
    "decor": "none"
