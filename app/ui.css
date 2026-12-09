@@ -1323,6 +1323,17 @@ body > .app-nav { display: none; }
 .cmdchip { font: inherit; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--ui-border); background: transparent; color: var(--ui-fg); cursor: pointer; }
 .cmdchip:hover { background: var(--ui-hover, rgba(127,127,127,.12)); }
 @media (max-width: 700px) { .cmdbar { bottom: 6px; } .cmdbar .cmdchips { display: none; } .cmdbar .cl .ch { flex-direction: column; gap: 0; } }
+/* AI 도우미 (Ctrl+Shift+K) — 명령창과 같은 자리 · 모양 */
+.ai-btn b { font-size: 12px; letter-spacing: .5px; }
+.aibar .ai-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; }
+.aibar .ai-state { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--ui-border); color: var(--ui-muted); }
+.aibar .ai-scopes { display: flex; gap: 4px; margin-left: auto; }
+.aibar .cmdchip.on { background: color-mix(in srgb, var(--ui-accent, #2563eb) 16%, transparent); border-color: var(--ui-accent, #2563eb); font-weight: 600; }
+.aibar .ai-scope-hint { font-size: 12px; }
+.aibar .cmdrow textarea { flex: 1; font: inherit; font-size: 15px; resize: vertical; min-height: 44px; max-height: 160px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--ui-border); background: var(--ui-bg, transparent); color: var(--ui-fg); }
+.aibar .ai-apply { display: flex; gap: 6px; justify-content: flex-end; }
+.aibar .ai-apply[hidden] { display: none; }
+@media (max-width: 700px) { .aibar .ai-scopes { margin-left: 0; } .aibar .cmdchips { display: flex; } .aibar .cmdrow textarea { font-size: 16px; } }
 
 /* 폴더 미리보기 (마우스를 올리면 뜨는 교안 목록) */
 .folder-peek { position: fixed; z-index: 60; width: 380px; max-height: min(520px, calc(100vh - 16px)); display: flex; flex-direction: column; background: var(--ui-panel); border: 1px solid var(--ui-border); border-radius: 14px; box-shadow: var(--ui-shadow, 0 12px 32px rgba(0,0,0,.18)); animation: fpIn .14s ease-out; }

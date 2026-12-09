@@ -3002,7 +3002,8 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
       if (ctrl && !shift && low === 'l') { stop(); setAlign('left'); return; }
       if (ctrl && !shift && low === 'r') { stop(); setAlign('right'); return; }
       if (ctrl && !shift && low === 'j') { stop(); setAlign('justify'); return; }
-      if (ctrl && low === 'k') { stop(); const u = prompt('링크 주소'); if (u) exec('createLink', u); return; }
+      if (ctrl && shift && low === 'k') { stop(); endEdit(); showAI(); return; } // AI 도우미
+      if (ctrl && !shift && low === 'k') { stop(); const u = prompt('링크 주소'); if (u) exec('createLink', u); return; }
       if (ctrl && key === '=' && !shift) { stop(); exec('subscript'); return; }
       if (ctrl && (key === '+' || (shift && key === '='))) { stop(); exec('superscript'); return; }
       if (ctrl && shift && low === 'c') { stop(); copyStyle(); return; }
@@ -3023,6 +3024,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
     if (ctrl && low === 'z') { stop(); shift ? redo() : undo(); return; }
     if (ctrl && low === 'y') { stop(); redo(); return; }
     if (ctrl && !shift && low === 'k') { stop(); showCmd(); return; } // 명령창
+    if (ctrl && shift && low === 'k') { stop(); if (aiEl) aiEl.querySelector('#aix').click(); else showAI(); return; } // AI 도우미
     if (ctrl && shift && low === 'd') { stop(); duplicateSlide(); return; }
     if (ctrl && low === 'd') { stop(); duplicateSelected(); return; }
     if (ctrl && shift && low === 'c') { stop(); copyStyle(); return; }
@@ -3987,6 +3989,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
   function showCmd() {
     if (S.editing) endEdit();
     if (cmdEl) { cmdEl.querySelector('#cmdq').focus(); return; }
+    if (aiEl) aiEl.querySelector('#aix').click(); // AI 도우미와 같은 자리라 하나만 띄움
     cmdEl = document.createElement('div'); cmdEl.className = 'cmdbar'; cmdEl.setAttribute('role', 'dialog'); cmdEl.setAttribute('aria-label', '명령창');
     cmdEl.innerHTML = `<div class="cmdlog" aria-live="polite"><div class="cl tip">문장으로 편집합니다 · 정해진 명령만 알아듣습니다 (<button class="cmdchip" type="button">도움말</button>)</div></div>
       <div class="cmdrow"><input id="cmdq" type="text" autocomplete="off" enterkeyhint="send" placeholder="예: 3장 제목을 '현장지휘'로 바꿔" aria-label="명령"><button class="btn sm primary" id="cmdgo">실행</button><button class="btn sm icon ghost" id="cmdx" title="닫기 (Esc)" aria-label="명령창 닫기">${icon('x', 16)}</button></div>
@@ -4010,11 +4013,107 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
       const c = ev.ctrlKey || ev.metaKey, l = ev.key.toLowerCase();
       if (c && !inp.value && (l === 'z' || l === 'y')) { ev.preventDefault(); if (l === 'y' || ev.shiftKey) redo(); else undo(); return; } // 입력칸이 비었으면 교안 되돌리기
       if (c && l === 's') { ev.preventDefault(); save(); return; }
-      if (c && l === 'k') { ev.preventDefault(); close(); }
+      if (c && l === 'k') { ev.preventDefault(); close(); if (ev.shiftKey) showAI(); }
     });
     cmdEl.querySelector('#cmdgo').onclick = () => cmdExec(inp.value);
     cmdEl.querySelector('#cmdx').onclick = close;
     inp.focus();
+  }
+
+  /* ---- AI 도우미 (Ctrl+Shift+K) ----
+     화면(입력창 · 범위 · 빠른 요청 · 결과 미리보기 · 적용/버리기)만 있고, AI 호출은 아직 연결하지 않았다.
+     연동할 때는 window.EditorAI.request 에 함수 하나만 넣으면 된다:
+       window.EditorAI.request = async (req) => ({ text: '설명', patch: [{ id: 요소id, html: '새 글' }, ...], notes: '노트(선택)' })
+       req = { deck: 교안 제목, scope: 'sel'|'slide'|'deck', slideIndex, slideId, prompt, elements: [...요소 JSON], notes, slides?: [...] }
+     patch 는 지금 범위 안의 요소 id 만 받아 html 만 바꾼다(되돌리기 Ctrl+Z 로 한 번에 취소). API 키는 이 파일에 두지 않는다(공개 사이트). */
+  window.EditorAI = window.EditorAI || { request: null };
+  const AI_CHIPS = ['더 짧게', '쉬운 말로', '발표자 노트 써 줘', 'OX 퀴즈 3개', '판단 질문 1개', '맞춤법 점검'];
+  let aiEl = null, aiScope = null, aiResult = null;
+  function aiRequest(prompt) {
+    const sl = curSlide(); const scope = aiScope || (S.sel.length ? 'sel' : 'slide');
+    const els = scope === 'sel' ? selEls() : scope === 'slide' ? sl.elements : [];
+    const req = { deck: S.deck.title || S.name, scope, slideIndex: S.cur, slideId: sl.id, prompt, elements: JSON.parse(JSON.stringify(els)), notes: sl.notes || '' };
+    if (scope === 'deck') req.slides = S.deck.slides.map((x, i) => ({ index: i, id: x.id, notes: x.notes || '', text: x.elements.filter(e => e.html).map(e => stripHtml(e.html)).join(' / ') }));
+    return req;
+  }
+  function aiAdd(kind, html) {
+    const log = aiEl.querySelector('.cmdlog'); const d = document.createElement('div'); d.className = 'cl ' + kind; d.innerHTML = html; log.appendChild(d);
+    while (log.children.length > 12) log.firstChild.remove(); log.scrollTop = log.scrollHeight;
+  }
+  function aiScopeLabel() {
+    const sc = aiScope || (S.sel.length ? 'sel' : 'slide');
+    aiEl.querySelectorAll('[data-scope]').forEach(b => { const on = b.dataset.scope === sc; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    const t = aiEl.querySelector('.ai-scope-hint'); if (t) t.textContent = sc === 'sel' ? `고른 개체 ${S.sel.length}개` : sc === 'slide' ? `${S.cur + 1}장 전체` : `교안 ${S.deck.slides.length}장`;
+  }
+  async function aiExec(text) {
+    const inp = aiEl.querySelector('#aiq'), go = aiEl.querySelector('#aigo'); text = text.trim(); if (!text || go.disabled) return;
+    if ((aiScope || (S.sel.length ? 'sel' : 'slide')) === 'sel' && !S.sel.length) { aiAdd('no', '고른 개체가 없습니다. 개체를 고르거나 범위를 「이 장」으로 바꾸세요.'); return; }
+    const req = aiRequest(text); aiAdd('me', esc(text));
+    const kb = Math.max(1, Math.round(JSON.stringify(req).length / 1024));
+    if (typeof window.EditorAI.request !== 'function') {
+      aiAdd('tip', `AI 연동 전입니다. 연결되면 이 요청(${esc(req.scope === 'sel' ? '고른 개체' : req.scope === 'slide' ? '이 장' : '교안 전체')}, 약 ${kb}KB)을 보내고 결과를 여기서 미리 본 뒤 [적용]할 수 있습니다.`);
+      inp.value = ''; return;
+    }
+    const box = aiEl; go.disabled = true; aiAdd('tip', 'AI가 작업 중입니다…');
+    try {
+      const r = await window.EditorAI.request(req); if (aiEl !== box) return; // 그 사이 창을 닫음
+      aiResult = { req, r: r || {} };
+      const n = (aiResult.r.patch || []).length;
+      aiAdd('ok', esc(aiResult.r.text || '결과가 왔습니다.') + (n ? ` <b>(바꿀 곳 ${n}개)</b>` : '') + (aiResult.r.notes ? ' <b>(노트 포함)</b>' : ''));
+      const canApply = req.scope !== 'deck' && (n || aiResult.r.notes);
+      if (req.scope === 'deck' && (n || aiResult.r.notes)) aiAdd('tip', '교안 전체 범위는 지금은 미리보기만 됩니다. 고칠 장으로 가서 「이 장」으로 다시 요청하세요.');
+      aiEl.querySelector('.ai-apply').hidden = !canApply; inp.value = '';
+    } catch (e) { if (aiEl === box) aiAdd('no', 'AI 요청 실패: ' + esc(e.message || String(e))); }
+    finally { go.disabled = false; }
+  }
+  function aiApply() {
+    if (!aiResult) return; if (S.editing) endEdit(); flushNudge();
+    const { req, r } = aiResult; const sl = S.deck.slides[req.slideIndex];
+    if (!sl || sl.id !== req.slideId) { aiAdd('no', '그 사이 장이 바뀌어 적용하지 않았습니다. 다시 요청하세요.'); return; }
+    const allowed = new Set(req.scope === 'deck' ? [] : req.elements.map(e => e.id)); let n = 0;
+    (r.patch || []).forEach(p => { if (!allowed.has(p.id)) return; const e = sl.elements.find(x => x.id === p.id); if (e && (e.type === 'text' || e.type === 'shape') && typeof p.html === 'string') { e.html = safeHtml(p.html); n++; } });
+    if (typeof r.notes === 'string' && r.notes) { sl.notes = r.notes; n++; }
+    if (!n) { aiAdd('no', '바꿀 수 있는 곳이 없었습니다(범위 밖 개체는 바꾸지 않습니다).'); return; }
+    if (S.cur !== req.slideIndex) gotoSlide(req.slideIndex);
+    commit(); renderAll();
+    aiResult = null; aiEl.querySelector('.ai-apply').hidden = true; aiAdd('ok', `✓ 적용했습니다 (${n}곳). 되돌리기: Ctrl+Z`);
+  }
+  function showAI() {
+    if (S.editing) endEdit();
+    if (aiEl) { aiEl.querySelector('#aiq').focus(); return; }
+    if (cmdEl) cmdEl.querySelector('#cmdx').click(); // 명령창과 같은 자리라 하나만 띄움
+    aiEl = document.createElement('div'); aiEl.className = 'cmdbar aibar'; aiEl.setAttribute('role', 'dialog'); aiEl.setAttribute('aria-label', 'AI 도우미');
+    aiEl.innerHTML = `<div class="ai-head"><b>AI 도우미</b><span class="ai-state">${typeof window.EditorAI.request === 'function' ? '연결됨' : '연동 전'}</span>
+        <span class="ai-scopes" role="group" aria-label="범위"><button class="cmdchip" type="button" data-scope="sel">고른 개체</button><button class="cmdchip" type="button" data-scope="slide">이 장</button><button class="cmdchip" type="button" data-scope="deck">교안 전체</button></span><span class="ai-scope-hint muted"></span></div>
+      <div class="cmdlog" aria-live="polite"><div class="cl tip">무엇을 바꿀지 말로 적으세요. 결과는 미리 본 뒤 [적용]해야 바뀝니다.</div></div>
+      <div class="ai-apply" hidden><button class="btn sm primary" type="button" id="aiok">적용</button><button class="btn sm" type="button" id="aino">버리기</button></div>
+      <div class="cmdrow"><textarea id="aiq" rows="2" placeholder="예: 이 상자 글을 두 줄로 줄여 줘 · 이 장에 발표자 노트 써 줘" aria-label="AI에게 요청"></textarea><button class="btn sm primary" id="aigo">실행</button><button class="btn sm icon ghost" id="aix" title="닫기 (Esc)" aria-label="닫기">${icon('x', 16)}</button></div>
+      <div class="cmdchips">${AI_CHIPS.map(x => `<button class="cmdchip" type="button" data-chip>${esc(x)}</button>`).join('')}</div>`;
+    main.appendChild(aiEl);
+    const inp = aiEl.querySelector('#aiq');
+    const upd = () => { if (aiEl) aiScopeLabel(); }; // 창을 연 채 개체 · 장을 바꾸면 범위 안내도 바꿈
+    document.addEventListener('pointerup', upd, true); document.addEventListener('keyup', upd, true);
+    const close = () => { document.removeEventListener('pointerup', upd, true); document.removeEventListener('keyup', upd, true);
+      aiEl.remove(); aiEl = null; aiResult = null; aiScope = null; $('btnAI') && $('btnAI').classList.remove('active'); };
+    $('btnAI') && $('btnAI').classList.add('active');
+    aiEl.addEventListener('mousedown', (ev) => { if (ev.target.closest('.cmdchip,button')) ev.preventDefault(); }); // 단추를 눌러도 고른 개체 유지
+    aiEl.addEventListener('click', (ev) => {
+      const sc = ev.target.closest('[data-scope]'); if (sc) { aiScope = sc.dataset.scope; aiScopeLabel(); return; }
+      const c = ev.target.closest('[data-chip]'); if (c) { inp.value = c.textContent; inp.focus(); }
+    });
+    inp.addEventListener('keydown', (ev) => {
+      ev.stopPropagation();
+      if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing && ev.keyCode !== 229) { ev.preventDefault(); aiExec(inp.value); return; }
+      if (ev.key === 'Escape') { close(); return; }
+      const c = ev.ctrlKey || ev.metaKey, l = ev.key.toLowerCase();
+      if (c && l === 's') { ev.preventDefault(); save(); return; }
+      if (c && ev.shiftKey && l === 'k') { ev.preventDefault(); close(); }
+    });
+    aiEl.querySelector('#aigo').onclick = () => aiExec(inp.value);
+    aiEl.querySelector('#aiok').onclick = aiApply;
+    aiEl.querySelector('#aino').onclick = () => { aiResult = null; aiEl.querySelector('.ai-apply').hidden = true; aiAdd('tip', '결과를 버렸습니다.'); };
+    aiEl.querySelector('#aix').onclick = close;
+    aiScopeLabel(); inp.focus();
   }
 
   /* ---- 개체 목록 (Alt+F10) ---- */
@@ -4221,6 +4320,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
   $('btnGroup').onclick = () => { const els = selEls(); if (els.length > 1 && els.every(e => e.group && e.group === els[0].group)) ungroupSel(); else groupSel(); };
   $('btnFind').onclick = () => showFind(false);
   $('btnCmd').onclick = () => { if (cmdEl) cmdEl.querySelector('#cmdx').click(); else showCmd(); };
+  $('btnAI').onclick = () => { if (aiEl) aiEl.querySelector('#aix').click(); else showAI(); };
   $('btnLayers').onclick = toggleLayers;
   $('btnDesign').onclick = showDesign;
 
