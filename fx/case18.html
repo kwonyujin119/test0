@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>화재 현장 — 불 · 연기 · 물 (스프링클러 비교)</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#15181C;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#ui{position:absolute;right:3.2%;bottom:3%;display:flex;flex-direction:column;align-items:flex-end;gap:1.1vh;z-index:2}
+#spk{font:800 2.3vh/1 inherit;font-family:inherit;padding:1.5vh 2.2vh;border-radius:999px;border:2px solid rgba(255,255,255,.75);background:rgba(20,24,28,.72);color:#fff;cursor:pointer;display:flex;align-items:center;gap:1vh;box-shadow:0 .6vh 2vh rgba(0,0,0,.4)}
+#spk .dot{width:1.5vh;height:1.5vh;border-radius:50%;background:#E5484D;box-shadow:0 0 0 .4vh rgba(229,72,77,.3)}
+#spk.on{background:#0E6FB8;border-color:#BFE3FF}#spk.on .dot{background:#7FD4FF;box-shadow:0 0 0 .4vh rgba(127,212,255,.35)}
+#spk:focus-visible{outline:3px solid #FFD23F;outline-offset:3px}
+#state{font:700 1.9vh/1.35 inherit;font-family:inherit;color:#fff;background:rgba(20,24,28,.66);padding:.9vh 1.5vh;border-radius:1vh;text-align:right;max-width:42vh}
+#state b{color:#FFB199}#state.on b{color:#9ED8FF}
+#hint{position:absolute;right:3.2%;top:9.5%;font:700 1.8vh/1 inherit;font-family:inherit;color:#fff;background:rgba(20,24,28,.6);padding:.9vh 1.4vh;border-radius:999px;pointer-events:none;transition:opacity .8s;z-index:2}
+#meter{position:absolute;right:3.2%;top:2.4%;width:21vh;z-index:2;font:700 1.6vh/1 inherit;font-family:inherit;color:#fff;background:rgba(20,24,28,.6);padding:1vh 1.3vh;border-radius:1vh}
+#meter .bar{height:.9vh;border-radius:.45vh;background:rgba(255,255,255,.2);margin-top:.8vh;overflow:hidden}
+#meter .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#FFB020,#E5484D);transition:width .3s}
+</style></head><body>
+<canvas id="cv" aria-label="불이 난 공장 사진: 불꽃 · 연기 · 물줄기. 누르고 끌면 물을 뿌립니다"></canvas>
+<div id="hint">사진을 누르고 끌면 물을 뿌립니다</div>
+<div id="meter">화세 <span id="pct">100</span>%<div class="bar"><i id="bar"></i></div></div>
+<div id="ui"><div id="state">스프링클러 <b>잠김</b> · 불이 그대로 번집니다</div>
+<button id="spk" type="button" aria-pressed="false"><span class="dot"></span><span id="spkT">스프링클러 열기</span></button></div>
+<script>
+(() => {
+'use strict';
+/* 201A 18장 전용 화재 현장 효과
+   ?img=assets/edu3-case18.jpg   사진 (사진 좌표 0~1 로 아래 위치를 적음)
+   &fade=.41                     왼쪽을 바탕색으로 덮는 너비 (교안 글과 섞임)
+   &still=1                      움직이지 않음(인쇄 · 썸네일)
+   상호작용: [스프링클러 열기] 비교 · 사진을 누르고 끌면 관창 물줄기 · 키보드는 교안으로 넘김 */
+const q = new URLSearchParams(location.search);
+const IMG = q.get('img') || 'assets/edu3-case18.jpg', FADE = +(q.get('fade') || 0.41);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, STILL = q.get('still') === '1';
+const cv = document.getElementById('cv'), g = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1, box = { x: 0, y: 0, w: 1, h: 1 };
+const img = new Image(); img.src = new URL('../' + IMG, location.href).href;
+/* 사진 좌표: 불 나는 곳 [x, y, 세기, 크기] */
+const FIRES = [[.6, .29, .55, 1.1], [.56, .36, 1, 1.35], [.6, .44, 1, 1.2], [.5, .45, .9, 1], [.42, .5, .85, .9], [.3, .52, .8, .85], [.2, .53, .75, .8], [.1, .54, .6, .7], [.67, .5, .7, .7],
+  [.75, .52, .75, .6], [.86, .52, .7, .6], [.66, .55, .55, .5], [.05, .65, .6, .6], [.15, .65, .55, .55], [.36, .7, .5, .45], [.47, .7, .45, .45], [.72, .64, .5, .45], [.82, .66, .45, .4]]
+  .map(([x, y, s, r]) => ({ x, y, s, r, hp: 1 }));
+/* 사다리차 · 관창 물줄기 (관창 → 꺾임 → 닿는 곳) */
+const STREAMS = [[.14, .38, .28, .40, .44, .46], [.80, .28, .70, .31, .62, .43], [.74, .71, .66, .66, .61, .63]];
+const HOSE = [.87, .93]; // 사용자가 끄는 관창(오른쪽 아래 대원)
+let spk = 0, spkTarget = 0, aim = null, last = performance.now(), t = 0;
+const P = { fire: [], smoke: [], ember: [], drop: [], steam: [] };
+const rnd = (a, b) => a + Math.random() * (b - a);
+/* 부드러운 입자 그림 */
+function sprite(r, stops) { const c = document.createElement('canvas'); c.width = c.height = r * 2; const x = c.getContext('2d'); const gr = x.createRadialGradient(r, r, 0, r, r, r); stops.forEach(([o, col]) => gr.addColorStop(o, col)); x.fillStyle = gr; x.fillRect(0, 0, r * 2, r * 2); return c; }
+const SP = {
+  fire: sprite(64, [[0, 'rgba(255,200,110,.9)'], [.3, 'rgba(255,130,30,.7)'], [.65, 'rgba(210,60,10,.3)'], [1, 'rgba(160,20,0,0)']]),
+  smoke: sprite(64, [[0, 'rgba(26,26,28,.42)'], [.5, 'rgba(34,34,38,.22)'], [1, 'rgba(40,40,44,0)']]),
+  cool: sprite(64, [[0, 'rgba(70,82,96,1)'], [.6, 'rgba(90,100,112,.6)'], [1, 'rgba(110,118,128,0)']]),
+  steam: sprite(64, [[0, 'rgba(235,240,245,.55)'], [.5, 'rgba(220,228,236,.28)'], [1, 'rgba(220,228,236,0)']]),
+  glow: sprite(64, [[0, 'rgba(255,120,30,.55)'], [1, 'rgba(255,80,0,0)']]),
+};
+const toPx = (x, y) => [box.x + x * box.w, box.y + y * box.h];
+const fromPx = (X, Y) => [(X - box.x) / box.w, (Y - box.y) / box.h];
+function fit() {
+  DPR = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const ir = (img.naturalWidth || 880) / (img.naturalHeight || 1080), r = W / H; // 사진을 화면에 꽉 채움(cover)
+  if (r > ir) { box.w = W; box.h = W / ir; } else { box.h = H; box.w = H * ir; } box.x = (W - box.w) / 2; box.y = (H - box.h) / 2;
+}
+addEventListener('resize', fit);
+const heat = () => FIRES.reduce((a, f) => a + f.hp * f.s, 0) / FIRES.reduce((a, f) => a + f.s, 0);
+/* 입자 만들기 */
+function spawn(dt) {
+  const U = box.w / 880; // 사진 크기 기준 배율
+  FIRES.forEach(f => {
+    const k = f.hp * (1 - .85 * spk); if (k < .02) return;
+    const n = dt * 40 * f.r * k;
+    for (let i = 0; i < n; i++) if (Math.random() < n / Math.ceil(n)) { const [x, y] = toPx(f.x + rnd(-.035, .035) * f.r, f.y + rnd(-.01, .02)); P.fire.push({ x, y, vx: rnd(-12, 12) * U, vy: rnd(-90, -40) * U * f.r, life: 0, max: rnd(.5, 1.1), s: rnd(18, 34) * U * f.r * (.6 + .4 * k) }); }
+    if (Math.random() < dt * 9 * f.r * k) { const [x, y] = toPx(f.x + rnd(-.04, .04), f.y - .1 - rnd(0, .04)); P.smoke.push({ x, y, vx: rnd(4, 18) * U, vy: rnd(-55, -30) * U, life: 0, max: rnd(6, 10), s: rnd(40, 70) * U, a: rnd(.5, .9), steam: spk > .5 }); }
+    if (Math.random() < dt * 3 * k) { const [x, y] = toPx(f.x, f.y); P.ember.push({ x, y, vx: rnd(-30, 50) * U, vy: rnd(-160, -80) * U, life: 0, max: rnd(1.5, 3), s: rnd(1.2, 2.6) * U }); }
+  });
+  STREAMS.forEach(s => { for (let i = 0; i < dt * 220; i++) P.drop.push(streamDrop(s, U)); });
+  if (aim) for (let i = 0; i < dt * 300; i++) P.drop.push(streamDrop([HOSE[0], HOSE[1], (HOSE[0] + aim[0]) / 2, Math.min(HOSE[1], aim[1]) - .12, aim[0], aim[1]], U, true));
+  if (spk > .05) for (let i = 0; i < dt * 260 * spk; i++) { const [x, y] = toPx(rnd(.02, .96), rnd(.47, .6)); P.drop.push({ x, y, vx: rnd(-8, 8) * U, vy: rnd(160, 260) * U, life: 0, max: rnd(.35, .7), s: rnd(.9, 1.6) * U, spk: 1 }); }
+}
+function streamDrop(s, U, mine) { // 2차 곡선을 따라 흐르는 물방울
+  const k = Math.random(), [ax, ay] = toPx(s[0], s[1]), [bx, by] = toPx(s[2], s[3]), [cx, cy] = toPx(s[4], s[5]);
+  return { qa: [ax, ay, bx, by, cx, cy], k: 0, sp: rnd(.9, 1.3), off: rnd(-1, 1) * 3 * U, life: 0, max: 9, s: rnd(.8, 1.6) * U * (mine ? 1.4 : 1), q: 1, mine };
+}
+function qpt(a, k) { const m = 1 - k; return [m * m * a[0] + 2 * m * k * a[2] + k * k * a[4], m * m * a[1] + 2 * m * k * a[3] + k * k * a[5]]; }
+/* 물 맞은 곳 불 줄이기 + 수증기 */
+function douse(xn, yn, rad, amt) { FIRES.forEach(f => { const d = Math.hypot(f.x - xn, (f.y - yn) * .8); if (d < rad) { f.hp = Math.max(0, f.hp - amt * (1 - d / rad)); if (Math.random() < .25) { const [x, y] = toPx(f.x, f.y); P.steam.push({ x, y, vx: rnd(-10, 10), vy: rnd(-60, -30), life: 0, max: rnd(1.5, 3), s: rnd(30, 60) * box.w / 880 }); } } }); }
+function step(dt) {
+  t += dt; spk += (spkTarget - spk) * Math.min(1, dt * 1.2);
+  if (spk > .3) FIRES.forEach(f => { f.hp = Math.max(.08, f.hp - dt * .22 * spk); });
+  else FIRES.forEach(f => { if (!aim) f.hp = Math.min(1, f.hp + dt * .018); }); // 잠긴 채로 두면 다시 번짐
+  if (aim) douse(aim[0], aim[1], .13, dt * 1.6);
+  spawn(dt);
+  const upd = (arr, fn) => { for (let i = arr.length - 1; i >= 0; i--) { const p = arr[i]; p.life += dt; if (p.life > p.max || fn(p) === false) arr.splice(i, 1); } };
+  const wind = (12 + 6 * Math.sin(t * .3)) * box.w / 880;
+  upd(P.fire, p => { p.x += (p.vx + wind * .3) * dt; p.y += p.vy * dt; });
+  upd(P.smoke, p => { p.x += (p.vx + wind) * dt; p.y += p.vy * dt; p.s += dt * 14 * box.w / 880; if (p.y < -p.s) return false; });
+  upd(P.steam, p => { p.x += (p.vx + wind * .5) * dt; p.y += p.vy * dt; p.s += dt * 18; });
+  upd(P.ember, p => { p.vy += 30 * dt; p.x += (p.vx + wind) * dt; p.y += p.vy * dt; });
+  upd(P.drop, p => {
+    if (p.qa) { p.k += dt * .9 * p.sp; if (p.k >= 1) { if (p.mine) { const [xn, yn] = fromPx(p.qa[4], p.qa[5]); if (Math.random() < .05) P.steam.push({ x: p.qa[4], y: p.qa[5], vx: rnd(-10, 10), vy: rnd(-50, -20), life: 0, max: 1.6, s: 26 * box.w / 880 }); } return false; } }
+    else { p.vy += 400 * dt; p.x += p.vx * dt; p.y += p.vy * dt; }
+  });
+  ['fire', 'smoke', 'drop', 'steam', 'ember'].forEach(k => { const cap = { fire: 520, smoke: 200, drop: 1400, steam: 140, ember: 120 }[k]; if (P[k].length > cap) P[k].splice(0, P[k].length - cap); });
+}
+function draw() {
+  g.clearRect(0, 0, W, H);
+  if (img.complete && img.naturalWidth) g.drawImage(img, box.x, box.y, box.w, box.h);
+  const h = heat();
+  // 꺼진 자리: 사진 속 불빛을 식힘(회청색으로 덮음)
+  g.globalCompositeOperation = 'source-over';
+  FIRES.forEach(f => { const off = 1 - f.hp * (1 - .85 * spk); if (off < .05) return; const [x, y] = toPx(f.x, f.y), r = box.w * .085 * f.r; g.globalAlpha = Math.min(.82, off * .85); g.drawImage(SP.cool, x - r, y - r * .8, r * 2, r * 1.6); });
+  // 불빛이 화면을 덥힘
+  g.globalCompositeOperation = 'lighter';
+  FIRES.forEach(f => { const k = f.hp * (1 - .85 * spk); if (k < .03) return; const [x, y] = toPx(f.x, f.y), r = box.w * .12 * f.r * (.85 + .15 * Math.sin(t * 7 + f.x * 20)); g.globalAlpha = .22 * k; g.drawImage(SP.glow, x - r, y - r, r * 2, r * 2); });
+  P.fire.forEach(p => { const a = 1 - p.life / p.max; g.globalAlpha = a * .5; const s = p.s * (1 + p.life * .6); g.drawImage(SP.fire, p.x - s, p.y - s, s * 2, s * 2); });
+  g.globalAlpha = 1;
+  P.ember.forEach(p => { g.fillStyle = `rgba(255,${180 + Math.random() * 60 | 0},80,${1 - p.life / p.max})`; g.fillRect(p.x, p.y, p.s, p.s); });
+  g.globalCompositeOperation = 'source-over';
+  P.smoke.forEach(p => { const a = Math.min(1, p.life * 1.5) * (1 - p.life / p.max) * p.a; g.globalAlpha = a; g.drawImage(p.steam ? SP.steam : SP.smoke, p.x - p.s, p.y - p.s, p.s * 2, p.s * 2); });
+  P.steam.forEach(p => { g.globalAlpha = (1 - p.life / p.max) * .8; g.drawImage(SP.steam, p.x - p.s, p.y - p.s, p.s * 2, p.s * 2); });
+  // 물방울
+  g.globalAlpha = 1;
+  P.drop.forEach(p => {
+    let x, y, a = .75;
+    if (p.qa) { [x, y] = qpt(p.qa, Math.min(1, p.k)); y += p.off * Math.sin(p.k * 9); a = p.mine ? .95 : .7; }
+    else { x = p.x; y = p.y; a = .6 * (1 - p.life / p.max); }
+    g.fillStyle = p.spk ? `rgba(200,232,255,${a})` : `rgba(235,245,255,${a})`;
+    if (p.spk) g.fillRect(x, y, p.s * .8, p.s * 4); else { g.beginPath(); g.arc(x, y, p.s, 0, 6.283); g.fill(); }
+  });
+  if (aim) { const [x, y] = toPx(aim[0], aim[1]); g.strokeStyle = 'rgba(158,216,255,.9)'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 18, 0, 6.283); g.stroke(); }
+  // 왼쪽을 교안 바탕색으로 섞음
+  if (FADE > 0) { const gr = g.createLinearGradient(0, 0, W * FADE, 0); gr.addColorStop(0, 'rgba(21,24,28,1)'); gr.addColorStop(.55, 'rgba(21,24,28,.55)'); gr.addColorStop(1, 'rgba(21,24,28,0)'); g.fillStyle = gr; g.fillRect(0, 0, W * FADE, H); }
+  const pct = Math.round(h * (1 - .85 * spk) * 100); document.getElementById('pct').textContent = pct; document.getElementById('bar').style.width = pct + '%';
+}
+function loop(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; step(dt); draw(); requestAnimationFrame(loop); }
+/* 스프링클러 비교 */
+const btn = document.getElementById('spk'), st = document.getElementById('state');
+btn.addEventListener('click', ev => {
+  ev.stopPropagation(); spkTarget = spkTarget ? 0 : 1; const on = !!spkTarget;
+  btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); document.getElementById('spkT').textContent = on ? '스프링클러 다시 잠그기' : '스프링클러 열기';
+  st.classList.toggle('on', on); st.innerHTML = on ? '스프링클러가 <b>열려 있었다면</b> · 초기에 불길이 잡힙니다' : '스프링클러 <b>잠김</b> · 불이 그대로 번집니다';
+  if (!on) FIRES.forEach(f => { f.hp = Math.max(f.hp, .35); });
+});
+/* 누르고 끌면 관창 */
+const hint = document.getElementById('hint');
+const setAim = ev => { const r = cv.getBoundingClientRect(); aim = fromPx(ev.clientX - r.left, ev.clientY - r.top); };
+cv.addEventListener('pointerdown', ev => { if (STILL) return; cv.setPointerCapture(ev.pointerId); setAim(ev); hint.style.opacity = 0; });
+cv.addEventListener('pointermove', ev => { if (aim) setAim(ev); });
+const stop = () => { aim = null; }; cv.addEventListener('pointerup', stop); cv.addEventListener('pointercancel', stop);
+/* 교안 안에서: 키보드는 발표 화면으로 넘김 (클릭은 이 화면의 상호작용에 씀) */
+if (window.parent !== window) {
+  const fwd = ev => { try { parent.document.dispatchEvent(new KeyboardEvent('keydown', { key: ev.key, code: ev.code, shiftKey: ev.shiftKey, ctrlKey: ev.ctrlKey, bubbles: true })); parent.focus(); } catch (e) { } };
+  addEventListener('keydown', ev => { if (ev.key === ' ' || ev.key === 'Enter') { if (document.activeElement === btn) return; } ev.preventDefault(); fwd(ev); });
+}
+img.onload = () => { fit(); if (STILL || RM) { for (let i = 0; i < 90; i++) step(1 / 30); draw(); } else requestAnimationFrame(n => { last = n; loop(n); }); };
+img.onerror = () => { document.body.style.background = '#15181C'; };
+fit();
+})();
+</script></body></html>
