@@ -2237,7 +2237,7 @@
      "w": 1680,
      "h": 60,
      "role": "text",
-     "html": "범위: 1급 제2권 제3편 제1장 (p.285~311) · 마지막 시간에 이 세 문장으로 스스로 점검합니다",
+     "html": "범위: 1급 제2권 제3편 제1장 (p.285~313) · 마지막 시간에 이 세 문장으로 스스로 점검합니다",
      "style": {
       "fontSize": 26,
       "color": "#6B7280",
@@ -17074,7 +17074,859 @@
     }
    ],
    "decor": "none",
-   "notes": "[0:37] 기한 두 개를 구분: 합동훈련 협조공문 = 훈련 1주일 전, 결과 제출 = 실시 후 30일 이내.\n종료 및 강평 주체: 자위대장·통제관(교재 흐름도).\n교재 p.311 (첨부 교재 범위가 311쪽에서 끝남)"
+   "notes": "[0:37] 기한 두 개를 구분: 합동훈련 협조공문 = 훈련 1주일 전, 결과 제출 = 실시 후 30일 이내.\n종료 및 강평 주체: 자위대장·통제관(교재 흐름도).\n교재 p.311 이어서 공지·본 훈련 절차(p.312)"
+  },
+  {
+   "id": "p3_main",
+   "bg": {
+    "image": "assets/fp-bg2-f2_c2a.jpg",
+    "fit": "cover",
+    "color": "#F4F5F7"
+   },
+   "transition": "fade",
+   "elements": [
+    {
+     "step": 0,
+     "anim": "rise",
+     "type": "text",
+     "x": 120,
+     "y": 92,
+     "w": 1680,
+     "h": 120,
+     "role": "heading",
+     "html": "알리고, 이 순서로 본 훈련",
+     "style": {
+      "fontSize": 52,
+      "color": "#111827",
+      "bold": true,
+      "lineHeight": 1.2,
+      "valign": "middle",
+      "letterSpacing": -1
+     },
+     "dur": 0.9,
+     "delay": 0.17,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0001"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "text",
+     "x": 120,
+     "y": 210,
+     "w": 1680,
+     "h": 44,
+     "role": "text",
+     "html": "<span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;공지는 취지·목적·효과성까지 · 본 훈련은 화재발생부터 현장 정리까지 10단계",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 0.26,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0002"
+    },
+    {
+     "step": 1,
+     "anim": "up",
+     "type": "text",
+     "x": 120,
+     "y": 272,
+     "w": 1680,
+     "h": 44,
+     "role": "text",
+     "html": "4) 훈련내용의 공지",
+     "style": {
+      "fontSize": 30,
+      "color": "#111827",
+      "bold": true
+     },
+     "dur": 0.55,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0003"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 324,
+     "w": 1680,
+     "h": 150,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 12,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0004"
+    },
+    {
+     "step": 1,
+     "anim": "up",
+     "type": "text",
+     "x": 146,
+     "y": 334,
+     "w": 1630,
+     "h": 130,
+     "role": "text",
+     "html": "규모와 내용이 정해지면 <b>전 사원이나 거주자에게 알려</b> 훈련에 동참하게 한다<br>이때 훈련의 <b>취지 · 목적 · 효과성</b>을 충분히 알려 사람들이 <b>능동적으로</b> 행동하도록 유도",
+     "style": {
+      "fontSize": 27,
+      "color": "#374151",
+      "lineHeight": 1.6,
+      "valign": "middle"
+     },
+     "dur": 0.55,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0005"
+    },
+    {
+     "step": 2,
+     "anim": "up",
+     "type": "text",
+     "x": 120,
+     "y": 504,
+     "w": 1680,
+     "h": 44,
+     "role": "text",
+     "html": "5) 본 훈련 실시: (1) 본 훈련의 절차",
+     "style": {
+      "fontSize": 30,
+      "color": "#111827",
+      "bold": true
+     },
+     "dur": 0.55,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0006"
+    },
+    {
+     "step": 2,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 560,
+     "w": 300,
+     "h": 104,
+     "shape": "rect",
+     "fill": "#DC3B1F",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 10,
+     "shadow": false,
+     "html": "<span style=\"font-size:20px;font-weight:400\">1</span><br>화재발생",
+     "style": {
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "valign": "middle",
+      "padding": 6,
+      "bold": true,
+      "align": "center"
+     },
+     "dur": 0.5,
+     "delay": 0.0,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0007"
+    },
+    {
+     "step": 2,
+     "anim": "fade",
+     "type": "shape",
+     "x": 432,
+     "y": 594,
+     "w": 20,
+     "h": 36,
+     "shape": "chevron",
+     "fill": "#9CA3AF",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "delay": 0.06,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0008"
+    },
+    {
+     "step": 2,
+     "anim": "fade",
+     "type": "shape",
+     "x": 465,
+     "y": 560,
+     "w": 300,
+     "h": 104,
+     "shape": "rect",
+     "fill": "#1E293B",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 10,
+     "shadow": false,
+     "html": "<span style=\"font-size:20px;font-weight:400\">2</span><br>발견 · 전파",
+     "style": {
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "valign": "middle",
+      "padding": 6,
+      "bold": true,
+      "align": "center"
+     },
+     "dur": 0.5,
+     "delay": 0.05,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0009"
+    },
+    {
+     "step": 2,
+     "anim": "fade",
+     "type": "shape",
+     "x": 777,
+     "y": 594,
+     "w": 20,
+     "h": 36,
+     "shape": "chevron",
+     "fill": "#9CA3AF",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "delay": 0.06,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0010"
+    },
+    {
+     "step": 2,
+     "anim": "fade",
+     "type": "shape",
+     "x": 810,
+     "y": 560,
+     "w": 300,
+     "h": 104,
+     "shape": "rect",
+     "fill": "#1E293B",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 10,
+     "shadow": false,
+     "html": "<span style=\"font-size:20px;font-weight:400\">3</span><br>자체진화",
+     "style": {
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "valign": "middle",
+      "padding": 6,
+      "bold": true,
+      "align": "center"
+     },
+     "dur": 0.5,
+     "delay": 0.1,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0011"
+    },
+    {
+     "step": 2,
+     "anim": "fade",
+     "type": "shape",
+     "x": 1122,
+     "y": 594,
+     "w": 20,
+     "h": 36,
+     "shape": "chevron",
+     "fill": "#9CA3AF",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "delay": 0.06,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0012"
+    },
+    {
+     "step": 2,
+     "anim": "fade",
+     "type": "shape",
+     "x": 1155,
+     "y": 560,
+     "w": 300,
+     "h": 104,
+     "shape": "rect",
+     "fill": "#1E293B",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 10,
+     "shadow": false,
+     "html": "<span style=\"font-size:20px;font-weight:400\">4</span><br>인명대피",
+     "style": {
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "valign": "middle",
+      "padding": 6,
+      "bold": true,
+      "align": "center"
+     },
+     "dur": 0.5,
+     "delay": 0.15000000000000002,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0013"
+    },
+    {
+     "step": 2,
+     "anim": "fade",
+     "type": "shape",
+     "x": 1467,
+     "y": 594,
+     "w": 20,
+     "h": 36,
+     "shape": "chevron",
+     "fill": "#9CA3AF",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "delay": 0.06,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0014"
+    },
+    {
+     "step": 2,
+     "anim": "fade",
+     "type": "shape",
+     "x": 1500,
+     "y": 560,
+     "w": 300,
+     "h": 104,
+     "shape": "rect",
+     "fill": "#1E293B",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 10,
+     "shadow": false,
+     "html": "<span style=\"font-size:20px;font-weight:400\">5</span><br>부상자구호",
+     "style": {
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "valign": "middle",
+      "padding": 6,
+      "bold": true,
+      "align": "center"
+     },
+     "dur": 0.5,
+     "delay": 0.2,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0015"
+    },
+    {
+     "step": 3,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 710,
+     "w": 300,
+     "h": 104,
+     "shape": "rect",
+     "fill": "#1E293B",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 10,
+     "shadow": false,
+     "html": "<span style=\"font-size:20px;font-weight:400\">6</span><br>물품반출",
+     "style": {
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "valign": "middle",
+      "padding": 6,
+      "bold": true,
+      "align": "center"
+     },
+     "dur": 0.5,
+     "delay": 0.0,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0016"
+    },
+    {
+     "step": 3,
+     "anim": "fade",
+     "type": "shape",
+     "x": 432,
+     "y": 744,
+     "w": 20,
+     "h": 36,
+     "shape": "chevron",
+     "fill": "#9CA3AF",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "delay": 0.06,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0017"
+    },
+    {
+     "step": 3,
+     "anim": "fade",
+     "type": "shape",
+     "x": 465,
+     "y": 710,
+     "w": 300,
+     "h": 104,
+     "shape": "rect",
+     "fill": "#1E293B",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 10,
+     "shadow": false,
+     "html": "<span style=\"font-size:20px;font-weight:400\">7</span><br>소방대 출동",
+     "style": {
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "valign": "middle",
+      "padding": 6,
+      "bold": true,
+      "align": "center"
+     },
+     "dur": 0.5,
+     "delay": 0.05,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0018"
+    },
+    {
+     "step": 3,
+     "anim": "fade",
+     "type": "shape",
+     "x": 777,
+     "y": 744,
+     "w": 20,
+     "h": 36,
+     "shape": "chevron",
+     "fill": "#9CA3AF",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "delay": 0.06,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0019"
+    },
+    {
+     "step": 3,
+     "anim": "fade",
+     "type": "shape",
+     "x": 810,
+     "y": 710,
+     "w": 300,
+     "h": 104,
+     "shape": "rect",
+     "fill": "#1E293B",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 10,
+     "shadow": false,
+     "html": "<span style=\"font-size:20px;font-weight:400\">8</span><br>소방활동",
+     "style": {
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "valign": "middle",
+      "padding": 6,
+      "bold": true,
+      "align": "center"
+     },
+     "dur": 0.5,
+     "delay": 0.1,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0020"
+    },
+    {
+     "step": 3,
+     "anim": "fade",
+     "type": "shape",
+     "x": 1122,
+     "y": 744,
+     "w": 20,
+     "h": 36,
+     "shape": "chevron",
+     "fill": "#9CA3AF",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "delay": 0.06,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0021"
+    },
+    {
+     "step": 3,
+     "anim": "fade",
+     "type": "shape",
+     "x": 1155,
+     "y": 710,
+     "w": 300,
+     "h": 104,
+     "shape": "rect",
+     "fill": "#0F766E",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 10,
+     "shadow": false,
+     "html": "<span style=\"font-size:20px;font-weight:400\">9</span><br>훈련종료 · 강평",
+     "style": {
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "valign": "middle",
+      "padding": 6,
+      "bold": true,
+      "align": "center"
+     },
+     "dur": 0.5,
+     "delay": 0.15000000000000002,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0022"
+    },
+    {
+     "step": 3,
+     "anim": "fade",
+     "type": "shape",
+     "x": 1467,
+     "y": 744,
+     "w": 20,
+     "h": 36,
+     "shape": "chevron",
+     "fill": "#9CA3AF",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "delay": 0.06,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0023"
+    },
+    {
+     "step": 3,
+     "anim": "fade",
+     "type": "shape",
+     "x": 1500,
+     "y": 710,
+     "w": 300,
+     "h": 104,
+     "shape": "rect",
+     "fill": "#0F766E",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 10,
+     "shadow": false,
+     "html": "<span style=\"font-size:20px;font-weight:400\">10</span><br>현장 정리",
+     "style": {
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "valign": "middle",
+      "padding": 6,
+      "bold": true,
+      "align": "center"
+     },
+     "dur": 0.5,
+     "delay": 0.2,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0024"
+    },
+    {
+     "step": 4,
+     "anim": "up",
+     "type": "text",
+     "x": 120,
+     "y": 872,
+     "w": 1680,
+     "h": 60,
+     "role": "text",
+     "html": "<span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">질문</span>&nbsp;&nbsp;&nbsp;우리 건물 훈련에서 가장 자주 빠뜨리는 단계는?",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.55,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0025"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "text",
+     "x": 120,
+     "y": 968,
+     "w": 1680,
+     "h": 34,
+     "role": "text",
+     "html": "1급 제2권 제3편 제1장 제2절 05 4)~5) (1) 훈련내용의 공지 · 본 훈련의 절차 (p.312)",
+     "style": {
+      "fontSize": 24,
+      "color": "#6B7280"
+     },
+     "dur": 0.5,
+     "delay": 0.82,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0026"
+    }
+   ],
+   "decor": "none",
+   "notes": "[0:37] 공지는 「알리기」만이 아니라 취지·목적·효과성까지 알려 능동적으로 움직이게.\n절차 10단계: 윗줄은 건물 사람들(발생~부상자구호), 아랫줄은 물품반출부터 소방대·종료까지.\n교재 p.312"
+  },
+  {
+   "id": "p3_act",
+   "bg": {
+    "image": "assets/fp-bg2-f2_c2b.jpg",
+    "fit": "cover",
+    "color": "#F4F5F7"
+   },
+   "transition": "fade",
+   "elements": [
+    {
+     "step": 0,
+     "anim": "rise",
+     "type": "text",
+     "x": 120,
+     "y": 92,
+     "w": 1680,
+     "h": 120,
+     "role": "heading",
+     "html": "상황별로 누가 무엇을 하나",
+     "style": {
+      "fontSize": 52,
+      "color": "#111827",
+      "bold": true,
+      "lineHeight": 1.2,
+      "valign": "middle",
+      "letterSpacing": -1
+     },
+     "dur": 0.9,
+     "delay": 0.17,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0027"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "text",
+     "x": 120,
+     "y": 210,
+     "w": 1680,
+     "h": 44,
+     "role": "text",
+     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;물품반출 = 방호안전팀 · 전기·가스 차단 = 방호안전팀 · 소방서 신고·비상방송 = 비상연락팀",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 0.26,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0028"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "table",
+     "x": 120,
+     "y": 268,
+     "w": 1680,
+     "h": 680,
+     "rows": [
+      [
+       "상황",
+       "행동 요령",
+       "담당"
+      ],
+      [
+       "훈련예고",
+       "전 직원에게 소방훈련 시작 안내 방송",
+       ""
+      ],
+      [
+       "훈련시작",
+       "가상 화재발생 메시지 전달",
+       ""
+      ],
+      [
+       "화재발생",
+       "연막탄 점화(건물 앞면·발화층)",
+       ""
+      ],
+      [
+       "발견·전파",
+       "육성으로 건물 내 화재발생 전파 · 소방서 신고(주소, 건물정보, 재실자 규모, 화재 종류 등) · 비상벨경보 및 비상방송",
+       "비상연락팀"
+      ],
+      [
+       "자체진화",
+       "초기소화팀 출동, 자체 보유 소화기·옥내소화전으로 진화작업",
+       "초기소화팀"
+      ],
+      [
+       "인명대피",
+       "비상구 개방, 관람객·직원을 건물 밖으로 신속히 대피 유도 · 연소확대 방지 위해 전기·가스공급 차단",
+       "피난유도팀 · 방호안전팀"
+      ],
+      [
+       "부상자 구호",
+       "부상자를 양쪽에서 부축해 건물 밖으로 옮겨 응급조치, 119구급차 대기",
+       "응급구조팀"
+      ],
+      [
+       "물품반출",
+       "사무실의 중요서류와 물품을 안전한 장소로 긴급 반출",
+       "방호안전팀"
+      ],
+      [
+       "소방대 출동",
+       "진입하는 소방차를 순차 유도(깃발·수신호로 정문에서 화재현장까지)",
+       "관할소방서"
+      ],
+      [
+       "소방활동",
+       "도착한 소방대의 화재 진압, 환자 이송 및 인명 구조활동",
+       "관할소방서"
+      ],
+      [
+       "종료·강평",
+       "소방활동 완료 후 집합 및 강평",
+       ""
+      ]
+     ],
+     "header": true,
+     "band": false,
+     "firstCol": true,
+     "lines": "h",
+     "headFill": "#EEF1F5",
+     "headColor": "#111827",
+     "lineColor": "#E3E7ED",
+     "radius": 0,
+     "cols": [
+      0.13,
+      0.67,
+      0.2
+     ],
+     "style": {
+      "fontSize": 23,
+      "color": "#374151",
+      "align": "left",
+      "lineHeight": 1.3
+     },
+     "dur": 0.5,
+     "delay": 0.1,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0029"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "text",
+     "x": 120,
+     "y": 968,
+     "w": 1680,
+     "h": 34,
+     "role": "text",
+     "html": "1급 제2권 제3편 제1장 제2절 05 5) (2) 훈련 시 행동요령 (p.312)",
+     "style": {
+      "fontSize": 24,
+      "color": "#6B7280"
+     },
+     "dur": 0.5,
+     "delay": 0.82,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0030"
+    }
+   ],
+   "decor": "none",
+   "notes": "[0:39] 표는 읽지 말고 「담당」 칸만 짚습니다. 시험(학습평가 Q2): 물품반출 담당 = 방호안전팀.\n연막탄은 건물 앞면·발화층, 소방차 유도는 깃발·수신호.\n교재 p.312"
   },
   {
    "id": "p3_vid3",
@@ -17216,7 +18068,7 @@
     "color": "#F4F5F7"
    },
    "transition": "blur",
-   "notes": "[0:35~0:50] 문제풀이. 10문항 × 약 1분 30초. 문항마다: 혼자 풀기 → 손 들기 → 클릭 1 정답 → 많이 틀렸으면 클릭 2 풀이.\n교재 본문 기반 예상문항(공식 기출 아님).",
+   "notes": "[0:35~0:50] 문제풀이. 11문항 × 약 1분 20초. 문항마다: 혼자 풀기 → 손 들기 → 클릭 1 정답 → 많이 틀렸으면 클릭 2 풀이.\n교재 본문 기반 예상문항(공식 기출 아님).",
    "elements": [
     {
      "id": "p3v0710",
@@ -17275,7 +18127,7 @@
      "w": 1680,
      "h": 60,
      "role": "text",
-     "html": "10문항, 15분",
+     "html": "11문항, 15분",
      "style": {
       "fontSize": 40,
       "color": "#111827",
@@ -17529,7 +18381,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0722"
+     "id": "p5r0031"
     },
     {
      "step": 0,
@@ -17537,7 +18389,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 192,
+     "w": 175,
      "h": 6,
      "shape": "rect",
      "fill": "#DC3B1F",
@@ -17554,7 +18406,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0723"
+     "id": "p5r0032"
     },
     {
      "step": 0,
@@ -17575,7 +18427,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0724"
+     "id": "p5r0033"
     },
     {
      "step": 0,
@@ -17586,7 +18438,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "1 / 10",
+     "html": "1 / 11",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -17597,7 +18449,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0725"
+     "id": "p5r0034"
     },
     {
      "step": 0,
@@ -17622,7 +18474,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0726"
+     "id": "p5r0035"
     },
     {
      "step": 0,
@@ -17647,7 +18499,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0727"
+     "id": "p5r0036"
     },
     {
      "step": 0,
@@ -17672,7 +18524,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0728"
+     "id": "p5r0037"
     },
     {
      "step": 0,
@@ -17697,7 +18549,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0729"
+     "id": "p5r0038"
     },
     {
      "step": 0,
@@ -17722,7 +18574,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0730"
+     "id": "p5r0039"
     },
     {
      "step": 0,
@@ -17744,7 +18596,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0731"
+     "id": "p5r0040"
     },
     {
      "step": 0,
@@ -17766,7 +18618,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0732"
+     "id": "p5r0041"
     },
     {
      "step": 0,
@@ -17788,7 +18640,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0733"
+     "id": "p5r0042"
     },
     {
      "step": 0,
@@ -17810,7 +18662,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0734"
+     "id": "p5r0043"
     },
     {
      "step": 1,
@@ -17834,7 +18686,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0735"
+     "id": "p5r0044"
     },
     {
      "step": 1,
@@ -17858,7 +18710,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0736"
+     "id": "p5r0045"
     },
     {
      "step": 1,
@@ -17882,7 +18734,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0737"
+     "id": "p5r0046"
     },
     {
      "step": 1,
@@ -17906,7 +18758,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0738"
+     "id": "p5r0047"
     },
     {
      "step": 1,
@@ -17930,7 +18782,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0739"
+     "id": "p5r0048"
     },
     {
      "step": 1,
@@ -17952,7 +18804,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0740"
+     "id": "p5r0049"
     },
     {
      "step": 1,
@@ -17975,7 +18827,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0741"
+     "id": "p5r0050"
     },
     {
      "step": 2,
@@ -17999,7 +18851,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0742"
+     "id": "p5r0051"
     },
     {
      "step": 2,
@@ -18020,7 +18872,7 @@
      "delay": 0.01,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0743"
+     "id": "p5r0052"
     },
     {
      "step": 2,
@@ -18039,7 +18891,7 @@
      "dur": 0.55,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0744"
+     "id": "p5r0053"
     }
    ],
    "decor": "none",
@@ -18078,7 +18930,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0745"
+     "id": "p5r0054"
     },
     {
      "step": 0,
@@ -18086,7 +18938,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 384,
+     "w": 349,
      "h": 6,
      "shape": "rect",
      "fill": "#DC3B1F",
@@ -18103,7 +18955,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0746"
+     "id": "p5r0055"
     },
     {
      "step": 0,
@@ -18124,7 +18976,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0747"
+     "id": "p5r0056"
     },
     {
      "step": 0,
@@ -18135,7 +18987,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "2 / 10",
+     "html": "2 / 11",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -18146,7 +18998,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0748"
+     "id": "p5r0057"
     },
     {
      "step": 0,
@@ -18171,7 +19023,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0749"
+     "id": "p5r0058"
     },
     {
      "step": 0,
@@ -18196,7 +19048,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0750"
+     "id": "p5r0059"
     },
     {
      "step": 0,
@@ -18221,7 +19073,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0751"
+     "id": "p5r0060"
     },
     {
      "step": 0,
@@ -18246,7 +19098,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0752"
+     "id": "p5r0061"
     },
     {
      "step": 0,
@@ -18271,7 +19123,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0753"
+     "id": "p5r0062"
     },
     {
      "step": 0,
@@ -18293,7 +19145,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0754"
+     "id": "p5r0063"
     },
     {
      "step": 0,
@@ -18315,7 +19167,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0755"
+     "id": "p5r0064"
     },
     {
      "step": 0,
@@ -18337,7 +19189,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0756"
+     "id": "p5r0065"
     },
     {
      "step": 0,
@@ -18359,7 +19211,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0757"
+     "id": "p5r0066"
     },
     {
      "step": 1,
@@ -18383,7 +19235,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0758"
+     "id": "p5r0067"
     },
     {
      "step": 1,
@@ -18407,7 +19259,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0759"
+     "id": "p5r0068"
     },
     {
      "step": 1,
@@ -18431,7 +19283,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0760"
+     "id": "p5r0069"
     },
     {
      "step": 1,
@@ -18455,7 +19307,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0761"
+     "id": "p5r0070"
     },
     {
      "step": 1,
@@ -18479,7 +19331,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0762"
+     "id": "p5r0071"
     },
     {
      "step": 1,
@@ -18501,7 +19353,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0763"
+     "id": "p5r0072"
     },
     {
      "step": 1,
@@ -18524,7 +19376,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0764"
+     "id": "p5r0073"
     },
     {
      "step": 2,
@@ -18548,7 +19400,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0765"
+     "id": "p5r0074"
     },
     {
      "step": 2,
@@ -18569,7 +19421,7 @@
      "delay": 0.01,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0766"
+     "id": "p5r0075"
     },
     {
      "step": 2,
@@ -18588,7 +19440,7 @@
      "dur": 0.55,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0767"
+     "id": "p5r0076"
     }
    ],
    "decor": "none",
@@ -18627,7 +19479,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0768"
+     "id": "p5r0077"
     },
     {
      "step": 0,
@@ -18635,7 +19487,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 576,
+     "w": 524,
      "h": 6,
      "shape": "rect",
      "fill": "#DC3B1F",
@@ -18652,7 +19504,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0769"
+     "id": "p5r0078"
     },
     {
      "step": 0,
@@ -18673,7 +19525,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0770"
+     "id": "p5r0079"
     },
     {
      "step": 0,
@@ -18684,7 +19536,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "3 / 10",
+     "html": "3 / 11",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -18695,7 +19547,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0771"
+     "id": "p5r0080"
     },
     {
      "step": 0,
@@ -18720,7 +19572,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0772"
+     "id": "p5r0081"
     },
     {
      "step": 0,
@@ -18745,7 +19597,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0773"
+     "id": "p5r0082"
     },
     {
      "step": 0,
@@ -18770,7 +19622,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0774"
+     "id": "p5r0083"
     },
     {
      "step": 0,
@@ -18795,7 +19647,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0775"
+     "id": "p5r0084"
     },
     {
      "step": 0,
@@ -18820,7 +19672,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0776"
+     "id": "p5r0085"
     },
     {
      "step": 0,
@@ -18842,7 +19694,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0777"
+     "id": "p5r0086"
     },
     {
      "step": 0,
@@ -18864,7 +19716,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0778"
+     "id": "p5r0087"
     },
     {
      "step": 0,
@@ -18886,7 +19738,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0779"
+     "id": "p5r0088"
     },
     {
      "step": 0,
@@ -18908,7 +19760,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0780"
+     "id": "p5r0089"
     },
     {
      "step": 1,
@@ -18932,7 +19784,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0781"
+     "id": "p5r0090"
     },
     {
      "step": 1,
@@ -18956,7 +19808,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0782"
+     "id": "p5r0091"
     },
     {
      "step": 1,
@@ -18980,7 +19832,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0783"
+     "id": "p5r0092"
     },
     {
      "step": 1,
@@ -19004,7 +19856,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0784"
+     "id": "p5r0093"
     },
     {
      "step": 1,
@@ -19028,7 +19880,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0785"
+     "id": "p5r0094"
     },
     {
      "step": 1,
@@ -19050,7 +19902,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0786"
+     "id": "p5r0095"
     },
     {
      "step": 1,
@@ -19073,7 +19925,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0787"
+     "id": "p5r0096"
     },
     {
      "step": 2,
@@ -19097,7 +19949,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0788"
+     "id": "p5r0097"
     },
     {
      "step": 2,
@@ -19118,7 +19970,7 @@
      "delay": 0.01,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0789"
+     "id": "p5r0098"
     },
     {
      "step": 2,
@@ -19137,7 +19989,7 @@
      "dur": 0.55,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0790"
+     "id": "p5r0099"
     }
    ],
    "decor": "none",
@@ -19176,7 +20028,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0791"
+     "id": "p5r0100"
     },
     {
      "step": 0,
@@ -19184,7 +20036,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 768,
+     "w": 698,
      "h": 6,
      "shape": "rect",
      "fill": "#0F766E",
@@ -19201,7 +20053,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0792"
+     "id": "p5r0101"
     },
     {
      "step": 0,
@@ -19222,7 +20074,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0793"
+     "id": "p5r0102"
     },
     {
      "step": 0,
@@ -19233,7 +20085,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "4 / 10",
+     "html": "4 / 11",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -19244,7 +20096,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0794"
+     "id": "p5r0103"
     },
     {
      "step": 0,
@@ -19269,7 +20121,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0795"
+     "id": "p5r0104"
     },
     {
      "step": 0,
@@ -19294,7 +20146,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0796"
+     "id": "p5r0105"
     },
     {
      "step": 0,
@@ -19319,7 +20171,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0797"
+     "id": "p5r0106"
     },
     {
      "step": 0,
@@ -19344,7 +20196,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0798"
+     "id": "p5r0107"
     },
     {
      "step": 0,
@@ -19369,7 +20221,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0799"
+     "id": "p5r0108"
     },
     {
      "step": 0,
@@ -19391,7 +20243,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0800"
+     "id": "p5r0109"
     },
     {
      "step": 0,
@@ -19413,7 +20265,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0801"
+     "id": "p5r0110"
     },
     {
      "step": 0,
@@ -19435,7 +20287,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0802"
+     "id": "p5r0111"
     },
     {
      "step": 0,
@@ -19457,7 +20309,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0803"
+     "id": "p5r0112"
     },
     {
      "step": 1,
@@ -19481,7 +20333,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0804"
+     "id": "p5r0113"
     },
     {
      "step": 1,
@@ -19505,7 +20357,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0805"
+     "id": "p5r0114"
     },
     {
      "step": 1,
@@ -19529,7 +20381,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0806"
+     "id": "p5r0115"
     },
     {
      "step": 1,
@@ -19553,7 +20405,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0807"
+     "id": "p5r0116"
     },
     {
      "step": 1,
@@ -19577,7 +20429,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0808"
+     "id": "p5r0117"
     },
     {
      "step": 1,
@@ -19599,7 +20451,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0809"
+     "id": "p5r0118"
     },
     {
      "step": 1,
@@ -19622,7 +20474,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0810"
+     "id": "p5r0119"
     },
     {
      "step": 2,
@@ -19646,7 +20498,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0811"
+     "id": "p5r0120"
     },
     {
      "step": 2,
@@ -19667,7 +20519,7 @@
      "delay": 0.01,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0812"
+     "id": "p5r0121"
     },
     {
      "step": 2,
@@ -19686,7 +20538,7 @@
      "dur": 0.55,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0813"
+     "id": "p5r0122"
     }
    ],
    "decor": "none",
@@ -19725,7 +20577,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0814"
+     "id": "p5r0123"
     },
     {
      "step": 0,
@@ -19733,7 +20585,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 960,
+     "w": 873,
      "h": 6,
      "shape": "rect",
      "fill": "#0F766E",
@@ -19750,7 +20602,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0815"
+     "id": "p5r0124"
     },
     {
      "step": 0,
@@ -19771,7 +20623,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0816"
+     "id": "p5r0125"
     },
     {
      "step": 0,
@@ -19782,7 +20634,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "5 / 10",
+     "html": "5 / 11",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -19793,7 +20645,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0817"
+     "id": "p5r0126"
     },
     {
      "step": 0,
@@ -19818,7 +20670,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0818"
+     "id": "p5r0127"
     },
     {
      "step": 0,
@@ -19843,7 +20695,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0819"
+     "id": "p5r0128"
     },
     {
      "step": 0,
@@ -19868,7 +20720,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0820"
+     "id": "p5r0129"
     },
     {
      "step": 0,
@@ -19893,7 +20745,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0821"
+     "id": "p5r0130"
     },
     {
      "step": 0,
@@ -19918,7 +20770,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0822"
+     "id": "p5r0131"
     },
     {
      "step": 0,
@@ -19940,7 +20792,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0823"
+     "id": "p5r0132"
     },
     {
      "step": 0,
@@ -19962,7 +20814,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0824"
+     "id": "p5r0133"
     },
     {
      "step": 0,
@@ -19984,7 +20836,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0825"
+     "id": "p5r0134"
     },
     {
      "step": 0,
@@ -20006,7 +20858,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0826"
+     "id": "p5r0135"
     },
     {
      "step": 1,
@@ -20030,7 +20882,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0827"
+     "id": "p5r0136"
     },
     {
      "step": 1,
@@ -20054,7 +20906,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0828"
+     "id": "p5r0137"
     },
     {
      "step": 1,
@@ -20078,7 +20930,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0829"
+     "id": "p5r0138"
     },
     {
      "step": 1,
@@ -20102,7 +20954,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0830"
+     "id": "p5r0139"
     },
     {
      "step": 1,
@@ -20126,7 +20978,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0831"
+     "id": "p5r0140"
     },
     {
      "step": 1,
@@ -20148,7 +21000,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0832"
+     "id": "p5r0141"
     },
     {
      "step": 1,
@@ -20171,7 +21023,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0833"
+     "id": "p5r0142"
     },
     {
      "step": 2,
@@ -20195,7 +21047,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0834"
+     "id": "p5r0143"
     },
     {
      "step": 2,
@@ -20216,7 +21068,7 @@
      "delay": 0.01,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0835"
+     "id": "p5r0144"
     },
     {
      "step": 2,
@@ -20235,7 +21087,7 @@
      "dur": 0.55,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0836"
+     "id": "p5r0145"
     }
    ],
    "decor": "none",
@@ -20274,7 +21126,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0837"
+     "id": "p5r0146"
     },
     {
      "step": 0,
@@ -20282,7 +21134,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 1152,
+     "w": 1047,
      "h": 6,
      "shape": "rect",
      "fill": "#0F766E",
@@ -20299,7 +21151,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0838"
+     "id": "p5r0147"
     },
     {
      "step": 0,
@@ -20320,7 +21172,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0839"
+     "id": "p5r0148"
     },
     {
      "step": 0,
@@ -20331,7 +21183,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "6 / 10",
+     "html": "6 / 11",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -20342,7 +21194,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0840"
+     "id": "p5r0149"
     },
     {
      "step": 0,
@@ -20367,7 +21219,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0841"
+     "id": "p5r0150"
     },
     {
      "step": 0,
@@ -20392,7 +21244,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0842"
+     "id": "p5r0151"
     },
     {
      "step": 0,
@@ -20417,7 +21269,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0843"
+     "id": "p5r0152"
     },
     {
      "step": 0,
@@ -20442,7 +21294,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0844"
+     "id": "p5r0153"
     },
     {
      "step": 0,
@@ -20467,7 +21319,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0845"
+     "id": "p5r0154"
     },
     {
      "step": 0,
@@ -20489,7 +21341,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0846"
+     "id": "p5r0155"
     },
     {
      "step": 0,
@@ -20511,7 +21363,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0847"
+     "id": "p5r0156"
     },
     {
      "step": 0,
@@ -20533,7 +21385,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0848"
+     "id": "p5r0157"
     },
     {
      "step": 0,
@@ -20555,7 +21407,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0849"
+     "id": "p5r0158"
     },
     {
      "step": 1,
@@ -20579,7 +21431,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0850"
+     "id": "p5r0159"
     },
     {
      "step": 1,
@@ -20603,7 +21455,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0851"
+     "id": "p5r0160"
     },
     {
      "step": 1,
@@ -20627,7 +21479,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0852"
+     "id": "p5r0161"
     },
     {
      "step": 1,
@@ -20651,7 +21503,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0853"
+     "id": "p5r0162"
     },
     {
      "step": 1,
@@ -20675,7 +21527,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0854"
+     "id": "p5r0163"
     },
     {
      "step": 1,
@@ -20697,7 +21549,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0855"
+     "id": "p5r0164"
     },
     {
      "step": 1,
@@ -20720,7 +21572,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0856"
+     "id": "p5r0165"
     },
     {
      "step": 2,
@@ -20744,7 +21596,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0857"
+     "id": "p5r0166"
     },
     {
      "step": 2,
@@ -20765,7 +21617,7 @@
      "delay": 0.01,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0858"
+     "id": "p5r0167"
     },
     {
      "step": 2,
@@ -20784,7 +21636,7 @@
      "dur": 0.55,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0859"
+     "id": "p5r0168"
     }
    ],
    "decor": "none",
@@ -20823,7 +21675,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0860"
+     "id": "p5r0169"
     },
     {
      "step": 0,
@@ -20831,7 +21683,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 1344,
+     "w": 1222,
      "h": 6,
      "shape": "rect",
      "fill": "#0F766E",
@@ -20848,7 +21700,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0861"
+     "id": "p5r0170"
     },
     {
      "step": 0,
@@ -20869,7 +21721,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0862"
+     "id": "p5r0171"
     },
     {
      "step": 0,
@@ -20880,7 +21732,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "7 / 10",
+     "html": "7 / 11",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -20891,7 +21743,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0863"
+     "id": "p5r0172"
     },
     {
      "step": 0,
@@ -20916,7 +21768,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0864"
+     "id": "p5r0173"
     },
     {
      "step": 0,
@@ -20941,7 +21793,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0865"
+     "id": "p5r0174"
     },
     {
      "step": 0,
@@ -20966,7 +21818,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0866"
+     "id": "p5r0175"
     },
     {
      "step": 0,
@@ -20991,7 +21843,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0867"
+     "id": "p5r0176"
     },
     {
      "step": 0,
@@ -21016,7 +21868,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0868"
+     "id": "p5r0177"
     },
     {
      "step": 0,
@@ -21038,7 +21890,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0869"
+     "id": "p5r0178"
     },
     {
      "step": 0,
@@ -21060,7 +21912,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0870"
+     "id": "p5r0179"
     },
     {
      "step": 0,
@@ -21082,7 +21934,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0871"
+     "id": "p5r0180"
     },
     {
      "step": 0,
@@ -21104,7 +21956,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0872"
+     "id": "p5r0181"
     },
     {
      "step": 1,
@@ -21128,7 +21980,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0873"
+     "id": "p5r0182"
     },
     {
      "step": 1,
@@ -21152,7 +22004,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0874"
+     "id": "p5r0183"
     },
     {
      "step": 1,
@@ -21176,7 +22028,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0875"
+     "id": "p5r0184"
     },
     {
      "step": 1,
@@ -21200,7 +22052,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0876"
+     "id": "p5r0185"
     },
     {
      "step": 1,
@@ -21224,7 +22076,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0877"
+     "id": "p5r0186"
     },
     {
      "step": 1,
@@ -21246,7 +22098,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0878"
+     "id": "p5r0187"
     },
     {
      "step": 1,
@@ -21269,7 +22121,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0879"
+     "id": "p5r0188"
     },
     {
      "step": 2,
@@ -21293,7 +22145,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0880"
+     "id": "p5r0189"
     },
     {
      "step": 2,
@@ -21314,7 +22166,7 @@
      "delay": 0.01,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0881"
+     "id": "p5r0190"
     },
     {
      "step": 2,
@@ -21333,7 +22185,7 @@
      "dur": 0.55,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0882"
+     "id": "p5r0191"
     }
    ],
    "decor": "none",
@@ -21372,7 +22224,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0883"
+     "id": "p5r0192"
     },
     {
      "step": 0,
@@ -21380,7 +22232,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 1536,
+     "w": 1396,
      "h": 6,
      "shape": "rect",
      "fill": "#0F766E",
@@ -21397,7 +22249,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0884"
+     "id": "p5r0193"
     },
     {
      "step": 0,
@@ -21418,7 +22270,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0885"
+     "id": "p5r0194"
     },
     {
      "step": 0,
@@ -21429,7 +22281,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "8 / 10",
+     "html": "8 / 11",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -21440,7 +22292,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0886"
+     "id": "p5r0195"
     },
     {
      "step": 0,
@@ -21465,7 +22317,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0887"
+     "id": "p5r0196"
     },
     {
      "step": 0,
@@ -21490,7 +22342,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0888"
+     "id": "p5r0197"
     },
     {
      "step": 0,
@@ -21515,7 +22367,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0889"
+     "id": "p5r0198"
     },
     {
      "step": 0,
@@ -21540,7 +22392,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0890"
+     "id": "p5r0199"
     },
     {
      "step": 0,
@@ -21565,7 +22417,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0891"
+     "id": "p5r0200"
     },
     {
      "step": 0,
@@ -21587,7 +22439,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0892"
+     "id": "p5r0201"
     },
     {
      "step": 0,
@@ -21609,7 +22461,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0893"
+     "id": "p5r0202"
     },
     {
      "step": 0,
@@ -21631,7 +22483,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0894"
+     "id": "p5r0203"
     },
     {
      "step": 0,
@@ -21653,7 +22505,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0895"
+     "id": "p5r0204"
     },
     {
      "step": 1,
@@ -21677,7 +22529,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0896"
+     "id": "p5r0205"
     },
     {
      "step": 1,
@@ -21701,7 +22553,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0897"
+     "id": "p5r0206"
     },
     {
      "step": 1,
@@ -21725,7 +22577,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0898"
+     "id": "p5r0207"
     },
     {
      "step": 1,
@@ -21749,7 +22601,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0899"
+     "id": "p5r0208"
     },
     {
      "step": 1,
@@ -21773,7 +22625,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0900"
+     "id": "p5r0209"
     },
     {
      "step": 1,
@@ -21795,7 +22647,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0901"
+     "id": "p5r0210"
     },
     {
      "step": 1,
@@ -21818,7 +22670,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0902"
+     "id": "p5r0211"
     },
     {
      "step": 2,
@@ -21842,7 +22694,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0903"
+     "id": "p5r0212"
     },
     {
      "step": 2,
@@ -21863,7 +22715,7 @@
      "delay": 0.01,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0904"
+     "id": "p5r0213"
     },
     {
      "step": 2,
@@ -21882,7 +22734,7 @@
      "dur": 0.55,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0905"
+     "id": "p5r0214"
     }
    ],
    "decor": "none",
@@ -21921,7 +22773,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0906"
+     "id": "p5r0215"
     },
     {
      "step": 0,
@@ -21929,7 +22781,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 1728,
+     "w": 1571,
      "h": 6,
      "shape": "rect",
      "fill": "#0F766E",
@@ -21946,7 +22798,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0907"
+     "id": "p5r0216"
     },
     {
      "step": 0,
@@ -21967,7 +22819,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0908"
+     "id": "p5r0217"
     },
     {
      "step": 0,
@@ -21978,7 +22830,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "9 / 10",
+     "html": "9 / 11",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -21989,7 +22841,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0909"
+     "id": "p5r0218"
     },
     {
      "step": 0,
@@ -22014,7 +22866,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0910"
+     "id": "p5r0219"
     },
     {
      "step": 0,
@@ -22039,7 +22891,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0911"
+     "id": "p5r0220"
     },
     {
      "step": 0,
@@ -22064,7 +22916,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0912"
+     "id": "p5r0221"
     },
     {
      "step": 0,
@@ -22089,7 +22941,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0913"
+     "id": "p5r0222"
     },
     {
      "step": 0,
@@ -22114,7 +22966,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0914"
+     "id": "p5r0223"
     },
     {
      "step": 0,
@@ -22136,7 +22988,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0915"
+     "id": "p5r0224"
     },
     {
      "step": 0,
@@ -22158,7 +23010,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0916"
+     "id": "p5r0225"
     },
     {
      "step": 0,
@@ -22180,7 +23032,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0917"
+     "id": "p5r0226"
     },
     {
      "step": 0,
@@ -22202,7 +23054,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0918"
+     "id": "p5r0227"
     },
     {
      "step": 1,
@@ -22226,7 +23078,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0919"
+     "id": "p5r0228"
     },
     {
      "step": 1,
@@ -22250,7 +23102,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0920"
+     "id": "p5r0229"
     },
     {
      "step": 1,
@@ -22274,7 +23126,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0921"
+     "id": "p5r0230"
     },
     {
      "step": 1,
@@ -22298,7 +23150,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0922"
+     "id": "p5r0231"
     },
     {
      "step": 1,
@@ -22322,7 +23174,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0923"
+     "id": "p5r0232"
     },
     {
      "step": 1,
@@ -22344,7 +23196,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0924"
+     "id": "p5r0233"
     },
     {
      "step": 1,
@@ -22367,7 +23219,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0925"
+     "id": "p5r0234"
     },
     {
      "step": 2,
@@ -22391,7 +23243,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0926"
+     "id": "p5r0235"
     },
     {
      "step": 2,
@@ -22412,7 +23264,7 @@
      "delay": 0.01,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0927"
+     "id": "p5r0236"
     },
     {
      "step": 2,
@@ -22431,7 +23283,7 @@
      "dur": 0.55,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0928"
+     "id": "p5r0237"
     }
    ],
    "decor": "none",
@@ -22470,7 +23322,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0929"
+     "id": "p5r0238"
     },
     {
      "step": 0,
@@ -22478,7 +23330,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 1920,
+     "w": 1745,
      "h": 6,
      "shape": "rect",
      "fill": "#0F766E",
@@ -22495,7 +23347,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0930"
+     "id": "p5r0239"
     },
     {
      "step": 0,
@@ -22516,7 +23368,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0931"
+     "id": "p5r0240"
     },
     {
      "step": 0,
@@ -22527,7 +23379,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "10 / 10",
+     "html": "10 / 11",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -22538,7 +23390,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0932"
+     "id": "p5r0241"
     },
     {
      "step": 0,
@@ -22563,7 +23415,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0933"
+     "id": "p5r0242"
     },
     {
      "step": 0,
@@ -22588,7 +23440,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0934"
+     "id": "p5r0243"
     },
     {
      "step": 0,
@@ -22613,7 +23465,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0935"
+     "id": "p5r0244"
     },
     {
      "step": 0,
@@ -22638,7 +23490,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0936"
+     "id": "p5r0245"
     },
     {
      "step": 0,
@@ -22663,7 +23515,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0937"
+     "id": "p5r0246"
     },
     {
      "step": 0,
@@ -22685,7 +23537,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0938"
+     "id": "p5r0247"
     },
     {
      "step": 0,
@@ -22707,7 +23559,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0939"
+     "id": "p5r0248"
     },
     {
      "step": 0,
@@ -22729,7 +23581,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0940"
+     "id": "p5r0249"
     },
     {
      "step": 0,
@@ -22751,7 +23603,7 @@
      "enter": true,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0941"
+     "id": "p5r0250"
     },
     {
      "step": 1,
@@ -22775,7 +23627,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0942"
+     "id": "p5r0251"
     },
     {
      "step": 1,
@@ -22799,7 +23651,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0943"
+     "id": "p5r0252"
     },
     {
      "step": 1,
@@ -22823,7 +23675,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 0.6,
-     "id": "p3v0944"
+     "id": "p5r0253"
     },
     {
      "step": 1,
@@ -22847,7 +23699,7 @@
      "dur": 0.5,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0945"
+     "id": "p5r0254"
     },
     {
      "step": 1,
@@ -22871,7 +23723,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0946"
+     "id": "p5r0255"
     },
     {
      "step": 1,
@@ -22893,7 +23745,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0947"
+     "id": "p5r0256"
     },
     {
      "step": 1,
@@ -22916,7 +23768,7 @@
      "delay": 0.14,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0948"
+     "id": "p5r0257"
     },
     {
      "step": 2,
@@ -22940,7 +23792,7 @@
      "dur": 0.6,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0949"
+     "id": "p5r0258"
     },
     {
      "step": 2,
@@ -22961,7 +23813,7 @@
      "delay": 0.01,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0950"
+     "id": "p5r0259"
     },
     {
      "step": 2,
@@ -22980,11 +23832,560 @@
      "dur": 0.55,
      "rotate": 0,
      "opacity": 1,
-     "id": "p3v0951"
+     "id": "p5r0260"
     }
    ],
    "decor": "none",
    "notes": "[문제풀이 1 · 10번] 1분 혼자 풀기 → 번호별 손 들기 → 클릭 1 정답 → 많이 틀렸으면 클릭 2 풀이.\n정답 ① 실시한 날부터 30일 이내, 소방본부장 또는 소방서장에게\n풀이: 시행규칙 별지 제29호서식 「소방훈련·교육 실시 결과서」를 30일 이내 소방본부장 또는 소방서장에게 제출.\n함정: 7일·60일, 안전원장·소방청장 아님\n근거: 1급 제2권 제3편 제1장 제2절 04 (p.310)",
+   "noFooter": true
+  },
+  {
+   "id": "p3_q11",
+   "bg": {
+    "image": "assets/fp-bg2-f2_c1b.jpg",
+    "fit": "cover",
+    "color": "#F4F5F7"
+   },
+   "transition": "fade",
+   "elements": [
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#E3E7ED",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0261"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#0F766E",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0262"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "text",
+     "x": 120,
+     "y": 26,
+     "w": 800,
+     "h": 40,
+     "role": "text",
+     "html": "문제풀이 1",
+     "style": {
+      "fontSize": 24,
+      "color": "#6B7280",
+      "bold": true
+     },
+     "dur": 0.55,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0263"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "text",
+     "x": 1500,
+     "y": 26,
+     "w": 300,
+     "h": 40,
+     "role": "text",
+     "html": "11 / 11",
+     "style": {
+      "fontSize": 24,
+      "color": "#6B7280",
+      "bold": true,
+      "align": "right"
+     },
+     "dur": 0.55,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0264"
+    },
+    {
+     "step": 0,
+     "anim": "type",
+     "type": "text",
+     "x": 120,
+     "y": 80,
+     "w": 1680,
+     "h": 200,
+     "role": "text",
+     "html": "11.&nbsp;&nbsp;훈련 시 행동요령에서 <b>물품반출</b>을 담당하는 팀은?",
+     "style": {
+      "fontSize": 40,
+      "color": "#111827",
+      "bold": true,
+      "lineHeight": 1.3,
+      "valign": "middle",
+      "letterSpacing": -1
+     },
+     "dur": 1.2,
+     "delay": 0.25,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0265"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 302,
+     "w": 1680,
+     "h": 98,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0266"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 412,
+     "w": 1680,
+     "h": 98,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0267"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 522,
+     "w": 1680,
+     "h": 98,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0268"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 632,
+     "w": 1680,
+     "h": 98,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0269"
+    },
+    {
+     "step": 0,
+     "anim": "left",
+     "type": "text",
+     "x": 150,
+     "y": 300,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "①&nbsp;&nbsp;&nbsp;초기소화팀",
+     "style": {
+      "fontSize": 34,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 0.9,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0270"
+    },
+    {
+     "step": 0,
+     "anim": "left",
+     "type": "text",
+     "x": 150,
+     "y": 410,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "②&nbsp;&nbsp;&nbsp;비상연락팀",
+     "style": {
+      "fontSize": 34,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 1.0,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0271"
+    },
+    {
+     "step": 0,
+     "anim": "left",
+     "type": "text",
+     "x": 150,
+     "y": 520,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "③&nbsp;&nbsp;&nbsp;피난유도팀",
+     "style": {
+      "fontSize": 34,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 1.1,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0272"
+    },
+    {
+     "step": 0,
+     "anim": "left",
+     "type": "text",
+     "x": 150,
+     "y": 630,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "④&nbsp;&nbsp;&nbsp;방호안전팀",
+     "style": {
+      "fontSize": 34,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 1.2000000000000002,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0273"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 300,
+     "w": 1680,
+     "h": 102,
+     "shape": "rect",
+     "fill": "#F4F5F7",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 0.6,
+     "id": "p5r0274"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 410,
+     "w": 1680,
+     "h": 102,
+     "shape": "rect",
+     "fill": "#F4F5F7",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 0.6,
+     "id": "p5r0275"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 520,
+     "w": 1680,
+     "h": 102,
+     "shape": "rect",
+     "fill": "#F4F5F7",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 0.6,
+     "id": "p5r0276"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 124,
+     "y": 632,
+     "w": 1676,
+     "h": 100,
+     "shape": "rect",
+     "fill": "#EEF3FF",
+     "stroke": "#1D4ED8",
+     "strokeWidth": 2,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0277"
+    },
+    {
+     "step": 1,
+     "anim": "wipe",
+     "type": "shape",
+     "x": 120,
+     "y": 646,
+     "w": 8,
+     "h": 70,
+     "shape": "rect",
+     "fill": "#1D4ED8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.6,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0278"
+    },
+    {
+     "step": 1,
+     "anim": "up",
+     "type": "text",
+     "x": 150,
+     "y": 630,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "④&nbsp;&nbsp;&nbsp;방호안전팀",
+     "style": {
+      "fontSize": 34,
+      "color": "#1D4ED8",
+      "bold": true,
+      "valign": "middle"
+     },
+     "dur": 0.55,
+     "delay": 0.14,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0279"
+    },
+    {
+     "step": 1,
+     "anim": "scramble",
+     "type": "text",
+     "x": 1640,
+     "y": 630,
+     "w": 140,
+     "h": 100,
+     "role": "text",
+     "html": "<span style=\"background:#E8EFFE;color:#1D4ED8;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>",
+     "style": {
+      "fontSize": 28,
+      "color": "#1D4ED8",
+      "bold": true,
+      "valign": "middle",
+      "align": "right"
+     },
+     "dur": 0.7,
+     "delay": 0.14,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0280"
+    },
+    {
+     "step": 2,
+     "anim": "wipe",
+     "type": "shape",
+     "x": 120,
+     "y": 776,
+     "w": 1680,
+     "h": 2,
+     "shape": "rect",
+     "fill": "#E3E7ED",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.6,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0281"
+    },
+    {
+     "step": 2,
+     "anim": "up",
+     "type": "text",
+     "x": 120,
+     "y": 790,
+     "w": 1680,
+     "h": 170,
+     "role": "text",
+     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">풀이</span>&nbsp;&nbsp;&nbsp;물품반출: 방호안전팀이 사무실의 중요서류와 물품을 안전한 장소로 긴급 반출(인명대피의 전기·가스 차단도 방호안전팀).<br><span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;&nbsp;<b>피난유도팀</b>은 대피 유도",
+     "style": {
+      "fontSize": 28,
+      "color": "#374151",
+      "lineHeight": 1.45
+     },
+     "dur": 0.55,
+     "delay": 0.01,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0282"
+    },
+    {
+     "step": 2,
+     "anim": "up",
+     "type": "text",
+     "x": 120,
+     "y": 968,
+     "w": 1680,
+     "h": 34,
+     "role": "text",
+     "html": "1급 제2권 제3편 제1장 제2절 05 5) (2) 훈련 시 행동요령 (p.312) · 학습평가 Q2 (p.313)",
+     "style": {
+      "fontSize": 24,
+      "color": "#6B7280"
+     },
+     "dur": 0.55,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "p5r0283"
+    }
+   ],
+   "decor": "none",
+   "notes": "[문제풀이 1 · 11번] 1분 혼자 풀기 → 번호별 손 들기 → 클릭 1 정답 → 많이 틀렸으면 클릭 2 풀이.\n정답 ④ 방호안전팀\n풀이: 물품반출: 방호안전팀이 사무실의 중요서류와 물품을 안전한 장소로 긴급 반출(인명대피의 전기·가스 차단도 방호안전팀).\n함정: 피난유도팀은 대피 유도\n근거: 1급 제2권 제3편 제1장 제2절 05 5) (2) 훈련 시 행동요령 (p.312) · 학습평가 Q2 (p.313)",
    "noFooter": true
   },
   {
@@ -23589,7 +24990,7 @@
      "w": 766,
      "h": 144,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">7일 이내</s><br><span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;특급·1급 <b>30일 이내</b> 별지 제29호 → 소방본부장·소방서장 · 합동훈련 공문 <b>1주일 전</b>",
+     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">7일 이내</s><br><span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;특급·1급 <b>30일 이내</b> 별지 제29호 → 소방본부장·소방서장 · 합동훈련 공문 <b>1주일 전</b> · 물품반출 = 방호안전팀",
      "style": {
       "fontSize": 26,
       "color": "#374151",
@@ -23944,7 +25345,7 @@
      "w": 1450,
      "h": 96,
      "role": "text",
-     "html": "특급·1급 30일 이내 별지 제29호, 합동훈련 공문 1주일 전",
+     "html": "특급·1급 30일 이내 별지 제29호, 합동훈련 공문 1주일 전, 본 훈련 10단계",
      "style": {
       "fontSize": 34,
       "color": "#111827",
