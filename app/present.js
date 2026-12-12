@@ -351,8 +351,60 @@ if (!window.EMBEDDED_DECK && !document.querySelector('link[href$="pres-fx.css"]'
     if (st.step < maxStep(slideOf(st.idx))) { st.step++; applyStep(); return; }
     const j = nextVisible(st.idx, 1);
     if (j < N) show(j, 0, 1);
+    else if (hasNextDeck()) openNextDeck();
     else endShow();
   }
+  /* 다음 교안 잇기(교안 설정 nextDeck · nextDeckName): 마지막 장에서 한 번 더 넘기면(리모컨 다음 단추 포함) 다음 교안을 바로 연다.
+     nextDeck = 번호(예: "203") → 이름이 그 번호로 시작하고 「(최종)」이 붙은 교안. 없으면 nextDeckName(정확한 이름). 둘 다 없으면 보통의 끝 화면 */
+  const hasNextDeck = () => !!(deck.nextDeck || deck.nextDeckName) && role === 'main' && !window.EMBEDDED_DECK;
+  let nextDeckP = null;
+  function resolveNextDeck(want) {
+    const num = String(want || deck.nextDeck || '').trim(), exact = want ? '' : (deck.nextDeckName || '');
+    if (!want && nextDeckP) return nextDeckP;
+    const p = (async () => {
+      const names = new Set();
+      try { const r = await fetch('gyoan-folders.json', { cache: 'no-store' }); if (r.ok) Object.keys((await r.json()).decks || {}).forEach(n => names.add(n)); } catch (e) { }
+      try { (await API.list()).forEach(d => d && d.name && names.add(d.name)); } catch (e) { }
+      names.delete(name);
+      if (num) {
+        if (names.has(num)) return num;
+        const re = new RegExp('^' + num.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![-0-9A-Za-z])'); // 203 은 2030 · 203-1 · 203A 와 구분
+        const hit = [...names].filter(n => re.test(n) && /\(최종\)/.test(n)).sort();
+        if (hit.length) return hit[0];
+      }
+      if (exact && names.has(exact)) return exact;
+      return null;
+    })();
+    if (!want) { nextDeckP = p; p.then(r => { if (!r && nextDeckP === p) nextDeckP = null; }); } // 못 찾았으면 다음에 다시 찾음
+    return p;
+  }
+  let chaining = false; // 리모컨 연타로 두 번 이동하지 않게
+  async function openNextDeck(want) {
+    if (chaining || role !== 'main' || window.EMBEDDED_DECK) return; chaining = true;
+    hud('다음 교안을 여는 중…');
+    const to = await resolveNextDeck(want);
+    if (!to) { chaining = false; hud('이어서 열 다음 교안을 찾지 못했습니다'); if (!want) endShow(); return; }
+    try { saveRun(); } catch (e) { }
+    try { if (fsEl()) sessionStorage.setItem('pres:chainfs', JSON.stringify({ to, at: Date.now() })); } catch (e) { }
+    if (channel) channel.postMessage({ type: 'chain', to }); // 발표자 보기 창도 다음 교안으로
+    const u = new URL(location.href); u.searchParams.set('deck', to); u.searchParams.set('start', '0'); // start 가 있으면 암전 없이 표지부터
+    ['slide', 'draft'].forEach(k => u.searchParams.delete(k));
+    location.href = u.href;
+  }
+  if (hasNextDeck()) setTimeout(() => resolveNextDeck(), 1500); // 미리 찾아 두면 마지막 장에서 바로 넘어감
+  /* 앞 교안에서 전체화면으로 넘어왔으면: 처음 누르는 키·클릭에 다시 전체화면 (브라우저는 사람이 누를 때만 전체화면을 허락) */
+  try {
+    const cf = JSON.parse(sessionStorage.getItem('pres:chainfs') || 'null'); sessionStorage.removeItem('pres:chainfs');
+    if (cf && cf.to === name && Date.now() - cf.at < 60000 && role === 'main') {
+      const refs = (ev) => {
+        if (ev.type === 'keydown' && /^(Escape|F|f|F5)$/.test(ev.key)) return; // Esc · 전체화면 키는 원래대로
+        document.removeEventListener('keydown', refs, true); document.removeEventListener('pointerdown', refs, true);
+        if (fsEl()) return; toggleFullscreen();
+        if (ev.type === 'keydown') { ev.preventDefault(); ev.stopImmediatePropagation(); } // 이 한 번은 전체화면만 (표지를 넘기지 않음)
+      };
+      document.addEventListener('keydown', refs, true); document.addEventListener('pointerdown', refs, true);
+    }
+  } catch (e) { }
   function prev() {
     if (cold) return;
     if (st.ended) { st.ended = false; $('pend').classList.remove('show'); broadcast(); return; }
@@ -579,6 +631,7 @@ if (!window.EMBEDDED_DECK && !document.querySelector('link[href$="pres-fx.css"]'
   function followLink(l) {
     if (l.startsWith('slide:')) { const i = deck.slides.findIndex(s => s.id === l.slice(6)); if (i >= 0) goto(i, 0); return; }
     if (l === 'next') return next(); if (l === 'prev') return prev();
+    if (l === 'deck:next') return openNextDeck(); if (l.startsWith('deck:')) return openNextDeck(l.slice(5)); // 다음 교안 단추
     if (l === 'first') return goto(firstVisible(), 0); if (l === 'last') return goto(lastVisible(), 0);
     const u = l.replace(/^url:/, ''); if (/^https?:\/\//i.test(u) || /^[\w-]+\.html(\?|#|$)/i.test(u)) window.open(u, '_blank', 'noopener'); // 같은 사이트의 페이지(예: quiz.html)도 열기
   }
@@ -985,7 +1038,7 @@ if (!window.EMBEDDED_DECK && !document.querySelector('link[href$="pres-fx.css"]'
     setInterval(tick, 1000); tick();
     const send = (m) => channel && channel.postMessage(Object.assign({ type: 'nav' }, m));
     const edge = (d) => { let j = d > 0 ? 0 : N - 1; while (j >= 0 && j < N && deck.slides[j].hidden) j += d; return j >= 0 && j < N ? j : (d > 0 ? 0 : N - 1); }; // 숨긴 슬라이드를 건너뛴 처음 · 끝
-    if (channel) channel.onmessage = (ev) => { const m = ev.data || {}; if (m.type === 'bye') { window.close(); return; } if (m.type === 'state') { s = { idx: m.idx, step: m.step, timerStart: m.timerStart, pausedAt: m.pausedAt || null, mark: m.mark || 0, ended: m.ended, blank: m.blank || '' }; render(); tick(); } };
+    if (channel) channel.onmessage = (ev) => { const m = ev.data || {}; if (m.type === 'bye') { window.close(); return; } if (m.type === 'chain' && m.to) { const u = new URL(location.href); u.searchParams.set('deck', m.to); location.href = u.href; return; } if (m.type === 'state') { s = { idx: m.idx, step: m.step, timerStart: m.timerStart, pausedAt: m.pausedAt || null, mark: m.mark || 0, ended: m.ended, blank: m.blank || '' }; render(); tick(); } };
     $('bNext').onclick = () => send({ cmd: 'next' }); $('bPrev').onclick = () => send({ cmd: 'prev' });
     $('tReset').onclick = async () => { if (s.timerStart && elapsed() > 60 && !(await uiConfirm('타이머를 0 으로 되돌릴까요?', '이번 발표의 장별 시간도 새로 잽니다.', '0 으로'))) return; send({ cmd: 'timer', value: Date.now() }); };
     $('tPause').onclick = () => send({ cmd: 'pause' });
