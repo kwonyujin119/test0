@@ -6571,10 +6571,42 @@
      },
      "id": "ghuiy05j7-l6",
      "delay": 1.1
+    },
+    {
+     "id": "nxoi3qxd",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1440,
+     "y": 930,
+     "w": 380,
+     "h": 80,
+     "shape": "rect",
+     "fill": "#DC3B1F",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 40,
+     "shadow": true,
+     "html": "다음 교안 · 202 ▶",
+     "link": "deck:next",
+     "style": {
+      "fontSize": 30,
+      "color": "#FFFFFF",
+      "bold": true,
+      "align": "center",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.6,
+     "dur": 0.5
     }
    ],
    "hidden": false,
    "noFooter": true
   }
- ]
+ ],
+ "nextDeck": "202",
+ "nextDeckName": "202. 소방계획의 수립 (소방계획 수립, 자위소방대)"
 }
