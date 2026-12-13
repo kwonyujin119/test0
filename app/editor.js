@@ -19,6 +19,12 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
     if (e && e.notFound) { const to = await API.findMoved(S.name); if (to) { const u = new URL(location.href); u.searchParams.set('deck', to); location.replace(u.href); return; } } // 이름(번호)이 바뀐 교안의 옛 링크
     alert(e.message + '\n\n교안 목록으로 돌아갑니다.'); location.href = 'gyoan.html'; return;
   }
+  if (S.deck.format === 'a4') setTimeout(() => { // A4 학습지 교안: 문항은 worksheet 데이터에 있으므로 학습지 화면으로 안내 (편집은 막지 않음)
+    const d = document.createElement('a'); d.href = 'worksheet.html?deck=' + encodeURIComponent(S.name); d.target = '_blank';
+    d.textContent = 'A4 학습지 교안입니다 — 여기 장은 예전 발표용(present.html?raw=1) · 학습지 문항은 학습지 화면에 · 학습지로 열기 ▶';
+    d.style.cssText = 'position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:9999;background:#1d4ed8;color:#fff;padding:8px 16px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)';
+    document.body.appendChild(d);
+  }, 300);
   S.base = S.deck.modified || ''; // 내가 불러온(또는 마지막으로 저장한) 판의 저장 시각
   migrate(S.deck);
   S.cur = clamp(parseInt(qs('slide') || '0', 10) || 0, 0, S.deck.slides.length - 1); S.ssel = [S.deck.slides[S.cur].id];
