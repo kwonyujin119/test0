@@ -1,85 +1,141 @@
 /* 학습지 필기 (S펜 · 펜 입력) — worksheet.html 전용. 사용자 지시 2026-12-13: 펜 세 가지 색(검정 · 파랑 · 빨강) + 지우개
    · 펜 색을 고르면 S펜(pointerType 'pen')으로 종이 위에 쓴다. 손가락은 늘 화면 넘기기 · 답 고르기 그대로(필기하지 않음)
-   · PC 에서는 펜 색을 고른 동안 마우스로도 쓴다. [손] 단추로 필기를 끄면 펜으로도 빈칸 · 보기를 누를 수 있다
-   · S펜 옆 단추를 누른 채 쓰면 지우개. 지우개는 닿은 획을 통째로 지운다. 지우개 단추를 한 번 더 누르면 전체 지우기(확인)
-   · 획은 종이 너비를 1000 으로 둔 좌표로 이 기기에 저장(localStorage 'wsink:' + 교안 이름). 학습지 내용이 바뀌면 지운다
-   · 인쇄 · PDF 에도 필기가 함께 나온다 */
+   · PC 에서는 펜 색을 고른 동안 마우스로도 쓴다. [손] 단추(또는 같은 색 다시 누르기)로 필기를 끈다
+   · 펜으로 빈칸 · 보기를 짧게 톡 누르면 필기 대신 그 칸을 누른 것으로 본다
+   · S펜 옆 단추를 누른 채 쓰면 지우개(기기에 따라 안 될 수 있음). 지우개는 닿은 획을 통째로 지운다. 지우개를 한 번 더 누르면 전체 지우기(확인)
+   · 획은 가장 가까운 문항 · 상자에 붙여 저장한다(채점 · 풀이 펼침 · 줄 바뀜으로 문항이 움직이면 필기도 따라감)
+     좌표: x · y = 그 문항(앵커) 왼쪽 · 위쪽부터, 둘 다 종이 너비를 1000 으로 둔 단위. 이 기기에 저장(localStorage 'wsink:' + 교안 이름)
+   · 학습지 내용이 바뀌면 지운다. 인쇄에는 넣지 않는다(인쇄 배치가 화면과 달라 위치가 어긋남) */
 (function () {
   'use strict';
   const COLORS = { k: '#111827', b: '#1d4ed8', r: '#dc2626' };
   const NAMES = { k: '검정 펜', b: '파랑 펜', r: '빨강 펜' };
-  const WIDTH = 2.6, ERASE_R = 14; // 1000 = 종이 너비
-  let key = '', ver = '', strokes = [], tool = '', paper = null, svg = null, cur = null, erasing = false, ratio = 1.414;
+  const WIDTH = 2.6, ERASE_R = 14, TAP = 5; // 1000 = 종이 너비
   const NS = 'http://www.w3.org/2000/svg';
+  let key = '', ver = '', strokes = [], tool = '', paper = null, svg = null, cur = null, penHot = false, warned = false;
 
-  const load = () => { try { const s = JSON.parse(localStorage.getItem(key) || 'null'); if (s && s.ver === ver && Array.isArray(s.s)) strokes = s.s; else strokes = []; } catch (e) { strokes = []; } };
-  const save = () => { try { if (strokes.length) localStorage.setItem(key, JSON.stringify({ ver, s: strokes })); else localStorage.removeItem(key); } catch (e) { } };
+  const load = () => { try { const s = JSON.parse(localStorage.getItem(key) || 'null'); strokes = s && s.ver === ver && Array.isArray(s.s) ? s.s : []; } catch (e) { strokes = []; } };
+  function save() {
+    try {
+      if (strokes.length) localStorage.setItem(key, JSON.stringify({ ver, s: strokes.map(({ c, w, a, x, p }) => ({ c, w, a, x, p })) }));
+      else localStorage.removeItem(key);
+    } catch (e) { if (!warned) { warned = true; alert('필기를 이 기기에 저장하지 못했습니다(저장 공간 부족). 지우개 · 전체 지우기로 줄이거나 다른 학습지의 필기를 지워 주세요.'); } }
+  }
 
-  function dOf(p) { // 점들을 부드러운 선으로 (중점 사이 2차 곡선)
+  /* 붙일 곳(앵커): 문항(li.q) · 종이 바로 아래 덩어리(제목 · 상자 · 표 · 설명 …). 열쇠는 문항 id 또는 'c'+순서 */
+  function anchors() {
+    const out = [];
+    for (const [i, el] of Array.from(paper.children).entries()) {
+      if (el.id === 'inklayer') continue;
+      if (el.matches('ol.qs')) el.querySelectorAll(':scope > li.q').forEach(li => out.push([li.id, li]));
+      else out.push(['c' + i, el]);
+    }
+    return out;
+  }
+  const k = () => 1000 / (paper.getBoundingClientRect().width || 1);
+  function offOf(a, list) { // 앵커 왼쪽 · 위쪽(종이 왼쪽 · 위쪽부터, 단위) — 없으면 [0, 0]
+    const hit = (list || anchors()).find(x => x[0] === a); if (!hit) return [0, 0];
+    const r = hit[1].getBoundingClientRect(), r0 = paper.getBoundingClientRect(), kk = k();
+    return [(r.left - r0.left) * kk, (r.top - r0.top) * kk];
+  }
+  function anchorAt(y, list) { // 종이 좌표 y(단위)에 있는 앵커(높이 0 인 숨은 것 제외). 없으면 바로 위 것
+    const r0 = paper.getBoundingClientRect(), kk = k(); let best = null;
+    for (const [id, el] of list) {
+      const r = el.getBoundingClientRect(); if (!r.height) continue;
+      const t = (r.top - r0.top) * kk, b = (r.bottom - r0.top) * kk;
+      const l = (r.left - r0.left) * kk;
+      if (y >= t && y <= b) return [id, t, l];
+      if (t <= y) best = [id, t, l];
+    }
+    return best || ['', 0, 0];
+  }
+
+  function dOf(p, dy, dx) { // 점들을 부드러운 선으로 (중점 사이 2차 곡선). dx · dy = 앵커 자리
     if (!p.length) return '';
-    const f = (n) => Math.round(n * 10) / 10;
-    if (p.length < 3) return `M${f(p[0][0])} ${f(p[0][1])}` + p.slice(1).map(q => `L${f(q[0])} ${f(q[1])}`).join('') + (p.length === 1 ? `l0.01 0` : '');
-    let d = `M${f(p[0][0])} ${f(p[0][1])}`;
-    for (let i = 1; i < p.length - 1; i++) { const mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2; d += `Q${f(p[i][0])} ${f(p[i][1])} ${f(mx)} ${f(my)}`; }
-    const l = p[p.length - 1]; return d + `L${f(l[0])} ${f(l[1])}`;
+    dx = dx || 0;
+    const f = (n) => Math.round(n * 10) / 10, X = (q) => f(q[0] + dx), Y = (q) => f(q[1] + dy);
+    if (p.length < 3) return `M${X(p[0])} ${Y(p[0])}` + p.slice(1).map(q => `L${X(q)} ${Y(q)}`).join('') + (p.length === 1 ? 'l0.01 0' : '');
+    let d = `M${X(p[0])} ${Y(p[0])}`;
+    for (let i = 1; i < p.length - 1; i++) d += `Q${X(p[i])} ${Y(p[i])} ${f((p[i][0] + p[i + 1][0]) / 2 + dx)} ${f((p[i][1] + p[i + 1][1]) / 2 + dy)}`;
+    const l = p[p.length - 1]; return d + `L${X(l)} ${Y(l)}`;
   }
   function pathEl(s) {
     const el = document.createElementNS(NS, 'path');
-    el.setAttribute('d', dOf(s.p)); el.setAttribute('stroke', COLORS[s.c] || COLORS.k); el.setAttribute('stroke-width', s.w || WIDTH);
+    el.setAttribute('d', dOf(s.p, s.dy || 0, s.dx || 0)); el.setAttribute('stroke', COLORS[s.c] || COLORS.k); el.setAttribute('stroke-width', s.w || WIDTH);
     el.setAttribute('fill', 'none'); el.setAttribute('stroke-linecap', 'round'); el.setAttribute('stroke-linejoin', 'round');
     return el;
   }
-  function size() { // 종이 크기에 맞춰 좌표계(너비 1000) 갱신
+  function draw() { // 크기 · 앵커 위치를 다시 재서 모두 그림 (채점 · 화면 회전 · 줄 바뀜 뒤)
     if (!paper || !svg) return;
-    const w = paper.offsetWidth || 1, h = paper.offsetHeight || 1; ratio = h / w;
-    svg.setAttribute('viewBox', `0 0 1000 ${Math.round(1000 * ratio)}`);
+    const w = paper.offsetWidth || 1, h = paper.offsetHeight || 1;
+    svg.setAttribute('viewBox', `0 0 1000 ${(1000 * h / w).toFixed(1)}`);
+    const list = anchors(); svg.textContent = '';
+    for (const s of strokes) { const o = s.a ? offOf(s.a, list) : [0, 0]; s.dx = s.a && s.x === 1 ? o[0] : 0; s.dy = o[1]; svg.appendChild(s.el = pathEl(s)); }
   }
-  function draw() { if (!svg) return; svg.textContent = ''; for (const s of strokes) svg.appendChild(s.el = pathEl(s)); }
-  function pt(e) { const r = paper.getBoundingClientRect(); const k = 1000 / (r.width || 1); return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; }
+  function pt(e) { const r = paper.getBoundingClientRect(), kk = 1000 / (r.width || 1); return [(e.clientX - r.left) * kk, (e.clientY - r.top) * kk]; }
 
   function eraseAt(x, y) {
-    let hit = false;
+    let hit = false; const R = ERASE_R * ERASE_R;
     strokes = strokes.filter(s => {
-      const near = s.p.some(q => (q[0] - x) ** 2 + (q[1] - y) ** 2 <= ERASE_R * ERASE_R) ||
-        s.p.some((q, i) => { if (!i) return false; const a = s.p[i - 1], dx = q[0] - a[0], dy = q[1] - a[1], L = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / L)); return (a[0] + t * dx - x) ** 2 + (a[1] + t * dy - y) ** 2 <= ERASE_R * ERASE_R; });
+      const dy = s.dy || 0, dx = s.dx || 0, P = s.p.map(q => [q[0] + dx, q[1] + dy]);
+      const near = P.some(q => (q[0] - x) ** 2 + (q[1] - y) ** 2 <= R) ||
+        P.some((q, i) => { if (!i) return false; const a = P[i - 1], dx = q[0] - a[0], dyy = q[1] - a[1], L = dx * dx + dyy * dyy || 1, t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dyy) / L)); return (a[0] + t * dx - x) ** 2 + (a[1] + t * dyy - y) ** 2 <= R; });
       if (near) { hit = true; if (s.el) s.el.remove(); }
       return !near;
     });
     return hit;
   }
 
-  const drawsWith = (e) => tool && (e.pointerType === 'pen' || (e.pointerType === 'mouse' && e.button === 0));
+  const onPaper = (t) => paper && t && (t === paper || paper.contains(t)) && !(t.closest && t.closest('#inkbar'));
   function down(e) {
-    if (!paper || !drawsWith(e) && !(e.pointerType === 'pen' && tool)) return;
-    if (!paper.contains(e.target) && e.target !== paper) return;
+    if (!tool || !onPaper(e.target)) return;
+    if (!(e.pointerType === 'pen' || (e.pointerType === 'mouse' && e.button === 0))) return; // 손가락은 그대로(넘기기 · 답 고르기)
+    if (e.pointerType === 'pen') penHot = true;
     e.preventDefault(); e.stopPropagation();
     try { paper.setPointerCapture(e.pointerId); } catch (_) { }
-    erasing = tool === 'e' || (e.buttons & 32) || (e.pointerType === 'pen' && (e.buttons & 2)); // 지우개 · 펜 지우개 끝 · S펜 옆 단추
     const p = pt(e);
-    if (erasing) { if (eraseAt(p[0], p[1])) save(); cur = { erase: true, id: e.pointerId }; return; }
-    cur = { c: tool, w: WIDTH, p: [p], id: e.pointerId }; cur.el = pathEl(cur); svg.appendChild(cur.el);
+    if (tool === 'e' || (e.buttons & 32) || (e.pointerType === 'pen' && (e.buttons & 2))) { // 지우개 · 펜 지우개 끝 · S펜 옆 단추
+      cur = { erase: true, id: e.pointerId, hit: eraseAt(p[0], p[1]) }; return;
+    }
+    const [a, top, left] = anchorAt(p[1], anchors()), dx = a ? left : 0;
+    cur = { c: tool, w: WIDTH, a, x: a ? 1 : 0, dx, dy: top, p: [[p[0] - dx, p[1] - top]], id: e.pointerId, target: e.target, x0: p[0], y0: p[1], far: 0 };
+    cur.el = pathEl(cur); svg.appendChild(cur.el);
   }
   function move(e) {
     if (!cur || e.pointerId !== cur.id) return;
     e.preventDefault();
-    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
-    if (cur.erase) { let hit = false; for (const ev of evs.length ? evs : [e]) { const p = pt(ev); hit = eraseAt(p[0], p[1]) || hit; } if (hit) save(); return; }
-    for (const ev of evs.length ? evs : [e]) { const p = pt(ev), l = cur.p[cur.p.length - 1]; if ((p[0] - l[0]) ** 2 + (p[1] - l[1]) ** 2 > 0.6) cur.p.push(p); }
-    cur.el.setAttribute('d', dOf(cur.p));
+    const evs = (e.getCoalescedEvents && e.getCoalescedEvents()) || []; const list = evs.length ? evs : [e];
+    if (cur.erase) { for (const ev of list) { const p = pt(ev); cur.hit = eraseAt(p[0], p[1]) || cur.hit; } return; }
+    for (const ev of list) {
+      const p = pt(ev), q = [p[0] - cur.dx, p[1] - cur.dy], l = cur.p[cur.p.length - 1];
+      cur.far = Math.max(cur.far, Math.hypot(p[0] - cur.x0, p[1] - cur.y0));
+      if ((q[0] - l[0]) ** 2 + (q[1] - l[1]) ** 2 > 1) cur.p.push(q);
+    }
+    cur.el.setAttribute('d', dOf(cur.p, cur.dy, cur.dx));
   }
   function up(e) {
     if (!cur || e.pointerId !== cur.id) return;
-    if (!cur.erase && cur.p.length) { const s = { c: cur.c, w: cur.w, p: cur.p.map(q => [Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10]) }; s.el = cur.el; strokes.push(s); save(); }
-    cur = null;
+    const c = cur; cur = null; penHot = false;
+    if (c.erase) { if (c.hit) save(); return; }
+    if (e.type === 'pointerup' && c.far < TAP) { // 짧게 톡: 필기가 아니라 그 칸을 누른 것
+      const f = c.target && c.target.closest && c.target.closest('input, label, button, a, select, textarea');
+      if (f) { c.el.remove(); const inp = f.matches('label') ? f.querySelector('input') : f;
+        if (inp && inp.matches('input.blank, textarea')) { inp.focus(); } else if (inp) inp.click(); return; }
+    }
+    if (c.p.length) { strokes.push({ c: c.c, w: c.w, a: c.a, x: c.x, p: c.p.map(q => [Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10]), dx: c.dx, dy: c.dy, el: c.el }); save(); }
   }
-  /* S펜이 화면을 끌어 넘기지 않게: 펜 색 · 지우개를 고른 동안 펜 손길(touchType 'stylus')의 기본 동작을 막는다. 손가락은 그대로 */
-  function touch(e) { if (tool && Array.from(e.touches || []).some(t => t.touchType === 'stylus')) e.preventDefault(); }
+  /* S펜이 화면을 끌어 넘기지 않게: 종이 위에서 펜이 닿은 동안(pointerdown 'pen' 표시) · 스타일러스 터치만 막는다. 손가락은 그대로
+     Chrome Android 에는 touch.touchType 이 없어 penHot 표시로 가린다(pointerdown 이 touchstart 보다 먼저 옴) */
+  function touch(e) {
+    if (!tool || !onPaper(e.target)) return;
+    if (penHot || Array.from(e.touches || []).some(t => t.touchType === 'stylus')) e.preventDefault();
+  }
+  function ctx(e) { if (tool && onPaper(e.target) && (penHot || cur)) e.preventDefault(); } // S펜 옆 단추 · 길게 누르기 메뉴
 
   function setTool(t) {
-    tool = tool === t && t !== 'e' ? '' : t;
-    if (t === 'e' && document.body.classList.contains('ink-e') && tool === 'e') { // 지우개를 이미 고른 상태에서 한 번 더 → 전체 지우기
-      if (strokes.length && confirm('이 학습지의 필기를 모두 지울까요?')) { strokes = []; save(); draw(); }
-    }
+    const again = tool === t;
+    if (t === 'e' && again) { if (strokes.length && confirm('이 학습지의 필기를 모두 지울까요?')) WsInk.clear(); }
+    else tool = again ? '' : t;
     document.body.classList.remove('ink-k', 'ink-b', 'ink-r', 'ink-e', 'ink-on');
     if (tool) document.body.classList.add('ink-' + tool, 'ink-on');
     document.querySelectorAll('#inkbar button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === (tool || 'off'))));
@@ -87,8 +143,8 @@
   }
   function bar() {
     if (document.getElementById('inkbar')) return;
-    const el = document.createElement('div'); el.id = 'inkbar'; el.setAttribute('role', 'toolbar'); el.setAttribute('aria-label', '필기 도구');
-    const pen = (c) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z" fill="${c}"/><path d="M4 20l4.6-1.2" stroke="${c}" stroke-width="2"/></svg>`;
+    const el = document.createElement('div'); el.id = 'inkbar'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', '필기 도구');
+    const pen = (c) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z" fill="${c}" stroke="#fff" stroke-width=".9"/><path d="M4 20l4.6-1.2" stroke="${c}" stroke-width="2"/></svg>`;
     el.innerHTML =
       `<button type="button" data-t="off" title="필기 끄기 — 펜으로도 빈칸 · 보기를 누름" aria-label="필기 끄기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1.5v-2a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v4.5a5.5 5.5 0 0 1-5.5 5.5h-1.2a5 5 0 0 1-4-2l-2.7-3.6a1.5 1.5 0 0 1 2.3-1.9L8 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` +
       ['k', 'b', 'r'].map(c => `<button type="button" data-t="${c}" title="${NAMES[c]}" aria-label="${NAMES[c]}" class="pen">${pen(COLORS[c])}</button>`).join('') +
@@ -100,18 +156,20 @@
   const WsInk = {
     /* worksheet.html 이 종이(#paper)를 그린 뒤마다 부름 */
     mount(paperEl, deckName, version) {
-      key = 'wsink:' + deckName; if (ver !== version) { ver = version; load(); }
+      const k2 = 'wsink:' + deckName; if (ver !== version || key !== k2) { key = k2; ver = version; load(); }
       paper = paperEl; if (!paper) return;
       paper.style.position = 'relative';
-      svg = document.createElementNS(NS, 'svg'); svg.id = 'inklayer'; svg.setAttribute('aria-hidden', 'true');
-      paper.appendChild(svg); size(); draw(); bar();
+      svg = document.createElementNS(NS, 'svg'); svg.id = 'inklayer'; svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('preserveAspectRatio', 'xMinYMin meet');
+      paper.appendChild(svg); draw(); bar();
       if (!WsInk._ro) {
-        WsInk._ro = new ResizeObserver(() => size());
+        let raf = 0; WsInk._ro = new ResizeObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (!cur) draw(); }); });
         addEventListener('pointerdown', down, { capture: true, passive: false });
         addEventListener('pointermove', move, { capture: true, passive: false });
         addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
         addEventListener('touchstart', touch, { capture: true, passive: false });
         addEventListener('touchmove', touch, { capture: true, passive: false });
+        addEventListener('contextmenu', ctx, true);
+        addEventListener('input', () => { if (!cur) requestAnimationFrame(draw); }, true); // 빈칸에 긴 답을 써서 줄이 바뀌면 다시 맞춤
         let t0 = ''; try { t0 = sessionStorage.getItem('wsink:tool') || ''; } catch (_) { }
         setTool(t0);
       }
