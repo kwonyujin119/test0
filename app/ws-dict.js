@@ -29,7 +29,8 @@
     if (/est$/.test(w)) { add(w.slice(0, -3)); add(w.slice(0, -2)); }
     return c;
   }
-  function find(word) { for (const k of lemmas(norm(word))) if (G[k]) return [k, G[k]]; return null; }
+  const has = (k) => Object.prototype.hasOwnProperty.call(G, k);
+  function find(word) { for (const k of lemmas(norm(word))) if (has(k)) return [k, G[k]]; return null; }
 
   /* 누른 자리의 낱말과 그 낱말을 품은 숙어 찾기 */
   function caretAt(x, y) {
@@ -67,7 +68,7 @@
   function close() { if (pop) { pop.remove(); pop = null; } if (mark) { mark.remove(); mark = null; } }
   function show(h) {
     close();
-    const ph = h.phrase && G[h.phrase] ? [h.phrase, G[h.phrase]] : null, wd = find(h.word);
+    const ph = h.phrase && has(h.phrase) ? [h.phrase, G[h.phrase]] : null, wd = find(h.word);
     mark = document.createElement('div'); mark.className = 'wsdict-mark';
     Object.assign(mark.style, { left: (h.rect.left + scrollX - 2) + 'px', top: (h.rect.top + scrollY - 1) + 'px', width: (h.rect.width + 4) + 'px', height: (h.rect.height + 2) + 'px' });
     document.body.appendChild(mark);
@@ -92,6 +93,8 @@
     if (top + H > vh - 8) top = Math.max(8, h.rect.top - H - 8);
     pop.style.left = (left + scrollX) + 'px'; pop.style.top = (top + scrollY) + 'px';
     pop.querySelector('.wsd-x').onclick = close;
+    try { pop.querySelector('.wsd-x').focus({ preventScroll: true }); } catch (e) { }
+    const myPop = pop; // 이 창에 대한 응답만 이 창에 넣음(닫고 다른 낱말을 열었으면 버림)
     const ask = pop.querySelector('.wsd-ask');
     if (ask) ask.onclick = async () => {
       ask.disabled = true; ask.textContent = 'Claude 에게 묻는 중…';
@@ -99,8 +102,8 @@
       try {
         const r = await WsAI.define(h.word, blk);
         try { localStorage.setItem('wsdict:c:' + norm(h.word), JSON.stringify({ m: r })); } catch (e) { }
-        if (pop) { const span = pop.querySelector('.wsd-none'); if (span) { span.className = ''; span.textContent = r; } ask.remove(); }
-      } catch (e) { ask.disabled = false; ask.textContent = 'Claude 에게 뜻 묻기'; alert('뜻 묻기: ' + WsAI.errText(e)); }
+        if (pop === myPop) { const span = myPop.querySelector('.wsd-none'); if (span) { span.className = ''; span.textContent = r; } ask.remove(); }
+      } catch (e) { if (pop === myPop) { ask.disabled = false; ask.textContent = 'Claude 에게 뜻 묻기'; } alert('뜻 묻기: ' + WsAI.errText(e)); }
     };
   }
 
@@ -123,7 +126,7 @@
     if (!graded()) return; // 채점 전에는 보기 안에서 뜻 창을 띄우지 않음(낱말 뜻이 답을 알려 줄 수 있음)
     if (e.pointerType === 'pen' && document.body.classList.contains('ink-on')) return;
     const x = e.clientX, y = e.clientY, t = e.target;
-    lp = { x, y, done: false, timer: setTimeout(() => { const h = hit(x, y); if (h) { lp.done = true; h.inOpts = true; h.sentence = sentenceOf(t); show(h); } }, 500) };
+    lp = { x, y, done: false, timer: setTimeout(() => { const h = hit(x, y); if (h) { lp.done = true; h.inOpts = true; h.sentence = sentenceOf(t); show(h); } }, 400) };
   }
   function onMove(e) { if (lp && !lp.done && Math.hypot(e.clientX - lp.x, e.clientY - lp.y) > 8) { clearTimeout(lp.timer); lp = null; } }
   function onUp() { if (lp && !lp.done) { clearTimeout(lp.timer); lp = null; } }
@@ -149,7 +152,7 @@
   const WsDict = {
     /* worksheet.html 이 종이를 그린 뒤마다 부름 */
     mount(paperEl, glossary) {
-      paper = paperEl; G = {};
+      paper = paperEl; G = Object.create(null);
       for (const [k, v] of Object.entries(glossary || {})) if (k && v) G[norm(k)] = String(v);
       keysMulti = Object.keys(G).filter(k => k.includes(' ')).sort((a, b) => b.length - a.length);
       close(); if (paper && paper.classList.contains('graded')) underline(); // 숙어 밑줄은 채점 뒤에만(채점 전엔 문제의 단서가 됨)
