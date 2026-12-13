@@ -112,13 +112,26 @@ body.ink-k .paper, body.ink-b .paper, body.ink-r .paper, body.ink-h .paper { cur
 .wsai-out ul { margin:2px 0 4px; padding-left:18px; } .wsai-out li { margin:2px 0; }
 .wsai-out .wsai-n { color:#6b7280; font-size:8.5pt; } .wsai-out .wsai-tip2 { color:#1d4ed8; }
 .wsai-out .wsai-ok { color:#15803d; font-weight:700; } .wsai-out .wsai-no { color:#b91c1c; font-weight:700; }
+/* 단어 · 숙어 뜻 창 — app/ws-dict.js */
+.graded .opts label { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; } /* 채점 뒤 보기 길게 누르기 = 뜻 창(글자 선택 메뉴와 겹치지 않게) */
+.paper .gl { text-decoration:underline dotted #94a3b8; text-underline-offset:3px; text-decoration-thickness:1.5px; }
+.wsdict { position:absolute; z-index:40; max-width:min(300px, calc(100vw - 16px)); background:#fff; color:#111827; border:1px solid #cbd5e1; border-radius:12px;
+  box-shadow:0 10px 28px rgba(15,23,42,.18); padding:10px 34px 10px 12px; font-size:14px; line-height:1.5; }
+.wsdict .wsd-row { display:flex; flex-direction:column; gap:1px; } .wsdict .wsd-row + .wsd-row { margin-top:6px; padding-top:6px; border-top:1px dashed #e5e7eb; }
+.wsdict .wsd-row b { font-size:15.5px; color:#1d4ed8; } .wsdict .wsd-none { color:#6b7280; } .wsdict .wsd-src { font-size:11.5px; color:#94a3b8; margin-top:4px; }
+.wsdict .wsd-x { position:absolute; right:4px; top:2px; border:0; background:none; font-size:20px; color:#94a3b8; cursor:pointer; padding:2px 6px; }
+.wsdict .wsd-act { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:6px; font-size:13px; }
+.wsdict .wsd-ask { border:1px solid #1d4ed8; background:#1d4ed8; color:#fff; border-radius:999px; padding:4px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+.wsdict a { color:#1d4ed8; }
+.wsdict-mark { position:absolute; z-index:2; background:rgba(29,78,216,.13); border-radius:4px; pointer-events:none; }
 @page { size:A4; margin:13mm 12mm 14mm; }
 .pend { position:fixed; inset:0; background:#111827; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; z-index:50; }
 .pend .pend-t { color:#fff; font-size:22px; font-weight:800; }
 .pend a, .pend button { color:#93c5fd; }
 @media print {
   html, body { background:#fff; }
-  .top, .toast, .q .uns, #retry, #inkbar, .resume, .wsai-bar, #wsaiKey { display:none !important; }
+  .top, .toast, .q .uns, #retry, #inkbar, .resume, .wsai-bar, #wsaiKey, .wsdict, .wsdict-mark { display:none !important; }
+  .paper .gl { text-decoration:none; }
   #inkhl { mix-blend-mode:multiply; }
   .paper { width:auto; min-height:0; margin:0; padding:0; box-shadow:none; font-size:10pt; }
   .q input.blank { color:#111827; }
@@ -143,6 +156,7 @@ body.ink-k .paper, body.ink-b .paper, body.ink-r .paper, body.ink-h .paper { cur
 <script src="app/folderlock.js"></script>
 <script src="app/ws-ink.js"></script>
 <script src="app/ws-ai.js"></script>
+<script src="app/ws-dict.js"></script>
 <script>
 (() => { // 공용 스크립트(common.js)의 esc · toast 와 이름이 겹치지 않게 감싼다
 'use strict';
@@ -251,6 +265,7 @@ function render() {
     `<div class="foot"><span>${esc(w.note || '')}</span><span>${esc(DECK)}</span></div></div>`;
   $('root').innerHTML = html;
   bind(); showResult();
+  if (window.WsDict) WsDict.mount($('paper'), W.glossary); // 단어 · 숙어 뜻 창(밑줄은 필기 층보다 먼저)
   if (window.WsInk) WsInk.mount($('paper'), DECK, VER); // S펜 필기 층(종이를 다시 그릴 때마다 다시 붙임)
 }
 
@@ -376,7 +391,7 @@ async function aiRun() {
 $('print').onclick = () => { document.body.classList.toggle('printkey', $('pkey').checked); window.print(); };
 load().then(d => {
   if (!d.worksheet) throw new Error('이 교안에는 학습지 내용(worksheet)이 없습니다');
-  W = d.worksheet; VER = (() => { const t = JSON.stringify(W); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return String(h >>> 0) + ':' + t.length; })(); // 학습지 내용이 바뀐 때만 (발표 장 · 노트 저장은 무관)
+  W = d.worksheet; VER = (() => { const t = JSON.stringify(Object.assign({}, W, { glossary: undefined })); /* 단어장(glossary)은 고쳐도 답 · 필기를 지우지 않음 */ let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return String(h >>> 0) + ':' + t.length; })(); // 학습지 내용이 바뀐 때만 (발표 장 · 노트 저장은 무관)
   if (st.ver != null && st.ver !== VER) st = { a: {}, u: {}, graded: false }; // 학습지 내용이 바뀌면 예전 답은 다른 문항에 붙으므로 지움
   st.ver = VER; save();
   document.title = (W.title || DECK) + ' · 학습지'; render(); resumeOffer();
