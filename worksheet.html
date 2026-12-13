@@ -78,7 +78,8 @@ ol.qs { list-style:none; padding:0; margin:4px 0 6px; }
 .toast { position:fixed; left:50%; bottom:30px; transform:translateX(-50%); background:#111827; color:#fff; padding:10px 16px; border-radius:10px; font-size:14px; z-index:9; }
 .err { max-width:210mm; margin:30px auto; padding:20px; background:#fff; border-radius:8px; color:#b91c1c; }
 /* 필기(S펜) — app/ws-ink.js */
-#inklayer { position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:3; overflow:visible; }
+#inklayer, #inkhl { position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:3; overflow:visible; }
+#inkhl { mix-blend-mode:multiply; } /* 형광펜 층 통째로 곱하기 → 칠해도 글자가 진하게 보임 */
 body.ink-on .paper { -webkit-user-select:none; user-select:none; }
 body.ink-on .paper * { -webkit-touch-callout:none; }
 #inkbar { position:fixed; right:12px; top:50%; transform:translateY(-50%); z-index:8; display:flex; flex-direction:column; gap:6px; padding:6px;
@@ -93,7 +94,7 @@ body.ink-k .paper, body.ink-b .paper, body.ink-r .paper, body.ink-h .paper { cur
   display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font-size:14px; color:#1e3a8a; box-shadow:0 4px 14px rgba(29,78,216,.12); }
 .resume b { font-size:15px; } .resume .sp { flex:1; min-width:160px; } .resume .x { border:0; background:transparent; font-size:20px; color:#64748b; cursor:pointer; padding:0 4px; }
 :root[data-theme="dark"] .resume { background:#172554; border-color:#1e40af; color:#dbeafe; }
-.q.here { animation:qhere 2.4s ease; } @keyframes qhere { 0%,60% { background:#fef9c3; } 100% { background:transparent; } }
+.q.here { animation:qhere 2.4s ease; } @media (prefers-reduced-motion: reduce) { .q.here { animation:none; outline:2px solid #facc15; } } @keyframes qhere { 0%,60% { background:#fef9c3; } 100% { background:transparent; } }
 /* Claude 분석 — app/ws-ai.js */
 #wsaiKey { position:fixed; inset:0; z-index:60; background:rgba(15,23,42,.45); display:grid; place-items:center; padding:16px; }
 #wsaiKey .wsai-card { background:#fff; color:#111827; border-radius:14px; max-width:460px; width:100%; padding:18px 18px 14px; box-shadow:0 20px 50px rgba(0,0,0,.3); font-size:14px; line-height:1.55; }
@@ -116,6 +117,7 @@ body.ink-k .paper, body.ink-b .paper, body.ink-r .paper, body.ink-h .paper { cur
 @media print {
   html, body { background:#fff; }
   .top, .toast, .q .uns, #retry, #inkbar, .resume, .wsai-bar, #wsaiKey { display:none !important; }
+  #inkhl { mix-blend-mode:multiply; }
   .paper { width:auto; min-height:0; margin:0; padding:0; box-shadow:none; font-size:10pt; }
   .q input.blank { color:#111827; }
   body:not(.printkey) .key { display:none !important; }
@@ -162,7 +164,7 @@ function rich(h) { // 허용 태그만 남기고 글은 모두 이스케이프 (
 const CIRC = ['①', '②', '③', '④', '⑤'];
 let W = null, Q = [], VER = '', st = { a: {}, u: {}, graded: false };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.a) st = Object.assign(st, s); } catch (e) { }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } };
+const save = () => { st.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } }; // at = 마지막으로 답 · 채점을 저장한 시각(이어서 풀기 안내에 표시)
 const norm = (s) => String(s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[“”]/g, '"').replace(/[,;:]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^"|"$/g, '').replace(/^'(.*)'$/, '$1').replace(/\s*[.!?]+$/, '').trim();
 /* 축약형을 풀어 비교 ('d 는 had · would 둘 다) */
 function forms(s) {
@@ -311,14 +313,16 @@ function posNow() { // 상단 막대 바로 아래에 보이는 첫 문항
   const q = Q.map(x => $('q' + x.n)).find(el => el && el.getBoundingClientRect().bottom > top);
   return q ? q.id : '';
 }
-function keepPos() { if (!W) return; st.pos = posNow(); st.at = Date.now(); save(); }
+const POSKEY = 'wsheet-pos:' + DECK; // 보던 자리는 답과 따로 저장(같은 학습지를 탭 두 개로 열어도 다른 탭의 답 · 채점을 덮어쓰지 않게)
+function keepPos() { if (!W) return; try { localStorage.setItem(POSKEY, JSON.stringify({ pos: posNow(), ver: VER })); } catch (e) { } }
+function savedPos() { try { const o = JSON.parse(localStorage.getItem(POSKEY) || 'null'); return o && o.ver === VER ? o.pos : ''; } catch (e) { return ''; } }
 let posT = 0; addEventListener('scroll', () => { clearTimeout(posT); posT = setTimeout(keepPos, 600); }, { passive: true });
 addEventListener('pagehide', keepPos); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') keepPos(); });
 function goPos(id) {
   const el = id && $(id) || Q.map(x => $('q' + x.n)).find((el, i) => el && (Q[i].kind === 'mc' ? st.a[Q[i].n] == null : blankOf(st.a[Q[i].n])));
   if (!el) return;
   const top = (document.querySelector('.top') || { offsetHeight: 0 }).offsetHeight + 70;
-  scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - top), behavior: 'smooth' });
+  scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   el.classList.remove('here'); void el.offsetWidth; el.classList.add('here');
 }
 function resumeOffer() {
@@ -331,15 +335,14 @@ function resumeOffer() {
   $('root').before(box);
   box.onclick = (ev) => {
     const r = ev.target.closest('[data-r]'); if (!r) return;
-    if (r.dataset.r === 'go') { box.remove(); goPos(st.pos); }
+    if (r.dataset.r === 'go') { box.remove(); goPos(savedPos()); }
     else if (r.dataset.r === 'new') { if (!confirm('쓴 답을 지우고 처음부터 풀까요? (이름 · 날짜 등 펜 필기는 남습니다)')) return; box.remove(); st = { a: {}, u: {}, graded: false, ver: VER }; save(); render(); scrollTo(0, 0); }
     else box.remove();
   };
 }
 $('saveExit').onclick = () => {
   keepPos(); toast(`저장했습니다 — ${answered()}/${Q.length}문항. 다시 열면 이어서 풉니다(답은 쓸 때마다 자동 저장)`);
-  setTimeout(() => { let same = false; try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { }
-    if (same && history.length > 1) history.back(); else location.href = 'gyoan.html'; }, 700);
+  setTimeout(() => { location.href = 'gyoan.html'; }, 700); // 늘 교안 목록으로(뒤로 가기는 갈 곳이 없거나 다른 사이트일 수 있음)
 };
 
 /* ---------- Claude 분석 (app/ws-ai.js) — 채점한 뒤에만. 키는 이 기기에만 저장 ---------- */

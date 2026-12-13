@@ -12,7 +12,7 @@
   const NAMES = { k: '검정 펜', b: '파랑 펜', r: '빨강 펜', h: '형광펜' };
   const WIDTH = 2.6, HL_W = 15, ERASE_R = 14, TAP = 5; // 1000 = 종이 너비
   const NS = 'http://www.w3.org/2000/svg';
-  let key = '', ver = '', strokes = [], tool = '', paper = null, svg = null, cur = null, penHot = false, warned = false;
+  let key = '', ver = '', strokes = [], tool = '', paper = null, svg = null, hl = null, cur = null, penHot = false, warned = false;
 
   const load = () => { try { const s = JSON.parse(localStorage.getItem(key) || 'null'); strokes = s && s.ver === ver && Array.isArray(s.s) ? s.s : []; } catch (e) { strokes = []; } };
   function save() {
@@ -26,7 +26,7 @@
   function anchors() {
     const out = [];
     for (const [i, el] of Array.from(paper.children).entries()) {
-      if (el.id === 'inklayer') continue;
+      if (el.id === 'inklayer' || el.id === 'inkhl') continue;
       if (el.matches('ol.qs')) el.querySelectorAll(':scope > li.q').forEach(li => out.push([li.id, li]));
       else out.push(['c' + i, el]);
     }
@@ -63,15 +63,16 @@
     const el = document.createElementNS(NS, 'path');
     el.setAttribute('d', dOf(s.p, s.dy || 0, s.dx || 0)); el.setAttribute('stroke', COLORS[s.c] || COLORS.k); el.setAttribute('stroke-width', s.w || WIDTH);
     el.setAttribute('fill', 'none'); el.setAttribute('stroke-linecap', 'round'); el.setAttribute('stroke-linejoin', 'round');
-    if (s.c === 'h') { el.setAttribute('stroke-opacity', '0.42'); el.style.mixBlendMode = 'multiply'; el.dataset.hl = '1'; }
+    if (s.c === 'h') { el.setAttribute('stroke-opacity', '0.55'); el.dataset.hl = '1'; } // 곱하기는 형광펜 층(#inkhl) 전체에 건다
     return el;
   }
   function draw() { // 크기 · 앵커 위치를 다시 재서 모두 그림 (채점 · 화면 회전 · 줄 바뀜 뒤)
-    if (!paper || !svg) return;
+    if (!paper || !svg || !hl) return;
     const w = paper.offsetWidth || 1, h = paper.offsetHeight || 1;
     svg.setAttribute('viewBox', `0 0 1000 ${(1000 * h / w).toFixed(1)}`);
-    const list = anchors(); svg.textContent = '';
-    for (const s of strokes.filter(x => x.c === 'h').concat(strokes.filter(x => x.c !== 'h'))) { const o = s.a ? offOf(s.a, list) : [0, 0]; s.dx = s.a && s.x === 1 ? o[0] : 0; s.dy = o[1]; svg.appendChild(s.el = pathEl(s)); }
+    hl.setAttribute('viewBox', svg.getAttribute('viewBox'));
+    const list = anchors(); svg.textContent = ''; hl.textContent = '';
+    for (const s of strokes) { const o = s.a ? offOf(s.a, list) : [0, 0]; s.dx = s.a && s.x === 1 ? o[0] : 0; s.dy = o[1]; (s.c === 'h' ? hl : svg).appendChild(s.el = pathEl(s)); }
   }
   function pt(e) { const r = paper.getBoundingClientRect(), kk = 1000 / (r.width || 1); return [(e.clientX - r.left) * kk, (e.clientY - r.top) * kk]; }
 
@@ -99,7 +100,7 @@
   const sideBtn = (e) => e.pointerType === 'pen' && ((e.buttons & 2) || (e.buttons & 32) || e.button === 2 || e.button === 5);
   function down(e) {
     if (!onPaper(e.target)) return;
-    const side = sideBtn(e);
+    const side = sideBtn(e) && ((e.buttons & 1) || e.pressure > 0); // 펜 끝이 닿았을 때만(띄운 채 단추만 누른 경우 제외)
     if (!tool && !side) return;
     if (!(e.pointerType === 'pen' || (e.pointerType === 'mouse' && e.button === 0))) return; // 손가락은 그대로(넘기기 · 답 고르기)
     if (e.pointerType === 'pen') { penHot = true; hintOnce(); }
@@ -111,7 +112,7 @@
     }
     const [a, top, left] = anchorAt(p[1], anchors()), dx = a ? left : 0;
     cur = { c: tool, w: tool === 'h' ? HL_W : WIDTH, a, x: a ? 1 : 0, dx, dy: top, p: [[p[0] - dx, p[1] - top]], id: e.pointerId, target: e.target, x0: p[0], y0: p[1], far: 0 };
-    cur.el = pathEl(cur); if (tool === 'h') svg.insertBefore(cur.el, svg.querySelector('path:not([data-hl])')); else svg.appendChild(cur.el);
+    cur.el = pathEl(cur); (tool === 'h' ? hl : svg).appendChild(cur.el);
   }
   function move(e) {
     if (!cur || e.pointerId !== cur.id) return;
@@ -175,8 +176,9 @@
       const k2 = 'wsink:' + deckName; if (ver !== version || key !== k2) { key = k2; ver = version; load(); }
       paper = paperEl; if (!paper) return;
       paper.style.position = 'relative';
+      hl = document.createElementNS(NS, 'svg'); hl.id = 'inkhl'; hl.setAttribute('aria-hidden', 'true'); hl.setAttribute('preserveAspectRatio', 'xMinYMin meet');
       svg = document.createElementNS(NS, 'svg'); svg.id = 'inklayer'; svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('preserveAspectRatio', 'xMinYMin meet');
-      paper.appendChild(svg); draw(); bar();
+      paper.appendChild(hl); paper.appendChild(svg); draw(); bar();
       if (!WsInk._ro) {
         let raf = 0; WsInk._ro = new ResizeObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (!cur) draw(); }); });
         addEventListener('pointerdown', down, { capture: true, passive: false });
