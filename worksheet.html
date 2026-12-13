@@ -65,6 +65,7 @@ ol.qs { list-style:none; padding:0; margin:4px 0 6px; }
 .q.no input.blank { color:#b91c1c; text-decoration:line-through; }
 .q .fb .ans { color:#15803d; font-weight:700; }
 .q .fb .trap { color:#b91c1c; }
+.result:has(.wsai-out) { break-inside:auto; } /* 분석이 붙어 길어지면 쪽을 넘겨도 됨 */
 .result { border:2px solid #111827; border-radius:8px; padding:10px 14px; margin:10px 0; display:none; break-inside:avoid; }
 .graded .result { display:block; }
 .result .big { font-size:16pt; font-weight:800; color:#111827; }
@@ -78,7 +79,8 @@ ol.qs { list-style:none; padding:0; margin:4px 0 6px; }
 .toast { position:fixed; left:50%; bottom:30px; transform:translateX(-50%); background:#111827; color:#fff; padding:10px 16px; border-radius:10px; font-size:14px; z-index:9; }
 .err { max-width:210mm; margin:30px auto; padding:20px; background:#fff; border-radius:8px; color:#b91c1c; }
 /* 필기(S펜) — app/ws-ink.js */
-#inklayer { position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:3; overflow:visible; }
+#inklayer, #inkhl { position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:3; overflow:visible; }
+#inkhl { mix-blend-mode:multiply; } /* 형광펜 층 통째로 곱하기 → 칠해도 글자가 진하게 보임 */
 body.ink-on .paper { -webkit-user-select:none; user-select:none; }
 body.ink-on .paper * { -webkit-touch-callout:none; }
 #inkbar { position:fixed; right:12px; top:50%; transform:translateY(-50%); z-index:8; display:flex; flex-direction:column; gap:6px; padding:6px;
@@ -86,15 +88,38 @@ body.ink-on .paper * { -webkit-touch-callout:none; }
 #inkbar button { width:48px; height:48px; border-radius:12px; border:2px solid transparent; background:transparent; color:var(--ink); display:grid; place-items:center; cursor:pointer; padding:0; touch-action:manipulation; }
 #inkbar button svg { width:28px; height:28px; }
 #inkbar button[aria-pressed="true"] { border-color:#1d4ed8; background:color-mix(in srgb, #1d4ed8 12%, transparent); }
-body.ink-k .paper, body.ink-b .paper, body.ink-r .paper { cursor:crosshair; } body.ink-e .paper { cursor:cell; }
+body.ink-k .paper, body.ink-b .paper, body.ink-r .paper, body.ink-h .paper { cursor:crosshair; } body.ink-e .paper { cursor:cell; }
 @media (max-width: 960px) { #inkbar { top:auto; bottom:12px; transform:none; flex-direction:row; right:50%; translate:50% 0; } #inkbar button { width:44px; height:44px; } }
+/* 이어서 풀기 안내 */
+.resume { position:relative; z-index:4; max-width:210mm; margin:10px auto 0; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:10px 14px;
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font-size:14px; color:#1e3a8a; box-shadow:0 4px 14px rgba(29,78,216,.12); }
+.resume b { font-size:15px; } .resume .sp { flex:1; min-width:160px; } .resume .x { border:0; background:transparent; font-size:20px; color:#64748b; cursor:pointer; padding:0 4px; }
+:root[data-theme="dark"] .resume { background:#172554; border-color:#1e40af; color:#dbeafe; }
+.q.here { animation:qhere 2.4s ease; } @media (prefers-reduced-motion: reduce) { .q.here { animation:none; outline:2px solid #facc15; } } @keyframes qhere { 0%,60% { background:#fef9c3; } 100% { background:transparent; } }
+/* Claude 분석 — app/ws-ai.js */
+#wsaiKey { position:fixed; inset:0; z-index:60; background:rgba(15,23,42,.45); display:grid; place-items:center; padding:16px; }
+#wsaiKey .wsai-card { background:#fff; color:#111827; border-radius:14px; max-width:460px; width:100%; padding:18px 18px 14px; box-shadow:0 20px 50px rgba(0,0,0,.3); font-size:14px; line-height:1.55; }
+#wsaiKey .wsai-h { font-size:17px; font-weight:800; margin-bottom:6px; } #wsaiKey small { color:#15803d; font-weight:700; }
+#wsaiKey .wsai-warn { color:#7c2d12; background:#fff7ed; border:1px solid #fed7aa; border-radius:8px; padding:6px 9px; font-size:12.5px; }
+#wsaiKey .wsai-keep { display:flex; gap:6px; align-items:center; font-size:13px; color:#374151; margin:-2px 0 10px; }
+#wsaiKey input { width:100%; font:inherit; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:10px; margin:6px 0 10px; }
+#wsaiKey .wsai-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.wsai-bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+.wsai-bar .lnk { background:none; border:0; color:#1d4ed8; text-decoration:underline; font:inherit; font-size:9.5pt; cursor:pointer; padding:0; }
+.wsai-out { margin-top:10px; border-top:1px dashed #cbd5e1; padding-top:8px; font-size:9.5pt; color:#1f2937; }
+.wsai-out .wsai-h { font-weight:800; font-size:11pt; color:#111827; } .wsai-out .wsai-h small { font-weight:400; color:#6b7280; font-size:8.5pt; margin-left:6px; }
+.wsai-out .wsai-sub { font-weight:800; margin-top:6px; color:#1e3a8a; } .wsai-out .wsai-sub small { font-weight:400; color:#6b7280; }
+.wsai-out ul { margin:2px 0 4px; padding-left:18px; } .wsai-out li { margin:2px 0; }
+.wsai-out .wsai-n { color:#6b7280; font-size:8.5pt; } .wsai-out .wsai-tip2 { color:#1d4ed8; }
+.wsai-out .wsai-ok { color:#15803d; font-weight:700; } .wsai-out .wsai-no { color:#b91c1c; font-weight:700; }
 @page { size:A4; margin:13mm 12mm 14mm; }
 .pend { position:fixed; inset:0; background:#111827; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; z-index:50; }
 .pend .pend-t { color:#fff; font-size:22px; font-weight:800; }
 .pend a, .pend button { color:#93c5fd; }
 @media print {
   html, body { background:#fff; }
-  .top, .toast, .q .uns, #retry, #inkbar, #inklayer { display:none !important; }
+  .top, .toast, .q .uns, #retry, #inkbar, .resume, .wsai-bar, #wsaiKey { display:none !important; }
+  #inkhl { mix-blend-mode:multiply; }
   .paper { width:auto; min-height:0; margin:0; padding:0; box-shadow:none; font-size:10pt; }
   .q input.blank { color:#111827; }
   body:not(.printkey) .key { display:none !important; }
@@ -106,6 +131,7 @@ body.ink-k .paper, body.ink-b .paper, body.ink-r .paper { cursor:crosshair; } bo
 <div class="top"><div class="in">
   <a href="gyoan.html">← 교안 목록</a>
   <label title="인쇄할 때 정답지도 함께"><input type="checkbox" id="pkey"> 정답지 포함 인쇄</label>
+  <button class="btn ghost" id="saveExit" title="지금까지 쓴 답 · 필기 · 보던 자리를 저장하고 나갑니다. 다시 열면 이어서 풉니다">저장하고 나가기</button>
   <button class="btn ghost" id="print">인쇄 · PDF</button>
   <button class="btn ghost" id="reset">지우기</button>
   <button class="btn" id="grade">채점하기</button>
@@ -115,6 +141,7 @@ body.ink-k .paper, body.ink-b .paper, body.ink-r .paper { cursor:crosshair; } bo
 <script src="app/common.js"></script>
 <script src="app/folderlock.js"></script>
 <script src="app/ws-ink.js"></script>
+<script src="app/ws-ai.js"></script>
 <script>
 (() => { // 공용 스크립트(common.js)의 esc · toast 와 이름이 겹치지 않게 감싼다
 'use strict';
@@ -139,7 +166,7 @@ function rich(h) { // 허용 태그만 남기고 글은 모두 이스케이프 (
 const CIRC = ['①', '②', '③', '④', '⑤'];
 let W = null, Q = [], VER = '', st = { a: {}, u: {}, graded: false };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.a) st = Object.assign(st, s); } catch (e) { }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } };
+const save = () => { st.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } }; // at = 마지막으로 답 · 채점을 저장한 시각(이어서 풀기 안내에 표시)
 const norm = (s) => String(s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[“”]/g, '"').replace(/[,;:]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^"|"$/g, '').replace(/^'(.*)'$/, '$1').replace(/\s*[.!?]+$/, '').trim();
 /* 축약형을 풀어 비교 ('d 는 had · would 둘 다) */
 function forms(s) {
@@ -252,7 +279,8 @@ function showResult() {
   $('result').innerHTML = `<div class="big">${ok.length} / ${Q.length} (${Math.round(ok.length / Math.max(1, Q.length) * 100)}점)</div><table>${rows}</table>` +
     `<div style="font-size:9.5pt;color:#4b5563;margin-top:4px">확실하지 않음 ${un}문항 · 틀린 문항 아래에 정답과 풀이가 나옵니다 · 직접 쓴 답이 ✕ 여도 맞는 다른 표현일 수 있습니다 — [결과 복사]로 보내 주시면 Claude 가 다시 확인합니다</div>` +
     (Q.length - ok.length ? `<div style="margin-top:8px"><button class="btn" id="retry">틀린 ${Q.length - ok.length}문항만 다시 풀기</button></div>` : '');
-  const rt = $('retry'); if (rt) rt.onclick = () => { Q.forEach(q => { if (!correct(q, st.a[q.n])) { delete st.a[q.n]; } }); st.retry = (st.retry || 0) + 1; st.graded = false; save(); render(); scrollTo(0, 0); };
+  aiPaint();
+  const rt = $('retry'); if (rt) rt.onclick = () => { Q.forEach(q => { if (!correct(q, st.a[q.n])) { delete st.a[q.n]; } }); st.retry = (st.retry || 0) + 1; st.graded = false; st.ai = null; save(); render(); scrollTo(0, 0); };
 }
 function resultText() {
   const ok = Q.filter(q => correct(q, st.a[q.n])).length;
@@ -261,11 +289,12 @@ function resultText() {
   L.push('— 문항별 (번호 / 영역 / 내 답 / 정답 / 결과) —');
   if (st.retry) L.push(`(틀린 문항 다시 풀기 ${st.retry}회째 — 앞에서 맞힌 문항은 그대로 둠)`);
   for (const q of Q) { const v = st.a[q.n], good = correct(q, v); L.push(`${q.n} / ${q.part} / ${yourText(q, v)} / ${ansText(q)} / ${good ? 'O' : 'X'}${!good && q.kind !== 'mc' && !blankOf(v) ? ' (직접 쓴 답 — 다시 확인)' : ''}${st.u[q.n] ? ' / 확실하지 않음' : ''}`); }
+  if (st.ai && window.WsAI) L.push('', WsAI.text(st.ai, Q));
   return L.join('\n');
 }
 function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
 $('grade').onclick = () => {
-  if (st.graded) { st.graded = false; save(); render(); return; }
+  if (st.graded) { st.graded = false; st.ai = null; save(); render(); return; }
   const left = Q.filter(q => q.kind === 'mc' ? st.a[q.n] == null : blankOf(st.a[q.n])).length;
   if (left && !confirm(`아직 ${left}문항을 풀지 않았습니다. 그래도 채점할까요? (안 푼 문항은 오답)`)) return;
   st.graded = true; save(); render(); scrollTo(0, 0);
@@ -275,14 +304,79 @@ $('copy').onclick = async () => {
   try { await navigator.clipboard.writeText(t); toast('복사했습니다 — Claude 대화창에 붙여 넣어 주세요'); }
   catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); const ok = document.execCommand('copy'); a.remove(); toast(ok ? '복사했습니다' : '복사하지 못했습니다 — 길게 눌러 직접 복사해 주세요'); }
 };
-$('reset').onclick = () => { const ink = window.WsInk && WsInk.count; if (!confirm(ink ? '쓴 답과 펜 필기를 모두 지울까요?' : '쓴 답을 모두 지울까요?')) return; st = { a: {}, u: {}, graded: false, ver: VER }; save(); if (ink) WsInk.clear(); render(); };
+$('reset').onclick = () => { const ink = window.WsInk && WsInk.count; if (!confirm(ink ? '쓴 답과 펜 필기를 모두 지울까요?' : '쓴 답을 모두 지울까요?')) return; st = { a: {}, u: {}, graded: false, ver: VER, ai: null }; save(); if (ink) WsInk.clear(); render(); };
+
+/* ---------- 중간 종료 · 이어서 풀기 (사용자 지시 2026-12-13) ----------
+   답 · 필기는 쓸 때마다 이 기기에 저장된다. 여기서는 "어디까지 보고 있었는지"(맨 위에 보이던 문항)와 저장 시각을 함께 남기고,
+   다시 열면 맨 위에 「이어서 풀기」 안내를 띄워 그 문항으로 데려간다 */
+const answered = () => Q.filter(q => q.kind === 'mc' ? st.a[q.n] != null : !blankOf(st.a[q.n])).length;
+function posNow() { // 상단 막대 바로 아래에 보이는 첫 문항
+  const top = (document.querySelector('.top') || { offsetHeight: 0 }).offsetHeight + 8;
+  const q = Q.map(x => $('q' + x.n)).find(el => el && el.getBoundingClientRect().bottom > top);
+  return q ? q.id : '';
+}
+const POSKEY = 'wsheet-pos:' + DECK; // 보던 자리는 답과 따로 저장(같은 학습지를 탭 두 개로 열어도 다른 탭의 답 · 채점을 덮어쓰지 않게)
+function keepPos() { if (!W) return; try { localStorage.setItem(POSKEY, JSON.stringify({ pos: posNow(), ver: VER })); } catch (e) { } }
+function savedPos() { try { const o = JSON.parse(localStorage.getItem(POSKEY) || 'null'); return o && o.ver === VER ? o.pos : ''; } catch (e) { return ''; } }
+let posT = 0; addEventListener('scroll', () => { clearTimeout(posT); posT = setTimeout(keepPos, 600); }, { passive: true });
+addEventListener('pagehide', keepPos); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') keepPos(); });
+function goPos(id) {
+  const el = id && $(id) || Q.map(x => $('q' + x.n)).find((el, i) => el && (Q[i].kind === 'mc' ? st.a[Q[i].n] == null : blankOf(st.a[Q[i].n])));
+  if (!el) return;
+  const top = (document.querySelector('.top') || { offsetHeight: 0 }).offsetHeight + 70;
+  scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  el.classList.remove('here'); void el.offsetWidth; el.classList.add('here');
+}
+function resumeOffer() {
+  const n = answered();
+  if (st.graded || !n) return; // 답을 하나 이상 쓴 경우만(이름 · 날짜 필기만 있으면 띄우지 않음)
+  const d = st.at ? new Date(st.at).toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+  const box = document.createElement('div'); box.className = 'resume'; box.setAttribute('role', 'status');
+  box.innerHTML = `<span class="sp"><b>이어서 풀기</b> · ${Q.length}문항 중 <b>${n}문항</b> 풀었습니다${d ? ` · ${esc(d)} 이 기기에 저장` : ''}</span>` +
+    `<button class="btn" type="button" data-r="go">이어서 풀기</button><button class="btn ghost" type="button" data-r="new">처음부터</button><button class="x" type="button" data-r="x" aria-label="닫기">×</button>`;
+  $('root').before(box);
+  box.onclick = (ev) => {
+    const r = ev.target.closest('[data-r]'); if (!r) return;
+    if (r.dataset.r === 'go') { box.remove(); goPos(savedPos()); }
+    else if (r.dataset.r === 'new') { if (!confirm('쓴 답을 지우고 처음부터 풀까요? (이름 · 날짜 등 펜 필기는 남습니다)')) return; box.remove(); st = { a: {}, u: {}, graded: false, ver: VER }; save(); render(); scrollTo(0, 0); }
+    else box.remove();
+  };
+}
+$('saveExit').onclick = () => {
+  keepPos(); toast(`저장했습니다 — ${answered()}/${Q.length}문항. 다시 열면 이어서 풉니다(답은 쓸 때마다 자동 저장)`);
+  setTimeout(() => { location.href = 'gyoan.html'; }, 700); // 늘 교안 목록으로(뒤로 가기는 갈 곳이 없거나 다른 사이트일 수 있음)
+};
+
+/* ---------- Claude 분석 (app/ws-ai.js) — 채점한 뒤에만. 키는 이 기기에만 저장 ---------- */
+let aiBusy = false;
+function aiPaint() {
+  const box = $('result'); if (!box || !window.WsAI || !st.graded) return;
+  const old = box.querySelector('.wsai-wrap'); if (old) old.remove();
+  const w = document.createElement('div'); w.className = 'wsai-wrap';
+  const has = WsAI.hasKey();
+  w.innerHTML = `<div class="wsai-bar">${has ? `<button class="btn" type="button" id="aiRun">${aiBusy ? 'Claude 가 분석하는 중…' : st.ai ? 'Claude 로 다시 분석' : 'Claude 분석 (약점 · 직접 쓴 답 판정)'}</button><button class="lnk" type="button" id="aiKey">키 바꾸기 · 지우기</button>` : `<button class="btn ghost" type="button" id="aiKey">Claude 분석 켜기 — API 키 넣기</button>`}</div>` + WsAI.html(st.ai, Q);
+  box.appendChild(w);
+  if ($('aiRun')) { $('aiRun').disabled = aiBusy; $('aiRun').onclick = aiRun; }
+  $('aiKey').onclick = () => WsAI.keyDialog(aiPaint);
+}
+const aiGen = () => JSON.stringify([st.a, st.retry || 0, !!st.graded]); // 분석을 요청한 그때의 답 · 채점 상태
+const aiLock = (on) => ['grade', 'reset', 'retry'].forEach(id => { const b = $(id); if (b) b.disabled = on; });
+async function aiRun() {
+  if (aiBusy) return; aiBusy = true; aiLock(true); aiPaint();
+  const gen = aiGen();
+  try {
+    const a = await WsAI.analyze(W, Q, { your: (q) => yourText(q, st.a[q.n]), ans: (q) => ansText(q), ok: (q) => correct(q, st.a[q.n]), unsure: (q) => st.u[q.n] });
+    if (st.graded && aiGen() === gen) { st.ai = a; save(); toast('Claude 분석을 마쳤습니다'); } // 그사이 다시 풀었으면 옛 답의 분석은 버림
+  } catch (e) { alert('Claude 분석: ' + WsAI.errText(e)); }
+  finally { aiBusy = false; aiLock(false); aiPaint(); }
+}
 $('print').onclick = () => { document.body.classList.toggle('printkey', $('pkey').checked); window.print(); };
 load().then(d => {
   if (!d.worksheet) throw new Error('이 교안에는 학습지 내용(worksheet)이 없습니다');
   W = d.worksheet; VER = (() => { const t = JSON.stringify(W); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return String(h >>> 0) + ':' + t.length; })(); // 학습지 내용이 바뀐 때만 (발표 장 · 노트 저장은 무관)
   if (st.ver != null && st.ver !== VER) st = { a: {}, u: {}, graded: false }; // 학습지 내용이 바뀌면 예전 답은 다른 문항에 붙으므로 지움
   st.ver = VER; save();
-  document.title = (W.title || DECK) + ' · 학습지'; render();
+  document.title = (W.title || DECK) + ' · 학습지'; render(); resumeOffer();
   if (P.get('print')) setTimeout(() => window.print(), 600); // 편집기의 「PDF / 인쇄용 보기」에서 넘어온 경우
 }).catch(e => { if (!e.quiet) $('root').innerHTML = `<div class="err">${esc(e.message)}</div>`; });
 })();
