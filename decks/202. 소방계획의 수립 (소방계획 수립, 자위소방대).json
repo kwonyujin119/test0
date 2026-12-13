@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-12-12T16:00:00.000Z",
- "modified": "2026-12-12T16:00:00.000Z",
+ "modified": "2026-12-13T22:00:01.979Z",
  "colors": {
   "bg": "#F4F5F7",
   "fg": "#374151",
@@ -4226,7 +4226,7 @@
      "w": 1680,
      "h": 44,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;2 + 7 + 2 + 4 = 15, 네 묶음으로 외웁니다",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;내용에 해당되지 않는 것은? - 화재예방강화지구의 지정 O, X?",
      "style": {
       "fontSize": 28,
       "color": "#111827",
@@ -5653,7 +5653,7 @@
      "w": 1680,
      "h": 44,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;평가는 3분기, 차기 연도 반영은 4분기, 신축은 선임신고 때 최초 수립",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;12. 31. / 평가는 3분기, 차기 연도 반영은 4분기, 신축은 선임신고 때 최초 수립",
      "style": {
       "fontSize": 28,
       "color": "#111827",
@@ -6135,7 +6135,7 @@
      "w": 1680,
      "h": 44,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;2단계(위험환경 분석)와 3단계(설계·개발) 순서를 바꾼 보기",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;4단계의 순서, 위험환경 분석 순서",
      "style": {
       "fontSize": 28,
       "color": "#111827",
@@ -7083,7 +7083,7 @@
      "w": 1680,
      "h": 44,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;제1장 소방안전관리계획, 제2장 자위소방대 운영계획, 제3장 피난계획",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;제1장 소방안전관리계획, 제2장 자위소방대 운영계획, 제3장 피난계획",
      "style": {
       "fontSize": 28,
       "color": "#111827",
@@ -8040,7 +8040,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -8589,7 +8589,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -9138,7 +9138,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -9687,7 +9687,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -10236,7 +10236,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -10785,7 +10785,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -11334,7 +11334,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -11883,7 +11883,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -21167,7 +21167,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -21716,7 +21716,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -22265,7 +22265,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -22814,7 +22814,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -23363,7 +23363,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -23912,7 +23912,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -24461,7 +24461,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -25010,7 +25010,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -25431,7 +25431,7 @@
      "w": 766,
      "h": 144,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">50명 초과</s><br><span style=\"background:#E8EFFE;color:#1D4ED8;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;Ⅰ 특급, 1급 3만 ㎡ 이상(공동주택 제외) · Ⅱ 1급, 2급 상시 50명 이상 · Ⅲ 2·3급 50명 미만",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">50명 초과</s><br><span style=\"color:#1D4ED8; font-weight:700\">정답</span>&nbsp;&nbsp;Ⅰ 특급, 1급 3만 ㎡ 이상(공동주택 제외) · Ⅱ 1급, 2급 상시 50명 <div>             이상 · Ⅲ 2·3급 50명 미만</div>",
      "style": {
       "fontSize": 26,
       "color": "#374151",
@@ -25502,7 +25502,7 @@
      "w": 766,
      "h": 34,
      "role": "text",
-     "html": "구역(Zone)",
+     "html": "지구대 설정 구역(Zone)",
      "style": {
       "fontSize": 26,
       "color": "#1D4ED8",
@@ -25524,7 +25524,7 @@
      "w": 766,
      "h": 144,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">비거주용도도 구역 설정</s><br><span style=\"background:#E8EFFE;color:#1D4ED8;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;수직 5층 이내 · 수평 한 층 1,000 ㎡ 초과 · 임차 권원별 · 비거주용도(주차장 등)는 제외",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">비거주용도도 구역 설정</s><br><span style=\"color:#1D4ED8; font-weight:700\">정답</span>&nbsp;&nbsp;수직 5층 이내 · 수평 한 층 1,000 ㎡ 초과 · 임차 권원별 ·      <div>              비거주용도(주차장 등)는 제외</div>",
      "style": {
       "fontSize": 26,
       "color": "#374151",
@@ -25614,10 +25614,10 @@
      "type": "text",
      "x": 152,
      "y": 550,
-     "w": 766,
+     "w": 808,
      "h": 144,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">별도 조직 · 24시간</s><br><span style=\"background:#E8EFFE;color:#1D4ED8;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;자위소방대에 <b>포함</b>해 편성 · 이용되는 동안 상시 운영 · 수신반 1명 이상",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">별도 조직 · 24시간</s><br><span style=\"color:#1D4ED8; font-weight:700\">정답</span>&nbsp;&nbsp;자위소방대에 <b>포함</b>해 편성 · 이용되는 동안 상시 운영 · 수신반 1명 이상",
      "style": {
       "fontSize": 26,
       "color": "#374151",
@@ -25710,7 +25710,7 @@
      "w": 766,
      "h": 144,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">대장 = 소방안전관리자</s><br><span style=\"background:#E8EFFE;color:#1D4ED8;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;대장 = 소유주·법인 대표·관리기관 책임자 · 부대장 = 소방안전관리자 · 팀별 최소 2명",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">대장 = 소방안전관리자</s><br><span style=\"color:#1D4ED8; font-weight:700\">정답</span>&nbsp;&nbsp;대장 = 소유주·법인 대표·관리기관 책임자 · <div>         부대장 = 소방안전관리자 · 팀별 최소 2명</div>",
      "style": {
       "fontSize": 26,
       "color": "#374151",
@@ -25803,7 +25803,7 @@
      "w": 766,
      "h": 144,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">월 1회 · 분기 1회</s><br><span style=\"background:#E8EFFE;color:#1D4ED8;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;<b>연 1회 이상</b> 소집·점검·교육 · 연간계획 = 자위소방대장 · 기본 → 피난 → 종합 → 합동",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">월 1회 · 분기 1회</s><br><span style=\"color:#1D4ED8; font-weight:700\">정답</span>&nbsp;&nbsp;<b>연 1회 이상</b> 소집·점검·교육 · 연간계획 = 자위소방대장 · 기본 → <div>              피난 → 종합 → 합동</div>",
      "style": {
       "fontSize": 26,
       "color": "#374151",
@@ -25896,7 +25896,7 @@
      "w": 766,
      "h": 144,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">1년 보관 · 28호</s><br><span style=\"background:#E8EFFE;color:#1D4ED8;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;별지 <b>제13호</b> 기록부 · <b>2년</b> 보관 · 자체평가 주체 = 자위소방대장",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">1년 보관 · 28호</s><br><span style=\"color:#1D4ED8; font-weight:700\">정답</span>&nbsp;&nbsp;별지 <b>제13호</b> 기록부 · <b>2년</b> 보관 · 자체평가 주체 = 자위소방대장",
      "style": {
       "fontSize": 26,
       "color": "#374151",
