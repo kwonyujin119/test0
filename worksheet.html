@@ -495,6 +495,8 @@ async function draftSave() {
     const nums = names.map(x => +((/^(\d+)\./.exec(x) || [])[1] || 0));
     const band = nums.filter(k => k >= lo && k < lo + 100), n = base ? Math.max(base, ...band) + 1 : Math.max(0, ...nums) + 1;
     const name = cutName(n + '. ' + plain(dr.deck.worksheet.title));
+    if (base && n >= lo + 100) throw new Error(`${lo}번대 번호를 다 썼습니다 — 교안 목록에서 번호를 정리한 뒤 다시 눌러 주세요`);
+    if (names.includes(name)) throw new Error('같은 이름의 교안이 이미 있어 덮어쓰지 않았습니다: ' + name);
     if (!confirm(`이 이름으로 교안 목록에 올립니다:\n${name}\n\n정답 · 풀이를 모두 확인했습니까?`)) { back(); return; }
     const folder = await folderInherit(dr.from, name);
     await API.save(name, relink(dr.deck, name));

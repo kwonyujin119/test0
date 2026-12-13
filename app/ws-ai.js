@@ -256,7 +256,7 @@
     const keys = []; for (const b of out.blocks) if (b.t === 'qs') for (const it of b.items) (it.answers || [it.opts[it.ans]]).forEach(a => keys.push(' ' + a.toLowerCase().replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' '));
     for (const g of w.glossary || []) {
       const k = bare(g.term).toLowerCase(), v = bare(g.meaning); if (!k || !v) continue;
-      const pad = ' ' + k + ' ', leak = keys.some(a => a.trim() === k || (k.includes(' ') && a.includes(pad)));
+      const pad = ' ' + k + ' ', leak = keys.some(a => a.trim() && (a.trim() === k || (k.includes(' ') && (a.includes(pad) || pad.includes(a))))); // 양방향: 답 속 묶음 · 묶음 속 답
       if (GRAMMAR_HINT.test(v) || leak) { gdrop++; continue; }
       out.glossary[k] = cut(v, 80);
     }
