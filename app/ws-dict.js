@@ -3,14 +3,18 @@
    · 뜻은 교안의 worksheet.glossary(제가 학습지를 만들 때 함께 넣는 단어장: { "낱말 또는 숙어": "뜻" })에서 찾는다 — 요금 없음 · 오프라인
      숙어(여러 낱말)는 누른 낱말을 포함하는 가장 긴 것을 먼저 고른다. 활용형(-s · -ed · -ing 등)은 기본형으로도 찾아본다
    · 단어장에 없으면: Claude API 키가 있는 기기는 [Claude 에게 뜻 묻기](누를 때만, 한 번 물은 뜻은 이 기기에 저장), 없으면 네이버 사전 링크(새 탭)
-   · 답 보기(①~④) 글자는 누르면 지금처럼 답이 골라지므로, 보기 안에서는 길게 눌러야 뜻이 뜬다. 채점 전에는 보기 안 숙어 뜻은 띄우지 않는다(답이 드러남)
-   · 숙어는 옅은 점선 밑줄로 표시해 누를 수 있음을 알린다 */
+   · 답 보기(①~④) 글자: 채점 전에는 뜻 창을 띄우지 않는다(답이 드러남). 채점 뒤에는 길게 누르면 뜸(짧게 누르기는 답 고르기 그대로)
+   · 숙어 점선 밑줄은 채점 뒤에만. 아주 흔한 기능어(the · a · I · to …)는 눌러도 반응하지 않음
+   · 단어장 값은 뜻만(문법 규칙 · 신호어 설명 금지 — docs/worksheet.md) */
 (function () {
   'use strict';
   let G = {}, keysMulti = [], paper = null, pop = null, mark = null, lp = null;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const norm = (s) => String(s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').trim();
   const WORD = /[A-Za-z][A-Za-z'’-]*/g;
+  // 아주 흔한 기능어는 눌러도 반응하지 않음(생각하다 손이 닿아도 창이 뜨지 않게)
+  const QUIET = new Set('a an the i you he she it we they me him her us them my your his its our their this that these those to of in on at for with by from and or but not no do does did is am are was were be been being have has had if as so than then there here what when while where why how all any some each one two three oh ok s t d ll ve re m'.split(' '));
+  const graded = () => !!(paper && paper.classList.contains('graded'));
 
   function lemmas(w) { // 활용형 → 기본형 후보 (단어장 열쇠를 차례로 찾아봄)
     const c = [w]; const add = (x) => { if (x && x.length > 1 && !c.includes(x)) c.push(x); };
@@ -63,8 +67,7 @@
   function close() { if (pop) { pop.remove(); pop = null; } if (mark) { mark.remove(); mark = null; } }
   function show(h) {
     close();
-    const graded = paper && paper.classList.contains('graded');
-    const ph = h.phrase && G[h.phrase] && !(h.inOpts && !graded) ? [h.phrase, G[h.phrase]] : null, wd = find(h.word); // 채점 전 보기 안에서는 숙어 뜻을 띄우지 않음(답이 드러남)
+    const ph = h.phrase && G[h.phrase] ? [h.phrase, G[h.phrase]] : null, wd = find(h.word);
     mark = document.createElement('div'); mark.className = 'wsdict-mark';
     Object.assign(mark.style, { left: (h.rect.left + scrollX - 2) + 'px', top: (h.rect.top + scrollY - 1) + 'px', width: (h.rect.width + 4) + 'px', height: (h.rect.height + 2) + 'px' });
     document.body.appendChild(mark);
@@ -109,7 +112,7 @@
     if (e.target.closest('.opts label')) { close(); return; } // 보기 글자: 짧게 누르면 답 고르기(그대로)
     const sel = getSelection(); if (sel && !sel.isCollapsed && String(sel).trim()) return; // 글자를 끌어 고른 경우
     const h = hit(e.clientX, e.clientY);
-    if (!h) { close(); return; }
+    if (!h || (!h.phrase && QUIET.has(norm(h.word)))) { close(); return; }
     h.sentence = sentenceOf(e.target); show(h);
   }
   const sentenceOf = (t) => { const b = t.closest && t.closest('.txt, td, th, .box, p, li'); return b ? b.textContent.replace(/\s+/g, ' ').trim().slice(0, 300) : ''; };
@@ -117,6 +120,7 @@
   function onDown(e) {
     lp = null;
     if (!paper || !e.target.closest || !e.target.closest('.opts label') || !paper.contains(e.target)) return;
+    if (!graded()) return; // 채점 전에는 보기 안에서 뜻 창을 띄우지 않음(낱말 뜻이 답을 알려 줄 수 있음)
     if (e.pointerType === 'pen' && document.body.classList.contains('ink-on')) return;
     const x = e.clientX, y = e.clientY, t = e.target;
     lp = { x, y, done: false, timer: setTimeout(() => { const h = hit(x, y); if (h) { lp.done = true; h.inOpts = true; h.sentence = sentenceOf(t); show(h); } }, 500) };
@@ -148,7 +152,7 @@
       paper = paperEl; G = {};
       for (const [k, v] of Object.entries(glossary || {})) if (k && v) G[norm(k)] = String(v);
       keysMulti = Object.keys(G).filter(k => k.includes(' ')).sort((a, b) => b.length - a.length);
-      close(); if (paper) underline();
+      close(); if (paper && paper.classList.contains('graded')) underline(); // 숙어 밑줄은 채점 뒤에만(채점 전엔 문제의 단서가 됨)
       if (!WsDict._on) {
         WsDict._on = true;
         addEventListener('click', onClick, true);

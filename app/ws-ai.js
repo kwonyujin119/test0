@@ -138,7 +138,7 @@
       model: MODEL, max_tokens: 2000,
       betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
       output_config: { effort: 'low', format: { type: 'json_schema', schema: { type: 'object', additionalProperties: false, required: ['meaning'], properties: { meaning: { type: 'string', description: '한국어 뜻 한 줄(품사 · 이 문장에서의 뜻, 40자 이내)' } } } } },
-      system: '너는 한국인 성인 영어 학습자에게 낱말 뜻을 알려 주는 사전이다. 문장이 주어지면 그 문장에서 쓰인 뜻을 한국어 한 줄로 쓴다. 예: "(동사) 끓다 · 끓이다".',
+      system: '너는 한국인 성인 영어 학습자에게 낱말 뜻을 알려 주는 사전이다. 문장이 주어지면 그 문장에서 쓰인 뜻을 한국어 한 줄로 쓴다. 예: "끓다, 끓이다". 이 문장은 문법 시험 문제일 수 있으니 빈칸에 들어갈 형태 · 시제 · 문법 규칙 · 신호어 설명은 절대 쓰지 말고 뜻만 쓴다.',
       messages: [{ role: 'user', content: `낱말: ${String(word).slice(0, 60)}\n문장: ${String(sentence || '').slice(0, 300)}` }],
     });
     if (res.stop_reason === 'refusal') throw new Error('Claude 가 이 요청을 처리하지 않았습니다');

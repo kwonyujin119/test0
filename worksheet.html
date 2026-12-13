@@ -113,6 +113,7 @@ body.ink-k .paper, body.ink-b .paper, body.ink-r .paper, body.ink-h .paper { cur
 .wsai-out .wsai-n { color:#6b7280; font-size:8.5pt; } .wsai-out .wsai-tip2 { color:#1d4ed8; }
 .wsai-out .wsai-ok { color:#15803d; font-weight:700; } .wsai-out .wsai-no { color:#b91c1c; font-weight:700; }
 /* 단어 · 숙어 뜻 창 — app/ws-dict.js */
+.graded .opts label { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; } /* 채점 뒤 보기 길게 누르기 = 뜻 창(글자 선택 메뉴와 겹치지 않게) */
 .paper .gl { text-decoration:underline dotted #94a3b8; text-underline-offset:3px; text-decoration-thickness:1.5px; }
 .wsdict { position:absolute; z-index:40; max-width:min(300px, calc(100vw - 16px)); background:#fff; color:#111827; border:1px solid #cbd5e1; border-radius:12px;
   box-shadow:0 10px 28px rgba(15,23,42,.18); padding:10px 34px 10px 12px; font-size:14px; line-height:1.5; }
@@ -143,6 +144,7 @@ body.ink-k .paper, body.ink-b .paper, body.ink-r .paper, body.ink-h .paper { cur
 <div class="top"><div class="in">
   <a href="gyoan.html">← 교안 목록</a>
   <label title="인쇄할 때 정답지도 함께"><input type="checkbox" id="pkey"> 정답지 포함 인쇄</label>
+  <button class="btn ghost" id="aiKeyTop" title="Claude 분석 · 뜻 묻기에 쓸 API 키 넣기 · 바꾸기 · 지우기 (이 기기에만 저장)">Claude 키</button>
   <button class="btn ghost" id="saveExit" title="지금까지 쓴 답 · 필기 · 보던 자리를 저장하고 나갑니다. 다시 열면 이어서 풉니다">저장하고 나가기</button>
   <button class="btn ghost" id="print">인쇄 · PDF</button>
   <button class="btn ghost" id="reset">지우기</button>
@@ -363,6 +365,8 @@ $('saveExit').onclick = () => {
 
 /* ---------- Claude 분석 (app/ws-ai.js) — 채점한 뒤에만. 키는 이 기기에만 저장 ---------- */
 let aiBusy = false;
+function aiTop() { const b = $('aiKeyTop'); if (!b || !window.WsAI) return; const has = WsAI.hasKey(); b.textContent = has ? 'Claude 키 ✓' : 'Claude 키 넣기'; b.title = has ? 'Claude API 키가 이 기기에 있습니다 — 눌러서 바꾸기 · 지우기' : 'Claude 분석 · 뜻 묻기에 쓸 API 키 넣기 (이 기기에만 저장)'; }
+if ($('aiKeyTop')) { $('aiKeyTop').onclick = () => WsAI.keyDialog(() => { aiTop(); aiPaint(); }); aiTop(); }
 function aiPaint() {
   const box = $('result'); if (!box || !window.WsAI || !st.graded) return;
   const old = box.querySelector('.wsai-wrap'); if (old) old.remove();
@@ -371,7 +375,7 @@ function aiPaint() {
   w.innerHTML = `<div class="wsai-bar">${has ? `<button class="btn" type="button" id="aiRun">${aiBusy ? 'Claude 가 분석하는 중…' : st.ai ? 'Claude 로 다시 분석' : 'Claude 분석 (약점 · 직접 쓴 답 판정)'}</button><button class="lnk" type="button" id="aiKey">키 바꾸기 · 지우기</button>` : `<button class="btn ghost" type="button" id="aiKey">Claude 분석 켜기 — API 키 넣기</button>`}</div>` + WsAI.html(st.ai, Q);
   box.appendChild(w);
   if ($('aiRun')) { $('aiRun').disabled = aiBusy; $('aiRun').onclick = aiRun; }
-  $('aiKey').onclick = () => WsAI.keyDialog(aiPaint);
+  $('aiKey').onclick = () => WsAI.keyDialog(() => { aiTop(); aiPaint(); });
 }
 const aiGen = () => JSON.stringify([st.a, st.retry || 0, !!st.graded]); // 분석을 요청한 그때의 답 · 채점 상태
 const aiLock = (on) => ['grade', 'reset', 'retry'].forEach(id => { const b = $(id); if (b) b.disabled = on; });
