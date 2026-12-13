@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-12-12T16:00:00.000Z",
- "modified": "2026-12-12T16:00:00.000Z",
+ "modified": "2026-12-13T12:34:50.000Z",
  "colors": {
   "bg": "#F4F5F7",
   "fg": "#374151",
@@ -1615,7 +1615,7 @@
     "color": "#F4F5F7"
    },
    "transition": "fade",
-   "notes": "[2:02–2:07] 화재대응 6단계(교재 순서).\n1 화재전파 및 접수: 「불이야」 외쳐 알리고 발신기를 누름 → 수신반으로 자동 접수.\n2 화재신고: 침착하게 불이 난 사실, 현재 위치(건물주소 · 명칭), 진행상황 · 피해현황을 119에 — 소방기관에서 알았다고 할 때까지 전화를 끊지 않음.\n3 비상방송: 담당 대원이 비상방송설비(일반방송설비 · 확성기 등)로 화재 사실 전파, 필요 시 즉각 피난개시 명령.\n4 대원소집 및 임무부여: 초기대응체계 구축 → 화세 확대 여부를 고려해 대장 · 부대장이 대원 소집 · 임무부여, 비상연락체계 활용, 지휘통제 · 초기소화 · 응급구조 · 방호안전.\n5 관계기관 통보 · 연락: 유관기관 · 협력업체에 화재사실 전파, 대응준비 지시.\n6 초기소화: 소화기 · 옥내소화전으로 신속히. 화원 종류 · 화세 · 피난경로 확보를 고려해 결정, 어려우면 열 · 연기 확산 방지를 위해 출입문을 닫고 즉시 피난.\n[현장 경험 연결] 현장대응단·구조대 출동에서 본 장면 중 이 장과 맞닿는 것 하나를 1분 이야기(관계인의 초기대응, 대피 장면 등).",
+   "notes": "[시험 중요도 ★★★] 대응 6단계 순서 · 119 신고 요령(알았다고 할 때까지) · 초기소화 실패 시 문 닫고 피난 — 순서 배열 · 옳은 것 고르기로 나옴\n[2:02–2:07] 화재대응 6단계(교재 순서).\n1 화재전파 및 접수: 「불이야」 외쳐 알리고 발신기를 누름 → 수신반으로 자동 접수.\n2 화재신고: 침착하게 불이 난 사실, 현재 위치(건물주소 · 명칭), 진행상황 · 피해현황을 119에 — 소방기관에서 알았다고 할 때까지 전화를 끊지 않음.\n3 비상방송: 담당 대원이 비상방송설비(일반방송설비 · 확성기 등)로 화재 사실 전파, 필요 시 즉각 피난개시 명령.\n4 대원소집 및 임무부여: 초기대응체계 구축 → 화세 확대 여부를 고려해 대장 · 부대장이 대원 소집 · 임무부여, 비상연락체계 활용, 지휘통제 · 초기소화 · 응급구조 · 방호안전.\n5 관계기관 통보 · 연락: 유관기관 · 협력업체에 화재사실 전파, 대응준비 지시.\n6 초기소화: 소화기 · 옥내소화전으로 신속히. 화원 종류 · 화세 · 피난경로 확보를 고려해 결정, 어려우면 열 · 연기 확산 방지를 위해 출입문을 닫고 즉시 피난.\n[현장 경험 연결] 현장대응단·구조대 출동에서 본 장면 중 이 장과 맞닿는 것 하나를 1분 이야기(관계인의 초기대응, 대피 장면 등).",
    "elements": [
     {
      "id": "p2v1123",
@@ -2281,6 +2281,28 @@
      "enter": true,
      "delay": 0.82,
      "dur": 0.5
+    },
+    {
+     "id": "exb00001",
+     "step": 0,
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1300,
+     "y": 34,
+     "w": 500,
+     "h": 44,
+     "role": "text",
+     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
+     "style": {
+      "fontSize": 24,
+      "color": "#B42318",
+      "align": "right",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.1,
+     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -2293,7 +2315,7 @@
     "color": "#F4F5F7"
    },
    "transition": "fade",
-   "notes": "[2:07–2:12] 화재 시 일반적 피난행동 8가지(교재): 1 엘리베이터 절대 금지, 계단으로 옥외 대피 2 아래층 대피 불가 시 옥상 3 아파트는 경량칸막이로 옆 세대 또는 세대 내 대피공간 4 유도등 · 유도표지 따라 5 연기 시 낮은 자세, 젖은 수건으로 코 · 입 6 문 손잡이가 뜨거우면 열지 말고 다른 길 7 옷에 불이 붙으면 얼굴을 가리고 바닥에서 구르기 8 탈출하면 절대 다시 들어가지 않기.\n피난실패 시: 밖으로 통하는 창문이 있는 방으로, 문틈을 커튼 등으로 막고, 물건으로 위치를 알리며 구조를 기다림.\n[현장 경험 연결] 현장대응단·구조대 출동에서 본 장면 중 이 장과 맞닿는 것 하나를 1분 이야기(관계인의 초기대응, 대피 장면 등).",
+   "notes": "[시험 중요도 ★★★] 피난행동 8가지 · 피난실패 시 행동 — 「옳지 않은 것」(엘리베이터 · 재진입 · 화장실)으로 나옴\n[2:07–2:12] 화재 시 일반적 피난행동 8가지(교재): 1 엘리베이터 절대 금지, 계단으로 옥외 대피 2 아래층 대피 불가 시 옥상 3 아파트는 경량칸막이로 옆 세대 또는 세대 내 대피공간 4 유도등 · 유도표지 따라 5 연기 시 낮은 자세, 젖은 수건으로 코 · 입 6 문 손잡이가 뜨거우면 열지 말고 다른 길 7 옷에 불이 붙으면 얼굴을 가리고 바닥에서 구르기 8 탈출하면 절대 다시 들어가지 않기.\n피난실패 시: 밖으로 통하는 창문이 있는 방으로, 문틈을 커튼 등으로 막고, 물건으로 위치를 알리며 구조를 기다림.\n[현장 경험 연결] 현장대응단·구조대 출동에서 본 장면 중 이 장과 맞닿는 것 하나를 1분 이야기(관계인의 초기대응, 대피 장면 등).",
    "elements": [
     {
      "id": "p2v1153",
@@ -3092,6 +3114,28 @@
      "enter": true,
      "delay": 0.82,
      "dur": 0.5
+    },
+    {
+     "id": "exb00002",
+     "step": 0,
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1300,
+     "y": 34,
+     "w": 500,
+     "h": 44,
+     "role": "text",
+     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
+     "style": {
+      "fontSize": 24,
+      "color": "#B42318",
+      "align": "right",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.1,
+     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -3278,7 +3322,7 @@
     "color": "#F4F5F7"
    },
    "transition": "fade",
-   "notes": "[2:12–2:17] [인출 30초] 마지막 클릭 전에 「화재대응 6단계, 첫 글자만?」(전 · 신 · 방 · 소 · 통 · 초).\n일반적 피난계획 수립 5요소(교재).\n1 사전 피난준비: 대상물 특성에 맞는 피난계획 사전 수립, 층 · 구역별 피난경로(동선)가 파악되면 피난안내도 작성 · 부착.\n2 피난개시 명령: 소방안전관리자 또는 피난 담당 대원이 경보방식 기준으로 피난방식 결정 — 붕괴 · 폭발 가능성으로 긴급 피난이 필요하면 재실자 · 방문자 모두 즉시 피난. 피난경보 · 비상방송설비로 명령, 조기피난 독려.\n3 피난유도: 안전구역 · 집결지로, 계단 병목 방지 분산, 양방향 경로 중 막힌 경로는 대체 경로, 패닉 방지 심리적 안정조치.\n4 피난안전구역 활용: 피난요구자 1차 대피유도 → 상황에 따라 추가 피난 유도 · 보조, 구급장비로 응급처치.\n5 집결: 사전 지정 집결 장소로 최종 유도, 재진입(Re-entry) 방지, 부상자 · 실종자 파악 · 응급조치, 정보를 대장 · 소방기관에 통보.\n예시 3번(교재): 판매시설 · 공연장 · 집회장은 방호요원(경비원)에게 구역별 임무를 지정하고 스프레이 소화용구를 허리춤에 차게 하는 것도 바람직.\n[현장 경험 연결] 현장대응단·구조대 출동에서 본 장면 중 이 장과 맞닿는 것 하나를 1분 이야기(관계인의 초기대응, 대피 장면 등).",
+   "notes": "[시험 중요도 ★★★] 피난계획 다섯 고리의 순서 · 피난안전구역은 피난요구자 1차 대피 · 집결지 재진입 방지\n[2:12–2:17] [인출 30초] 마지막 클릭 전에 「화재대응 6단계, 첫 글자만?」(전 · 신 · 방 · 소 · 통 · 초).\n일반적 피난계획 수립 5요소(교재).\n1 사전 피난준비: 대상물 특성에 맞는 피난계획 사전 수립, 층 · 구역별 피난경로(동선)가 파악되면 피난안내도 작성 · 부착.\n2 피난개시 명령: 소방안전관리자 또는 피난 담당 대원이 경보방식 기준으로 피난방식 결정 — 붕괴 · 폭발 가능성으로 긴급 피난이 필요하면 재실자 · 방문자 모두 즉시 피난. 피난경보 · 비상방송설비로 명령, 조기피난 독려.\n3 피난유도: 안전구역 · 집결지로, 계단 병목 방지 분산, 양방향 경로 중 막힌 경로는 대체 경로, 패닉 방지 심리적 안정조치.\n4 피난안전구역 활용: 피난요구자 1차 대피유도 → 상황에 따라 추가 피난 유도 · 보조, 구급장비로 응급처치.\n5 집결: 사전 지정 집결 장소로 최종 유도, 재진입(Re-entry) 방지, 부상자 · 실종자 파악 · 응급조치, 정보를 대장 · 소방기관에 통보.\n예시 3번(교재): 판매시설 · 공연장 · 집회장은 방호요원(경비원)에게 구역별 임무를 지정하고 스프레이 소화용구를 허리춤에 차게 하는 것도 바람직.\n[현장 경험 연결] 현장대응단·구조대 출동에서 본 장면 중 이 장과 맞닿는 것 하나를 1분 이야기(관계인의 초기대응, 대피 장면 등).",
    "elements": [
     {
      "id": "p2v1198",
@@ -3317,7 +3361,7 @@
      "w": 1680,
      "h": 44,
      "role": "text",
-     "html": "일반적 피난계획 수립",
+     "html": "<span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;사전 피난준비 → 피난개시 명령 → 피난유도 → 피난안전구역 → 집결 · 붕괴 · 폭발 우려 = 전원 즉시",
      "style": {
       "fontSize": 28,
       "color": "#6B7280",
@@ -3971,6 +4015,28 @@
       "valign": "middle"
      },
      "dur": 0.55
+    },
+    {
+     "id": "exb00003",
+     "step": 0,
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1300,
+     "y": 34,
+     "w": 500,
+     "h": 44,
+     "role": "text",
+     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
+     "style": {
+      "fontSize": 24,
+      "color": "#B42318",
+      "align": "right",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.1,
+     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -3983,7 +4049,7 @@
     "color": "#F4F5F7"
    },
    "transition": "fade",
-   "notes": "[2:17–2:21] [짝 활동 30초 → 두 명 발표] 피난계획 수립 예시(교재) 3가지.\n① 지상 3층 판매시설 · 피난계단 3개: 거실로부터 가까운 계단 기준 3개 구역, 구역별 수용인원으로 실제 대피훈련을 해서 신속 · 안전하면 대피계획 수립.\n② 지상 4층 업무시설 · 피난계단 1개: 각 거실 인원을 중앙통로로 1차 대피, 대피요원이 2차로 계단 따라 지상으로. 옥상이 안전하면 옥상.\n③ 판매시설 · 공연장 · 집회장: 매장 내 방호요원(경비원)에게 구역별 임무를 지정하고 초기소화용인 스프레이 소화용구를 허리춤에 차고 다니게 하는 것도 바람직.\n[현장 경험 연결] 현장대응단·구조대 출동에서 본 장면 중 이 장과 맞닿는 것 하나를 1분 이야기(관계인의 초기대응, 대피 장면 등).",
+   "notes": "[시험 중요도 ★★] 교재 예시. 계단 수에 따른 구역 나누기 · 중앙통로 1차 → 계단 2차는 보기로 나올 수 있음\n[2:17–2:21] [짝 활동 30초 → 두 명 발표] 피난계획 수립 예시(교재) 3가지.\n① 지상 3층 판매시설 · 피난계단 3개: 거실로부터 가까운 계단 기준 3개 구역, 구역별 수용인원으로 실제 대피훈련을 해서 신속 · 안전하면 대피계획 수립.\n② 지상 4층 업무시설 · 피난계단 1개: 각 거실 인원을 중앙통로로 1차 대피, 대피요원이 2차로 계단 따라 지상으로. 옥상이 안전하면 옥상.\n③ 판매시설 · 공연장 · 집회장: 매장 내 방호요원(경비원)에게 구역별 임무를 지정하고 초기소화용인 스프레이 소화용구를 허리춤에 차고 다니게 하는 것도 바람직.\n[현장 경험 연결] 현장대응단·구조대 출동에서 본 장면 중 이 장과 맞닿는 것 하나를 1분 이야기(관계인의 초기대응, 대피 장면 등).",
    "elements": [
     {
      "id": "p2v1229",
@@ -4022,7 +4088,7 @@
      "w": 1680,
      "h": 44,
      "role": "text",
-     "html": "일반적 피난계획 수립 예시(교재)",
+     "html": "<span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;판매시설 · 계단 3개 = 3구역 · 업무시설 · 계단 1개 = 중앙통로 1차 → 계단 2차",
      "style": {
       "fontSize": 28,
       "color": "#6B7280",
@@ -4935,6 +5001,28 @@
      "enter": true,
      "delay": 0.82,
      "dur": 0.5
+    },
+    {
+     "id": "exb00004",
+     "step": 0,
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1300,
+     "y": 34,
+     "w": 500,
+     "h": 44,
+     "role": "text",
+     "html": "<span style=\"background:#FEF3C7;color:#92400E;padding:3px 16px;border-radius:999px;font-weight:800\">★★ 시험 가능</span>",
+     "style": {
+      "fontSize": 24,
+      "color": "#92400E",
+      "align": "right",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.1,
+     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -4947,7 +5035,7 @@
     "color": "#F4F5F7"
    },
    "transition": "fade",
-   "notes": "[2:21–2:27] 피난약자 피난계획 — 일반원칙: 재배치 또는 수직피난 등 화재상황에 적합한 전략, 피난약자를 우선 피난대상으로 지정해 유도 · 보조 요청, 사전 지정 피난보조자 배치 또는 현장 지정.\n공통사항 5: (1) 건물에 대한 이해 — 비상구(2 이상 피난로), 장애물, 화재경보설비 등 소방시설, 구조대 · 연락장치 위치, 임시 대피공간(1차 피난구역, 계단실 내 휠체어 체류공간, 초고층 피난안전구역)을 피난약자는 물론 전 거주자가 숙지. (2) 유형별 현황파악(장애 유형 · 인원 · 평상 시 위치 · 동선)과 피난보조자 임무 · 보조기구 사용법. (3) 법정 설비 + 음성안내 유도등, 피난보조기구, 다수인 피난장비, 계단난간, 바닥 표지 등 설비보강. (4) 신입직원 오리엔테이션부터 교육, 휠체어 사용자 피난훈련 · 보조기구 사용훈련. (5) 가장 중요한 것은 자위소방대에 의한 화재 초기 대피시스템, 소방 · 경찰 등 협조체계, 전 거주자 합동훈련.\n[현장 경험 연결] 현장대응단·구조대 출동에서 본 장면 중 이 장과 맞닿는 것 하나를 1분 이야기(관계인의 초기대응, 대피 장면 등).",
+   "notes": "[시험 중요도 ★★★] 피난약자 일반원칙(우선 피난대상 · 피난보조자 지정) · 공통사항 5 — 「가장 중요한 점 = 자위소방대 초기 대피시스템」\n[2:21–2:27] 피난약자 피난계획 — 일반원칙: 재배치 또는 수직피난 등 화재상황에 적합한 전략, 피난약자를 우선 피난대상으로 지정해 유도 · 보조 요청, 사전 지정 피난보조자 배치 또는 현장 지정.\n공통사항 5: (1) 건물에 대한 이해 — 비상구(2 이상 피난로), 장애물, 화재경보설비 등 소방시설, 구조대 · 연락장치 위치, 임시 대피공간(1차 피난구역, 계단실 내 휠체어 체류공간, 초고층 피난안전구역)을 피난약자는 물론 전 거주자가 숙지. (2) 유형별 현황파악(장애 유형 · 인원 · 평상 시 위치 · 동선)과 피난보조자 임무 · 보조기구 사용법. (3) 법정 설비 + 음성안내 유도등, 피난보조기구, 다수인 피난장비, 계단난간, 바닥 표지 등 설비보강. (4) 신입직원 오리엔테이션부터 교육, 휠체어 사용자 피난훈련 · 보조기구 사용훈련. (5) 가장 중요한 것은 자위소방대에 의한 화재 초기 대피시스템, 소방 · 경찰 등 협조체계, 전 거주자 합동훈련.\n[현장 경험 연결] 현장대응단·구조대 출동에서 본 장면 중 이 장과 맞닿는 것 하나를 1분 이야기(관계인의 초기대응, 대피 장면 등).",
    "elements": [
     {
      "id": "p2v1268",
@@ -4986,7 +5074,7 @@
      "w": 1680,
      "h": 44,
      "role": "text",
-     "html": "피난약자의 피난계획 수립: 일반원칙·공통사항",
+     "html": "<span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;피난약자 = 우선 피난대상 · 피난보조자 사전 지정 · 가장 중요 = 자위소방대 초기 대피시스템",
      "style": {
       "fontSize": 28,
       "color": "#6B7280",
@@ -5192,6 +5280,28 @@
      },
      "dur": 0.55,
      "delay": 0.15
+    },
+    {
+     "id": "exb00005",
+     "step": 0,
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1300,
+     "y": 34,
+     "w": 500,
+     "h": 44,
+     "role": "text",
+     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
+     "style": {
+      "fontSize": 24,
+      "color": "#B42318",
+      "align": "right",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.1,
+     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -5204,7 +5314,7 @@
     "color": "#F4F5F7"
    },
    "transition": "fade",
-   "notes": "[2:27–2:34] [3장 끝 · 여기까지가 문제풀이 3 범위] 장애유형별 피난보조(교재): 장애인이 어떤 도움이 필요한지 먼저 파악, 인격을 고려해 업신여기는 말투 · 명령조 · 반말 삼가. 계단 한쪽은 장애인 · 노약자 · 피난보조자 · 구조대가 쓰도록 훈련으로 숙지.\n지체장애: 2인 이상 1조, 보조기구 활용, 계단 · 경사로 균형 주의. 가벼우면 업거나 안고, 비슷하거나 무거우면 앉은 자세에서 팔을 어깨에 걸쳐 부축하거나 2인이 팔목을 맞잡아 들어서 대피(들것 · 담요도 효과적). 휠체어: 평지보다 계단 주의, 일반휠체어는 뒤로 기울여 손잡이를 잡고 뒷바퀴보다 한 계단 아래에서 무게중심, 전동휠체어는 무거우므로 전원을 끈 후 업거나 안아서 피난보조가 가장 효과적.\n청각: 표정 · 제스처 · 조명(손전등 · 전등) · 메모. 시각: 지팡이, 팔과 어깨에 살며시 기대게, 「좌측 1 m, 왼쪽 2 m」처럼 명확하게, 여럿이면 손잡고 질서 있게. 지적: 차분하고 느린 어조, 도움을 주러 왔음을 밝히고 친절한 말투. 노약자: 장애인에 준함, 노인 지병 표시, 어린이는 성장이 빠른 1인, 그 밖에는 장애정도가 적은 1인을 유도자로 지정해 줄 서서, 환자 · 임산부 표식, 병원은 의료진 피난보조 능력에 따라 인명피해 규모가 좌우되므로 정기 교육 · 훈련 필수.\n[현장 경험 연결] 현장대응단·구조대 출동에서 본 장면 중 이 장과 맞닿는 것 하나를 1분 이야기(관계인의 초기대응, 대피 장면 등).",
+   "notes": "[시험 중요도 ★★★] 장애유형별 피난보조 — 시각 · 청각 · 지적 · 휠체어(일반/전동) 짝짓기가 가장 자주 나오는 유형\n[2:27–2:34] [3장 끝 · 여기까지가 문제풀이 3 범위] 장애유형별 피난보조(교재): 장애인이 어떤 도움이 필요한지 먼저 파악, 인격을 고려해 업신여기는 말투 · 명령조 · 반말 삼가. 계단 한쪽은 장애인 · 노약자 · 피난보조자 · 구조대가 쓰도록 훈련으로 숙지.\n지체장애: 2인 이상 1조, 보조기구 활용, 계단 · 경사로 균형 주의. 가벼우면 업거나 안고, 비슷하거나 무거우면 앉은 자세에서 팔을 어깨에 걸쳐 부축하거나 2인이 팔목을 맞잡아 들어서 대피(들것 · 담요도 효과적). 휠체어: 평지보다 계단 주의, 일반휠체어는 뒤로 기울여 손잡이를 잡고 뒷바퀴보다 한 계단 아래에서 무게중심, 전동휠체어는 무거우므로 전원을 끈 후 업거나 안아서 피난보조가 가장 효과적.\n청각: 표정 · 제스처 · 조명(손전등 · 전등) · 메모. 시각: 지팡이, 팔과 어깨에 살며시 기대게, 「좌측 1 m, 왼쪽 2 m」처럼 명확하게, 여럿이면 손잡고 질서 있게. 지적: 차분하고 느린 어조, 도움을 주러 왔음을 밝히고 친절한 말투. 노약자: 장애인에 준함, 노인 지병 표시, 어린이는 성장이 빠른 1인, 그 밖에는 장애정도가 적은 1인을 유도자로 지정해 줄 서서, 환자 · 임산부 표식, 병원은 의료진 피난보조 능력에 따라 인명피해 규모가 좌우되므로 정기 교육 · 훈련 필수.\n[현장 경험 연결] 현장대응단·구조대 출동에서 본 장면 중 이 장과 맞닿는 것 하나를 1분 이야기(관계인의 초기대응, 대피 장면 등).\n공통(교재): 계단 한쪽은 장애인 · 노약자 · 피난보조자 · 구조대가 쓰도록 미리 훈련, 가급적 당사자가 요구하는 편안한 자세로. 업신여기는 말투 · 명령조 반말은 삼간다.",
    "elements": [
     {
      "id": "p2v1277",
@@ -5243,7 +5353,7 @@
      "w": 1680,
      "h": 44,
      "role": "text",
-     "html": "공통 : 계단 한쪽은 장애인·노약자·피난보조자·구조대용, 가급적 당사자가 요구하는 편안한 자세로",
+     "html": "<span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;청각 = 표정 · 조명 · 메모 · 지적 = 차분하고 느린 어조 · 지체 = 2인 이상 1조",
      "style": {
       "fontSize": 28,
       "color": "#6B7280",
@@ -5279,7 +5389,7 @@
       ],
       [
        "시각장애",
-       "지팡이 사용, 팔과 어깨에 살며시 기대게. <b>여기, 저기</b> 대신 <b><b>좌측 1 m, 왼쪽 2 m</b></b>. 여럿이면 손잡고 질서 있게"
+       "지팡이 사용, 팔과 어깨에 살며시 기대게. <b>여기, 저기</b> 대신 <b>좌측 1 m, 왼쪽 2 m</b>. 여럿이면 손잡고 질서 있게"
       ],
       [
        "지적장애",
@@ -5382,6 +5492,28 @@
      "enter": true,
      "delay": 0.82,
      "dur": 0.5
+    },
+    {
+     "id": "exb00006",
+     "step": 0,
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1300,
+     "y": 34,
+     "w": 500,
+     "h": 44,
+     "role": "text",
+     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
+     "style": {
+      "fontSize": 24,
+      "color": "#B42318",
+      "align": "right",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.1,
+     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -5453,7 +5585,7 @@
      "w": 1680,
      "h": 60,
      "role": "text",
-     "html": "8문항, 12분",
+     "html": "10문항, 12분",
      "style": {
       "fontSize": 40,
       "color": "#111827",
@@ -5715,7 +5847,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 240,
+     "w": 192,
      "h": 6,
      "shape": "rect",
      "fill": "#0F766E",
@@ -5764,7 +5896,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "1 / 8",
+     "html": "1 / 10",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -6264,7 +6396,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 480,
+     "w": 384,
      "h": 6,
      "shape": "rect",
      "fill": "#0F766E",
@@ -6313,7 +6445,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "2 / 8",
+     "html": "2 / 10",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -6813,7 +6945,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 720,
+     "w": 576,
      "h": 6,
      "shape": "rect",
      "fill": "#0F766E",
@@ -6862,7 +6994,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "3 / 8",
+     "html": "3 / 10",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -7362,7 +7494,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 960,
+     "w": 768,
      "h": 6,
      "shape": "rect",
      "fill": "#0F766E",
@@ -7411,7 +7543,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "4 / 8",
+     "html": "4 / 10",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -7911,7 +8043,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 1200,
+     "w": 960,
      "h": 6,
      "shape": "rect",
      "fill": "#0F766E",
@@ -7960,7 +8092,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "5 / 8",
+     "html": "5 / 10",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -8460,7 +8592,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 1440,
+     "w": 1152,
      "h": 6,
      "shape": "rect",
      "fill": "#0F766E",
@@ -8509,7 +8641,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "6 / 8",
+     "html": "6 / 10",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -9009,7 +9141,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 1680,
+     "w": 1344,
      "h": 6,
      "shape": "rect",
      "fill": "#0F766E",
@@ -9058,7 +9190,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "7 / 8",
+     "html": "7 / 10",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -9558,7 +9690,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 1920,
+     "w": 1536,
      "h": 6,
      "shape": "rect",
      "fill": "#0F766E",
@@ -9607,7 +9739,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "8 / 8",
+     "html": "8 / 10",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -10065,6 +10197,1104 @@
    ],
    "decor": "none",
    "notes": "[문제풀이 1 · 8번] 1분 혼자 풀기 → 번호별 손 들기 → 클릭 1 정답 → 많이 틀렸으면 클릭 2 풀이.\n정답 ③ 사전 피난준비 → 피난개시 명령 → 피난유도 → 피난안전구역 활용 → 집결\n풀이: 준비(피난안내도) → 명령(경보, 비상방송) → 유도(병목 방지, 대체 경로) → 피난안전구역(1차 대피) → 집결(재진입 방지, 인원 확인).\n함정: 명령과 유도, 집결과 피난안전구역의 순서를 바꾼 보기\n근거: 1급 제2권 제2편 제3장 제2절 03 1)~5) (p.195)",
+   "noFooter": true
+  },
+  {
+   "id": "ex00009",
+   "bg": {
+    "image": "assets/fp-bg2-f1_c3b.jpg",
+    "fit": "cover",
+    "color": "#F4F5F7"
+   },
+   "transition": "fade",
+   "elements": [
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#E3E7ED",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00010"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 0,
+     "y": 0,
+     "w": 1728,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#0F766E",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00011"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "text",
+     "x": 120,
+     "y": 26,
+     "w": 800,
+     "h": 40,
+     "role": "text",
+     "html": "문제풀이 1",
+     "style": {
+      "fontSize": 24,
+      "color": "#6B7280",
+      "bold": true
+     },
+     "dur": 0.55,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00012"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "text",
+     "x": 1500,
+     "y": 26,
+     "w": 300,
+     "h": 40,
+     "role": "text",
+     "html": "9 / 10",
+     "style": {
+      "fontSize": 24,
+      "color": "#6B7280",
+      "bold": true,
+      "align": "right"
+     },
+     "dur": 0.55,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00013"
+    },
+    {
+     "step": 0,
+     "anim": "type",
+     "type": "text",
+     "x": 120,
+     "y": 80,
+     "w": 1680,
+     "h": 200,
+     "role": "text",
+     "html": "9.&nbsp;&nbsp;청각장애인의 피난보조 방법으로 가장 알맞은 것은?",
+     "style": {
+      "fontSize": 40,
+      "color": "#111827",
+      "bold": true,
+      "lineHeight": 1.3,
+      "valign": "middle",
+      "letterSpacing": -1
+     },
+     "dur": 1.2,
+     "delay": 0.25,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00014"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 302,
+     "w": 1680,
+     "h": 98,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00015"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 412,
+     "w": 1680,
+     "h": 98,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00016"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 522,
+     "w": 1680,
+     "h": 98,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00017"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 632,
+     "w": 1680,
+     "h": 98,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00018"
+    },
+    {
+     "step": 0,
+     "anim": "left",
+     "type": "text",
+     "x": 150,
+     "y": 300,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "①&nbsp;&nbsp;&nbsp;큰 소리로 여러 번 반복해서 외친다",
+     "style": {
+      "fontSize": 34,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 0.9,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00019"
+    },
+    {
+     "step": 0,
+     "anim": "left",
+     "type": "text",
+     "x": 150,
+     "y": 410,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "②&nbsp;&nbsp;&nbsp;비상방송이 나올 때까지 제자리에서 기다리게 한다",
+     "style": {
+      "fontSize": 34,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 1.0,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00020"
+    },
+    {
+     "step": 0,
+     "anim": "left",
+     "type": "text",
+     "x": 150,
+     "y": 520,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "③&nbsp;&nbsp;&nbsp;표정 · 제스처와 손전등 등 조명, 메모를 써서 눈으로 보이게 전달한다",
+     "style": {
+      "fontSize": 34,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 1.1,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00021"
+    },
+    {
+     "step": 0,
+     "anim": "left",
+     "type": "text",
+     "x": 150,
+     "y": 630,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "④&nbsp;&nbsp;&nbsp;출구 방향만 가리키고 혼자 먼저 대피하게 한다",
+     "style": {
+      "fontSize": 34,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 1.2000000000000002,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00022"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 300,
+     "w": 1680,
+     "h": 102,
+     "shape": "rect",
+     "fill": "#F4F5F7",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 0.6,
+     "id": "ex00023"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 410,
+     "w": 1680,
+     "h": 102,
+     "shape": "rect",
+     "fill": "#F4F5F7",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 0.6,
+     "id": "ex00024"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 630,
+     "w": 1680,
+     "h": 102,
+     "shape": "rect",
+     "fill": "#F4F5F7",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 0.6,
+     "id": "ex00025"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 124,
+     "y": 522,
+     "w": 1676,
+     "h": 100,
+     "shape": "rect",
+     "fill": "#EEF3FF",
+     "stroke": "#1D4ED8",
+     "strokeWidth": 2,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00026"
+    },
+    {
+     "step": 1,
+     "anim": "wipe",
+     "type": "shape",
+     "x": 120,
+     "y": 536,
+     "w": 8,
+     "h": 70,
+     "shape": "rect",
+     "fill": "#1D4ED8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.6,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00027"
+    },
+    {
+     "step": 1,
+     "anim": "up",
+     "type": "text",
+     "x": 150,
+     "y": 520,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "③&nbsp;&nbsp;&nbsp;표정 · 제스처와 손전등 등 조명, 메모를 써서 눈으로 보이게 전달한다",
+     "style": {
+      "fontSize": 34,
+      "color": "#1D4ED8",
+      "bold": true,
+      "valign": "middle"
+     },
+     "dur": 0.55,
+     "delay": 0.14,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00028"
+    },
+    {
+     "step": 1,
+     "anim": "scramble",
+     "type": "text",
+     "x": 1640,
+     "y": 520,
+     "w": 140,
+     "h": 100,
+     "role": "text",
+     "html": "<span style=\"background:#E8EFFE;color:#1D4ED8;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>",
+     "style": {
+      "fontSize": 28,
+      "color": "#1D4ED8",
+      "bold": true,
+      "valign": "middle",
+      "align": "right"
+     },
+     "dur": 0.7,
+     "delay": 0.14,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00029"
+    },
+    {
+     "step": 2,
+     "anim": "wipe",
+     "type": "shape",
+     "x": 120,
+     "y": 776,
+     "w": 1680,
+     "h": 2,
+     "shape": "rect",
+     "fill": "#E3E7ED",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.6,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00030"
+    },
+    {
+     "step": 2,
+     "anim": "up",
+     "type": "text",
+     "x": 120,
+     "y": 790,
+     "w": 1680,
+     "h": 170,
+     "role": "text",
+     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">풀이</span>&nbsp;&nbsp;&nbsp;청각장애인은 <b>시각적인 전달</b>이 핵심 — 표정 · 제스처, 조명(손전등 · 전등), 메모를 이용한 대화.<br><span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;&nbsp;큰 소리 · 방송은 전달되지 않는다",
+     "style": {
+      "fontSize": 28,
+      "color": "#374151",
+      "lineHeight": 1.45
+     },
+     "dur": 0.55,
+     "delay": 0.01,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00031"
+    },
+    {
+     "step": 2,
+     "anim": "up",
+     "type": "text",
+     "x": 120,
+     "y": 968,
+     "w": 1680,
+     "h": 34,
+     "role": "text",
+     "html": "1급 제2권 제2편 제3장 제2절 04 3) (2) 청각장애인 (p.198)",
+     "style": {
+      "fontSize": 24,
+      "color": "#6B7280"
+     },
+     "dur": 0.55,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00032"
+    }
+   ],
+   "decor": "none",
+   "notes": "[문제풀이 1 · 9번] 1분 혼자 풀기 → 번호별 손 들기 → 클릭 1 정답 → 많이 틀렸으면 클릭 2 풀이.\n정답 ③ 표정 · 제스처와 손전등 등 조명, 메모를 써서 눈으로 보이게 전달한다\n풀이: 청각장애인은 <b>시각적인 전달</b>이 핵심 — 표정 · 제스처, 조명(손전등 · 전등), 메모를 이용한 대화.\n함정: 큰 소리 · 방송은 전달되지 않는다\n근거: 1급 제2권 제2편 제3장 제2절 04 3) (2) 청각장애인 (p.198)",
+   "noFooter": true
+  },
+  {
+   "id": "ex00033",
+   "bg": {
+    "image": "assets/fp-bg2-f1_c3b.jpg",
+    "fit": "cover",
+    "color": "#F4F5F7"
+   },
+   "transition": "fade",
+   "elements": [
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#E3E7ED",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00034"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#0F766E",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00035"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "text",
+     "x": 120,
+     "y": 26,
+     "w": 800,
+     "h": 40,
+     "role": "text",
+     "html": "문제풀이 1",
+     "style": {
+      "fontSize": 24,
+      "color": "#6B7280",
+      "bold": true
+     },
+     "dur": 0.55,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00036"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "text",
+     "x": 1500,
+     "y": 26,
+     "w": 300,
+     "h": 40,
+     "role": "text",
+     "html": "10 / 10",
+     "style": {
+      "fontSize": 24,
+      "color": "#6B7280",
+      "bold": true,
+      "align": "right"
+     },
+     "dur": 0.55,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00037"
+    },
+    {
+     "step": 0,
+     "anim": "type",
+     "type": "text",
+     "x": 120,
+     "y": 80,
+     "w": 1680,
+     "h": 200,
+     "role": "text",
+     "html": "10.&nbsp;&nbsp;지적장애인의 피난보조 방법으로 옳은 것은?",
+     "style": {
+      "fontSize": 40,
+      "color": "#111827",
+      "bold": true,
+      "lineHeight": 1.3,
+      "valign": "middle",
+      "letterSpacing": -1
+     },
+     "dur": 1.2,
+     "delay": 0.25,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00038"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 302,
+     "w": 1680,
+     "h": 98,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00039"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 412,
+     "w": 1680,
+     "h": 98,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00040"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 522,
+     "w": 1680,
+     "h": 98,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00041"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 632,
+     "w": 1680,
+     "h": 98,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00042"
+    },
+    {
+     "step": 0,
+     "anim": "left",
+     "type": "text",
+     "x": 150,
+     "y": 300,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "①&nbsp;&nbsp;&nbsp;차분하고 느린 어조로 도움을 주러 왔음을 밝히고 친절하게 보조한다",
+     "style": {
+      "fontSize": 34,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 0.9,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00043"
+    },
+    {
+     "step": 0,
+     "anim": "left",
+     "type": "text",
+     "x": 150,
+     "y": 410,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "②&nbsp;&nbsp;&nbsp;공황을 막기 위해 짧고 강한 명령조로 지시한다",
+     "style": {
+      "fontSize": 34,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 1.0,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00044"
+    },
+    {
+     "step": 0,
+     "anim": "left",
+     "type": "text",
+     "x": 150,
+     "y": 520,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "③&nbsp;&nbsp;&nbsp;혼란을 줄이기 위해 설명 없이 손을 잡아 끌고 나간다",
+     "style": {
+      "fontSize": 34,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 1.1,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00045"
+    },
+    {
+     "step": 0,
+     "anim": "left",
+     "type": "text",
+     "x": 150,
+     "y": 630,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "④&nbsp;&nbsp;&nbsp;다른 사람이 모두 대피한 뒤 마지막에 보조한다",
+     "style": {
+      "fontSize": 34,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 1.2000000000000002,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00046"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 410,
+     "w": 1680,
+     "h": 102,
+     "shape": "rect",
+     "fill": "#F4F5F7",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 0.6,
+     "id": "ex00047"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 520,
+     "w": 1680,
+     "h": 102,
+     "shape": "rect",
+     "fill": "#F4F5F7",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 0.6,
+     "id": "ex00048"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 630,
+     "w": 1680,
+     "h": 102,
+     "shape": "rect",
+     "fill": "#F4F5F7",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 0.6,
+     "id": "ex00049"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 124,
+     "y": 302,
+     "w": 1676,
+     "h": 100,
+     "shape": "rect",
+     "fill": "#EEF3FF",
+     "stroke": "#1D4ED8",
+     "strokeWidth": 2,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00050"
+    },
+    {
+     "step": 1,
+     "anim": "wipe",
+     "type": "shape",
+     "x": 120,
+     "y": 316,
+     "w": 8,
+     "h": 70,
+     "shape": "rect",
+     "fill": "#1D4ED8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.6,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00051"
+    },
+    {
+     "step": 1,
+     "anim": "up",
+     "type": "text",
+     "x": 150,
+     "y": 300,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "①&nbsp;&nbsp;&nbsp;차분하고 느린 어조로 도움을 주러 왔음을 밝히고 친절하게 보조한다",
+     "style": {
+      "fontSize": 34,
+      "color": "#1D4ED8",
+      "bold": true,
+      "valign": "middle"
+     },
+     "dur": 0.55,
+     "delay": 0.14,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00052"
+    },
+    {
+     "step": 1,
+     "anim": "scramble",
+     "type": "text",
+     "x": 1640,
+     "y": 300,
+     "w": 140,
+     "h": 100,
+     "role": "text",
+     "html": "<span style=\"background:#E8EFFE;color:#1D4ED8;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>",
+     "style": {
+      "fontSize": 28,
+      "color": "#1D4ED8",
+      "bold": true,
+      "valign": "middle",
+      "align": "right"
+     },
+     "dur": 0.7,
+     "delay": 0.14,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00053"
+    },
+    {
+     "step": 2,
+     "anim": "wipe",
+     "type": "shape",
+     "x": 120,
+     "y": 776,
+     "w": 1680,
+     "h": 2,
+     "shape": "rect",
+     "fill": "#E3E7ED",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.6,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00054"
+    },
+    {
+     "step": 2,
+     "anim": "up",
+     "type": "text",
+     "x": 120,
+     "y": 790,
+     "w": 1680,
+     "h": 170,
+     "role": "text",
+     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">풀이</span>&nbsp;&nbsp;&nbsp;공황상태에 빠질 수 있으므로 <b>차분하고 느린 어조</b>로 도움을 주러 왔음을 밝히고, 인격을 고려한 친절한 말투로 보조한다.<br><span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;&nbsp;명령조 — 교재는 업신여기는 말투 · 명령조 반말을 삼가라고 한다",
+     "style": {
+      "fontSize": 28,
+      "color": "#374151",
+      "lineHeight": 1.45
+     },
+     "dur": 0.55,
+     "delay": 0.01,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00055"
+    },
+    {
+     "step": 2,
+     "anim": "up",
+     "type": "text",
+     "x": 120,
+     "y": 968,
+     "w": 1680,
+     "h": 34,
+     "role": "text",
+     "html": "1급 제2권 제2편 제3장 제2절 04 3) (4) 지적장애인 (p.197~198)",
+     "style": {
+      "fontSize": 24,
+      "color": "#6B7280"
+     },
+     "dur": 0.55,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00056"
+    }
+   ],
+   "decor": "none",
+   "notes": "[문제풀이 1 · 10번] 1분 혼자 풀기 → 번호별 손 들기 → 클릭 1 정답 → 많이 틀렸으면 클릭 2 풀이.\n정답 ① 차분하고 느린 어조로 도움을 주러 왔음을 밝히고 친절하게 보조한다\n풀이: 공황상태에 빠질 수 있으므로 <b>차분하고 느린 어조</b>로 도움을 주러 왔음을 밝히고, 인격을 고려한 친절한 말투로 보조한다.\n함정: 명령조 — 교재는 업신여기는 말투 · 명령조 반말을 삼가라고 한다\n근거: 1급 제2권 제2편 제3장 제2절 04 3) (4) 지적장애인 (p.197~198)",
    "noFooter": true
   },
   {
@@ -10669,7 +11899,7 @@
      "w": 766,
      "h": 144,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">「여기, 저기」</s><br><span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;우선 피난대상 · 시각: 「좌측 1 m」처럼 명확히 · 전동휠체어: 전원 끄고 업거나 안아서",
+     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">「여기, 저기」</s><br><span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;우선 피난대상 · 시각: 「좌측 1 m」 · 청각: 표정 · 조명 · 메모 · 지적: 차분 · 느린 어조 · 전동휠체어: 전원 끄고 업거나 안아서",
      "style": {
       "fontSize": 26,
       "color": "#374151",
@@ -11457,7 +12687,7 @@
      "w": 1460,
      "h": 40,
      "role": "text",
-     "html": "다룰 장: 26장",
+     "html": "다룰 장: 28장",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -11567,7 +12797,7 @@
      "w": 1460,
      "h": 40,
      "role": "text",
-     "html": "다룰 장: 27장",
+     "html": "다룰 장: 29장",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -11677,7 +12907,7 @@
      "w": 1460,
      "h": 40,
      "role": "text",
-     "html": "다룰 장: 26장",
+     "html": "다룰 장: 28장",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -12227,10 +13457,32 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p2v1626"
+    },
+    {
+     "id": "exb00007",
+     "step": 0,
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1300,
+     "y": 34,
+     "w": 500,
+     "h": 44,
+     "role": "text",
+     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
+     "style": {
+      "fontSize": 24,
+      "color": "#B42318",
+      "align": "right",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.1,
+     "dur": 0.4
     }
    ],
    "decor": "none",
-   "notes": "[2:31] 근거 → 주기 → 보관 순서로. 함정: 월 1회 ↔ 분기 1회, 2년 ↔ 1년, 제12호 ↔ 제13호(자위소방대 교육·훈련 실시 결과 기록부).\n교재 p.199"
+   "notes": "[시험 중요도 ★★★] 월 1회 이상 · 2년 보관 · 별지 제12호 · 지체 없이 관계인에게 — 숫자 · 서식 번호 그대로 나옴\n[2:31] 근거 → 주기 → 보관 순서로. 함정: 월 1회 ↔ 분기 1회, 2년 ↔ 1년, 제12호 ↔ 제13호(자위소방대 교육·훈련 실시 결과 기록부).\n교재 p.199\n보충(교재 p.207 소방안전관리자의 업무, 법 제24조): 기록 · 유지 대상은 제3호(피난시설 · 방화구획 · 방화시설 관리) · 제4호(소방시설 관리) · 제6호(화기취급 감독) 업무 — 기록표 확인내용 칸과 같다."
   },
   {
    "id": "p2_c4b",
@@ -12275,7 +13527,7 @@
      "w": 1680,
      "h": 44,
      "role": "text",
-     "html": "소방안전관리자 업무 수행 기록표 작성방법(교재 예시) · 서식 자체는 교재 p.200 참고",
+     "html": "<span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;항목별 확인내용 4칸 = 소방시설 · 피난방화시설 · 화기취급감독 · 기타사항",
      "style": {
       "fontSize": 28,
       "color": "#6B7280",
@@ -12628,10 +13880,32 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p2v1644"
+    },
+    {
+     "id": "exb00008",
+     "step": 0,
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1300,
+     "y": 34,
+     "w": 500,
+     "h": 44,
+     "role": "text",
+     "html": "<span style=\"background:#FEF3C7;color:#92400E;padding:3px 16px;border-radius:999px;font-weight:800\">★★ 시험 가능</span>",
+     "style": {
+      "fontSize": 24,
+      "color": "#92400E",
+      "align": "right",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.1,
+     "dur": 0.4
     }
    ],
    "decor": "none",
-   "notes": "[2:33] 서식을 외우게 하지 말고 \"네 칸\"만 잡아 줍니다. ① 언제·누가 ② 어디 ③ 무엇을 봤나 ④ 불량은 누구에게 어떻게 보고했나.\n체크리스트 9분야는 읽고 넘어감(교재 p.202~204)."
+   "notes": "[시험 중요도 ★★] 서식 자체는 참고. 다만 「항목별 확인내용 4칸」(소방시설 · 피난방화시설 · 화기취급감독 · 기타)은 ★★★\n[2:33] 서식을 외우게 하지 말고 \"네 칸\"만 잡아 줍니다. ① 언제·누가 ② 어디 ③ 무엇을 봤나 ④ 불량은 누구에게 어떻게 보고했나.\n체크리스트 9분야는 읽고 넘어감(교재 p.202~204)."
   },
   {
    "id": "p3b_pi2",
@@ -12700,7 +13974,7 @@
      "w": 1680,
      "h": 60,
      "role": "text",
-     "html": "3문항, 5분",
+     "html": "4문항, 5분",
      "style": {
       "fontSize": 40,
       "color": "#111827",
@@ -12962,7 +14236,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 640,
+     "w": 480,
      "h": 6,
      "shape": "rect",
      "fill": "#1E293B",
@@ -13011,7 +14285,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "1 / 3",
+     "html": "1 / 4",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -13511,7 +14785,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 1280,
+     "w": 960,
      "h": 6,
      "shape": "rect",
      "fill": "#1E293B",
@@ -13560,7 +14834,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "2 / 3",
+     "html": "2 / 4",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -14060,7 +15334,7 @@
      "type": "shape",
      "x": 0,
      "y": 0,
-     "w": 1920,
+     "w": 1440,
      "h": 6,
      "shape": "rect",
      "fill": "#1E293B",
@@ -14109,7 +15383,7 @@
      "w": 300,
      "h": 40,
      "role": "text",
-     "html": "3 / 3",
+     "html": "3 / 4",
      "style": {
       "fontSize": 24,
       "color": "#6B7280",
@@ -14570,6 +15844,555 @@
    "noFooter": true
   },
   {
+   "id": "ex00057",
+   "bg": {
+    "image": "assets/fp-bg2-f1_c1b.jpg",
+    "fit": "cover",
+    "color": "#F4F5F7"
+   },
+   "transition": "fade",
+   "elements": [
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#E3E7ED",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00058"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#1E293B",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00059"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "text",
+     "x": 120,
+     "y": 26,
+     "w": 800,
+     "h": 40,
+     "role": "text",
+     "html": "문제풀이 2",
+     "style": {
+      "fontSize": 24,
+      "color": "#6B7280",
+      "bold": true
+     },
+     "dur": 0.55,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00060"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "text",
+     "x": 1500,
+     "y": 26,
+     "w": 300,
+     "h": 40,
+     "role": "text",
+     "html": "4 / 4",
+     "style": {
+      "fontSize": 24,
+      "color": "#6B7280",
+      "bold": true,
+      "align": "right"
+     },
+     "dur": 0.55,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00061"
+    },
+    {
+     "step": 0,
+     "anim": "type",
+     "type": "text",
+     "x": 120,
+     "y": 80,
+     "w": 1680,
+     "h": 200,
+     "role": "text",
+     "html": "4.&nbsp;&nbsp;업무수행 기록표를 작성할 때 중점적으로 확인하는 설비가 <u>아닌</u> 것은?",
+     "style": {
+      "fontSize": 40,
+      "color": "#111827",
+      "bold": true,
+      "lineHeight": 1.3,
+      "valign": "middle",
+      "letterSpacing": -1
+     },
+     "dur": 1.2,
+     "delay": 0.25,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00062"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 302,
+     "w": 1680,
+     "h": 98,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00063"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 412,
+     "w": 1680,
+     "h": 98,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00064"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 522,
+     "w": 1680,
+     "h": 98,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00065"
+    },
+    {
+     "step": 0,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 632,
+     "w": 1680,
+     "h": 98,
+     "shape": "rect",
+     "fill": "#FFFFFF",
+     "stroke": "#E3E7ED",
+     "strokeWidth": 1.5,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00066"
+    },
+    {
+     "step": 0,
+     "anim": "left",
+     "type": "text",
+     "x": 150,
+     "y": 300,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "①&nbsp;&nbsp;&nbsp;경보설비의 수신기",
+     "style": {
+      "fontSize": 34,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 0.9,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00067"
+    },
+    {
+     "step": 0,
+     "anim": "left",
+     "type": "text",
+     "x": 150,
+     "y": 410,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "②&nbsp;&nbsp;&nbsp;소화설비의 제어반",
+     "style": {
+      "fontSize": 34,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 1.0,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00068"
+    },
+    {
+     "step": 0,
+     "anim": "left",
+     "type": "text",
+     "x": 150,
+     "y": 520,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "③&nbsp;&nbsp;&nbsp;가압송수장치(펌프 등)",
+     "style": {
+      "fontSize": 34,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 1.1,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00069"
+    },
+    {
+     "step": 0,
+     "anim": "left",
+     "type": "text",
+     "x": 150,
+     "y": 630,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "④&nbsp;&nbsp;&nbsp;비상콘센트설비",
+     "style": {
+      "fontSize": 34,
+      "color": "#111827",
+      "valign": "middle"
+     },
+     "dur": 0.5,
+     "delay": 1.2000000000000002,
+     "enter": true,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00070"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 300,
+     "w": 1680,
+     "h": 102,
+     "shape": "rect",
+     "fill": "#F4F5F7",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 0.6,
+     "id": "ex00071"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 410,
+     "w": 1680,
+     "h": 102,
+     "shape": "rect",
+     "fill": "#F4F5F7",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 0.6,
+     "id": "ex00072"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 120,
+     "y": 520,
+     "w": 1680,
+     "h": 102,
+     "shape": "rect",
+     "fill": "#F4F5F7",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 0.6,
+     "id": "ex00073"
+    },
+    {
+     "step": 1,
+     "anim": "fade",
+     "type": "shape",
+     "x": 124,
+     "y": 632,
+     "w": 1676,
+     "h": 100,
+     "shape": "rect",
+     "fill": "#EEF3FF",
+     "stroke": "#1D4ED8",
+     "strokeWidth": 2,
+     "radius": 14,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.5,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00074"
+    },
+    {
+     "step": 1,
+     "anim": "wipe",
+     "type": "shape",
+     "x": 120,
+     "y": 646,
+     "w": 8,
+     "h": 70,
+     "shape": "rect",
+     "fill": "#1D4ED8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.6,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00075"
+    },
+    {
+     "step": 1,
+     "anim": "up",
+     "type": "text",
+     "x": 150,
+     "y": 630,
+     "w": 1500,
+     "h": 100,
+     "role": "text",
+     "html": "④&nbsp;&nbsp;&nbsp;비상콘센트설비",
+     "style": {
+      "fontSize": 34,
+      "color": "#1D4ED8",
+      "bold": true,
+      "valign": "middle"
+     },
+     "dur": 0.55,
+     "delay": 0.14,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00076"
+    },
+    {
+     "step": 1,
+     "anim": "scramble",
+     "type": "text",
+     "x": 1640,
+     "y": 630,
+     "w": 140,
+     "h": 100,
+     "role": "text",
+     "html": "<span style=\"background:#E8EFFE;color:#1D4ED8;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>",
+     "style": {
+      "fontSize": 28,
+      "color": "#1D4ED8",
+      "bold": true,
+      "valign": "middle",
+      "align": "right"
+     },
+     "dur": 0.7,
+     "delay": 0.14,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00077"
+    },
+    {
+     "step": 2,
+     "anim": "wipe",
+     "type": "shape",
+     "x": 120,
+     "y": 776,
+     "w": 1680,
+     "h": 2,
+     "shape": "rect",
+     "fill": "#E3E7ED",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {
+      "fontSize": 28,
+      "color": "#111827"
+     },
+     "dur": 0.6,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00078"
+    },
+    {
+     "step": 2,
+     "anim": "up",
+     "type": "text",
+     "x": 120,
+     "y": 790,
+     "w": 1680,
+     "h": 170,
+     "role": "text",
+     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">풀이</span>&nbsp;&nbsp;&nbsp;작성요령: 경보설비의 <b>수신기</b>, 소화설비의 <b>제어반</b>, <b>가압송수장치</b>(펌프 등)를 중점적으로 확인해 작성한다.<br><span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;&nbsp;세 가지만 외운다 — 수신기 · 제어반 · 펌프",
+     "style": {
+      "fontSize": 28,
+      "color": "#374151",
+      "lineHeight": 1.45
+     },
+     "dur": 0.55,
+     "delay": 0.01,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00079"
+    },
+    {
+     "step": 2,
+     "anim": "up",
+     "type": "text",
+     "x": 120,
+     "y": 968,
+     "w": 1680,
+     "h": 34,
+     "role": "text",
+     "html": "1급 제2권 제2편 제4장 02 작성요령 4) (p.199)",
+     "style": {
+      "fontSize": 24,
+      "color": "#6B7280"
+     },
+     "dur": 0.55,
+     "rotate": 0,
+     "opacity": 1,
+     "id": "ex00080"
+    }
+   ],
+   "decor": "none",
+   "notes": "[문제풀이 2 · 4번] 1분 혼자 풀기 → 번호별 손 들기 → 클릭 1 정답 → 많이 틀렸으면 클릭 2 풀이.\n정답 ④ 비상콘센트설비\n풀이: 작성요령: 경보설비의 <b>수신기</b>, 소화설비의 <b>제어반</b>, <b>가압송수장치</b>(펌프 등)를 중점적으로 확인해 작성한다.\n함정: 세 가지만 외운다 — 수신기 · 제어반 · 펌프\n근거: 1급 제2권 제2편 제4장 02 작성요령 4) (p.199)",
+   "noFooter": true
+  },
+  {
    "id": "p3b_pt4",
    "bg": {
     "image": "assets/fp-bg2-f1_sum.jpg",
@@ -14706,7 +16529,7 @@
      "w": 766,
      "h": 238,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">제13호(자위소방대 기록부)</s><br><span style=\"background:#E5E7EB;color:#1E293B;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;화재예방법 시행규칙 <b>제10조</b> · 별지 <b>제12호</b>서식 「소방안전관리자 업무 수행 기록표」",
+     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">제13호(자위소방대 기록부)</s><br><span style=\"background:#E5E7EB;color:#1E293B;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;화재예방법 시행규칙 <b>제10조</b> · 별지 <b>제12호</b>서식 「소방안전관리자 업무 수행 기록표」<br><small style=\"color:#6B7280\">기록 대상 = 피난 · 방화시설 · 소방시설 · 화기취급 감독(법 제24조 3 · 4 · 6호)</small>",
      "style": {
       "fontSize": 26,
       "color": "#374151",
