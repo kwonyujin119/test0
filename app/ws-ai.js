@@ -27,20 +27,72 @@
       <p class="wsai-warn"><b>꼭:</b> Claude Console 에서 <b>학습지 전용 키</b>를 따로 만들고 그 키에 <b>월 사용 한도</b>를 걸어 두세요. 저장한 키는 같은 사이트(kwonyujin119.github.io)의 다른 화면도 읽을 수 있는 자리에 있습니다. 새더라도 한도 이상은 쓰이지 않고, 그 키만 지우면 됩니다. 분석 1회는 대략 100원 안팎입니다(추정).</p>
       <input type="password" id="wsaiKeyIn" aria-label="Claude API 키" placeholder="${has ? '새 키로 바꾸려면 입력' : 'sk-ant-로 시작하는 키'}" autocomplete="one-time-code" autocapitalize="off" spellcheck="false">
       <label class="wsai-keep"><input type="checkbox" id="wsaiKeep" checked> 이 기기에 저장(끄면 이 탭을 닫을 때 지워짐)</label>
+      <div class="wsai-qr-row"><button class="btn ghost" type="button" data-k="cam">카메라로 읽기 (QR)</button><button class="btn ghost" type="button" data-k="qr">QR로 보여 주기</button></div>
+      <div id="wsaiCam" hidden></div>
       <div class="wsai-row">${has ? '<button class="btn ghost" type="button" data-k="del">이 기기에서 키 지우기</button>' : ''}<span style="flex:1"></span><button class="btn ghost" type="button" data-k="x">닫기</button><button class="btn" type="button" data-k="ok">저장</button></div>
     </div>`;
     document.body.appendChild(d);
     const back = document.activeElement, inp = d.querySelector('#wsaiKeyIn'); setTimeout(() => inp.focus(), 50);
-    const close = () => { d.remove(); const t = document.getElementById('aiRun') || document.getElementById('aiKey') || back; if (t && t.focus) t.focus(); };
+    let cam = null; const camStop = () => { if (cam) { cam.stop(); cam = null; } };
+    const close = () => { camStop(); d.remove(); const t = document.getElementById('aiRun') || document.getElementById('aiKey') || back; if (t && t.focus) t.focus(); };
     d.onclick = (ev) => {
       const b = ev.target.closest('[data-k]'); if (!b && ev.target !== d) return;
       const k = b ? b.dataset.k : 'x';
-      if (k === 'ok') { const v = inp.value.trim(); if (!v) { inp.focus(); return; } if (!/^sk-ant-/.test(v) && !confirm('sk-ant- 로 시작하지 않습니다. 그래도 저장할까요?')) return; setKey(v, d.querySelector('#wsaiKeep').checked); d.remove(); if (onSaved) onSaved(); close(); }
-      else if (k === 'del') { if (confirm('이 기기에 저장된 Claude API 키를 지울까요?')) { setKey(''); d.remove(); if (onSaved) onSaved(); close(); } }
+      if (k === 'cam') { camStop(); cam = scanQR(d.querySelector('#wsaiCam'), (v) => { inp.value = v; cam = null; inp.focus(); }); return; }
+      if (k === 'qr') { camStop(); showQR(d.querySelector('#wsaiCam'), inp.value.trim() || getKey()); return; }
+      if (k === 'ok') { camStop(); const v = inp.value.trim(); if (!v) { inp.focus(); return; } if (!/^sk-ant-/.test(v) && !confirm('sk-ant- 로 시작하지 않습니다. 그래도 저장할까요?')) return; setKey(v, d.querySelector('#wsaiKeep').checked); d.remove(); if (onSaved) onSaved(); close(); }
+      else if (k === 'del') { camStop(); if (confirm('이 기기에 저장된 Claude API 키를 지울까요?')) { setKey(''); d.remove(); if (onSaved) onSaved(); close(); } }
       else close();
     };
     inp.onkeydown = (ev) => { if (ev.key === 'Enter') d.querySelector('[data-k=ok]').click(); };
     d.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') close(); });
+  }
+
+  /* 카메라로 QR 읽기 — 다른 기기(PC)의 [QR로 보여 주기] 화면을 찍어 키를 옮김.
+     키 글자를 사진으로 읽는(글자 인식) 방식은 100자 남짓 무작위 글자라 한 글자만 틀려도 못 쓰므로 하지 않음.
+     브라우저 기본 BarcodeDetector(안드로이드 Chrome 등)를 쓰고, 없으면 기본 카메라 앱으로 찍어 붙여 넣으라고 안내. 영상은 이 기기 안에서만 처리 */
+  function scanQR(box, onFound) {
+    box.hidden = false;
+    const fail = (m) => { box.innerHTML = `<p class="wsai-cam-msg">${esc(m)}</p>`; };
+    if (!('BarcodeDetector' in window) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      fail('이 브라우저는 카메라로 QR 읽기를 지원하지 않습니다. 태블릿 기본 카메라 앱으로 QR을 찍으면 나오는 글자를 복사해 위 칸에 붙여 넣으세요.'); return null;
+    }
+    box.innerHTML = '<video playsinline muted aria-label="QR 비추기"></video><p class="wsai-cam-msg">다른 기기 화면의 QR을 네모 안에 비추세요</p><button class="btn ghost" type="button" data-c="stop">카메라 끄기</button>';
+    const v = box.querySelector('video'); let stream = null, alive = true, timer = 0;
+    const stop = () => { alive = false; clearTimeout(timer); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; };
+    box.querySelector('[data-c=stop]').onclick = () => { stop(); box.hidden = true; box.innerHTML = ''; };
+    (async () => {
+      try {
+        const det = new BarcodeDetector({ formats: ['qr_code'] });
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+        if (!alive) { stop(); return; }
+        v.srcObject = stream; await v.play();
+        const tick = async () => {
+          if (!alive) return;
+          try {
+            const r = await det.detect(v);
+            const t = r && r[0] && String(r[0].rawValue || '').trim();
+            if (t) {
+              if (/^sk-ant-[\w-]{20,}$/.test(t)) { stop(); box.innerHTML = '<p class="wsai-cam-msg ok">키를 읽었습니다. [저장]을 누르세요.</p>'; onFound(t); return; }
+              box.querySelector('.wsai-cam-msg').textContent = 'Claude API 키 QR 이 아닙니다(sk-ant- 로 시작해야 함)';
+            }
+          } catch (e) { }
+          timer = setTimeout(tick, 250);
+        };
+        tick();
+      } catch (e) { stop(); fail(e && e.name === 'NotAllowedError' ? '카메라 사용을 허용해 주세요(주소창 왼쪽 자물쇠 → 권한).' : '카메라를 열지 못했습니다: ' + ((e && e.message) || e)); }
+    })();
+    return { stop };
+  }
+  /* 이 기기의 키를 QR 로 보여 주기(다른 기기에서 [카메라로 읽기]) — 그림은 이 기기 안에서 만들고 어디로도 보내지 않음 */
+  async function showQR(box, key) {
+    box.hidden = false;
+    if (!key) { box.innerHTML = '<p class="wsai-cam-msg">위 칸에 키를 먼저 붙여 넣으세요.</p>'; return; }
+    box.innerHTML = '<p class="wsai-cam-msg">QR 만드는 중…</p>';
+    const svg = typeof GHX !== 'undefined' && GHX.qrSvg ? await GHX.qrSvg(key) : null; // common.js 의 const GHX(window 속성 아님)
+    if (!svg) { box.innerHTML = '<p class="wsai-cam-msg">QR을 만들지 못했습니다(인터넷 연결 확인).</p>'; return; }
+    box.innerHTML = `<div class="wsai-qr">${svg}</div><p class="wsai-cam-msg warn">이 QR은 키 그 자체입니다. 다른 사람이 찍지 않게 하고, 다 옮기면 [숨기기]를 누르세요.</p><button class="btn ghost" type="button" data-c="hide">숨기기</button>`;
+    box.querySelector('[data-c=hide]').onclick = () => { box.hidden = true; box.innerHTML = ''; };
   }
 
   /* 보낼 자료: 문항 · 내 답 · 정답 · 화면 채점 결과(문제 글은 태그를 뺀 글자만) */
