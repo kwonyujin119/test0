@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-12-12T16:00:00.000Z",
- "modified": "2026-12-13T22:00:01.979Z",
+ "modified": "2026-12-13T22:01:54.671Z",
  "colors": {
   "bg": "#F4F5F7",
   "fg": "#374151",
@@ -12304,7 +12304,7 @@
      "w": 766,
      "h": 144,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">최종 책임 = 소방안전관리자</s><br><span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;화재예방법 제24조 · 시행령 제27조 · 최종 = 대표·소유자, 실무 = 소방안전관리자",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">최종 책임 = 소방안전관리자</s><br><span style=\"color:#DC3B1F; font-weight:700\">정답</span>&nbsp;&nbsp;화재예방법 제24조 · 시행령 제27조<div>            · 최종 = 대표·소유자, 실무 = 소방안전관리자</div>",
      "style": {
       "fontSize": 26,
       "color": "#374151",
@@ -12583,7 +12583,7 @@
      "w": 766,
      "h": 144,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;실현가능한 계획 · 관계인의 참여 · 계획수립의 구조화(작성 – 검토 – 승인) · 실행우선",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">정답</span>&nbsp;&nbsp;실현가능한 계획 · 관계인의 참여 · <div>         계획수립의 구조화(작성 – 검토 – 승인) · 실행우선</div>",
      "style": {
       "fontSize": 26,
       "color": "#374151",
@@ -12676,7 +12676,7 @@
      "w": 766,
      "h": 144,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">매년 1월 31일</s><br><span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;매년 <b>12월 31일</b>까지 작성·시행 · 3분기 평가 · 4분기 차기 반영 · 신축은 선임신고 때 최초 수립",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">매년 1월 31일</s><br><span style=\"color:#DC3B1F; font-weight:700\">정답</span>&nbsp;&nbsp;매년 <b>12월 31일</b>까지 작성·시행 · 3분기 평가 · 4분기 차기 반영<div>           · 신축은 선임신고 때 최초 수립</div>",
      "style": {
       "fontSize": 26,
       "color": "#374151",
@@ -12747,7 +12747,7 @@
      "w": 766,
      "h": 34,
      "role": "text",
-     "html": "절차 · 구조",
+     "html": "수립 절차 · 계획 구조",
      "style": {
       "fontSize": 26,
       "color": "#DC3B1F",
@@ -12769,7 +12769,7 @@
      "w": 766,
      "h": 144,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">2단계 ↔ 3단계</s><br><span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;사전기획 → 위험환경 분석 → 설계·개발 → 시행·유지관리 · 용도별 3장(소방안전관리계획 · 자위소방대 운영계획 · 피난계획)",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">2단계 ↔ 3단계</s><br><span style=\"color:#DC3B1F; font-weight:700\">정답</span>&nbsp;&nbsp;사전기획 → 위험환경 분석 → 설계·개발 → 시행·유지관리<div>           · 용도별 3장(소방안전관리계획 · 자위소방대 운영계획 · 피난계획)</div>",
      "style": {
       "fontSize": 26,
       "color": "#374151",
