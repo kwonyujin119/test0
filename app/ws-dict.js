@@ -51,7 +51,7 @@
     const blk = node.parentElement && node.parentElement.closest('.txt, td, th, .box, p, li, h1, h2, .fb, .opts label, .sub');
     if (blk && keysMulti.length) {
       const pre = document.createRange(); pre.setStart(blk, 0); pre.setEnd(node, w.index);
-      const at = pre.toString().length, full = norm(blk.textContent);
+      const at = pre.toString().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').replace(/^\s+/, '').length, full = norm(blk.textContent); // 둘 다 공백을 줄인 같은 기준으로 셈
       for (const k of keysMulti) { // 긴 것부터
         let i = full.indexOf(k);
         while (i >= 0) {
@@ -110,8 +110,8 @@
   const skip = (t) => !t || !t.closest || t.closest('input, textarea, select, button, a, .uns, #inkbar, .top, .wsdict, .wsai-bar, #wsaiKey');
   function onClick(e) {
     if (!paper || e.defaultPrevented || skip(e.target) || !paper.contains(e.target)) { if (pop && !(e.target.closest && e.target.closest('.wsdict'))) close(); return; }
-    if (lp && lp.done) { lp = null; e.preventDefault(); e.stopPropagation(); return; }
-    if (document.body.classList.contains('ink-on') && e.pointerType && e.pointerType !== 'touch') return; // 필기 중 펜 · 마우스 톡은 필기(뜻 창 안 띄움) // 길게 눌러 뜻을 띄운 뒤의 클릭(보기 선택)은 막음
+    if (lp && lp.done) { lp = null; e.preventDefault(); e.stopPropagation(); return; } // 길게 눌러 뜻을 띄운 뒤의 클릭(보기 선택)은 막음
+    if (document.body.classList.contains('ink-on') && e.pointerType && e.pointerType !== 'touch') return; // 필기 중 펜 · 마우스 톡은 필기(뜻 창 안 띄움)
     if (e.target.closest('.opts label')) { close(); return; } // 보기 글자: 짧게 누르면 답 고르기(그대로)
     const sel = getSelection(); if (sel && !sel.isCollapsed && String(sel).trim()) return; // 글자를 끌어 고른 경우
     const h = hit(e.clientX, e.clientY);
@@ -119,7 +119,7 @@
     h.sentence = sentenceOf(e.target); show(h);
   }
   const sentenceOf = (t) => { const b = t.closest && t.closest('.txt, td, th, .box, p, li'); return b ? b.textContent.replace(/\s+/g, ' ').trim().slice(0, 300) : ''; };
-  /* 보기 안에서는 길게 누르기(0.5초) */
+  /* 보기 안에서는 길게 누르기(0.4초, 채점 뒤에만) */
   function onDown(e) {
     lp = null;
     if (!paper || !e.target.closest || !e.target.closest('.opts label') || !paper.contains(e.target)) return;
