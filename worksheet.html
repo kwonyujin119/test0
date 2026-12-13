@@ -86,15 +86,21 @@ body.ink-on .paper * { -webkit-touch-callout:none; }
 #inkbar button { width:48px; height:48px; border-radius:12px; border:2px solid transparent; background:transparent; color:var(--ink); display:grid; place-items:center; cursor:pointer; padding:0; touch-action:manipulation; }
 #inkbar button svg { width:28px; height:28px; }
 #inkbar button[aria-pressed="true"] { border-color:#1d4ed8; background:color-mix(in srgb, #1d4ed8 12%, transparent); }
-body.ink-k .paper, body.ink-b .paper, body.ink-r .paper { cursor:crosshair; } body.ink-e .paper { cursor:cell; }
+body.ink-k .paper, body.ink-b .paper, body.ink-r .paper, body.ink-h .paper { cursor:crosshair; } body.ink-e .paper { cursor:cell; }
 @media (max-width: 960px) { #inkbar { top:auto; bottom:12px; transform:none; flex-direction:row; right:50%; translate:50% 0; } #inkbar button { width:44px; height:44px; } }
+/* 이어서 풀기 안내 */
+.resume { position:sticky; top:var(--topH, 58px); z-index:4; max-width:210mm; margin:10px auto 0; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:10px 14px;
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font-size:14px; color:#1e3a8a; box-shadow:0 4px 14px rgba(29,78,216,.12); }
+.resume b { font-size:15px; } .resume .sp { flex:1; min-width:160px; } .resume .x { border:0; background:transparent; font-size:20px; color:#64748b; cursor:pointer; padding:0 4px; }
+:root[data-theme="dark"] .resume { background:#172554; border-color:#1e40af; color:#dbeafe; }
+.q.here { animation:qhere 2.4s ease; } @keyframes qhere { 0%,60% { background:#fef9c3; } 100% { background:transparent; } }
 @page { size:A4; margin:13mm 12mm 14mm; }
 .pend { position:fixed; inset:0; background:#111827; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; z-index:50; }
 .pend .pend-t { color:#fff; font-size:22px; font-weight:800; }
 .pend a, .pend button { color:#93c5fd; }
 @media print {
   html, body { background:#fff; }
-  .top, .toast, .q .uns, #retry, #inkbar, #inklayer { display:none !important; }
+  .top, .toast, .q .uns, #retry, #inkbar, .resume { display:none !important; }
   .paper { width:auto; min-height:0; margin:0; padding:0; box-shadow:none; font-size:10pt; }
   .q input.blank { color:#111827; }
   body:not(.printkey) .key { display:none !important; }
@@ -106,6 +112,7 @@ body.ink-k .paper, body.ink-b .paper, body.ink-r .paper { cursor:crosshair; } bo
 <div class="top"><div class="in">
   <a href="gyoan.html">← 교안 목록</a>
   <label title="인쇄할 때 정답지도 함께"><input type="checkbox" id="pkey"> 정답지 포함 인쇄</label>
+  <button class="btn ghost" id="saveExit" title="지금까지 쓴 답 · 필기 · 보던 자리를 저장하고 나갑니다. 다시 열면 이어서 풉니다">저장하고 나가기</button>
   <button class="btn ghost" id="print">인쇄 · PDF</button>
   <button class="btn ghost" id="reset">지우기</button>
   <button class="btn" id="grade">채점하기</button>
@@ -276,13 +283,54 @@ $('copy').onclick = async () => {
   catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); const ok = document.execCommand('copy'); a.remove(); toast(ok ? '복사했습니다' : '복사하지 못했습니다 — 길게 눌러 직접 복사해 주세요'); }
 };
 $('reset').onclick = () => { const ink = window.WsInk && WsInk.count; if (!confirm(ink ? '쓴 답과 펜 필기를 모두 지울까요?' : '쓴 답을 모두 지울까요?')) return; st = { a: {}, u: {}, graded: false, ver: VER }; save(); if (ink) WsInk.clear(); render(); };
+
+/* ---------- 중간 종료 · 이어서 풀기 (사용자 지시 2026-12-13) ----------
+   답 · 필기는 쓸 때마다 이 기기에 저장된다. 여기서는 "어디까지 보고 있었는지"(맨 위에 보이던 문항)와 저장 시각을 함께 남기고,
+   다시 열면 맨 위에 「이어서 풀기」 안내를 띄워 그 문항으로 데려간다 */
+const answered = () => Q.filter(q => q.kind === 'mc' ? st.a[q.n] != null : !blankOf(st.a[q.n])).length;
+function posNow() { // 상단 막대 바로 아래에 보이는 첫 문항
+  const top = (document.querySelector('.top') || { offsetHeight: 0 }).offsetHeight + 8;
+  const q = Q.map(x => $('q' + x.n)).find(el => el && el.getBoundingClientRect().bottom > top);
+  return q ? q.id : '';
+}
+function keepPos() { if (!W) return; st.pos = posNow(); st.at = Date.now(); save(); }
+let posT = 0; addEventListener('scroll', () => { clearTimeout(posT); posT = setTimeout(keepPos, 600); }, { passive: true });
+addEventListener('pagehide', keepPos); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') keepPos(); });
+function goPos(id) {
+  const el = id && $(id) || Q.map(x => $('q' + x.n)).find((el, i) => el && (Q[i].kind === 'mc' ? st.a[Q[i].n] == null : blankOf(st.a[Q[i].n])));
+  if (!el) return;
+  const top = (document.querySelector('.top') || { offsetHeight: 0 }).offsetHeight + 70;
+  scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - top), behavior: 'smooth' });
+  el.classList.remove('here'); void el.offsetWidth; el.classList.add('here');
+}
+function resumeOffer() {
+  const n = answered(), ink = window.WsInk ? WsInk.count : 0;
+  if (st.graded || (!n && !ink) || !st.pos && !n) return;
+  const d = st.at ? new Date(st.at).toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+  const box = document.createElement('div'); box.className = 'resume'; box.setAttribute('role', 'status');
+  box.innerHTML = `<span class="sp"><b>이어서 풀기</b> · ${Q.length}문항 중 <b>${n}문항</b> 풀었습니다${ink ? ` · 필기 ${ink}획` : ''}${d ? ` · ${esc(d)} 저장` : ''}</span>` +
+    `<button class="btn" type="button" data-r="go">이어서 풀기</button><button class="btn ghost" type="button" data-r="new">처음부터</button><button class="x" type="button" data-r="x" aria-label="닫기">×</button>`;
+  document.documentElement.style.setProperty('--topH', ((document.querySelector('.top') || { offsetHeight: 50 }).offsetHeight + 6) + 'px');
+  $('root').before(box);
+  box.onclick = (ev) => {
+    const r = ev.target.closest('[data-r]'); if (!r) return;
+    if (r.dataset.r === 'go') { box.remove(); goPos(st.pos); }
+    else if (r.dataset.r === 'new') { const ink2 = window.WsInk && WsInk.count; if (!confirm(ink2 ? '쓴 답과 펜 필기를 지우고 처음부터 풀까요?' : '쓴 답을 지우고 처음부터 풀까요?')) return; box.remove(); st = { a: {}, u: {}, graded: false, ver: VER }; save(); if (ink2) WsInk.clear(); render(); scrollTo(0, 0); }
+    else box.remove();
+  };
+}
+$('saveExit').onclick = () => {
+  keepPos(); toast(`저장했습니다 — ${answered()}/${Q.length}문항. 다시 열면 이어서 풉니다`);
+  setTimeout(() => { let same = false; try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { }
+    if (same && history.length > 1) history.back(); else location.href = 'gyoan.html'; }, 700);
+};
 $('print').onclick = () => { document.body.classList.toggle('printkey', $('pkey').checked); window.print(); };
 load().then(d => {
   if (!d.worksheet) throw new Error('이 교안에는 학습지 내용(worksheet)이 없습니다');
   W = d.worksheet; VER = (() => { const t = JSON.stringify(W); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return String(h >>> 0) + ':' + t.length; })(); // 학습지 내용이 바뀐 때만 (발표 장 · 노트 저장은 무관)
   if (st.ver != null && st.ver !== VER) st = { a: {}, u: {}, graded: false }; // 학습지 내용이 바뀌면 예전 답은 다른 문항에 붙으므로 지움
   st.ver = VER; save();
-  document.title = (W.title || DECK) + ' · 학습지'; render();
+  document.title = (W.title || DECK) + ' · 학습지'; render(); resumeOffer();
   if (P.get('print')) setTimeout(() => window.print(), 600); // 편집기의 「PDF / 인쇄용 보기」에서 넘어온 경우
 }).catch(e => { if (!e.quiet) $('root').innerHTML = `<div class="err">${esc(e.message)}</div>`; });
 })();

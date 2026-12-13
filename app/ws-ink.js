@@ -1,16 +1,16 @@
-/* 학습지 필기 (S펜 · 펜 입력) — worksheet.html 전용. 사용자 지시 2026-12-13: 펜 세 가지 색(검정 · 파랑 · 빨강) + 지우개
+/* 학습지 필기 (S펜 · 펜 입력) — worksheet.html 전용. 사용자 지시 2026-12-13: 펜 세 가지 색(검정 · 파랑 · 빨강) + 형광펜 + 지우개
    · 펜 색을 고르면 S펜(pointerType 'pen')으로 종이 위에 쓴다. 손가락은 늘 화면 넘기기 · 답 고르기 그대로(필기하지 않음)
    · PC 에서는 펜 색을 고른 동안 마우스로도 쓴다. [손] 단추(또는 같은 색 다시 누르기)로 필기를 끈다
    · 펜으로 빈칸 · 보기를 짧게 톡 누르면 필기 대신 그 칸을 누른 것으로 본다
-   · S펜 옆 단추를 누른 채 쓰면 지우개(기기에 따라 안 될 수 있음). 지우개는 닿은 획을 통째로 지운다. 지우개를 한 번 더 누르면 전체 지우기(확인)
+   · S펜 물리 버튼(옆 단추)을 누른 채 끌면 지우개 — 필기를 꺼 둔 상태에서도, 긋는 도중에 눌러도 됨(기기 · 브라우저에 따라 단추 신호가 안 올 수 있음). 지우개는 닿은 획을 통째로 지운다. 지우개를 한 번 더 누르면 전체 지우기(확인)
    · 획은 가장 가까운 문항 · 상자에 붙여 저장한다(채점 · 풀이 펼침 · 줄 바뀜으로 문항이 움직이면 필기도 따라감)
      좌표: x · y = 그 문항(앵커) 왼쪽 · 위쪽부터, 둘 다 종이 너비를 1000 으로 둔 단위. 이 기기에 저장(localStorage 'wsink:' + 교안 이름)
-   · 학습지 내용이 바뀌면 지운다. 인쇄에는 넣지 않는다(인쇄 배치가 화면과 달라 위치가 어긋남) */
+   · 학습지 내용이 바뀌면 지운다. 인쇄 · PDF 에도 넣는다(사용자 지시 2026-12-13): 인쇄 배치로 바뀐 순간 문항 위치를 다시 재서 그리고, 끝나면 화면 배치로 되돌림 */
 (function () {
   'use strict';
-  const COLORS = { k: '#111827', b: '#1d4ed8', r: '#dc2626' };
-  const NAMES = { k: '검정 펜', b: '파랑 펜', r: '빨강 펜' };
-  const WIDTH = 2.6, ERASE_R = 14, TAP = 5; // 1000 = 종이 너비
+  const COLORS = { k: '#111827', b: '#1d4ed8', r: '#dc2626', h: '#facc15' }; // h = 형광펜(반투명 노랑, 글자 아래 비침)
+  const NAMES = { k: '검정 펜', b: '파랑 펜', r: '빨강 펜', h: '형광펜' };
+  const WIDTH = 2.6, HL_W = 15, ERASE_R = 14, TAP = 5; // 1000 = 종이 너비
   const NS = 'http://www.w3.org/2000/svg';
   let key = '', ver = '', strokes = [], tool = '', paper = null, svg = null, cur = null, penHot = false, warned = false;
 
@@ -63,6 +63,7 @@
     const el = document.createElementNS(NS, 'path');
     el.setAttribute('d', dOf(s.p, s.dy || 0, s.dx || 0)); el.setAttribute('stroke', COLORS[s.c] || COLORS.k); el.setAttribute('stroke-width', s.w || WIDTH);
     el.setAttribute('fill', 'none'); el.setAttribute('stroke-linecap', 'round'); el.setAttribute('stroke-linejoin', 'round');
+    if (s.c === 'h') { el.setAttribute('stroke-opacity', '0.42'); el.style.mixBlendMode = 'multiply'; el.dataset.hl = '1'; }
     return el;
   }
   function draw() { // 크기 · 앵커 위치를 다시 재서 모두 그림 (채점 · 화면 회전 · 줄 바뀜 뒤)
@@ -70,7 +71,7 @@
     const w = paper.offsetWidth || 1, h = paper.offsetHeight || 1;
     svg.setAttribute('viewBox', `0 0 1000 ${(1000 * h / w).toFixed(1)}`);
     const list = anchors(); svg.textContent = '';
-    for (const s of strokes) { const o = s.a ? offOf(s.a, list) : [0, 0]; s.dx = s.a && s.x === 1 ? o[0] : 0; s.dy = o[1]; svg.appendChild(s.el = pathEl(s)); }
+    for (const s of strokes.filter(x => x.c === 'h').concat(strokes.filter(x => x.c !== 'h'))) { const o = s.a ? offOf(s.a, list) : [0, 0]; s.dx = s.a && s.x === 1 ? o[0] : 0; s.dy = o[1]; svg.appendChild(s.el = pathEl(s)); }
   }
   function pt(e) { const r = paper.getBoundingClientRect(), kk = 1000 / (r.width || 1); return [(e.clientX - r.left) * kk, (e.clientY - r.top) * kk]; }
 
@@ -87,24 +88,33 @@
   }
 
   const onPaper = (t) => paper && t && (t === paper || paper.contains(t)) && !(t.closest && t.closest('#inkbar'));
+  /* S펜 물리 버튼(옆 단추)을 누른 채 끌면 지우개 (사용자 지시 2026-12-13). 필기를 꺼 둔 상태에서도 된다.
+     브라우저마다 옆 단추는 buttons 2(오른쪽 단추처럼) 또는 지우개 끝은 buttons 32 / button 5 로 온다 */
+  const sideBtn = (e) => e.pointerType === 'pen' && ((e.buttons & 2) || (e.buttons & 32) || e.button === 2 || e.button === 5);
   function down(e) {
-    if (!tool || !onPaper(e.target)) return;
+    if (!onPaper(e.target)) return;
+    const side = sideBtn(e);
+    if (!tool && !side) return;
     if (!(e.pointerType === 'pen' || (e.pointerType === 'mouse' && e.button === 0))) return; // 손가락은 그대로(넘기기 · 답 고르기)
     if (e.pointerType === 'pen') penHot = true;
     e.preventDefault(); e.stopPropagation();
     try { paper.setPointerCapture(e.pointerId); } catch (_) { }
     const p = pt(e);
-    if (tool === 'e' || (e.buttons & 32) || (e.pointerType === 'pen' && (e.buttons & 2))) { // 지우개 · 펜 지우개 끝 · S펜 옆 단추
+    if (tool === 'e' || side) { // 지우개 단추 · S펜 옆 단추 · 펜 지우개 끝
       cur = { erase: true, id: e.pointerId, hit: eraseAt(p[0], p[1]) }; return;
     }
     const [a, top, left] = anchorAt(p[1], anchors()), dx = a ? left : 0;
-    cur = { c: tool, w: WIDTH, a, x: a ? 1 : 0, dx, dy: top, p: [[p[0] - dx, p[1] - top]], id: e.pointerId, target: e.target, x0: p[0], y0: p[1], far: 0 };
-    cur.el = pathEl(cur); svg.appendChild(cur.el);
+    cur = { c: tool, w: tool === 'h' ? HL_W : WIDTH, a, x: a ? 1 : 0, dx, dy: top, p: [[p[0] - dx, p[1] - top]], id: e.pointerId, target: e.target, x0: p[0], y0: p[1], far: 0 };
+    cur.el = pathEl(cur); if (tool === 'h') svg.insertBefore(cur.el, svg.querySelector('path:not([data-hl])')); else svg.appendChild(cur.el);
   }
   function move(e) {
     if (!cur || e.pointerId !== cur.id) return;
     e.preventDefault();
     const evs = (e.getCoalescedEvents && e.getCoalescedEvents()) || []; const list = evs.length ? evs : [e];
+    if (!cur.erase && sideBtn(e)) { // 긋다가 옆 단추를 누르면: 지금까지 그은 것은 남기고 지우개로 바꿈
+      if (cur.p.length > 1) { strokes.push({ c: cur.c, w: cur.w, a: cur.a, x: cur.x, p: cur.p.map(q => [Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10]), dx: cur.dx, dy: cur.dy, el: cur.el }); save(); } else cur.el.remove();
+      cur = { erase: true, id: cur.id, hit: false };
+    }
     if (cur.erase) { for (const ev of list) { const p = pt(ev); cur.hit = eraseAt(p[0], p[1]) || cur.hit; } return; }
     for (const ev of list) {
       const p = pt(ev), q = [p[0] - cur.dx, p[1] - cur.dy], l = cur.p[cur.p.length - 1];
@@ -130,13 +140,14 @@
     if (!tool || !onPaper(e.target)) return;
     if (penHot || Array.from(e.touches || []).some(t => t.touchType === 'stylus')) e.preventDefault();
   }
-  function ctx(e) { if (tool && onPaper(e.target) && (penHot || cur)) e.preventDefault(); } // S펜 옆 단추 · 길게 누르기 메뉴
+  let penSeen = 0; addEventListener('pointerdown', (e) => { if (e.pointerType === 'pen') penSeen = Date.now(); }, true);
+  function ctx(e) { if (onPaper(e.target) && (penHot || cur || (Date.now() - penSeen < 1500 && (tool || e.button === 2)))) e.preventDefault(); } // S펜 옆 단추 · 길게 누르기 메뉴
 
   function setTool(t) {
     const again = tool === t;
     if (t === 'e' && again) { if (strokes.length && confirm('이 학습지의 필기를 모두 지울까요?')) WsInk.clear(); }
     else tool = again ? '' : t;
-    document.body.classList.remove('ink-k', 'ink-b', 'ink-r', 'ink-e', 'ink-on');
+    document.body.classList.remove('ink-k', 'ink-b', 'ink-r', 'ink-h', 'ink-e', 'ink-on');
     if (tool) document.body.classList.add('ink-' + tool, 'ink-on');
     document.querySelectorAll('#inkbar button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === (tool || 'off'))));
     try { sessionStorage.setItem('wsink:tool', tool); } catch (_) { }
@@ -148,6 +159,7 @@
     el.innerHTML =
       `<button type="button" data-t="off" title="필기 끄기 — 펜으로도 빈칸 · 보기를 누름" aria-label="필기 끄기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1.5v-2a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v4.5a5.5 5.5 0 0 1-5.5 5.5h-1.2a5 5 0 0 1-4-2l-2.7-3.6a1.5 1.5 0 0 1 2.3-1.9L8 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` +
       ['k', 'b', 'r'].map(c => `<button type="button" data-t="${c}" title="${NAMES[c]}" aria-label="${NAMES[c]}" class="pen">${pen(COLORS[c])}</button>`).join('') +
+      `<button type="button" data-t="h" title="형광펜 — 글자 위에 칠해도 글자가 보임" aria-label="형광펜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h8" stroke="#facc15" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M14.6 3.6l5.8 5.8-7.6 7.6-3.4.6-2.4-2.4.6-3.4z" fill="#fde047" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 15l-2 2 2 2h3l1-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>` +
       `<button type="button" data-t="e" title="지우개 — 닿은 획을 지움 · 한 번 더 누르면 전체 지우기" aria-label="지우개"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4a1.6 1.6 0 0 1 0 2.3L11 19.3H7.2l-3-3a1.6 1.6 0 0 1 0-2.3L13.2 4.5a1.6 1.6 0 0 1 2.3 0z" fill="#f9a8d4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 9.3l6.2 6.2M11 19.3h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
     el.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) setTool(b.dataset.t === 'off' ? '' : b.dataset.t); });
     document.body.appendChild(el);
@@ -170,6 +182,10 @@
         addEventListener('touchmove', touch, { capture: true, passive: false });
         addEventListener('contextmenu', ctx, true);
         addEventListener('input', () => { if (!cur) requestAnimationFrame(draw); }, true); // 빈칸에 긴 답을 써서 줄이 바뀌면 다시 맞춤
+        // 인쇄: 종이 여백 · 글자 크기 · 쪽 나눔이 바뀌므로 인쇄 배치에서 앵커 위치를 다시 잰다 (beforeprint 는 아직 화면 배치일 수 있어 print 미디어 변화도 함께)
+        const re = () => { if (!cur) draw(); };
+        addEventListener('beforeprint', re); addEventListener('afterprint', re);
+        try { matchMedia('print').addEventListener('change', re); } catch (_) { }
         let t0 = ''; try { t0 = sessionStorage.getItem('wsink:tool') || ''; } catch (_) { }
         setTool(t0);
       }
