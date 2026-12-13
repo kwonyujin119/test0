@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-12-13T00:30:00.000Z",
- "modified": "2026-12-13T00:30:00.000Z",
+ "modified": "2026-12-13T01:30:00.000Z",
  "colors": {
   "bg": "#F4F5F7",
   "fg": "#374151",
@@ -11767,5 +11767,347 @@
  ],
  "quizMode": "study",
  "quizNote": "Grammar in Use Intermediate 수준과 범위에 맞춰 새로 만든 문항입니다(교재 문항을 옮긴 것이 아님).",
- "nextDeck": "403"
+ "nextDeck": "403",
+ "format": "a4",
+ "worksheet": {
+  "kicker": "영어 문법 학습지 ① · 진단 결과 1순위 약점",
+  "title": "시간의 기준점 — 과거 · 현재완료 · 과거완료 · 과거진행",
+  "subtitle": "핵심 정리 → 연습 A(빈칸 12) → 연습 B(복습 6) → 연습 C(고쳐 쓰기 4) · 약 25분",
+  "minutes": 25,
+  "note": "Grammar in Use Intermediate 수준·범위에 맞춰 새로 만든 문항(교재 문항 아님)",
+  "blocks": [
+   {
+    "t": "box",
+    "tone": "warn",
+    "title": "진단 결과에서 찾은 약점",
+    "html": "① <b>기준 시점</b>: 과거 시점이 있는데 「지금」 형태를 고름 (#4 am walking · #8 has started · #19 has been built)<br>② <b>have + p.p. 묶음</b>: 완료 · 수동 · 후회 형태가 섞임 (#14 · #20)<br>③ <b>비슷한 표현</b>: 추측 must · 과거 습관 used to · 상태동사 진행형 (#13 · #9 · #18)"
+   },
+   {
+    "t": "h",
+    "title": "1. 핵심 정리",
+    "small": "「언제」를 먼저 찾는다"
+   },
+   {
+    "t": "table",
+    "cols": [
+     14,
+     15,
+     39,
+     32
+    ],
+    "rows": [
+     [
+      "시제",
+      "형태",
+      "언제 쓰나 · 신호어",
+      "예문"
+     ],
+     [
+      "<b>과거</b>",
+      "did",
+      "끝난 과거의 한 시점<br>yesterday · ago · in 1890 · last year · when I was …",
+      "I <b>lost</b> my keys yesterday."
+     ],
+     [
+      "<b>현재완료</b>",
+      "have / has + p.p.",
+      "과거 → <b>지금까지</b> 이어짐 (시점 말 없음)<br>since · for · already · yet · ever · so far",
+      "She <b>has lived</b> here since 2019."
+     ],
+     [
+      "<b>과거완료</b>",
+      "had + p.p.",
+      "과거 한 시점보다 <b>더 앞</b><br>when / by the time + 과거",
+      "When we arrived, the film <b>had</b> already <b>started</b>."
+     ],
+     [
+      "<b>과거진행</b>",
+      "was / were + -ing",
+      "과거 한 시점에 <b>하던 중</b><br>while · 하던 중에 짧은 사건이 끼어듦",
+      "While I <b>was walking</b> home, it started to rain."
+     ]
+    ]
+   },
+   {
+    "t": "box",
+    "tone": "note",
+    "title": "판단 순서 3단계",
+    "html": "<b>1. 시점 단서</b> — yesterday · ago · in 2015 · when + 과거 → 과거 쪽 / since · for · so far · ever · yet → 현재완료<br><b>2. 두 사건의 앞뒤</b> — 과거 사건 두 개 중 더 먼저 일어난 쪽 → had + p.p.<br><b>3. 하던 중인가</b> — 과거에 진행 중이던 일 → was / were + -ing, 끼어든 짧은 사건 → 과거"
+   },
+   {
+    "t": "table",
+    "cols": [
+     37,
+     37,
+     26
+    ],
+    "rows": [
+     [
+      "✕ 틀린 문장",
+      "○ 맞는 문장",
+      "이유"
+     ],
+     [
+      "I <s>have seen</s> him yesterday.",
+      "I <b>saw</b> him yesterday.",
+      "yesterday = 끝난 시점"
+     ],
+     [
+      "When I got there, the bus <s>has left</s>.",
+      "When I got there, the bus <b>had left</b>.",
+      "도착보다 더 앞"
+     ],
+     [
+      "While I <s>am walking</s>, it started to rain.",
+      "While I <b>was walking</b>, it started to rain.",
+      "문장이 과거(started)"
+     ],
+     [
+      "I <s>live</s> here since 2020.",
+      "I <b>have lived</b> here since 2020.",
+      "since + 지금까지"
+     ]
+    ]
+   },
+   {
+    "t": "qs",
+    "kind": "fill",
+    "title": "2. 연습 A — 동사 바꿔 쓰기",
+    "part": "A 동사 바꿔 쓰기",
+    "desc": "( ) 안의 말을 알맞은 형태로 빈칸에 쓰세요. 축약형(haven't, I've)도 정답입니다.",
+    "items": [
+     {
+      "q": "I ___ him three days ago.",
+      "hint": "meet",
+      "answers": [
+       "met"
+      ],
+      "exp": "ago = 끝난 과거 시점 → 과거.",
+      "trap": "ago + 현재완료 ✕"
+     },
+     {
+      "q": "I ___ him since last year.",
+      "hint": "not / see",
+      "answers": [
+       "haven't seen",
+       "have not seen"
+      ],
+      "exp": "since + 지금까지 → 현재완료."
+     },
+     {
+      "q": "When I got to the station, the train ___.",
+      "hint": "already / leave",
+      "answers": [
+       "had already left"
+      ],
+      "exp": "도착(과거)보다 더 앞 → had + p.p.",
+      "trap": "has already left = 지금 기준"
+     },
+     {
+      "q": "I ___ TV when the phone rang.",
+      "hint": "watch",
+      "answers": [
+       "was watching"
+      ],
+      "exp": "전화가 울릴 때 하던 중 → 과거진행."
+     },
+     {
+      "q": "___ to Jeju?",
+      "hint": "you / ever / be",
+      "answers": [
+       "have you ever been"
+      ],
+      "exp": "ever = 지금까지의 경험 → 현재완료. 「가 본 적」 = have been to."
+     },
+     {
+      "q": "She ___ in Seoul for five years, but now she lives in Busan.",
+      "hint": "live",
+      "answers": [
+       "lived"
+      ],
+      "exp": "지금은 부산 → 서울 5년은 끝난 일 → 과거.",
+      "trap": "for 만 보고 현재완료"
+     },
+     {
+      "q": "By the time the police came, the thief ___ away.",
+      "hint": "run",
+      "answers": [
+       "had run",
+       "had already run"
+      ],
+      "exp": "by the time + 과거 → 그보다 앞선 일은 had + p.p."
+     },
+     {
+      "q": "I ___ this book twice so far.",
+      "hint": "read",
+      "answers": [
+       "have read",
+       "'ve read"
+      ],
+      "exp": "so far(지금까지) → 현재완료."
+     },
+     {
+      "q": "While she ___ dinner, she cut her finger.",
+      "hint": "cook",
+      "answers": [
+       "was cooking"
+      ],
+      "exp": "while + 하던 중 → 과거진행."
+     },
+     {
+      "q": "It was my first flight. I ___ on a plane before.",
+      "hint": "never / be",
+      "answers": [
+       "had never been"
+      ],
+      "exp": "첫 비행(과거) 이전까지의 경험 → 과거완료.",
+      "trap": "have never been = 지금까지"
+     },
+     {
+      "q": "How long ___ each other? (지금도 친구)",
+      "hint": "you / know",
+      "answers": [
+       "have you known"
+      ],
+      "exp": "지금까지 이어진 기간 → 현재완료. know 는 진행형 ✕."
+     },
+     {
+      "q": "He said he ___ the film before, so he didn't want to see it again.",
+      "hint": "see",
+      "answers": [
+       "had seen",
+       "had already seen"
+      ],
+      "exp": "said(과거)보다 먼저 본 것 → had seen."
+     }
+    ]
+   },
+   {
+    "t": "qs",
+    "kind": "mc",
+    "title": "3. 연습 B — 복습 (진단에서 틀린 유형)",
+    "part": "B 복습",
+    "desc": "알맞은 것을 고르세요.",
+    "items": [
+     {
+      "q": "My grandfather ___ smoke, but he stopped years ago.",
+      "opts": [
+       "was smoking",
+       "used to",
+       "is used to",
+       "has smoked"
+      ],
+      "ans": 1,
+      "exp": "예전에 하던 습관(지금은 안 함) → used to + 동사원형. (진단 #9)",
+      "trap": "be used to -ing = 익숙하다"
+     },
+     {
+      "q": "She's been working since 6 a.m. She ___ be exhausted.",
+      "opts": [
+       "should",
+       "must",
+       "can",
+       "has to"
+      ],
+      "ans": 1,
+      "exp": "틀림없이 ~일 것이다 → must. (진단 #13)",
+      "trap": "should = ~해야 한다"
+     },
+     {
+      "q": "This castle ___ in the 14th century.",
+      "opts": [
+       "built",
+       "has been built",
+       "was built",
+       "is building"
+      ],
+      "ans": 2,
+      "exp": "지어지는 대상 → 수동, 14세기(끝난 과거) → was built. (진단 #19)"
+     },
+     {
+      "q": "Look! The window ___. Who did it?",
+      "opts": [
+       "has broken",
+       "has been broken",
+       "broke",
+       "was breaking"
+      ],
+      "ans": 1,
+      "exp": "깨지는 대상 → 수동, 지금 결과가 보임 → has been broken. (진단 #20)",
+      "trap": "has broken = 창문이 무언가를 깼다"
+     },
+     {
+      "q": "I wish I ___ how to swim.",
+      "opts": [
+       "know",
+       "knew",
+       "am knowing",
+       "will know"
+      ],
+      "ans": 1,
+      "exp": "지금 이루어지지 않은 바람 → wish + 과거. know 는 진행형 ✕. (진단 #18)"
+     },
+     {
+      "q": "I failed the test. I ___ more carefully.",
+      "opts": [
+       "should read",
+       "had to read",
+       "should have read",
+       "must read"
+      ],
+      "ans": 2,
+      "exp": "과거에 안 한 일의 후회 → should have + p.p. (진단 #14)",
+      "trap": "had to = 실제로 해야만 했다"
+     }
+    ]
+   },
+   {
+    "t": "qs",
+    "kind": "fix",
+    "title": "4. 연습 C — 틀린 곳 고쳐 쓰기",
+    "part": "C 고쳐 쓰기",
+    "desc": "틀린 부분을 고쳐 문장 전체를 다시 쓰세요.",
+    "items": [
+     {
+      "q": "I have seen him yesterday.",
+      "answers": [
+       "I saw him yesterday."
+      ],
+      "exp": "yesterday → 과거 saw."
+     },
+     {
+      "q": "When I got there, the bus has left.",
+      "answers": [
+       "When I got there, the bus had left.",
+       "When I got there, the bus had already left."
+      ],
+      "exp": "도착보다 앞 → had left."
+     },
+     {
+      "q": "I live here since 2020.",
+      "answers": [
+       "I have lived here since 2020.",
+       "I've lived here since 2020.",
+       "I have been living here since 2020.",
+       "I've been living here since 2020."
+      ],
+      "exp": "since → 현재완료(또는 현재완료진행)."
+     },
+     {
+      "q": "While I am walking home, it started to rain.",
+      "answers": [
+       "While I was walking home, it started to rain."
+      ],
+      "exp": "문장이 과거 → 과거진행 was walking."
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "tone": "tip",
+    "title": "한 장 정리",
+    "html": "<b>과거</b> yesterday · ago · in 2015 → did &nbsp;|&nbsp; <b>현재완료</b> since · for · so far · ever → have + p.p.<br><b>과거완료</b> when / by the time + 과거, 그보다 앞 → had + p.p. &nbsp;|&nbsp; <b>과거진행</b> while · 하던 중 → was + -ing<br><b>함정</b> 과거 시점 + 현재완료 ✕ · know / understand 진행형 ✕"
+   }
+  ]
+ }
 }

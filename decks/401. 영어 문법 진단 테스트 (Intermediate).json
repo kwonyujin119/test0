@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-12-12T17:30:00.000Z",
- "modified": "2026-12-12T17:30:00.000Z",
+ "modified": "2026-12-13T01:30:00.000Z",
  "colors": {
   "bg": "#F4F5F7",
   "fg": "#374151",
@@ -17222,5 +17222,445 @@
  ],
  "quizMode": "study",
  "quizNote": "Grammar in Use Intermediate 수준과 범위에 맞춰 새로 만든 문항입니다(교재 문항을 옮긴 것이 아님).",
- "nextDeck": "402"
+ "nextDeck": "402",
+ "format": "a4",
+ "worksheet": {
+  "kicker": "영어 문법 · Grammar in Use Intermediate 수준",
+  "title": "진단 테스트",
+  "subtitle": "30문항 · 8개 영역 · 약 15분 · 약점을 찾아 진도를 짭니다",
+  "minutes": 15,
+  "note": "Grammar in Use Intermediate 수준·범위에 맞춰 새로 만든 문항(교재 문항 아님)",
+  "blocks": [
+   {
+    "t": "box",
+    "tone": "tip",
+    "title": "푸는 방법",
+    "html": "알맞은 것을 고르세요 · 헷갈리면 오른쪽 <b>확실하지 않음</b>에 체크 · 다 풀면 위의 <b>[채점하기]</b> → <b>[결과 복사]</b> → Claude 에게 붙여 넣기"
+   },
+   {
+    "t": "qs",
+    "kind": "mc",
+    "title": "A · 시제",
+    "part": "Part A · 시제",
+    "items": [
+     {
+      "q": "Water ___ at 100°C.",
+      "opts": [
+       "is boiling",
+       "boils",
+       "boil",
+       "has boiled"
+      ],
+      "ans": 1,
+      "exp": "항상 사실인 것(과학적 사실)은 현재시제.",
+      "trap": "지금 끓는 중이 아님 → is boiling 아님"
+     },
+     {
+      "q": "Listen! Someone ___ at the door.",
+      "opts": [
+       "knocks",
+       "is knocking",
+       "knocked",
+       "has knocked"
+      ],
+      "ans": 1,
+      "exp": "Listen! = 지금 일어나는 일 → 현재진행형.",
+      "trap": ""
+     },
+     {
+      "q": "Sorry, I ___ what you mean.",
+      "opts": [
+       "am not understanding",
+       "don't understand",
+       "not understand",
+       "doesn't understand"
+      ],
+      "ans": 1,
+      "exp": "understand · know · want 같은 상태동사는 진행형을 거의 쓰지 않음.",
+      "trap": "상태동사 + -ing"
+     },
+     {
+      "q": "While I ___ home, it started to rain.",
+      "opts": [
+       "walked",
+       "was walking",
+       "have walked",
+       "am walking"
+      ],
+      "ans": 1,
+      "exp": "진행 중이던 긴 동작(과거진행) + 끼어든 짧은 사건(과거).",
+      "trap": ""
+     },
+     {
+      "q": "I ___ my keys yesterday.",
+      "opts": [
+       "have lost",
+       "lost",
+       "had lost",
+       "was losing"
+      ],
+      "ans": 1,
+      "exp": "yesterday 처럼 끝난 과거 시점이 있으면 과거시제.",
+      "trap": "yesterday + 현재완료 ✕"
+     },
+     {
+      "q": "She ___ in Busan since 2019.",
+      "opts": [
+       "lives",
+       "lived",
+       "has lived",
+       "is living"
+      ],
+      "ans": 2,
+      "exp": "since + 시작점 → 과거부터 지금까지: 현재완료.",
+      "trap": "한국어 「살고 있다」에 끌려 현재형"
+     },
+     {
+      "q": "You look tired. ___ all day?",
+      "opts": [
+       "Did you work",
+       "Are you working",
+       "Have you been working",
+       "Had you worked"
+      ],
+      "ans": 2,
+      "exp": "지금 결과(피곤함)를 낳은, 최근까지 계속된 동작 → 현재완료진행.",
+      "trap": ""
+     },
+     {
+      "q": "When we arrived, the film ___.",
+      "opts": [
+       "already started",
+       "has already started",
+       "had already started",
+       "was already starting"
+      ],
+      "ans": 2,
+      "exp": "과거 시점(도착)보다 더 앞선 일 → 과거완료 had + p.p.",
+      "trap": ""
+     },
+     {
+      "q": "I ___ football a lot when I was young, but I don't anymore.",
+      "opts": [
+       "was playing",
+       "used to play",
+       "have played",
+       "am used to playing"
+      ],
+      "ans": 1,
+      "exp": "과거에 하던 습관(지금은 안 함) → used to + 동사원형.",
+      "trap": "be used to -ing = ~에 익숙하다"
+     }
+    ]
+   },
+   {
+    "t": "qs",
+    "kind": "mc",
+    "title": "B · 미래",
+    "part": "Part B · 미래",
+    "items": [
+     {
+      "q": "Look at those dark clouds. It ___.",
+      "opts": [
+       "will rain",
+       "is going to rain",
+       "rains",
+       "is raining"
+      ],
+      "ans": 1,
+      "exp": "지금 보이는 증거로 예측 → be going to.",
+      "trap": ""
+     },
+     {
+      "q": "A: I'm cold.  B: OK, I ___ the window.",
+      "opts": [
+       "close",
+       "am closing",
+       "'ll close",
+       "am going to close"
+      ],
+      "ans": 2,
+      "exp": "말하는 순간 정한 일 → will.",
+      "trap": "미리 정한 계획이면 be going to"
+     }
+    ]
+   },
+   {
+    "t": "qs",
+    "kind": "mc",
+    "title": "C · 조동사",
+    "part": "Part C · 조동사",
+    "items": [
+     {
+      "q": "You ___ pay. The museum is free.",
+      "opts": [
+       "mustn't",
+       "don't have to",
+       "can't",
+       "shouldn't"
+      ],
+      "ans": 1,
+      "exp": "don't have to = 할 필요 없다. mustn't = 하면 안 된다.",
+      "trap": "mustn't 와 don't have to 의 차이"
+     },
+     {
+      "q": "He has been driving for ten hours. He ___ be tired.",
+      "opts": [
+       "can't",
+       "must",
+       "should",
+       "has to"
+      ],
+      "ans": 1,
+      "exp": "강한 추측(틀림없이 ~이다) → must.",
+      "trap": ""
+     },
+     {
+      "q": "I failed the exam. I ___ harder.",
+      "opts": [
+       "should study",
+       "must have studied",
+       "should have studied",
+       "had to study"
+      ],
+      "ans": 2,
+      "exp": "과거에 하지 않은 일에 대한 후회 → should have + p.p.",
+      "trap": "must have p.p. = ~했음이 틀림없다"
+     }
+    ]
+   },
+   {
+    "t": "qs",
+    "kind": "mc",
+    "title": "D · 조건문 · wish",
+    "part": "Part D · 조건문 · wish",
+    "items": [
+     {
+      "q": "If it ___ tomorrow, we'll stay at home.",
+      "opts": [
+       "will rain",
+       "rains",
+       "rained",
+       "would rain"
+      ],
+      "ans": 1,
+      "exp": "현실적 조건(1형): If + 현재시제, will + 동사원형.",
+      "trap": "if 절에 will ✕"
+     },
+     {
+      "q": "If I ___ more time, I would learn Japanese.",
+      "opts": [
+       "have",
+       "will have",
+       "had",
+       "would have"
+      ],
+      "ans": 2,
+      "exp": "지금 사실과 반대(2형): If + 과거, would + 동사원형.",
+      "trap": ""
+     },
+     {
+      "q": "If you had told me, I ___ you.",
+      "opts": [
+       "would help",
+       "will help",
+       "would have helped",
+       "had helped"
+      ],
+      "ans": 2,
+      "exp": "과거 사실과 반대(3형): If + had p.p., would have + p.p.",
+      "trap": ""
+     },
+     {
+      "q": "I wish I ___ the answer.",
+      "opts": [
+       "know",
+       "knew",
+       "will know",
+       "am knowing"
+      ],
+      "ans": 1,
+      "exp": "지금 이루어지지 않은 바람: wish + 과거시제.",
+      "trap": ""
+     }
+    ]
+   },
+   {
+    "t": "qs",
+    "kind": "mc",
+    "title": "E · 수동태 · 간접화법 · 의문문",
+    "part": "Part E · 수동태 · 간접화법 · 의문문",
+    "items": [
+     {
+      "q": "This bridge ___ in 1890.",
+      "opts": [
+       "built",
+       "was built",
+       "has been built",
+       "is built"
+      ],
+      "ans": 1,
+      "exp": "다리는 지어지는 대상 → 수동태, 1890년(과거) → was built.",
+      "trap": ""
+     },
+     {
+      "q": "Oh no! My bike ___!",
+      "opts": [
+       "has stolen",
+       "was stealing",
+       "has been stolen",
+       "is stolen"
+      ],
+      "ans": 2,
+      "exp": "방금 일어나 지금 결과가 있는 일 + 수동 → 현재완료 수동태.",
+      "trap": "has stolen = 자전거가 훔쳤다"
+     },
+     {
+      "q": "Yesterday she said, \"I am busy today.\" → She said that she ___ busy that day.",
+      "opts": [
+       "is",
+       "was",
+       "has been",
+       "will be"
+      ],
+      "ans": 1,
+      "exp": "간접화법에서 말한 때가 지났으면 시제를 한 단계 과거로.",
+      "trap": ""
+     },
+     {
+      "q": "Do you know where ___?",
+      "opts": [
+       "does she live",
+       "she lives",
+       "lives she",
+       "did she live"
+      ],
+      "ans": 1,
+      "exp": "간접의문문(Do you know + 의문사)은 평서문 어순: 의문사 + 주어 + 동사.",
+      "trap": ""
+     }
+    ]
+   },
+   {
+    "t": "qs",
+    "kind": "mc",
+    "title": "F · -ing · to부정사",
+    "part": "Part F · -ing · to부정사",
+    "items": [
+     {
+      "q": "We decided ___ early.",
+      "opts": [
+       "leaving",
+       "to leave",
+       "leave",
+       "left"
+      ],
+      "ans": 1,
+      "exp": "decide · want · plan · hope + to 부정사.",
+      "trap": ""
+     },
+     {
+      "q": "I'm looking forward to ___ you.",
+      "opts": [
+       "see",
+       "seeing",
+       "to see",
+       "be seen"
+      ],
+      "ans": 1,
+      "exp": "look forward to 의 to 는 전치사 → 뒤에 -ing.",
+      "trap": "to 를 부정사로 착각"
+     }
+    ]
+   },
+   {
+    "t": "qs",
+    "kind": "mc",
+    "title": "G · 관사 · 명사 · 관계사",
+    "part": "Part G · 관사 · 명사 · 관계사",
+    "items": [
+     {
+      "q": "___ sun rises in the east.",
+      "opts": [
+       "A",
+       "An",
+       "The",
+       "(관사 없음)"
+      ],
+      "ans": 2,
+      "exp": "하나뿐인 것(the sun, the moon) → the.",
+      "trap": ""
+     },
+     {
+      "q": "Can you give me some ___?",
+      "opts": [
+       "advice",
+       "advices",
+       "an advice",
+       "advise"
+      ],
+      "ans": 0,
+      "exp": "advice 는 셀 수 없는 명사 → 복수형 · a(n) 없음.",
+      "trap": "advise 는 동사"
+     },
+     {
+      "q": "The man ___ car was stolen called the police.",
+      "opts": [
+       "who",
+       "which",
+       "whose",
+       "whom"
+      ],
+      "ans": 2,
+      "exp": "「그 사람의 차」 → 소유격 관계대명사 whose.",
+      "trap": ""
+     }
+    ]
+   },
+   {
+    "t": "qs",
+    "kind": "mc",
+    "title": "H · 형용사 · 부사 · 전치사",
+    "part": "Part H · 형용사 · 부사 · 전치사",
+    "items": [
+     {
+      "q": "This is ___ film I've ever seen.",
+      "opts": [
+       "the better",
+       "the best",
+       "best",
+       "the most good"
+      ],
+      "ans": 1,
+      "exp": "good 의 최상급 = the best (ever seen 과 함께).",
+      "trap": ""
+     },
+     {
+      "q": "She isn't old ___ to drive.",
+      "opts": [
+       "too",
+       "so",
+       "enough",
+       "very"
+      ],
+      "ans": 2,
+      "exp": "형용사 + enough + to 부정사 (enough 는 형용사 뒤).",
+      "trap": "too old to = 너무 늙어서 못 함"
+     },
+     {
+      "q": "I'll see you ___ Monday morning.",
+      "opts": [
+       "in",
+       "at",
+       "on",
+       "by"
+      ],
+      "ans": 2,
+      "exp": "요일(+ 아침·저녁 포함)에는 on.",
+      "trap": "in the morning 과 헷갈림"
+     }
+    ]
+   }
+  ]
+ }
 }
