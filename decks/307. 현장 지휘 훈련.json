@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-12-06T13:00:00.000Z",
- "modified": "2026-12-06T13:00:00.000Z",
+ "modified": "2026-12-13T08:00:00.000Z",
  "footer": {
   "text": "현장 지휘 훈련",
   "num": false,
@@ -25,7 +25,7 @@
  "slides": [
   {
    "id": "fcs01",
-   "notes": "[1분] 현장 지휘 훈련 — 인천 서부산업단지 공장 화재(SCN-01).\n「예고 영상 보기」: 약 1분 예고(v.opening). 「훈련 시작」: 현장 지휘 훈련 본편(v.b6).\n두 버튼 모두 새 창으로 열립니다. 소리를 켜고 시작하세요.",
+   "notes": "[1분] 현장 지휘 훈련 — 인천 서부산업단지 공장 화재(SCN-01).\n「예고편」: 약 1분 40초 오프닝(고도화 v2).\n「훈련 시작 · 기본편」: 보기 없이 클릭만으로 장면 진행.\n「훈련 시작 · 심화편」: 판단 보기를 고르는 본편(v.b6).\n모두 새 창으로 열립니다. 소리를 켜고 시작하세요.",
    "elements": [
     {
      "id": "fc0001",
@@ -138,7 +138,7 @@
      "w": 1400,
      "h": 120,
      "role": "text",
-     "html": "인천 서부산업단지 공장 화재<br>예고 영상으로 상황을 보고, 훈련에서 직접 지휘합니다",
+     "html": "인천 서부산업단지 공장 화재<br>예고편으로 상황을 보고, 훈련에서 직접 지휘합니다",
      "style": {
       "fontSize": 38,
       "color": "#E8ECF4",
@@ -155,10 +155,10 @@
      "type": "text",
      "x": 120,
      "y": 720,
-     "w": 620,
+     "w": 300,
      "h": 110,
      "role": "text",
-     "html": "<a href=\"https://kwonyujin119.github.io/test0/sim/field-command/opening.html\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:rgba(232,236,244,.12);color:#E8ECF4;text-decoration:none;font-weight:900;padding:18px 40px;border-radius:999px;box-shadow:inset 0 0 0 2px #E8ECF4\">▶ 예고 영상 보기</a>",
+     "html": "<a href=\"https://kwonyujin119.github.io/test0/sim/field-command/opening.html\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:rgba(232,236,244,.12);color:#E8ECF4;box-shadow:inset 0 0 0 2px #E8ECF4;text-decoration:none;font-weight:900;padding:18px 40px;border-radius:999px\">▶ 예고편</a>",
      "style": {
       "fontSize": 38,
       "color": "#E8ECF4",
@@ -173,12 +173,32 @@
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 700,
+     "x": 410,
      "y": 720,
-     "w": 700,
+     "w": 480,
      "h": 110,
      "role": "text",
-     "html": "<a href=\"https://kwonyujin119.github.io/test0/sim/field-command/b6.html\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#FF8A4C;color:#1A0C04;text-decoration:none;font-weight:900;padding:18px 40px;border-radius:999px;box-shadow:0 10px 30px rgba(255,138,76,.45)\">▶ 훈련 시작</a>",
+     "html": "<a href=\"https://kwonyujin119.github.io/test0/sim/field-command/basic.html\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#FF8A4C;color:#1A0C04;box-shadow:0 10px 30px rgba(255,138,76,.45);text-decoration:none;font-weight:900;padding:18px 40px;border-radius:999px\">▶ 훈련 시작 · 기본편</a>",
+     "style": {
+      "fontSize": 38,
+      "color": "#1A0C04",
+      "bold": true,
+      "lineHeight": 1.2
+     }
+    },
+    {
+     "id": "fc0010",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 880,
+     "y": 720,
+     "w": 520,
+     "h": 110,
+     "role": "text",
+     "html": "<a href=\"https://kwonyujin119.github.io/test0/sim/field-command/b6.html\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#FF8A4C;color:#1A0C04;box-shadow:0 10px 30px rgba(255,138,76,.45);text-decoration:none;font-weight:900;padding:18px 40px;border-radius:999px\">▶ 훈련 시작 · 심화편</a>",
      "style": {
       "fontSize": 38,
       "color": "#1A0C04",
@@ -198,7 +218,7 @@
      "w": 1500,
      "h": 90,
      "role": "text",
-     "html": "새 창으로 열립니다 · 소리를 켜고 보세요 · 휴대폰도 같은 주소<br>훈련 화면의 「전체 화면으로 보기」로 화면을 꽉 채울 수 있습니다",
+     "html": "기본편: 보기 없이 누르기만 하면 다음 장면으로 · 심화편: 보기를 골라 직접 판단<br>새 창으로 열립니다 · 소리를 켜고 보세요 · 휴대폰도 같은 주소",
      "style": {
       "fontSize": 24,
       "color": "#9AA3B2",
