@@ -226,30 +226,40 @@
     'h · box · table 의 글은 한국어. 굵게는 <b>만 쓴다. title 에는 번호를 넣지 않는다(예: "조동사로 추측하기 — must · can\'t · might").',
     'glossary: 이 학습지 영어 문장에 나오는 내용어 · 숙어를 모두(아주 흔한 기능어 the · a · I · to 등 제외) term · meaning 으로 쓴다. meaning 은 그 문장에서의 한국어 뜻만. 문법 규칙 · 신호어 설명 · 활용 설명(+ -ing, 현재완료와 함께, 과거분사, 시제 등)은 절대 쓰지 않는다 — 답이 되기 때문. 시제 · 수동 형태 자체(had left 등)는 넣지 않는다.',
   ].join('\n');
-  function strip(h) { return String(h == null ? '' : h).replace(/<(?!\/?b>)[^>]*>/gi, ''); } // <b> 만 남김
+  /* 주의: strip 은 소독기가 아님 — 학습지 화면이 rich()(허용 태그만 다시 만듦) · esc 로 그리므로 안전. 이 값을 innerHTML 에 그대로 넣지 말 것 */
+  function strip(h) { return String(h == null ? '' : h).replace(/<(?!\/?b>)[^>]*>/gi, ''); } // <b> 만 남김 (rich 로 그리는 q · exp · trap · desc · box · 표 칸)
+  function bare(h) { return String(h == null ? '' : h).replace(/<[^>]*>/g, '').trim(); } // 태그 모두 지움 (esc 로 그리는 칸 · 채점에 쓰는 답)
+  const cut = (s, n) => Array.from(s).slice(0, n).join(''); // 이모지가 반으로 잘리지 않게
   function checkSheet(w) {
-    const out = { kicker: strip(w.kicker).slice(0, 80), title: strip(w.title).slice(0, 80), subtitle: strip(w.subtitle).slice(0, 120), minutes: Math.max(5, Math.min(60, +w.minutes || 25)), note: strip(w.note).slice(0, 160), blocks: [], glossary: {} };
+    const out = { kicker: cut(bare(w.kicker), 80), title: cut(bare(w.title), 80), subtitle: cut(bare(w.subtitle), 120), minutes: Math.max(5, Math.min(60, +w.minutes || 25)), note: cut(bare(w.note), 160), blocks: [], glossary: {} };
     let n = 0, dropped = 0;
     for (const b of w.blocks || []) {
       if (b.t === 'qs') {
         const kind = ['fill', 'mc', 'fix'].includes(b.kind) ? b.kind : 'fill';
         const items = (b.items || []).filter(it => {
           if (!it || !it.q || !it.exp) return false;
-          if (kind === 'mc') return Array.isArray(it.opts) && it.opts.length === 4 && Number.isInteger(it.ans) && it.ans >= 0 && it.ans < 4;
-          if (!Array.isArray(it.answers) || !it.answers.filter(Boolean).length) return false;
-          if (kind === 'fill') return (String(it.q).match(/___/g) || []).length === 1;
+          if (kind === 'mc') { const o = Array.isArray(it.opts) ? it.opts.map(x => bare(x).toLowerCase()) : []; return o.length === 4 && o.every(Boolean) && new Set(o).size === 4 && Number.isInteger(it.ans) && it.ans >= 0 && it.ans < 4; }
+          if (!Array.isArray(it.answers) || !it.answers.map(bare).filter(Boolean).length) return false;
+          if (kind === 'fill') return (String(it.q).match(/_{3,}/g) || []).length === 1;
           return true;
-        }).map(it => { const o = { q: strip(it.q), exp: strip(it.exp) }; if (it.hint) o.hint = strip(it.hint); if (it.trap) o.trap = strip(it.trap); if (kind === 'mc') { o.opts = it.opts.map(strip); o.ans = it.ans; } else o.answers = it.answers.filter(Boolean).map(strip); return o; });
+        }).map(it => { const o = { q: strip(it.q).replace(/_{3,}/g, '___'), exp: strip(it.exp) }; if (it.hint) o.hint = bare(it.hint); if (it.trap) o.trap = strip(it.trap); if (kind === 'mc') { o.opts = it.opts.map(bare); o.ans = it.ans; } else o.answers = it.answers.map(bare).filter(Boolean); return o; });
         dropped += (b.items || []).length - items.length; n += items.length;
-        if (items.length) out.blocks.push({ t: 'qs', kind, title: strip(b.title) || '연습', small: b.small ? strip(b.small) : undefined, desc: b.desc ? strip(b.desc) : undefined, part: b.part ? strip(b.part) : undefined, pb: !!b.pb, items });
+        if (items.length) out.blocks.push({ t: 'qs', kind, title: bare(b.title) || '연습', small: b.small ? bare(b.small) : undefined, desc: b.desc ? strip(b.desc) : undefined, part: b.part ? bare(b.part) : undefined, pb: !!b.pb, items });
       } else if (b.t === 'table') {
         if (Array.isArray(b.rows) && b.rows.length) out.blocks.push({ t: 'table', rows: b.rows.map(r => (r || []).map(strip)), cols: Array.isArray(b.cols) ? b.cols : undefined });
-      } else if (b.t === 'box') out.blocks.push({ t: 'box', tone: ['tip', 'warn', 'note'].includes(b.tone) ? b.tone : 'note', title: b.title ? strip(b.title) : undefined, html: strip(b.html) });
-      else if (b.t === 'h') out.blocks.push({ t: 'h', title: strip(b.title), small: b.small ? strip(b.small) : undefined, desc: b.desc ? strip(b.desc) : undefined, pb: !!b.pb });
+      } else if (b.t === 'box') out.blocks.push({ t: 'box', tone: ['tip', 'warn', 'note'].includes(b.tone) ? b.tone : 'note', title: b.title ? bare(b.title) : undefined, html: strip(b.html) });
+      else if (b.t === 'h') out.blocks.push({ t: 'h', title: bare(b.title), small: b.small ? bare(b.small) : undefined, desc: b.desc ? strip(b.desc) : undefined, pb: !!b.pb });
       else if (b.t === 'pagebreak') out.blocks.push({ t: 'pagebreak' });
     }
     let gdrop = 0;
-    for (const g of w.glossary || []) { const k = String(g.term || '').trim().toLowerCase(), v = String(g.meaning || '').trim(); if (!k || !v) continue; if (GRAMMAR_HINT.test(v)) { gdrop++; continue; } out.glossary[k] = v.slice(0, 80); }
+    // 답이 새지 않게: 문법 설명이 든 뜻, 정답과 같은 낱말, 정답 속 여러 낱말 묶음(had left 같은 시제 형태)은 뺌
+    const keys = []; for (const b of out.blocks) if (b.t === 'qs') for (const it of b.items) (it.answers || [it.opts[it.ans]]).forEach(a => keys.push(' ' + a.toLowerCase().replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' '));
+    for (const g of w.glossary || []) {
+      const k = bare(g.term).toLowerCase(), v = bare(g.meaning); if (!k || !v) continue;
+      const pad = ' ' + k + ' ', leak = keys.some(a => a.trim() === k || (k.includes(' ') && a.includes(pad)));
+      if (GRAMMAR_HINT.test(v) || leak) { gdrop++; continue; }
+      out.glossary[k] = cut(v, 80);
+    }
     return { sheet: out, count: n, dropped, gdrop };
   }
   async function nextSheet(W, Q, ctx, analysis, onTick) {

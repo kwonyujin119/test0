@@ -71,6 +71,12 @@ ol.qs { list-style:none; padding:0; margin:4px 0 6px; }
 .result .big { font-size:16pt; font-weight:800; color:#111827; }
 .result table { font-size:9.5pt; border-collapse:collapse; margin-top:4px; }
 .result td { padding:1px 10px 1px 0; }
+.draftbar { max-width:210mm; margin:16px auto 0; background:#fff7ed; border:2px solid #f59e0b; border-radius:12px; padding:12px 16px; color:#111827; font-size:14px; line-height:1.6; }
+.draftbar .ds { color:#6b4f1d; font-size:13px; }
+.draftbar .db { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; align-items:center; }
+.draftbar .dg { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; margin-top:6px; }
+.draftans { margin-top:6px; padding:6px 10px; background:#fff7ed; border-left:3px solid #f59e0b; font-size:9.5pt; color:#3f2d0c; }
+@media print { .draftbar { display:none; } }
 .key { margin-top:14px; display:none; }
 .key.show { display:block; }
 .key ol { columns:2; font-size:9pt; padding-left:18px; }
@@ -209,6 +215,7 @@ const yourText = (q, v) => v == null || v === '' ? '안 풂' : q.kind === 'mc' ?
 
 async function load() {
   if (!DECK) throw new Error('교안 이름이 없습니다');
+  if (DRAFT) { const dr = draftGet(); if (dr && dr.deck && dr.deck.title === DECK) { if (typeof API !== 'undefined') await API.init(); return dr.deck; } throw new Error('이 초안은 이 기기에 없습니다 (확정 저장했거나 버렸거나, 다른 기기에서 만든 초안)'); }
   if (typeof API !== 'undefined') {
     await API.init();
     if (typeof FolderLock !== 'undefined') { const lk = await FolderLock.blocked(DECK); if (lk) { document.body.innerHTML = FolderLock.screen(lk); throw Object.assign(new Error(''), { quiet: true }); } }
@@ -270,6 +277,7 @@ function render() {
     `<div class="foot"><span>${esc(w.note || '')}</span><span>${esc(DECK)}</span></div></div>`;
   $('root').innerHTML = html;
   bind(); showResult();
+  if (DRAFT) draftPaint(); // 초안: 문항마다 정답 · 풀이 · 확정 저장
   if (window.WsDict) WsDict.mount($('paper'), W.glossary); // 단어 · 숙어 뜻 창(밑줄은 필기 층보다 먼저)
   if (window.WsInk) WsInk.mount($('paper'), DECK, VER); // S펜 필기 층(종이를 다시 그릴 때마다 다시 붙임)
 }
@@ -377,7 +385,7 @@ function aiPaint() {
   const old = box.querySelector('.wsai-wrap'); if (old) old.remove();
   const w = document.createElement('div'); w.className = 'wsai-wrap';
   const has = WsAI.hasKey();
-  w.innerHTML = `<div class="wsai-bar">${has ? `<button class="btn" type="button" id="aiRun">${aiBusy ? 'Claude 가 분석하는 중…' : st.ai ? 'Claude 로 다시 분석' : 'Claude 분석 (약점 · 직접 쓴 답 판정)'}</button><button class="btn ghost" type="button" id="aiNext">${nextBusy || '다음 학습지 만들기 (Claude)'}</button><button class="lnk" type="button" id="aiKey">키 바꾸기 · 지우기</button>` :`<button class="btn ghost" type="button" id="aiKey">Claude 분석 켜기 — API 키 넣기</button>`}</div>` + WsAI.html(st.ai, Q);
+  w.innerHTML = `<div class="wsai-bar">${has ? `<button class="btn" type="button" id="aiRun">${aiBusy ? 'Claude 가 분석하는 중…' : st.ai ? 'Claude 로 다시 분석' : 'Claude 분석 (약점 · 직접 쓴 답 판정)'}</button>${canRepo() && !DRAFT ? `<button class="btn ghost" type="button" id="aiNext" aria-live="polite">${nextBusy || '다음 학습지 만들기 (Claude)'}</button>` : ''}<button class="lnk" type="button" id="aiKey">키 바꾸기 · 지우기</button>` :`<button class="btn ghost" type="button" id="aiKey">Claude 분석 켜기 — API 키 넣기</button>`}</div>` + WsAI.html(st.ai, Q);
   box.appendChild(w);
   if ($('aiRun')) { $('aiRun').disabled = aiBusy || !!nextBusy; $('aiRun').onclick = aiRun; }
   if ($('aiNext')) { $('aiNext').disabled = aiBusy || !!nextBusy; $('aiNext').onclick = aiNext; }
@@ -394,52 +402,106 @@ async function aiRun() {
   } catch (e) { alert('Claude 분석: ' + WsAI.errText(e)); }
   finally { aiBusy = false; aiLock(false); aiPaint(); }
 }
-/* ---------- 다음 학습지 만들기 (2026-12-13) — Claude 가 채점 결과 · 약점으로 새 학습지를 만들고, 확인한 뒤 새 교안으로 저장해 엶
-   번호: 지금 교안 번호 다음의 비어 있는 번호. 저장: 저장소에 쓸 수 있는 기기면 교안 목록에, 아니면 이 브라우저에만 */
+/* ---------- 다음 학습지 만들기 (2026-12-13) — Claude 가 채점 결과 · 약점으로 새 학습지를 만든다.
+   ① 만들면 이 기기에 「초안」으로만 둔다(wsnext:draft) → ② 초안 화면에서 정답 · 풀이 · 단어장을 교관이 검토 → ③ 「확정 저장」 때만 교안 목록(저장소)에 올림.
+   저장소에 쓸 수 없는 기기(GitHub 연결 없는 학생 기기)에서는 단추를 보이지 않는다. 번호 = 원래 학습지와 같은 백 단위 안의 가장 큰 번호 + 1, 폴더 = 원래 학습지 폴더(잠금 유지) */
 let nextBusy = '';
+const NEXT_KEY = 'wsnext:draft', DRAFT = P.get('draft') === '1';
 const plain = (h) => String(h == null ? '' : h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-async function nextName(title) {
-  const m = /^(\d+)\./.exec(DECK); let n = m ? +m[1] + 1 : 401;
-  let names = []; try { names = (await API.list()).map(x => x.name); } catch (e) { }
-  try { names = names.concat(Object.keys(JSON.parse(localStorage.getItem('gyoan:decks') || '{}'))); } catch (e) { }
-  const used = new Set(names.map(x => (/^(\d+)\./.exec(x) || [])[1]).filter(Boolean).map(Number));
-  while (used.has(n)) n++;
-  return { n, name: (n + '. ' + plain(title)).replace(/[\\/:*?"<>|#%]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90) };
-}
-function nextDeck(sheet, n, name) {
-  const d = JSON.parse(JSON.stringify(DOBJ)), old = W, now = new Date().toISOString();
+const cutName = (s) => Array.from(s.replace(/[\\/:*?"<>|#%]/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, 90).join('').trim();
+const canRepo = () => typeof API !== 'undefined' && (API.mode === 'server' || API.mode === 'local' || (API.mode === 'github' && typeof GH !== 'undefined' && !!GH.token));
+const draftGet = () => { try { return JSON.parse(localStorage.getItem(NEXT_KEY) || 'null'); } catch (e) { return null; } };
+function buildDeck(src, sheet, name) {
+  const d = JSON.parse(JSON.stringify(src)), now = new Date().toISOString();
   const cover = d.slides && d.slides[0] ? d.slides[0] : null; // 표지 한 장만 이어받고 글만 바꿈 (나머지 발표 장은 지난 내용이라 뺌)
   if (cover) {
     const els = cover.elements || [], tt = els.find(e => e.type === 'text' && e.role === 'title');
     if (tt) {
       const [a, ...rest] = plain(sheet.title).split(/\s+[—-]\s+/), sp = /^<span[^>]*>/.exec(tt.html || ''); // 앞부분은 원래 색 강조(그라데이션) 그대로
       tt.html = (sp ? sp[0] + esc(a) + '</span>' : esc(a)) + (rest.length ? '<br>' + esc(rest.join(' — ')) : '');
-      for (const e of els) if (e.type === 'text' && e !== tt && plain(e.html)) e.html = esc(plain(e.y < tt.y ? sheet.kicker : sheet.subtitle)); // 제목 위 = 머리글, 아래 = 설명
+      const txt = els.filter(e => e.type === 'text' && e !== tt && plain(e.html));
+      const above = txt.filter(e => e.y < tt.y).sort((p, q) => q.y - p.y)[0], below = txt.filter(e => e.y > tt.y).sort((p, q) => p.y - q.y)[0]; // 제목 바로 위 = 머리글, 바로 아래 = 설명 (다른 안내 글은 그대로)
+      if (above) above.html = esc(sheet.kicker);
+      if (below) below.html = esc(sheet.subtitle);
     }
-    for (const e of els) if (typeof e.link === 'string' && /[?&]deck=/.test(e.link)) e.link = e.link.replace(/([?&]deck=)[^&#]*/, '$1' + encodeURIComponent(name)); // 「문제 풀기」 단추가 새 교안을 열게
   }
-  Object.assign(d, { title: name, created: now, modified: now, slides: cover ? [cover] : [], worksheet: sheet, nextDeck: String(n + 1), quizNote: sheet.note || d.quizNote });
+  delete d.nextDeck; delete d.nextDeckName;
+  return Object.assign(d, { title: name, created: now, modified: now, slides: cover ? [cover] : [], worksheet: sheet, quizNote: sheet.note || d.quizNote });
+}
+function relink(d, name) { // 「문제 풀기」 단추가 새 학습지를 열게 (quiz.html 은 a4 학습지를 못 읽음)
+  d.title = name;
+  for (const e of (d.slides[0] && d.slides[0].elements) || []) if (typeof e.link === 'string' && /[?&]deck=/.test(e.link)) e.link = 'worksheet.html?deck=' + encodeURIComponent(name);
   return d;
 }
 async function aiNext() {
   if (aiBusy || nextBusy || !W) return;
-  if (!confirm('Claude 가 이 학습지의 ' + (st.ai ? '채점 결과와 약점 분석을' : '채점 결과를') + ' 보고 다음 학습지를 만듭니다.\n1~3분쯤 걸리고, 약 300~800원(추정)이 이 기기의 Claude 키로 나갑니다.\n만든 뒤 저장할지 한 번 더 묻습니다. 만들까요?')) return;
+  const old = draftGet();
+  if (old && old.deck && confirm(`검토하지 않은 초안이 있습니다: ${old.deck.title}\n\n[확인] 그 초안 열기 · [취소] 새로 만들기 (그 초안은 새 것으로 바뀜)`)) { location.href = 'worksheet.html?draft=1&deck=' + encodeURIComponent(old.deck.title); return; }
+  if (!confirm('Claude 가 이 학습지의 ' + (st.ai ? '채점 결과와 약점 분석을' : '채점 결과를') + ' 보고 다음 학습지를 만듭니다.\n1~3분쯤 걸리고, 약 300~1,000원(추정)이 이 기기의 Claude 키로 나갑니다.\n만든 학습지는 먼저 「초안」으로 열립니다. 정답을 검토하고 확정 저장해야 교안 목록에 올라갑니다. 만들까요?')) return;
   nextBusy = 'Claude 가 다음 학습지를 만드는 중… (1~3분)'; aiLock(true); aiPaint();
+  const stay = (e) => { e.preventDefault(); e.returnValue = ''; }; window.addEventListener('beforeunload', stay); // 만드는 중에 나가면 요금만 나감
+  let done = false;
   try {
     const r = await WsAI.nextSheet(W, Q, { your: (q) => yourText(q, st.a[q.n]), ans: (q) => ansText(q), ok: (q) => correct(q, st.a[q.n]), unsure: (q) => st.u[q.n] }, st.ai,
       (chars) => { nextBusy = `Claude 가 만드는 중… ${(chars / 1000).toFixed(1)}천 자`; const b = $('aiNext'); if (b) b.textContent = nextBusy; });
-    const { n, name } = await nextName(r.sheet.title);
-    const repo = API.mode === 'server' || (API.mode === 'github' && typeof GH !== 'undefined' && GH.token);
-    const where = repo ? '교안 목록(저장소) — 다른 기기에서도 보입니다' : '이 기기 브라우저에만 — 저장소 연결이 없는 기기라 다른 기기에서는 안 보입니다';
-    const msg = `다음 학습지를 만들었습니다.\n\n이름: ${name}\n문항: ${r.count}개${r.dropped ? ` (형식이 틀린 ${r.dropped}문항은 뺌)` : ''} · 단어장 ${Object.keys(r.sheet.glossary).length}개\n비용: 약 $${r.cost.toFixed(3)} (추정)\n저장 위치: ${where}\n\n저장하고 열까요?`;
-    if (!confirm(msg)) { toast('저장하지 않았습니다 (만든 내용은 버림)'); return; }
-    const deck = nextDeck(r.sheet, n, name);
-    if (repo || API.mode === 'local') await API.save(name, deck);
-    else { const all = JSON.parse(localStorage.getItem('gyoan:decks') || '{}'); all[name] = deck; localStorage.setItem('gyoan:decks', JSON.stringify(all)); }
-    toast('저장했습니다 — 새 학습지를 엽니다');
-    setTimeout(() => { location.href = 'worksheet.html?deck=' + encodeURIComponent(name); }, 700);
+    const name = cutName('(초안) ' + plain(r.sheet.title));
+    const dr = { from: DECK, at: Date.now(), count: r.count, dropped: r.dropped, gdrop: r.gdrop, cost: r.cost, deck: buildDeck(DOBJ, r.sheet, name) };
+    try { localStorage.setItem(NEXT_KEY, JSON.stringify(dr)); } catch (e) { throw new Error('이 브라우저의 저장 공간이 가득 차 초안을 둘 수 없습니다'); }
+    done = true; window.removeEventListener('beforeunload', stay);
+    location.href = 'worksheet.html?draft=1&deck=' + encodeURIComponent(name);
   } catch (e) { alert('다음 학습지 만들기: ' + WsAI.errText(e)); }
-  finally { nextBusy = ''; aiLock(false); aiPaint(); }
+  finally { window.removeEventListener('beforeunload', stay); if (!done) { nextBusy = ''; aiLock(false); aiPaint(); } } // 성공하면 이동할 때까지 잠금 유지
+}
+/* 초안 화면: 문항마다 정답 · 풀이를 펼쳐 보이고, 확정 저장 · 버리기 */
+function draftPaint() {
+  const dr = draftGet(); if (!DRAFT || !dr) return;
+  for (const q of Q) {
+    const li = $('q' + q.n); if (!li) continue; const d = document.createElement('div'); d.className = 'draftans';
+    d.innerHTML = `<b>정답</b> ${esc(q.kind === 'mc' ? CIRC[q.ans] + ' ' + q.opts[q.ans] : (q.answers || []).join('  /  '))}${q.exp ? `<br><b>풀이</b> ${esc(plain(q.exp))}` : ''}`; li.appendChild(d);
+  }
+  const g = (W.glossary && Object.keys(W.glossary)) || [];
+  const bar = document.createElement('div'); bar.className = 'draftbar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '초안 검토');
+  bar.innerHTML = `<b>검토용 초안 — 아직 교안 목록에 없습니다.</b> Claude 가 만든 정답이 틀릴 수 있습니다. 문항마다 정답 · 풀이를 확인하고 확정하세요.
+    <div class="ds">문항 ${num(dr.count)}개${dr.dropped ? ` (형식이 틀린 ${num(dr.dropped)}문항은 뺌)` : ''} · 단어장 ${g.length}개${dr.gdrop ? ` (답이 새는 ${num(dr.gdrop)}개는 뺌)` : ''} · 비용 약 $${(+dr.cost || 0).toFixed(3)} (추정) · 원래 학습지: ${esc(dr.from)}</div>
+    <details><summary>단어장 보기</summary><div class="dg">${g.map(k => `<span><b>${esc(k)}</b> ${esc(W.glossary[k])}</span>`).join('')}</div></details>
+    <div class="db">${canRepo() ? '<button class="btn" type="button" id="draftSave">확정 저장 — 교안 목록에 올리기</button>' : '<span class="ds">이 기기는 저장소에 쓸 수 없어 확정 저장을 못 합니다 (GitHub 연결된 기기에서 다시 만드세요)</span>'}<button class="btn ghost" type="button" id="draftDrop">초안 버리기</button></div>`;
+  $('root').prepend(bar);
+  if ($('draftSave')) $('draftSave').onclick = draftSave;
+  $('draftDrop').onclick = () => { if (!confirm('이 초안을 버릴까요? (되돌릴 수 없습니다)')) return; localStorage.removeItem(NEXT_KEY); location.href = 'worksheet.html?deck=' + encodeURIComponent(dr.from); };
+}
+const num = (v) => String(Math.max(0, parseInt(v, 10) || 0));
+async function folderInherit(from, name) { // 원래 학습지의 폴더(잠금 포함)를 새 교안에도 — 교안보다 먼저 적어, 잠긴 학습지가 잠깐이라도 공개되지 않게
+  const FILE = 'gyoan-folders.json', LOCAL = 'gyoan:folders:local';
+  let j = null;
+  if (API.mode === 'server') { const r = await fetch('api/folders', { cache: 'no-store' }); if (r.ok) j = await r.json(); else if (r.status !== 404) throw new Error('폴더 정보를 읽지 못했습니다 (' + r.status + ')'); }
+  else if (API.mode === 'github') { const t = await GH.raw(FILE); j = t ? JSON.parse(t) : null; }
+  else j = JSON.parse(localStorage.getItem(LOCAL) || 'null');
+  const fid = j && j.decks && j.decks[from]; if (!fid) return '';
+  j.decks[name] = fid; j.modified = new Date().toISOString();
+  const body = JSON.stringify(j, null, 1);
+  if (API.mode === 'server') { const r = await fetch('api/folders', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body }); if (!r.ok) throw new Error('폴더 정보를 저장하지 못했습니다 (' + r.status + ')'); }
+  else if (API.mode === 'github') await GH.enqueue({ path: FILE, content: body }, { now: true, message: '교안 폴더 정리: 다음 학습지 ' + name });
+  else localStorage.setItem(LOCAL, body);
+  const f = (j.folders || []).find(x => x.id === fid); return f ? f.name : '';
+}
+async function draftSave() {
+  const dr = draftGet(); if (!dr || !canRepo()) return;
+  const b = $('draftSave'), back = () => { b.disabled = false; b.textContent = '확정 저장 — 교안 목록에 올리기'; };
+  b.disabled = true; b.textContent = '저장하는 중…';
+  try {
+    let names; try { names = (await API.list()).map(x => x.name); } catch (e) { throw new Error('교안 목록을 읽지 못해 번호를 정할 수 없습니다 — 잠시 뒤 다시 눌러 주세요 (' + e.message + ')'); }
+    // 번호: 원래 학습지와 같은 백 단위(400번대) 안에서 가장 큰 번호 + 1 — 전체 최대(2027 같은 연도 번호)를 따르면 400번대 묶음이 깨짐
+    const base = +((/^(\d+)\./.exec(dr.from) || [])[1] || 0), lo = Math.floor(base / 100) * 100;
+    const nums = names.map(x => +((/^(\d+)\./.exec(x) || [])[1] || 0));
+    const band = nums.filter(k => k >= lo && k < lo + 100), n = base ? Math.max(base, ...band) + 1 : Math.max(0, ...nums) + 1;
+    const name = cutName(n + '. ' + plain(dr.deck.worksheet.title));
+    if (!confirm(`이 이름으로 교안 목록에 올립니다:\n${name}\n\n정답 · 풀이를 모두 확인했습니까?`)) { back(); return; }
+    const folder = await folderInherit(dr.from, name);
+    await API.save(name, relink(dr.deck, name));
+    localStorage.removeItem(NEXT_KEY);
+    alert(`저장했습니다: ${name}${folder ? `\n폴더: ${folder} (원래 학습지와 같은 폴더 · 잠금 그대로)` : ''}`);
+    location.replace('worksheet.html?deck=' + encodeURIComponent(name));
+  } catch (e) { alert('확정 저장: ' + (e.message || e)); back(); }
 }
 $('print').onclick = () => { document.body.classList.toggle('printkey', $('pkey').checked); window.print(); };
 load().then(d => {
