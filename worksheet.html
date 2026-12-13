@@ -89,7 +89,7 @@ body.ink-on .paper * { -webkit-touch-callout:none; }
 body.ink-k .paper, body.ink-b .paper, body.ink-r .paper, body.ink-h .paper { cursor:crosshair; } body.ink-e .paper { cursor:cell; }
 @media (max-width: 960px) { #inkbar { top:auto; bottom:12px; transform:none; flex-direction:row; right:50%; translate:50% 0; } #inkbar button { width:44px; height:44px; } }
 /* 이어서 풀기 안내 */
-.resume { position:sticky; top:var(--topH, 58px); z-index:4; max-width:210mm; margin:10px auto 0; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:10px 14px;
+.resume { position:relative; z-index:4; max-width:210mm; margin:10px auto 0; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:10px 14px;
   display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font-size:14px; color:#1e3a8a; box-shadow:0 4px 14px rgba(29,78,216,.12); }
 .resume b { font-size:15px; } .resume .sp { flex:1; min-width:160px; } .resume .x { border:0; background:transparent; font-size:20px; color:#64748b; cursor:pointer; padding:0 4px; }
 :root[data-theme="dark"] .resume { background:#172554; border-color:#1e40af; color:#dbeafe; }
@@ -304,23 +304,22 @@ function goPos(id) {
   el.classList.remove('here'); void el.offsetWidth; el.classList.add('here');
 }
 function resumeOffer() {
-  const n = answered(), ink = window.WsInk ? WsInk.count : 0;
-  if (st.graded || (!n && !ink) || !st.pos && !n) return;
+  const n = answered();
+  if (st.graded || !n) return; // 답을 하나 이상 쓴 경우만(이름 · 날짜 필기만 있으면 띄우지 않음)
   const d = st.at ? new Date(st.at).toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
   const box = document.createElement('div'); box.className = 'resume'; box.setAttribute('role', 'status');
-  box.innerHTML = `<span class="sp"><b>이어서 풀기</b> · ${Q.length}문항 중 <b>${n}문항</b> 풀었습니다${ink ? ` · 필기 ${ink}획` : ''}${d ? ` · ${esc(d)} 저장` : ''}</span>` +
+  box.innerHTML = `<span class="sp"><b>이어서 풀기</b> · ${Q.length}문항 중 <b>${n}문항</b> 풀었습니다${d ? ` · ${esc(d)} 이 기기에 저장` : ''}</span>` +
     `<button class="btn" type="button" data-r="go">이어서 풀기</button><button class="btn ghost" type="button" data-r="new">처음부터</button><button class="x" type="button" data-r="x" aria-label="닫기">×</button>`;
-  document.documentElement.style.setProperty('--topH', ((document.querySelector('.top') || { offsetHeight: 50 }).offsetHeight + 6) + 'px');
   $('root').before(box);
   box.onclick = (ev) => {
     const r = ev.target.closest('[data-r]'); if (!r) return;
     if (r.dataset.r === 'go') { box.remove(); goPos(st.pos); }
-    else if (r.dataset.r === 'new') { const ink2 = window.WsInk && WsInk.count; if (!confirm(ink2 ? '쓴 답과 펜 필기를 지우고 처음부터 풀까요?' : '쓴 답을 지우고 처음부터 풀까요?')) return; box.remove(); st = { a: {}, u: {}, graded: false, ver: VER }; save(); if (ink2) WsInk.clear(); render(); scrollTo(0, 0); }
+    else if (r.dataset.r === 'new') { if (!confirm('쓴 답을 지우고 처음부터 풀까요? (이름 · 날짜 등 펜 필기는 남습니다)')) return; box.remove(); st = { a: {}, u: {}, graded: false, ver: VER }; save(); render(); scrollTo(0, 0); }
     else box.remove();
   };
 }
 $('saveExit').onclick = () => {
-  keepPos(); toast(`저장했습니다 — ${answered()}/${Q.length}문항. 다시 열면 이어서 풉니다`);
+  keepPos(); toast(`저장했습니다 — ${answered()}/${Q.length}문항. 다시 열면 이어서 풉니다(답은 쓸 때마다 자동 저장)`);
   setTimeout(() => { let same = false; try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { }
     if (same && history.length > 1) history.back(); else location.href = 'gyoan.html'; }, 700);
 };

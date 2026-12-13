@@ -2,7 +2,7 @@
    · 펜 색을 고르면 S펜(pointerType 'pen')으로 종이 위에 쓴다. 손가락은 늘 화면 넘기기 · 답 고르기 그대로(필기하지 않음)
    · PC 에서는 펜 색을 고른 동안 마우스로도 쓴다. [손] 단추(또는 같은 색 다시 누르기)로 필기를 끈다
    · 펜으로 빈칸 · 보기를 짧게 톡 누르면 필기 대신 그 칸을 누른 것으로 본다
-   · S펜 물리 버튼(옆 단추)을 누른 채 끌면 지우개 — 필기를 꺼 둔 상태에서도, 긋는 도중에 눌러도 됨(기기 · 브라우저에 따라 단추 신호가 안 올 수 있음). 지우개는 닿은 획을 통째로 지운다. 지우개를 한 번 더 누르면 전체 지우기(확인)
+   · S펜 물리 버튼(옆 단추)을 누른 채 끌면 지우개 — 필기를 꺼 둔 상태에서도, 긋는 도중에 눌러도 됨(기기 · 브라우저에 따라 단추 신호가 안 올 수 있어 처음 한 번 알림). 지우개는 닿은 획을 통째로 지운다. 같은 단추를 다시 누르면 꺼짐, 전체 지우기는 상단 [지우기]
    · 획은 가장 가까운 문항 · 상자에 붙여 저장한다(채점 · 풀이 펼침 · 줄 바뀜으로 문항이 움직이면 필기도 따라감)
      좌표: x · y = 그 문항(앵커) 왼쪽 · 위쪽부터, 둘 다 종이 너비를 1000 으로 둔 단위. 이 기기에 저장(localStorage 'wsink:' + 교안 이름)
    · 학습지 내용이 바뀌면 지운다. 인쇄 · PDF 에도 넣는다(사용자 지시 2026-12-13): 인쇄 배치로 바뀐 순간 문항 위치를 다시 재서 그리고, 끝나면 화면 배치로 되돌림 */
@@ -87,6 +87,12 @@
     return hit;
   }
 
+  function hintOnce() { // S펜 버튼 지우기는 기기 · 브라우저에 따라 신호가 안 올 수 있어 처음 한 번만 알림
+    try { if (localStorage.getItem('wsink:hint')) return; localStorage.setItem('wsink:hint', '1'); } catch (_) { return; }
+    const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status');
+    t.textContent = 'S펜 버튼을 누른 채 끌면 지워집니다. 안 되면 오른쪽 지우개 단추를 쓰세요';
+    document.body.appendChild(t); setTimeout(() => t.remove(), 5000);
+  }
   const onPaper = (t) => paper && t && (t === paper || paper.contains(t)) && !(t.closest && t.closest('#inkbar'));
   /* S펜 물리 버튼(옆 단추)을 누른 채 끌면 지우개 (사용자 지시 2026-12-13). 필기를 꺼 둔 상태에서도 된다.
      브라우저마다 옆 단추는 buttons 2(오른쪽 단추처럼) 또는 지우개 끝은 buttons 32 / button 5 로 온다 */
@@ -96,7 +102,7 @@
     const side = sideBtn(e);
     if (!tool && !side) return;
     if (!(e.pointerType === 'pen' || (e.pointerType === 'mouse' && e.button === 0))) return; // 손가락은 그대로(넘기기 · 답 고르기)
-    if (e.pointerType === 'pen') penHot = true;
+    if (e.pointerType === 'pen') { penHot = true; hintOnce(); }
     e.preventDefault(); e.stopPropagation();
     try { paper.setPointerCapture(e.pointerId); } catch (_) { }
     const p = pt(e);
@@ -137,16 +143,14 @@
   /* S펜이 화면을 끌어 넘기지 않게: 종이 위에서 펜이 닿은 동안(pointerdown 'pen' 표시) · 스타일러스 터치만 막는다. 손가락은 그대로
      Chrome Android 에는 touch.touchType 이 없어 penHot 표시로 가린다(pointerdown 이 touchstart 보다 먼저 옴) */
   function touch(e) {
-    if (!tool || !onPaper(e.target)) return;
-    if (penHot || Array.from(e.touches || []).some(t => t.touchType === 'stylus')) e.preventDefault();
+    if (!onPaper(e.target)) return;
+    if (penHot || tool && Array.from(e.touches || []).some(t => t.touchType === 'stylus')) e.preventDefault();
   }
   let penSeen = 0; addEventListener('pointerdown', (e) => { if (e.pointerType === 'pen') penSeen = Date.now(); }, true);
   function ctx(e) { if (onPaper(e.target) && (penHot || cur || (Date.now() - penSeen < 1500 && (tool || e.button === 2)))) e.preventDefault(); } // S펜 옆 단추 · 길게 누르기 메뉴
 
   function setTool(t) {
-    const again = tool === t;
-    if (t === 'e' && again) { if (strokes.length && confirm('이 학습지의 필기를 모두 지울까요?')) WsInk.clear(); }
-    else tool = again ? '' : t;
+    tool = tool === t ? '' : t; // 같은 단추를 다시 누르면 꺼짐(지우개 포함). 필기 전체 지우기는 상단 [지우기]
     document.body.classList.remove('ink-k', 'ink-b', 'ink-r', 'ink-h', 'ink-e', 'ink-on');
     if (tool) document.body.classList.add('ink-' + tool, 'ink-on');
     document.querySelectorAll('#inkbar button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === (tool || 'off'))));
@@ -160,7 +164,7 @@
       `<button type="button" data-t="off" title="필기 끄기 — 펜으로도 빈칸 · 보기를 누름" aria-label="필기 끄기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1.5v-2a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v4.5a5.5 5.5 0 0 1-5.5 5.5h-1.2a5 5 0 0 1-4-2l-2.7-3.6a1.5 1.5 0 0 1 2.3-1.9L8 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` +
       ['k', 'b', 'r'].map(c => `<button type="button" data-t="${c}" title="${NAMES[c]}" aria-label="${NAMES[c]}" class="pen">${pen(COLORS[c])}</button>`).join('') +
       `<button type="button" data-t="h" title="형광펜 — 글자 위에 칠해도 글자가 보임" aria-label="형광펜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h8" stroke="#facc15" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M14.6 3.6l5.8 5.8-7.6 7.6-3.4.6-2.4-2.4.6-3.4z" fill="#fde047" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 15l-2 2 2 2h3l1-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>` +
-      `<button type="button" data-t="e" title="지우개 — 닿은 획을 지움 · 한 번 더 누르면 전체 지우기" aria-label="지우개"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4a1.6 1.6 0 0 1 0 2.3L11 19.3H7.2l-3-3a1.6 1.6 0 0 1 0-2.3L13.2 4.5a1.6 1.6 0 0 1 2.3 0z" fill="#f9a8d4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 9.3l6.2 6.2M11 19.3h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
+      `<button type="button" data-t="e" title="지우개 — 닿은 획을 지움 · S펜 버튼을 누른 채 끌어도 지워짐" aria-label="지우개"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4a1.6 1.6 0 0 1 0 2.3L11 19.3H7.2l-3-3a1.6 1.6 0 0 1 0-2.3L13.2 4.5a1.6 1.6 0 0 1 2.3 0z" fill="#f9a8d4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 9.3l6.2 6.2M11 19.3h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
     el.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) setTool(b.dataset.t === 'off' ? '' : b.dataset.t); });
     document.body.appendChild(el);
   }
