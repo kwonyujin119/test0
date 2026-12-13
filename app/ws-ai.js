@@ -131,5 +131,20 @@
     if ((a.next || []).length) L.push('다음: ' + a.next.join(' / '));
     return L.join('\n');
   }
-  window.WsAI = { hasKey: () => !!getKey(), keyDialog, analyze, errText, html, text };
+  /* 단어장에 없는 낱말 하나의 뜻(학습지 문장 속 뜻) — 단어 창의 [Claude 에게 뜻 묻기] 에서만 */
+  async function define(word, sentence) {
+    const c = await client();
+    const res = await c.beta.messages.create({
+      model: MODEL, max_tokens: 2000,
+      betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
+      output_config: { effort: 'low', format: { type: 'json_schema', schema: { type: 'object', additionalProperties: false, required: ['meaning'], properties: { meaning: { type: 'string', description: '한국어 뜻 한 줄(품사 · 이 문장에서의 뜻, 40자 이내)' } } } } },
+      system: '너는 한국인 성인 영어 학습자에게 낱말 뜻을 알려 주는 사전이다. 문장이 주어지면 그 문장에서 쓰인 뜻을 한국어 한 줄로 쓴다. 예: "(동사) 끓다 · 끓이다".',
+      messages: [{ role: 'user', content: `낱말: ${String(word).slice(0, 60)}\n문장: ${String(sentence || '').slice(0, 300)}` }],
+    });
+    if (res.stop_reason === 'refusal') throw new Error('Claude 가 이 요청을 처리하지 않았습니다');
+    const t = res.content.filter(b => b.type === 'text').map(b => b.text).join('');
+    let o; try { o = JSON.parse(t); } catch (e) { throw new Error('뜻을 읽지 못했습니다'); }
+    return String(o.meaning || '').slice(0, 120);
+  }
+  window.WsAI = { hasKey: () => !!getKey(), keyDialog, analyze, define, errText, html, text };
 })();
