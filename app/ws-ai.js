@@ -198,5 +198,80 @@
     let o; try { o = JSON.parse(t); } catch (e) { throw new Error('뜻을 읽지 못했습니다'); }
     return String(o.meaning || '').slice(0, 120);
   }
-  window.WsAI = { hasKey: () => !!getKey(), keyDialog, analyze, define, errText, html, text };
+  /* ---------- 다음 학습지 만들기 — 지금 학습지 · 채점 결과 · 분석을 보고 약점 중심의 새 학습지(worksheet)를 만든다 ----------
+     결과는 코드로 형식을 검사해 고장 난 문항 · 문법 설명이 든 단어장 항목을 걸러 낸다(docs/worksheet.md 규칙) */
+  const GRAMMAR_HINT = /현재완료|과거완료|과거분사|과거형|진행형|동사원형|p\.p|\+ ?-?ing|시제|최상급|비교급|셀 수|상태동사|✕/;
+  const NEXT_SCHEMA = {
+    type: 'object', additionalProperties: false, required: ['kicker', 'title', 'subtitle', 'minutes', 'note', 'blocks', 'glossary'],
+    properties: {
+      kicker: { type: 'string' }, title: { type: 'string' }, subtitle: { type: 'string' }, minutes: { type: 'integer' }, note: { type: 'string' },
+      blocks: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['t'], properties: {
+        t: { type: 'string', enum: ['h', 'box', 'table', 'qs', 'pagebreak'] },
+        title: { type: 'string' }, small: { type: 'string' }, desc: { type: 'string' }, pb: { type: 'boolean' },
+        tone: { type: 'string', enum: ['tip', 'warn', 'note'] }, html: { type: 'string' },
+        rows: { type: 'array', items: { type: 'array', items: { type: 'string' } } }, cols: { type: 'array', items: { type: 'integer' } },
+        kind: { type: 'string', enum: ['fill', 'mc', 'fix'] }, part: { type: 'string' },
+        items: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['q', 'exp'], properties: {
+          q: { type: 'string' }, hint: { type: 'string' }, answers: { type: 'array', items: { type: 'string' } },
+          opts: { type: 'array', items: { type: 'string' } }, ans: { type: 'integer' }, exp: { type: 'string' }, trap: { type: 'string' } } } },
+      } } },
+      glossary: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['term', 'meaning'], properties: { term: { type: 'string' }, meaning: { type: 'string' } } } },
+    },
+  };
+  const NEXT_SYSTEM = [
+    '너는 한국인 성인 학습자(소방관)의 영어 문법 A4 학습지를 만드는 교사다. 지금 학습지와 채점 결과 · 약점 분석을 보고, 약점을 다지는 "다음 학습지" 하나를 만든다.',
+    '구성: 핵심 정리 상자 · 표 1~2개(짧게) → 연습 A 빈칸(kind fill, 10~12문항) → 연습 B 4지선다(kind mc, 6문항) → 연습 C 고쳐 쓰기(kind fix, 4문항) → 한 장 정리 상자. 약 25분 분량.',
+    '틀린 유형 · 확실하지 않음 표시 문항을 중심으로, 맞힌 유형은 1~2문항만 섞어 복습한다. 교재 문장을 옮기지 말고 같은 수준의 새 문장을 쓴다. 소방 · 일상 상황 문장도 좋다.',
+    '형식: fill 은 q 에 빈칸을 ___ (밑줄 세 개)로 한 번 쓰고 hint 에 괄호 속 동사 등을 쓴다. answers 에는 맞는 답을 모두(축약형 · 다른 표현 포함) 쓴다. mc 는 opts 4개 · ans 는 정답 번호(0~3). fix 는 q 에 틀린 문장, answers 에 바른 문장들. 모든 문항에 exp(한국어 풀이 1~2문장)와 가능하면 trap(걸려드는 함정 이름).',
+    'h · box · table 의 글은 한국어. 굵게는 <b>만 쓴다. title 에는 번호를 넣지 않는다(예: "조동사로 추측하기 — must · can\'t · might").',
+    'glossary: 이 학습지 영어 문장에 나오는 내용어 · 숙어를 모두(아주 흔한 기능어 the · a · I · to 등 제외) term · meaning 으로 쓴다. meaning 은 그 문장에서의 한국어 뜻만. 문법 규칙 · 신호어 설명 · 활용 설명(+ -ing, 현재완료와 함께, 과거분사, 시제 등)은 절대 쓰지 않는다 — 답이 되기 때문. 시제 · 수동 형태 자체(had left 등)는 넣지 않는다.',
+  ].join('\n');
+  function strip(h) { return String(h == null ? '' : h).replace(/<(?!\/?b>)[^>]*>/gi, ''); } // <b> 만 남김
+  function checkSheet(w) {
+    const out = { kicker: strip(w.kicker).slice(0, 80), title: strip(w.title).slice(0, 80), subtitle: strip(w.subtitle).slice(0, 120), minutes: Math.max(5, Math.min(60, +w.minutes || 25)), note: strip(w.note).slice(0, 160), blocks: [], glossary: {} };
+    let n = 0, dropped = 0;
+    for (const b of w.blocks || []) {
+      if (b.t === 'qs') {
+        const kind = ['fill', 'mc', 'fix'].includes(b.kind) ? b.kind : 'fill';
+        const items = (b.items || []).filter(it => {
+          if (!it || !it.q || !it.exp) return false;
+          if (kind === 'mc') return Array.isArray(it.opts) && it.opts.length === 4 && Number.isInteger(it.ans) && it.ans >= 0 && it.ans < 4;
+          if (!Array.isArray(it.answers) || !it.answers.filter(Boolean).length) return false;
+          if (kind === 'fill') return (String(it.q).match(/___/g) || []).length === 1;
+          return true;
+        }).map(it => { const o = { q: strip(it.q), exp: strip(it.exp) }; if (it.hint) o.hint = strip(it.hint); if (it.trap) o.trap = strip(it.trap); if (kind === 'mc') { o.opts = it.opts.map(strip); o.ans = it.ans; } else o.answers = it.answers.filter(Boolean).map(strip); return o; });
+        dropped += (b.items || []).length - items.length; n += items.length;
+        if (items.length) out.blocks.push({ t: 'qs', kind, title: strip(b.title) || '연습', small: b.small ? strip(b.small) : undefined, desc: b.desc ? strip(b.desc) : undefined, part: b.part ? strip(b.part) : undefined, pb: !!b.pb, items });
+      } else if (b.t === 'table') {
+        if (Array.isArray(b.rows) && b.rows.length) out.blocks.push({ t: 'table', rows: b.rows.map(r => (r || []).map(strip)), cols: Array.isArray(b.cols) ? b.cols : undefined });
+      } else if (b.t === 'box') out.blocks.push({ t: 'box', tone: ['tip', 'warn', 'note'].includes(b.tone) ? b.tone : 'note', title: b.title ? strip(b.title) : undefined, html: strip(b.html) });
+      else if (b.t === 'h') out.blocks.push({ t: 'h', title: strip(b.title), small: b.small ? strip(b.small) : undefined, desc: b.desc ? strip(b.desc) : undefined, pb: !!b.pb });
+      else if (b.t === 'pagebreak') out.blocks.push({ t: 'pagebreak' });
+    }
+    let gdrop = 0;
+    for (const g of w.glossary || []) { const k = String(g.term || '').trim().toLowerCase(), v = String(g.meaning || '').trim(); if (!k || !v) continue; if (GRAMMAR_HINT.test(v)) { gdrop++; continue; } out.glossary[k] = v.slice(0, 80); }
+    return { sheet: out, count: n, dropped, gdrop };
+  }
+  async function nextSheet(W, Q, ctx, analysis, onTick) {
+    const c = await client();
+    const cur = Object.assign({}, W); delete cur.glossary;
+    const stream = c.beta.messages.stream({
+      model: MODEL, max_tokens: 32000,
+      betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
+      output_config: { effort: 'high', format: { type: 'json_schema', schema: NEXT_SCHEMA } },
+      system: NEXT_SYSTEM,
+      messages: [{ role: 'user', content: '지금 학습지:\n' + JSON.stringify(cur) + '\n\n채점 결과:\n' + JSON.stringify(payload(W, Q, ctx).items) + (analysis ? '\n\n약점 분석:\n' + text(analysis, Q) : '') + '\n\n다음 학습지를 만들어 주세요.' }],
+    });
+    let chars = 0; stream.on('text', (t) => { chars += t.length; if (onTick) onTick(chars); });
+    const res = await stream.finalMessage();
+    if (res.stop_reason === 'refusal') throw new Error('Claude 가 이 요청을 처리하지 않았습니다');
+    if (res.stop_reason === 'max_tokens') throw new Error('학습지가 너무 길어 끊겼습니다. 다시 시도해 주세요');
+    let w; try { w = JSON.parse(res.content.filter(b => b.type === 'text').map(b => b.text).join('')); } catch (e) { throw new Error('만든 학습지를 읽지 못했습니다'); }
+    const chk = checkSheet(w);
+    if (chk.count < 8) throw new Error(`쓸 수 있는 문항이 ${chk.count}개뿐이라 저장하지 않았습니다. 다시 시도해 주세요`);
+    const u = res.usage || {};
+    chk.cost = ((u.input_tokens || 0) * PRICE.in + (u.output_tokens || 0) * PRICE.out) / 1e6;
+    return chk;
+  }
+  window.WsAI = { hasKey: () => !!getKey(), keyDialog, analyze, define, nextSheet, errText, html, text };
 })();
