@@ -2873,5 +2873,112 @@ route();
   const go = $('#ioGo'); if (go) go.addEventListener('click', () => enterFs(), true);
 })();
 </script>
+<!-- 핵심 절차 강조(사용자 2026-12-13): 중요한 지휘 절차가 나오는 장면에서 보더빔 · 플로팅으로 보이게. make_editions.py 가 기본편 · 심화편 둘 다에 넣음 -->
+<style id="procFxCss">
+@property --pa{syntax:'<angle>';inherits:false;initial-value:0deg}
+.pcard{position:absolute;z-index:11;right:calc(var(--sar) + 12px);top:calc(var(--sat) + 74px);width:min(340px,42vw);padding:12px 14px 12px;border-radius:12px;background:rgba(10,12,16,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--tx);font-family:var(--f);pointer-events:none;opacity:0;transform:translateY(-10px) scale(.97);transition:opacity .35s,transform .35s;isolation:isolate}
+.pcard.on{opacity:1;transform:none;animation:pcFloat 3.6s ease-in-out .4s infinite}
+.pcard::before{content:'';position:absolute;inset:-2px;border-radius:14px;padding:2px;background:conic-gradient(from var(--pa),transparent 0 62%,#ff6a24 74%,#ffd36b 82%,#ff6a24 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:pcBeam 2.6s linear infinite;z-index:-1}
+.pcard::after{content:'';position:absolute;inset:0;border-radius:12px;box-shadow:0 0 0 1px rgba(255,138,76,.35),0 10px 34px rgba(255,106,36,.28);z-index:-2}
+@keyframes pcBeam{to{--pa:360deg}}
+@keyframes pcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pcard .ph{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.08em;color:#ffb27f;font-weight:800}
+.pcard .ph b{font-size:15px;letter-spacing:0;color:#fff}
+.pcard .stp{display:flex;gap:4px;margin:8px 0 10px}
+.pcard .stp i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.14)}
+.pcard .stp i.done{background:rgba(255,138,76,.45)}
+.pcard .stp i.now{background:linear-gradient(90deg,#ff6a24,#ffd36b);box-shadow:0 0 10px #ff6a24}
+.pcard ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.pcard li{position:relative;display:flex;align-items:center;gap:8px;font-size:13.5px;line-height:1.3;padding:6px 9px;border-radius:8px;color:var(--mu);background:rgba(255,255,255,.04)}
+.pcard li .ck{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:10px}
+.pcard li.seen{color:#cfd5dd}.pcard li.seen .ck{border-color:#2c9f62;background:#2c9f62;color:#fff}
+.pcard li.now{color:#fff;font-weight:800;background:rgba(255,106,36,.18);isolation:isolate}
+.pcard li.now .ck{border-color:#ffd36b;background:#ff6a24;color:#fff;box-shadow:0 0 10px #ff6a24}
+.pcard li.now::before{content:'';position:absolute;inset:0;border-radius:8px;padding:1.5px;background:conic-gradient(from var(--pa),transparent 0 55%,#ffd36b 75%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:pcBeam 1.8s linear infinite}
+.pcard li.now em{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:900;color:#1a0c04;background:#ffb27f;border-radius:99px;padding:2px 7px}
+.pcard .ex{margin-top:8px;font-size:11.5px;color:#ffb27f}
+.sub.proc .sub-in{position:relative;isolation:isolate}
+.sub.proc .sub-in::before{content:'';position:absolute;inset:-10px -12px;border-radius:12px;padding:2px;background:conic-gradient(from var(--pa),transparent 0 60%,#ff6a24 72%,#ffd36b 80%,#ff6a24 88%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:pcBeam 2.6s linear infinite;pointer-events:none;z-index:-1}
+.sub.proc #beatTitle::after{content:'핵심 절차';margin-left:8px;font-size:11px;font-weight:900;color:#1a0c04;background:linear-gradient(90deg,#ff6a24,#ffd36b);border-radius:99px;padding:2px 8px;vertical-align:2px}
+.pfloat{position:absolute;z-index:12;left:50%;top:38%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.pfloat span{position:relative;font-family:var(--f);font-weight:900;font-size:clamp(22px,4.2vw,46px);color:#fff;padding:.28em .9em;border-radius:999px;background:rgba(12,8,6,.72);text-shadow:0 2px 10px rgba(0,0,0,.6);box-shadow:0 0 0 2px rgba(255,138,76,.55),0 0 40px rgba(255,106,36,.55);opacity:0;animation:pfIn 2.6s cubic-bezier(.2,.8,.2,1) forwards;white-space:nowrap}
+.pfloat.many span{font-size:clamp(18px,3vw,34px)}
+.pfloat span small{display:block;font-size:.36em;letter-spacing:.12em;color:#ffb27f;text-align:center}
+@keyframes pfIn{0%{opacity:0;transform:translateY(26px) scale(.9)}14%{opacity:1;transform:translateY(0) scale(1.04)}24%{transform:scale(1)}78%{opacity:1;transform:translateY(-10px)}100%{opacity:0;transform:translateY(-34px)}}
+@media (orientation:portrait),(max-width:700px){.pcard{top:auto;bottom:calc(var(--sab) + 150px);right:calc(var(--sar) + 8px);width:min(250px,58vw);padding:9px 10px}.pcard li{font-size:12px;padding:4px 7px}.pcard .ph b{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.pcard.on,.pcard::before,.pcard li.now::before,.sub.proc .sub-in::before{animation:none}.pfloat{display:none}}
+</style>
+<script id="procFxJs">
+(function () {
+  // 사용자가 정한 핵심 절차(5단계)
+  const PH = [
+    ['출동단계', ['출동 중 정보 수집', '정보 전파']],
+    ['현장도착', ['최초 상황보고', '지휘권 선언', '방면설정', '전략설정']],
+    ['현장활동', ['인명구조', '화재진압', '임무 부여', '단위지휘관 지정', '대기단계 설정', 'RIT 지정', '드론(생활안전대 활용)', '중간보고']],
+    ['초진', ['단위지휘관 초진 건의', '2차 인명검색', '배연작업', '초진선언']],
+    ['완진', ['정밀 인명검색', '지휘관 현장확인', '상황판단회의', '완진선언']]
+  ];
+  const phaseOf = n => PH.findIndex(p => p[1].includes(n));
+  // 장면(단계 번호 · 장면 제목) → 그 장면에서 이루어지는 핵심 절차
+  const MAP = {
+    '1|지휘차 내부': ['출동 중 정보 수집'],
+    '1|원거리 연기': ['출동 중 정보 수집'],
+    '1|우회로 전파': ['정보 전파'],
+    '2|지휘권 선언': ['최초 상황보고', '지휘권 선언', '전략설정'],
+    '3|지휘차 도착': ['최초 상황보고'],
+    '3|지휘권 이양': ['지휘권 선언', '방면설정', '전략설정', '단위지휘관 지정'],
+    '3|핵심목표 제시': ['전략설정'],
+    '4|구조대 도착': ['임무 부여'],
+    '4|복식사다리 구조': ['인명구조'],
+    '4|구조 완료': ['인명구조'],
+    '5|대기1단계': ['대기단계 설정'],
+    '5|드론 전개': ['드론(생활안전대 활용)'],
+    '5|드론 영상': ['드론(생활안전대 활용)'],
+    '5|내부 진압 진입': ['화재진압'],
+    '6|내부 진압': ['화재진압'],
+    '6|긴급탈출 상황 수신': ['RIT 지정'],
+    '6|RIT 진입': ['RIT 지정'],
+    '7|긴급탈출 지시': ['전략설정'],
+    '7|임무 재지정': ['임무 부여', '단위지휘관 지정'],
+    '8|대응단계 상향': ['대기단계 설정'],
+    '9|초진': ['초진선언'],
+    '9|잔화정리': ['2차 인명검색'],
+    '9|상황판단회의': ['상황판단회의'],
+    '9|최종보고': ['완진선언']
+  };
+  const seen = new Set(), popped = new Set();
+  const scr = document.getElementById('s-stage'); if (!scr) return;
+  const card = document.createElement('div'); card.className = 'pcard'; card.setAttribute('aria-live', 'polite'); scr.appendChild(card);
+  const fl = document.createElement('div'); fl.className = 'pfloat'; fl.setAttribute('aria-hidden', 'true'); scr.appendChild(fl);
+  const E = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function draw(now) {
+    const sub = document.getElementById('sub');
+    if (!now.length) { card.classList.remove('on'); sub && sub.classList.remove('proc'); return }
+    const pi = phaseOf(now[0]), [pn, items] = PH[pi];
+    const extra = now.filter(n => phaseOf(n) !== pi);
+    card.innerHTML = `<div class="ph">핵심 절차 · ${pi + 1}/5 <b>${E(pn)}</b></div>
+      <div class="stp">${PH.map((p, k) => `<i class="${k === pi ? 'now' : k < pi ? 'done' : ''}" title="${E(p[0])}"></i>`).join('')}</div>
+      <ol>${items.map(n => { const c = now.includes(n) ? 'now' : seen.has(n) ? 'seen' : ''; return `<li class="${c}"><span class="ck">${c ? '✓' : ''}</span>${E(n)}${c === 'now' ? '<em>지금</em>' : ''}</li>` }).join('')}</ol>
+      ${extra.length ? `<div class="ex">+ ${extra.map(n => `${E(PH[phaseOf(n)][0])} · ${E(n)}`).join(', ')}</div>` : ''}`;
+    card.classList.remove('on'); void card.offsetWidth; card.classList.add('on');
+    sub && sub.classList.add('proc');
+    const fresh = now.filter(n => !popped.has(n));
+    if (fresh.length && !(typeof FX !== 'undefined' && FX.level === 'off')) {
+      fl.classList.toggle('many', fresh.length > 2); fl.innerHTML = fresh.slice(0, 4).map((n, k) => `<span style="animation-delay:${(k * .35).toFixed(2)}s"><small>핵심 절차 · ${E(PH[phaseOf(n)][0])}</small>${E(n)}</span>`).join('');
+      clearTimeout(draw.t); draw.t = setTimeout(() => fl.innerHTML = '', 3800);
+    }
+    fresh.forEach(n => popped.add(n)); now.forEach(n => seen.add(n));
+  }
+  const prev = window.showBeat;
+  if (typeof prev !== 'function') return;
+  window.showBeat = showBeat = function (i) {
+    prev.apply(this, arguments);
+    try { const st = P.st, b = st && st.beats[i]; draw(b ? (MAP[st.no + '|' + b.title] || []) : []) } catch (e) { }
+  };
+  // 다른 단계로 들어가면 새로 시작한 단계의 첫 장면 전 카드 숨김
+  const pe = window.enterStage;
+  if (typeof pe === 'function') window.enterStage = enterStage = function () { card.classList.remove('on'); fl.innerHTML = ''; return pe.apply(this, arguments) };
+})();
+</script>
 </body>
 </html>
