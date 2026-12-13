@@ -65,6 +65,7 @@ ol.qs { list-style:none; padding:0; margin:4px 0 6px; }
 .q.no input.blank { color:#b91c1c; text-decoration:line-through; }
 .q .fb .ans { color:#15803d; font-weight:700; }
 .q .fb .trap { color:#b91c1c; }
+.result:has(.wsai-out) { break-inside:auto; } /* 분석이 붙어 길어지면 쪽을 넘겨도 됨 */
 .result { border:2px solid #111827; border-radius:8px; padding:10px 14px; margin:10px 0; display:none; break-inside:avoid; }
 .graded .result { display:block; }
 .result .big { font-size:16pt; font-weight:800; color:#111827; }
@@ -99,7 +100,8 @@ body.ink-k .paper, body.ink-b .paper, body.ink-r .paper, body.ink-h .paper { cur
 #wsaiKey { position:fixed; inset:0; z-index:60; background:rgba(15,23,42,.45); display:grid; place-items:center; padding:16px; }
 #wsaiKey .wsai-card { background:#fff; color:#111827; border-radius:14px; max-width:460px; width:100%; padding:18px 18px 14px; box-shadow:0 20px 50px rgba(0,0,0,.3); font-size:14px; line-height:1.55; }
 #wsaiKey .wsai-h { font-size:17px; font-weight:800; margin-bottom:6px; } #wsaiKey small { color:#15803d; font-weight:700; }
-#wsaiKey .wsai-tip { color:#6b7280; font-size:12.5px; }
+#wsaiKey .wsai-warn { color:#7c2d12; background:#fff7ed; border:1px solid #fed7aa; border-radius:8px; padding:6px 9px; font-size:12.5px; }
+#wsaiKey .wsai-keep { display:flex; gap:6px; align-items:center; font-size:13px; color:#374151; margin:-2px 0 10px; }
 #wsaiKey input { width:100%; font:inherit; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:10px; margin:6px 0 10px; }
 #wsaiKey .wsai-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
 .wsai-bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px; }
@@ -287,7 +289,7 @@ function resultText() {
   L.push('— 문항별 (번호 / 영역 / 내 답 / 정답 / 결과) —');
   if (st.retry) L.push(`(틀린 문항 다시 풀기 ${st.retry}회째 — 앞에서 맞힌 문항은 그대로 둠)`);
   for (const q of Q) { const v = st.a[q.n], good = correct(q, v); L.push(`${q.n} / ${q.part} / ${yourText(q, v)} / ${ansText(q)} / ${good ? 'O' : 'X'}${!good && q.kind !== 'mc' && !blankOf(v) ? ' (직접 쓴 답 — 다시 확인)' : ''}${st.u[q.n] ? ' / 확실하지 않음' : ''}`); }
-  if (st.ai && window.WsAI) L.push('', WsAI.text(st.ai));
+  if (st.ai && window.WsAI) L.push('', WsAI.text(st.ai, Q));
   return L.join('\n');
 }
 function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
@@ -357,13 +359,16 @@ function aiPaint() {
   if ($('aiRun')) { $('aiRun').disabled = aiBusy; $('aiRun').onclick = aiRun; }
   $('aiKey').onclick = () => WsAI.keyDialog(aiPaint);
 }
+const aiGen = () => JSON.stringify([st.a, st.retry || 0, !!st.graded]); // 분석을 요청한 그때의 답 · 채점 상태
+const aiLock = (on) => ['grade', 'reset', 'retry'].forEach(id => { const b = $(id); if (b) b.disabled = on; });
 async function aiRun() {
-  if (aiBusy) return; aiBusy = true; aiPaint();
+  if (aiBusy) return; aiBusy = true; aiLock(true); aiPaint();
+  const gen = aiGen();
   try {
-    st.ai = await WsAI.analyze(W, Q, { your: (q) => yourText(q, st.a[q.n]), ans: (q) => ansText(q), ok: (q) => correct(q, st.a[q.n]), unsure: (q) => st.u[q.n] });
-    save(); toast('Claude 분석을 마쳤습니다');
+    const a = await WsAI.analyze(W, Q, { your: (q) => yourText(q, st.a[q.n]), ans: (q) => ansText(q), ok: (q) => correct(q, st.a[q.n]), unsure: (q) => st.u[q.n] });
+    if (st.graded && aiGen() === gen) { st.ai = a; save(); toast('Claude 분석을 마쳤습니다'); } // 그사이 다시 풀었으면 옛 답의 분석은 버림
   } catch (e) { alert('Claude 분석: ' + WsAI.errText(e)); }
-  finally { aiBusy = false; aiPaint(); }
+  finally { aiBusy = false; aiLock(false); aiPaint(); }
 }
 $('print').onclick = () => { document.body.classList.toggle('printkey', $('pkey').checked); window.print(); };
 load().then(d => {

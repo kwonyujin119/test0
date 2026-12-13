@@ -3,14 +3,16 @@
      코드 · 저장소 · 다른 기기로 가지 않는다. 그래서 코드를 복사해 쓰는 사람은 자기 키를 넣어야 하고, 내 요금은 내 키로만 나간다
    · 채점한 뒤 [Claude 분석]: 약점 분석 + 직접 쓴 답(빈칸 · 고쳐 쓰기)이 정답 목록과 글자만 다르고 뜻은 맞는지 판정
    · 채점(정답 비교)은 화면에서 그대로 한다. Claude 는 분석 · 판정만(점수는 바꾸지 않고 「Claude 판정」으로 따로 보여 줌)
-   · 공식 SDK(@anthropic-ai/sdk)를 ap./vendor/anthropic-sdk.js 로 묶어 두고, 분석할 때만 불러온다(브라우저에서 바로 부름)
+   · 공식 SDK(@anthropic-ai/sdk)를 app/vendor/anthropic-sdk.js 로 묶어 두고, 분석할 때만 불러온다(브라우저에서 바로 부름)
    · 모델 claude-opus-5-5. 안전 분류기가 거절하면 서버가 다른 모델로 다시 돌리는 fallbacks:"default" 를 켜 둠 */
 (function () {
   'use strict';
   const KEY = 'wsai:key', MODEL = 'claude-opus-5-5';
   const PRICE = { in: 4, out: 20 }; // 달러 / 100만 토큰 (Claude Opus 5.5, 2026-11 기준)
-  const getKey = () => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } };
-  const setKey = (k) => { try { if (k) localStorage.setItem(KEY, k); else localStorage.removeItem(KEY); } catch (e) { } };
+  // 키: 「이 기기에 저장」이면 localStorage, 아니면 sessionStorage(이 탭을 닫으면 지워짐)
+  const getKey = () => { try { return localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || ''; } catch (e) { return ''; } };
+  const setKey = (k, keep) => { try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); if (k) (keep ? localStorage : sessionStorage).setItem(KEY, k); } catch (e) { } };
+  const num = (n) => Number.isInteger(n) ? n : null;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const plain = (h) => { const t = document.createElement('template'); t.innerHTML = String(h == null ? '' : h); return (t.content.textContent || '').replace(/\s+/g, ' ').trim(); };
 
@@ -22,20 +24,23 @@
     d.innerHTML = `<div class="wsai-card">
       <div class="wsai-h">Claude API 키 ${has ? '<small>(저장됨)</small>' : ''}</div>
       <p>채점 뒤 약점 분석 · 직접 쓴 답 판정에 씁니다. 키는 <b>이 기기 브라우저에만</b> 저장되고 다른 곳으로 보내지 않습니다(분석할 때 Anthropic 에만 보냄).</p>
-      <p class="wsai-tip">권장: Claude Console 에서 학습지 전용 키를 따로 만들고 그 키에 월 사용 한도를 걸어 두세요. 분석 1회는 대략 100원 안팎입니다(추정).</p>
-      <input type="password" id="wsaiKeyIn" placeholder="${has ? '새 키로 바꾸려면 입력' : 'sk-ant-로 시작하는 키'}" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="wsai-warn"><b>꼭:</b> Claude Console 에서 <b>학습지 전용 키</b>를 따로 만들고 그 키에 <b>월 사용 한도</b>를 걸어 두세요. 저장한 키는 같은 사이트(kwonyujin119.github.io)의 다른 화면도 읽을 수 있는 자리에 있습니다. 새더라도 한도 이상은 쓰이지 않고, 그 키만 지우면 됩니다. 분석 1회는 대략 100원 안팎입니다(추정).</p>
+      <input type="password" id="wsaiKeyIn" aria-label="Claude API 키" placeholder="${has ? '새 키로 바꾸려면 입력' : 'sk-ant-로 시작하는 키'}" autocomplete="one-time-code" autocapitalize="off" spellcheck="false">
+      <label class="wsai-keep"><input type="checkbox" id="wsaiKeep" checked> 이 기기에 저장(끄면 이 탭을 닫을 때 지워짐)</label>
       <div class="wsai-row">${has ? '<button class="btn ghost" type="button" data-k="del">이 기기에서 키 지우기</button>' : ''}<span style="flex:1"></span><button class="btn ghost" type="button" data-k="x">닫기</button><button class="btn" type="button" data-k="ok">저장</button></div>
     </div>`;
     document.body.appendChild(d);
-    const inp = d.querySelector('#wsaiKeyIn'); setTimeout(() => inp.focus(), 50);
+    const back = document.activeElement, inp = d.querySelector('#wsaiKeyIn'); setTimeout(() => inp.focus(), 50);
+    const close = () => { d.remove(); const t = document.getElementById('aiRun') || document.getElementById('aiKey') || back; if (t && t.focus) t.focus(); };
     d.onclick = (ev) => {
       const b = ev.target.closest('[data-k]'); if (!b && ev.target !== d) return;
       const k = b ? b.dataset.k : 'x';
-      if (k === 'ok') { const v = inp.value.trim(); if (!v) { inp.focus(); return; } if (!/^sk-ant-/.test(v) && !confirm('sk-ant- 로 시작하지 않습니다. 그래도 저장할까요?')) return; setKey(v); d.remove(); if (onSaved) onSaved(); }
-      else if (k === 'del') { if (confirm('이 기기에 저장된 Claude API 키를 지울까요?')) { setKey(''); d.remove(); if (onSaved) onSaved(); } }
-      else d.remove();
+      if (k === 'ok') { const v = inp.value.trim(); if (!v) { inp.focus(); return; } if (!/^sk-ant-/.test(v) && !confirm('sk-ant- 로 시작하지 않습니다. 그래도 저장할까요?')) return; setKey(v, d.querySelector('#wsaiKeep').checked); d.remove(); if (onSaved) onSaved(); close(); }
+      else if (k === 'del') { if (confirm('이 기기에 저장된 Claude API 키를 지울까요?')) { setKey(''); d.remove(); if (onSaved) onSaved(); close(); } }
+      else close();
     };
-    inp.onkeydown = (ev) => { if (ev.key === 'Enter') d.querySelector('[data-k=ok]').click(); if (ev.key === 'Escape') d.remove(); };
+    inp.onkeydown = (ev) => { if (ev.key === 'Enter') d.querySelector('[data-k=ok]').click(); };
+    d.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') close(); });
   }
 
   /* 보낼 자료: 문항 · 내 답 · 정답 · 화면 채점 결과(문제 글은 태그를 뺀 글자만) */
@@ -90,8 +95,8 @@
     const text = res.content.filter(b => b.type === 'text').map(b => b.text).join('');
     let out; try { out = JSON.parse(text); } catch (e) { throw new Error('분석 결과를 읽지 못했습니다'); }
     const u = res.usage || {};
-    out.cost = ((u.input_tokens || 0) * PRICE.in + (u.output_tokens || 0) * PRICE.out) / 1e6; // 달러, 추정
-    out.model = res.model; out.at = Date.now();
+    out.cost = ((u.input_tokens || 0) * PRICE.in + (u.output_tokens || 0) * PRICE.out) / 1e6; // 달러, 추정(Opus 5.5 단가)
+    out.model = String(res.model || ''); out.at = Date.now();
     return out;
   }
   function errText(e) {
@@ -100,6 +105,7 @@
     if (s === 403) return '이 키로는 이 기능을 쓸 수 없습니다(권한 · 지역)';
     if (s === 429) return '요청이 많거나 사용 한도에 닿았습니다. 잠시 뒤 다시 시도하거나 Console 의 한도를 확인하세요';
     if (s === 400 && /credit|balance/i.test(String(e.message))) return '크레딧이 부족합니다. Claude Console 에서 결제 · 한도를 확인하세요';
+    if (s === 400 || s === 404) return '요청 형식이나 모델 문제로 분석하지 못했습니다(' + s + '). 잠시 뒤 다시 해 보고, 계속되면 알려 주세요';
     if (s >= 500) return 'Anthropic 서버가 잠시 응답하지 않습니다. 잠시 뒤 다시 시도하세요';
     if (e && /fetch|network|Failed/i.test(String(e.message))) return '인터넷 연결을 확인해 주세요';
     return (e && e.message) || '분석하지 못했습니다';
@@ -107,19 +113,21 @@
   function html(a, Q) {
     if (!a) return '';
     const qn = (n) => Q.find(q => q.n === n);
-    const judged = (a.judge || []).filter(j => qn(j.n));
-    return `<div class="wsai-out"><div class="wsai-h">Claude 분석 <small>${esc(new Date(a.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }))} · 약 $${(a.cost || 0).toFixed(3)} (추정)</small></div>
+    const judged = (a.judge || []).filter(j => j && qn(j.n));
+    const cost = Number(a.cost) || 0, other = a.model && a.model !== MODEL;
+    return `<div class="wsai-out"><div class="wsai-h">Claude 분석 <small>${esc(new Date(Number(a.at) || 0).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }))} · 약 $${cost.toFixed(3)} (추정${other ? ', 다른 모델 ' + esc(a.model) + ' 이 답함' : ''})</small></div>
       <p>${esc(a.summary)}</p>
-      ${(a.weak || []).length ? '<div class="wsai-sub">약점</div><ul>' + a.weak.map(w => `<li><b>${esc(w.area)}</b> <span class="wsai-n">${(w.items || []).map(n => '#' + n).join(' ')}</span><br>${esc(w.why)}<br><span class="wsai-tip2">→ ${esc(w.tip)}</span></li>`).join('') + '</ul>' : ''}
-      ${judged.length ? '<div class="wsai-sub">직접 쓴 답 다시 보기 <small>(점수는 그대로, 참고용)</small></div><ul>' + judged.map(j => `<li><b>${j.n}번</b> ${j.ok ? '<span class="wsai-ok">뜻이 맞음 — 인정할 만함</span>' : '<span class="wsai-no">틀림</span>'} · ${esc(j.reason)}</li>`).join('') + '</ul>' : ''}
+      ${(a.weak || []).length ? '<div class="wsai-sub">약점</div><ul>' + a.weak.map(w => `<li><b>${esc(w.area)}</b> <span class="wsai-n">${(w.items || []).map(num).filter(n => n != null).map(n => '#' + n).join(' ')}</span><br>${esc(w.why)}<br><span class="wsai-tip2">→ ${esc(w.tip)}</span></li>`).join('') + '</ul>' : ''}
+      ${judged.length ? '<div class="wsai-sub">직접 쓴 답 다시 보기 <small>(점수는 그대로, 참고용)</small></div><ul>' + judged.map(j => `<li><b>${num(j.n)}번</b> ${j.ok ? '<span class="wsai-ok">뜻이 맞음 — 인정할 만함</span>' : '<span class="wsai-no">틀림</span>'} · ${esc(j.reason)}</li>`).join('') + '</ul>' : ''}
       ${(a.next || []).length ? '<div class="wsai-sub">다음 학습지에서</div><ul>' + a.next.map(t => `<li>${esc(t)}</li>`).join('') + '</ul>' : ''}
     </div>`;
   }
-  function text(a) {
+  function text(a, Q) {
     if (!a) return '';
+    const has = (n) => !Q || Q.some(q => q.n === n);
     const L = ['— Claude 분석 —', a.summary];
     for (const w of a.weak || []) L.push(`약점: ${w.area} (${(w.items || []).join(', ')}) — ${w.why} / ${w.tip}`);
-    for (const j of a.judge || []) L.push(`판정 ${j.n}번: ${j.ok ? '인정할 만함' : '틀림'} — ${j.reason}`);
+    for (const j of (a.judge || []).filter(j => j && has(j.n))) L.push(`판정 ${j.n}번: ${j.ok ? '인정할 만함' : '틀림'} — ${j.reason}`);
     if ((a.next || []).length) L.push('다음: ' + a.next.join(' / '));
     return L.join('\n');
   }
