@@ -1,0 +1,127 @@
+/* 학습지 Claude 분석 — worksheet.html 전용 (사용자 지시 2026-12-13)
+   · 학습자가 자기 Claude API 키를 처음 한 번 넣는다. 키는 이 기기 브라우저(localStorage 'wsai:key')에만 저장되고
+     코드 · 저장소 · 다른 기기로 가지 않는다. 그래서 코드를 복사해 쓰는 사람은 자기 키를 넣어야 하고, 내 요금은 내 키로만 나간다
+   · 채점한 뒤 [Claude 분석]: 약점 분석 + 직접 쓴 답(빈칸 · 고쳐 쓰기)이 정답 목록과 글자만 다르고 뜻은 맞는지 판정
+   · 채점(정답 비교)은 화면에서 그대로 한다. Claude 는 분석 · 판정만(점수는 바꾸지 않고 「Claude 판정」으로 따로 보여 줌)
+   · 공식 SDK(@anthropic-ai/sdk)를 ap./vendor/anthropic-sdk.js 로 묶어 두고, 분석할 때만 불러온다(브라우저에서 바로 부름)
+   · 모델 claude-opus-5-5. 안전 분류기가 거절하면 서버가 다른 모델로 다시 돌리는 fallbacks:"default" 를 켜 둠 */
+(function () {
+  'use strict';
+  const KEY = 'wsai:key', MODEL = 'claude-opus-5-5';
+  const PRICE = { in: 4, out: 20 }; // 달러 / 100만 토큰 (Claude Opus 5.5, 2026-11 기준)
+  const getKey = () => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } };
+  const setKey = (k) => { try { if (k) localStorage.setItem(KEY, k); else localStorage.removeItem(KEY); } catch (e) { } };
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const plain = (h) => { const t = document.createElement('template'); t.innerHTML = String(h == null ? '' : h); return (t.content.textContent || '').replace(/\s+/g, ' ').trim(); };
+
+  /* 키 입력 창 */
+  function keyDialog(onSaved) {
+    const old = document.getElementById('wsaiKey'); if (old) old.remove();
+    const d = document.createElement('div'); d.id = 'wsaiKey'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Claude API 키');
+    const has = !!getKey();
+    d.innerHTML = `<div class="wsai-card">
+      <div class="wsai-h">Claude API 키 ${has ? '<small>(저장됨)</small>' : ''}</div>
+      <p>채점 뒤 약점 분석 · 직접 쓴 답 판정에 씁니다. 키는 <b>이 기기 브라우저에만</b> 저장되고 다른 곳으로 보내지 않습니다(분석할 때 Anthropic 에만 보냄).</p>
+      <p class="wsai-tip">권장: Claude Console 에서 학습지 전용 키를 따로 만들고 그 키에 월 사용 한도를 걸어 두세요. 분석 1회는 대략 100원 안팎입니다(추정).</p>
+      <input type="password" id="wsaiKeyIn" placeholder="${has ? '새 키로 바꾸려면 입력' : 'sk-ant-로 시작하는 키'}" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="wsai-row">${has ? '<button class="btn ghost" type="button" data-k="del">이 기기에서 키 지우기</button>' : ''}<span style="flex:1"></span><button class="btn ghost" type="button" data-k="x">닫기</button><button class="btn" type="button" data-k="ok">저장</button></div>
+    </div>`;
+    document.body.appendChild(d);
+    const inp = d.querySelector('#wsaiKeyIn'); setTimeout(() => inp.focus(), 50);
+    d.onclick = (ev) => {
+      const b = ev.target.closest('[data-k]'); if (!b && ev.target !== d) return;
+      const k = b ? b.dataset.k : 'x';
+      if (k === 'ok') { const v = inp.value.trim(); if (!v) { inp.focus(); return; } if (!/^sk-ant-/.test(v) && !confirm('sk-ant- 로 시작하지 않습니다. 그래도 저장할까요?')) return; setKey(v); d.remove(); if (onSaved) onSaved(); }
+      else if (k === 'del') { if (confirm('이 기기에 저장된 Claude API 키를 지울까요?')) { setKey(''); d.remove(); if (onSaved) onSaved(); } }
+      else d.remove();
+    };
+    inp.onkeydown = (ev) => { if (ev.key === 'Enter') d.querySelector('[data-k=ok]').click(); if (ev.key === 'Escape') d.remove(); };
+  }
+
+  /* 보낼 자료: 문항 · 내 답 · 정답 · 화면 채점 결과(문제 글은 태그를 뺀 글자만) */
+  function payload(W, Q, ctx) {
+    return {
+      title: W.title || '', subtitle: W.subtitle || '', note: W.note || '',
+      items: Q.map(q => ({
+        n: q.n, part: q.part, kind: q.kind,
+        question: plain(q.q) + (q.hint ? ` (${q.hint})` : ''),
+        options: q.kind === 'mc' ? q.opts : undefined,
+        my_answer: ctx.your(q), accepted: ctx.ans(q), all_accepted: q.kind === 'mc' ? undefined : q.answers || [],
+        screen_result: ctx.ok(q) ? 'O' : 'X', unsure: !!ctx.unsure(q), trap: q.trap || undefined,
+      })),
+    };
+  }
+  const SCHEMA = {
+    type: 'object', additionalProperties: false,
+    required: ['summary', 'weak', 'judge', 'next'],
+    properties: {
+      summary: { type: 'string', description: '전체 진단 2~3문장, 한국어' },
+      weak: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['area', 'why', 'tip', 'items'],
+        properties: { area: { type: 'string' }, why: { type: 'string' }, tip: { type: 'string' }, items: { type: 'array', items: { type: 'integer' } } } } },
+      judge: { type: 'array', description: '화면 채점이 X 인 직접 쓴 답(fill · fix) 중 다시 볼 것만', items: { type: 'object', additionalProperties: false, required: ['n', 'ok', 'reason'],
+        properties: { n: { type: 'integer' }, ok: { type: 'boolean', description: '뜻 · 문법이 맞아 정답으로 인정할 만하면 true' }, reason: { type: 'string' } } } },
+      next: { type: 'array', items: { type: 'string' }, description: '다음 학습지에서 다룰 것 3개 이내' },
+    },
+  };
+  const SYSTEM = [
+    '너는 한국인 성인 학습자의 영어 문법 학습지를 채점 뒤에 분석하는 교사다. 답은 모두 한국어로, 짧고 구체적으로 쓴다.',
+    '화면 채점(screen_result)은 정답 목록과 글자 비교 결과다. 점수는 바꾸지 않는다.',
+    'judge 에는 fill · fix 문항 중 screen_result 가 X 이고 my_answer 가 비어 있지 않은 것만 넣는다. 뜻 · 시제 · 문법이 정답과 같고 표현만 다르면 ok=true, 틀린 문법이면 ok=false 와 어디가 틀렸는지 한 줄.',
+    'weak 은 틀리거나 unsure 인 문항을 유형별로 묶어 3개 이내. why 는 왜 틀렸는지(함정 이름이 있으면 활용), tip 은 다음에 맞히는 판단 기준 한 줄, items 는 해당 문항 번호.',
+    '다 맞았으면 weak 은 비우고 summary 에 잘한 점과 다음 단계를 쓴다.',
+  ].join('\n');
+
+  let sdk = null;
+  async function client() {
+    if (!sdk) sdk = (await import('./vendor/anthropic-sdk.js')).default;
+    return new sdk({ apiKey: getKey(), dangerouslyAllowBrowser: true, maxRetries: 1 });
+  }
+  async function analyze(W, Q, ctx) {
+    const c = await client();
+    const res = await c.beta.messages.create({
+      model: MODEL, max_tokens: 16000,
+      betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', // 안전 분류기 거절 시 서버가 다른 모델로 다시 돌림
+      output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
+      system: SYSTEM,
+      messages: [{ role: 'user', content: '이 학습지의 채점 결과를 분석해 주세요.\n' + JSON.stringify(payload(W, Q, ctx)) }],
+    });
+    if (res.stop_reason === 'refusal') throw new Error('Claude 가 이 요청을 처리하지 않았습니다(' + ((res.stop_details && res.stop_details.category) || '사유 없음') + ')');
+    if (res.stop_reason === 'max_tokens') throw new Error('답이 너무 길어 끊겼습니다. 다시 시도해 주세요');
+    const text = res.content.filter(b => b.type === 'text').map(b => b.text).join('');
+    let out; try { out = JSON.parse(text); } catch (e) { throw new Error('분석 결과를 읽지 못했습니다'); }
+    const u = res.usage || {};
+    out.cost = ((u.input_tokens || 0) * PRICE.in + (u.output_tokens || 0) * PRICE.out) / 1e6; // 달러, 추정
+    out.model = res.model; out.at = Date.now();
+    return out;
+  }
+  function errText(e) {
+    const s = e && (e.status || (e.error && e.error.status));
+    if (s === 401) return 'API 키가 맞지 않습니다. 키를 다시 넣어 주세요';
+    if (s === 403) return '이 키로는 이 기능을 쓸 수 없습니다(권한 · 지역)';
+    if (s === 429) return '요청이 많거나 사용 한도에 닿았습니다. 잠시 뒤 다시 시도하거나 Console 의 한도를 확인하세요';
+    if (s === 400 && /credit|balance/i.test(String(e.message))) return '크레딧이 부족합니다. Claude Console 에서 결제 · 한도를 확인하세요';
+    if (s >= 500) return 'Anthropic 서버가 잠시 응답하지 않습니다. 잠시 뒤 다시 시도하세요';
+    if (e && /fetch|network|Failed/i.test(String(e.message))) return '인터넷 연결을 확인해 주세요';
+    return (e && e.message) || '분석하지 못했습니다';
+  }
+  function html(a, Q) {
+    if (!a) return '';
+    const qn = (n) => Q.find(q => q.n === n);
+    const judged = (a.judge || []).filter(j => qn(j.n));
+    return `<div class="wsai-out"><div class="wsai-h">Claude 분석 <small>${esc(new Date(a.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }))} · 약 $${(a.cost || 0).toFixed(3)} (추정)</small></div>
+      <p>${esc(a.summary)}</p>
+      ${(a.weak || []).length ? '<div class="wsai-sub">약점</div><ul>' + a.weak.map(w => `<li><b>${esc(w.area)}</b> <span class="wsai-n">${(w.items || []).map(n => '#' + n).join(' ')}</span><br>${esc(w.why)}<br><span class="wsai-tip2">→ ${esc(w.tip)}</span></li>`).join('') + '</ul>' : ''}
+      ${judged.length ? '<div class="wsai-sub">직접 쓴 답 다시 보기 <small>(점수는 그대로, 참고용)</small></div><ul>' + judged.map(j => `<li><b>${j.n}번</b> ${j.ok ? '<span class="wsai-ok">뜻이 맞음 — 인정할 만함</span>' : '<span class="wsai-no">틀림</span>'} · ${esc(j.reason)}</li>`).join('') + '</ul>' : ''}
+      ${(a.next || []).length ? '<div class="wsai-sub">다음 학습지에서</div><ul>' + a.next.map(t => `<li>${esc(t)}</li>`).join('') + '</ul>' : ''}
+    </div>`;
+  }
+  function text(a) {
+    if (!a) return '';
+    const L = ['— Claude 분석 —', a.summary];
+    for (const w of a.weak || []) L.push(`약점: ${w.area} (${(w.items || []).join(', ')}) — ${w.why} / ${w.tip}`);
+    for (const j of a.judge || []) L.push(`판정 ${j.n}번: ${j.ok ? '인정할 만함' : '틀림'} — ${j.reason}`);
+    if ((a.next || []).length) L.push('다음: ' + a.next.join(' / '));
+    return L.join('\n');
+  }
+  window.WsAI = { hasKey: () => !!getKey(), keyDialog, analyze, errText, html, text };
+})();

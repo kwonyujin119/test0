@@ -94,13 +94,28 @@ body.ink-k .paper, body.ink-b .paper, body.ink-r .paper, body.ink-h .paper { cur
 .resume b { font-size:15px; } .resume .sp { flex:1; min-width:160px; } .resume .x { border:0; background:transparent; font-size:20px; color:#64748b; cursor:pointer; padding:0 4px; }
 :root[data-theme="dark"] .resume { background:#172554; border-color:#1e40af; color:#dbeafe; }
 .q.here { animation:qhere 2.4s ease; } @keyframes qhere { 0%,60% { background:#fef9c3; } 100% { background:transparent; } }
+/* Claude 분석 — app/ws-ai.js */
+#wsaiKey { position:fixed; inset:0; z-index:60; background:rgba(15,23,42,.45); display:grid; place-items:center; padding:16px; }
+#wsaiKey .wsai-card { background:#fff; color:#111827; border-radius:14px; max-width:460px; width:100%; padding:18px 18px 14px; box-shadow:0 20px 50px rgba(0,0,0,.3); font-size:14px; line-height:1.55; }
+#wsaiKey .wsai-h { font-size:17px; font-weight:800; margin-bottom:6px; } #wsaiKey small { color:#15803d; font-weight:700; }
+#wsaiKey .wsai-tip { color:#6b7280; font-size:12.5px; }
+#wsaiKey input { width:100%; font:inherit; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:10px; margin:6px 0 10px; }
+#wsaiKey .wsai-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.wsai-bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+.wsai-bar .lnk { background:none; border:0; color:#1d4ed8; text-decoration:underline; font:inherit; font-size:9.5pt; cursor:pointer; padding:0; }
+.wsai-out { margin-top:10px; border-top:1px dashed #cbd5e1; padding-top:8px; font-size:9.5pt; color:#1f2937; }
+.wsai-out .wsai-h { font-weight:800; font-size:11pt; color:#111827; } .wsai-out .wsai-h small { font-weight:400; color:#6b7280; font-size:8.5pt; margin-left:6px; }
+.wsai-out .wsai-sub { font-weight:800; margin-top:6px; color:#1e3a8a; } .wsai-out .wsai-sub small { font-weight:400; color:#6b7280; }
+.wsai-out ul { margin:2px 0 4px; padding-left:18px; } .wsai-out li { margin:2px 0; }
+.wsai-out .wsai-n { color:#6b7280; font-size:8.5pt; } .wsai-out .wsai-tip2 { color:#1d4ed8; }
+.wsai-out .wsai-ok { color:#15803d; font-weight:700; } .wsai-out .wsai-no { color:#b91c1c; font-weight:700; }
 @page { size:A4; margin:13mm 12mm 14mm; }
 .pend { position:fixed; inset:0; background:#111827; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; z-index:50; }
 .pend .pend-t { color:#fff; font-size:22px; font-weight:800; }
 .pend a, .pend button { color:#93c5fd; }
 @media print {
   html, body { background:#fff; }
-  .top, .toast, .q .uns, #retry, #inkbar, .resume { display:none !important; }
+  .top, .toast, .q .uns, #retry, #inkbar, .resume, .wsai-bar, #wsaiKey { display:none !important; }
   .paper { width:auto; min-height:0; margin:0; padding:0; box-shadow:none; font-size:10pt; }
   .q input.blank { color:#111827; }
   body:not(.printkey) .key { display:none !important; }
@@ -122,6 +137,7 @@ body.ink-k .paper, body.ink-b .paper, body.ink-r .paper, body.ink-h .paper { cur
 <script src="app/common.js"></script>
 <script src="app/folderlock.js"></script>
 <script src="app/ws-ink.js"></script>
+<script src="app/ws-ai.js"></script>
 <script>
 (() => { // 공용 스크립트(common.js)의 esc · toast 와 이름이 겹치지 않게 감싼다
 'use strict';
@@ -259,7 +275,8 @@ function showResult() {
   $('result').innerHTML = `<div class="big">${ok.length} / ${Q.length} (${Math.round(ok.length / Math.max(1, Q.length) * 100)}점)</div><table>${rows}</table>` +
     `<div style="font-size:9.5pt;color:#4b5563;margin-top:4px">확실하지 않음 ${un}문항 · 틀린 문항 아래에 정답과 풀이가 나옵니다 · 직접 쓴 답이 ✕ 여도 맞는 다른 표현일 수 있습니다 — [결과 복사]로 보내 주시면 Claude 가 다시 확인합니다</div>` +
     (Q.length - ok.length ? `<div style="margin-top:8px"><button class="btn" id="retry">틀린 ${Q.length - ok.length}문항만 다시 풀기</button></div>` : '');
-  const rt = $('retry'); if (rt) rt.onclick = () => { Q.forEach(q => { if (!correct(q, st.a[q.n])) { delete st.a[q.n]; } }); st.retry = (st.retry || 0) + 1; st.graded = false; save(); render(); scrollTo(0, 0); };
+  aiPaint();
+  const rt = $('retry'); if (rt) rt.onclick = () => { Q.forEach(q => { if (!correct(q, st.a[q.n])) { delete st.a[q.n]; } }); st.retry = (st.retry || 0) + 1; st.graded = false; st.ai = null; save(); render(); scrollTo(0, 0); };
 }
 function resultText() {
   const ok = Q.filter(q => correct(q, st.a[q.n])).length;
@@ -268,11 +285,12 @@ function resultText() {
   L.push('— 문항별 (번호 / 영역 / 내 답 / 정답 / 결과) —');
   if (st.retry) L.push(`(틀린 문항 다시 풀기 ${st.retry}회째 — 앞에서 맞힌 문항은 그대로 둠)`);
   for (const q of Q) { const v = st.a[q.n], good = correct(q, v); L.push(`${q.n} / ${q.part} / ${yourText(q, v)} / ${ansText(q)} / ${good ? 'O' : 'X'}${!good && q.kind !== 'mc' && !blankOf(v) ? ' (직접 쓴 답 — 다시 확인)' : ''}${st.u[q.n] ? ' / 확실하지 않음' : ''}`); }
+  if (st.ai && window.WsAI) L.push('', WsAI.text(st.ai));
   return L.join('\n');
 }
 function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
 $('grade').onclick = () => {
-  if (st.graded) { st.graded = false; save(); render(); return; }
+  if (st.graded) { st.graded = false; st.ai = null; save(); render(); return; }
   const left = Q.filter(q => q.kind === 'mc' ? st.a[q.n] == null : blankOf(st.a[q.n])).length;
   if (left && !confirm(`아직 ${left}문항을 풀지 않았습니다. 그래도 채점할까요? (안 푼 문항은 오답)`)) return;
   st.graded = true; save(); render(); scrollTo(0, 0);
@@ -282,7 +300,7 @@ $('copy').onclick = async () => {
   try { await navigator.clipboard.writeText(t); toast('복사했습니다 — Claude 대화창에 붙여 넣어 주세요'); }
   catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); const ok = document.execCommand('copy'); a.remove(); toast(ok ? '복사했습니다' : '복사하지 못했습니다 — 길게 눌러 직접 복사해 주세요'); }
 };
-$('reset').onclick = () => { const ink = window.WsInk && WsInk.count; if (!confirm(ink ? '쓴 답과 펜 필기를 모두 지울까요?' : '쓴 답을 모두 지울까요?')) return; st = { a: {}, u: {}, graded: false, ver: VER }; save(); if (ink) WsInk.clear(); render(); };
+$('reset').onclick = () => { const ink = window.WsInk && WsInk.count; if (!confirm(ink ? '쓴 답과 펜 필기를 모두 지울까요?' : '쓴 답을 모두 지울까요?')) return; st = { a: {}, u: {}, graded: false, ver: VER, ai: null }; save(); if (ink) WsInk.clear(); render(); };
 
 /* ---------- 중간 종료 · 이어서 풀기 (사용자 지시 2026-12-13) ----------
    답 · 필기는 쓸 때마다 이 기기에 저장된다. 여기서는 "어디까지 보고 있었는지"(맨 위에 보이던 문항)와 저장 시각을 함께 남기고,
@@ -323,6 +341,27 @@ $('saveExit').onclick = () => {
   setTimeout(() => { let same = false; try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { }
     if (same && history.length > 1) history.back(); else location.href = 'gyoan.html'; }, 700);
 };
+
+/* ---------- Claude 분석 (app/ws-ai.js) — 채점한 뒤에만. 키는 이 기기에만 저장 ---------- */
+let aiBusy = false;
+function aiPaint() {
+  const box = $('result'); if (!box || !window.WsAI || !st.graded) return;
+  const old = box.querySelector('.wsai-wrap'); if (old) old.remove();
+  const w = document.createElement('div'); w.className = 'wsai-wrap';
+  const has = WsAI.hasKey();
+  w.innerHTML = `<div class="wsai-bar">${has ? `<button class="btn" type="button" id="aiRun">${aiBusy ? 'Claude 가 분석하는 중…' : st.ai ? 'Claude 로 다시 분석' : 'Claude 분석 (약점 · 직접 쓴 답 판정)'}</button><button class="lnk" type="button" id="aiKey">키 바꾸기 · 지우기</button>` : `<button class="btn ghost" type="button" id="aiKey">Claude 분석 켜기 — API 키 넣기</button>`}</div>` + WsAI.html(st.ai, Q);
+  box.appendChild(w);
+  if ($('aiRun')) { $('aiRun').disabled = aiBusy; $('aiRun').onclick = aiRun; }
+  $('aiKey').onclick = () => WsAI.keyDialog(aiPaint);
+}
+async function aiRun() {
+  if (aiBusy) return; aiBusy = true; aiPaint();
+  try {
+    st.ai = await WsAI.analyze(W, Q, { your: (q) => yourText(q, st.a[q.n]), ans: (q) => ansText(q), ok: (q) => correct(q, st.a[q.n]), unsure: (q) => st.u[q.n] });
+    save(); toast('Claude 분석을 마쳤습니다');
+  } catch (e) { alert('Claude 분석: ' + WsAI.errText(e)); }
+  finally { aiBusy = false; aiPaint(); }
+}
 $('print').onclick = () => { document.body.classList.toggle('printkey', $('pkey').checked); window.print(); };
 load().then(d => {
   if (!d.worksheet) throw new Error('이 교안에는 학습지 내용(worksheet)이 없습니다');
