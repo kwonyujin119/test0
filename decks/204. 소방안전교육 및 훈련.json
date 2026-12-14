@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-12-12T16:00:00.000Z",
- "modified": "2026-12-14T02:27:48.420Z",
+ "modified": "2026-12-14T06:53:26.209Z",
  "colors": {
   "bg": "#F4F5F7",
   "fg": "#374151",
@@ -13757,28 +13757,6 @@
      "enter": true,
      "delay": 0.17,
      "dur": 0.9
-    },
-    {
-     "id": "p3v0636",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 210,
-     "w": 1680,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;자체평가자는 내부 또는 외부에서 지정 · 효과측정 = 교육이 끝난 뒤 설문",
-     "style": {
-      "fontSize": 28,
-      "color": "#6B7280",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.26,
-     "dur": 0.5
     },
     {
      "id": "p3v0637",
