@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-12-12T16:00:00.000Z",
- "modified": "2026-12-14T06:53:26.209Z",
+ "modified": "2026-12-14T11:41:59.986Z",
  "colors": {
   "bg": "#F4F5F7",
   "fg": "#374151",
@@ -14125,28 +14125,6 @@
      "id": "p3v0644"
     },
     {
-     "step": 0,
-     "anim": "fade",
-     "type": "text",
-     "x": 120,
-     "y": 210,
-     "w": 1680,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;실시 후 기록 4 = 계획 · 결과보고 / 참석자 · 활동기록 / 평가 · 측정결과 / 개선조치계획",
-     "style": {
-      "fontSize": 28,
-      "color": "#6B7280",
-      "valign": "middle"
-     },
-     "dur": 0.5,
-     "delay": 0.26,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p3v0645"
-    },
-    {
      "step": 1,
      "anim": "up",
      "type": "text",
@@ -15545,28 +15523,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p5r0001"
-    },
-    {
-     "step": 0,
-     "anim": "fade",
-     "type": "text",
-     "x": 120,
-     "y": 210,
-     "w": 1680,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;공지는 취지·목적·효과성까지 · 본 훈련은 화재발생부터 현장 정리까지 10단계",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827",
-      "valign": "middle"
-     },
-     "dur": 0.5,
-     "delay": 0.26,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0002"
     },
     {
      "step": 1,
