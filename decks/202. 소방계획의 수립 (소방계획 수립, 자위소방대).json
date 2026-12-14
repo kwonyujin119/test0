@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-12-12T16:00:00.000Z",
- "modified": "2026-12-14T02:15:13.000Z",
+ "modified": "2026-12-14T02:25:25.067Z",
  "colors": {
   "bg": "#F4F5F7",
   "fg": "#374151",
@@ -4861,26 +4861,6 @@
      "dur": 0.5
     },
     {
-     "id": "p2v0204",
-     "step": 5,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 892,
-     "w": 900,
-     "h": 52,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">질문</span>&nbsp;&nbsp;&nbsp;앞 장 15가지의 네 묶음 이름은?",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827",
-      "valign": "middle"
-     },
-     "dur": 0.55
-    },
-    {
      "id": "p2v0205",
      "step": 0,
      "anim": "fade",
@@ -5359,33 +5339,6 @@
      },
      "enter": true,
      "delay": 0.71,
-     "dur": 0.5
-    },
-    {
-     "id": "p2v0226",
-     "step": 5,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 120,
-     "y": 900,
-     "w": 1180,
-     "h": 70,
-     "shape": "rect",
-     "fill": "",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 0,
-     "shadow": false,
-     "html": "묻기 : 우리 건물 소방계획서, 마지막으로 훈련에 써 본 게 언제인가요?",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827",
-      "bold": true,
-      "valign": "middle",
-      "padding": 6
-     },
      "dur": 0.5
     },
     {
@@ -6247,28 +6200,6 @@
      "delay": 0.09
     },
     {
-     "id": "p2v0265",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 150,
-     "y": 473,
-     "w": 340,
-     "h": 40,
-     "role": "text",
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827",
-      "bold": true,
-      "align": "center"
-     },
-     "dur": 0.55,
-     "delay": 0.14
-    },
-    {
      "id": "p2v0266",
      "step": 1,
      "anim": "fade",
@@ -6295,28 +6226,6 @@
      },
      "dur": 0.5,
      "delay": 0.16
-    },
-    {
-     "id": "p2v0267",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 150,
-     "y": 583,
-     "w": 340,
-     "h": 40,
-     "role": "text",
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827",
-      "bold": true,
-      "align": "center"
-     },
-     "dur": 0.55,
-     "delay": 0.21
     },
     {
      "id": "p2v0268",
@@ -6495,28 +6404,6 @@
      "delay": 0.09
     },
     {
-     "id": "p2v0275",
-     "step": 2,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 575,
-     "y": 473,
-     "w": 340,
-     "h": 40,
-     "role": "text",
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#DC3B1F",
-      "bold": true,
-      "align": "center"
-     },
-     "dur": 0.55,
-     "delay": 0.14
-    },
-    {
      "id": "p2v0276",
      "step": 2,
      "anim": "fade",
@@ -6543,28 +6430,6 @@
      },
      "dur": 0.5,
      "delay": 0.16
-    },
-    {
-     "id": "p2v0277",
-     "step": 2,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 575,
-     "y": 583,
-     "w": 340,
-     "h": 40,
-     "role": "text",
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#DC3B1F",
-      "bold": true,
-      "align": "center"
-     },
-     "dur": 0.55,
-     "delay": 0.21
     },
     {
      "id": "p2v0278",
@@ -6743,28 +6608,6 @@
      "delay": 0.09
     },
     {
-     "id": "p2v0285",
-     "step": 3,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1000,
-     "y": 528,
-     "w": 340,
-     "h": 40,
-     "role": "text",
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827",
-      "bold": true,
-      "align": "center"
-     },
-     "dur": 0.55,
-     "delay": 0.17
-    },
-    {
      "id": "p2v0286",
      "step": 3,
      "anim": "fade",
@@ -6939,28 +6782,6 @@
      },
      "dur": 0.5,
      "delay": 0.09
-    },
-    {
-     "id": "p2v0293",
-     "step": 4,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1425,
-     "y": 528,
-     "w": 340,
-     "h": 40,
-     "role": "text",
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827",
-      "bold": true,
-      "align": "center"
-     },
-     "dur": 0.55,
-     "delay": 0.17
     },
     {
      "id": "p2v0294",
@@ -13162,130 +12983,6 @@
    "notes": "[0:53] 줄마다 클릭 전에 묻고 3초 대기 → 클릭. 끝나면 휴식."
   },
   {
-   "id": "p2_br27",
-   "bg": {
-    "image": "assets/fp-bg-break.jpg",
-    "fit": "cover",
-    "color": "#15181C"
-   },
-   "transition": "blur",
-   "elements": [
-    {
-     "step": 0,
-     "anim": "rise",
-     "type": "text",
-     "x": 120,
-     "y": 300,
-     "w": 1680,
-     "h": 170,
-     "role": "heading",
-     "html": "휴식 10분",
-     "style": {
-      "fontSize": 128,
-      "color": "#FFFFFF",
-      "bold": true,
-      "letterSpacing": -4
-     },
-     "dur": 0.55,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p2v0539"
-    },
-    {
-     "step": 0,
-     "anim": "fade",
-     "type": "text",
-     "x": 120,
-     "y": 480,
-     "w": 1680,
-     "h": 60,
-     "role": "text",
-     "html": "1:00에 다시 시작합니다",
-     "style": {
-      "fontSize": 40,
-      "color": "#B9BEC5",
-      "bold": true
-     },
-     "dur": 0.55,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p2v0540"
-    },
-    {
-     "step": 0,
-     "anim": "wipe",
-     "type": "shape",
-     "x": 120,
-     "y": 640,
-     "w": 80,
-     "h": 3,
-     "shape": "rect",
-     "fill": "#DC3B1F",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 0,
-     "shadow": false,
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827"
-     },
-     "dur": 0.6,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p2v0541"
-    },
-    {
-     "step": 0,
-     "anim": "fade",
-     "type": "text",
-     "x": 120,
-     "y": 664,
-     "w": 1680,
-     "h": 50,
-     "role": "text",
-     "html": "생각해 오기",
-     "style": {
-      "fontSize": 30,
-      "color": "#DC3B1F",
-      "bold": true
-     },
-     "dur": 0.55,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p2v0542"
-    },
-    {
-     "step": 0,
-     "anim": "up",
-     "type": "text",
-     "x": 120,
-     "y": 716,
-     "w": 1680,
-     "h": 70,
-     "role": "text",
-     "html": "우리 건물에서 불이 나면 119 신고는 누가?",
-     "style": {
-      "fontSize": 44,
-      "color": "#FFFFFF",
-      "bold": true
-     },
-     "dur": 0.55,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p2v0543"
-    }
-   ],
-   "decor": "none",
-   "notes": "[0:50~1:00] 휴식. 보내기 전에 앞 블록에서 가장 많이 틀린 1문항을 한 문장으로 다시 말하고 보냄. 재개 2분 전에 화면을 켜고 「생각해 오기」 질문을 읽어 줌. 다음: 제2장 자위소방대 및 초기대응체계.\n[보강] 사진이 살아 움직임(불이 있으면 일렁임 · 불티)",
-   "noFooter": true
-  },
-  {
    "id": "p2_gpt",
    "bg": null,
    "transition": "",
@@ -14104,28 +13801,6 @@
      "enter": true,
      "delay": 0.23,
      "dur": 0.5
-    },
-    {
-     "id": "p2v0576",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 1000,
-     "w": 1680,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#E8EFFE;color:#1D4ED8;padding:2px 14px;border-radius:999px;font-weight:700\">보고 나서</span>&nbsp;&nbsp;&nbsp;영상 속 건물에 자위소방대가 없었다면, 무엇이 달라졌을까요?",
-     "style": {
-      "fontSize": 30,
-      "color": "#111827",
-      "bold": false,
-      "lineHeight": 1.3
-     },
-     "mk": "spv005",
-     "dur": 0.55
     }
    ]
   },
@@ -14256,27 +13931,6 @@
      "enter": true,
      "delay": 0.35,
      "dur": 0.5
-    },
-    {
-     "id": "p2v0582",
-     "step": 2,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 620,
-     "w": 1680,
-     "h": 50,
-     "role": "text",
-     "html": "<b>개인의 재산권은 스스로 보호해야 한다</b>: 자기책임 원칙에 입각한 관계자의 인식전환·책임의식",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827",
-      "bold": true
-     },
-     "dur": 0.55,
-     "delay": 0.12
     },
     {
      "id": "p2v0583",
