@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-12-12T16:00:00.000Z",
- "modified": "2026-12-14T00:32:00.957Z",
+ "modified": "2026-12-14T01:58:51.505Z",
  "colors": {
   "bg": "#F4F5F7",
   "fg": "#374151",
@@ -1861,31 +1861,6 @@
      "dur": 0.6
     },
     {
-     "id": "p3v0138",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 164,
-     "y": 92,
-     "w": 900,
-     "h": 36,
-     "role": "text",
-     "html": "왜 배우나",
-     "style": {
-      "fontSize": 26,
-      "color": "#DC3B1F",
-      "lineHeight": 1.4,
-      "bold": true,
-      "letterSpacing": 0
-     },
-     "mk": "qwhs67tc3",
-     "enter": true,
-     "delay": 0.17,
-     "dur": 0.5
-    },
-    {
      "id": "p3v0139",
      "step": 0,
      "anim": "fade",
@@ -2113,28 +2088,6 @@
      },
      "mk": "gibg6ok91",
      "dur": 0.55
-    },
-    {
-     "id": "exb00081",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#F3F4F6;color:#6B7280;padding:3px 16px;border-radius:999px;font-weight:800\">참고 · 시험 비중 낮음</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#6B7280",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "hidden": false,
@@ -2389,33 +2342,11 @@
      "id": "p3v0158"
     },
     {
-     "step": 0,
-     "anim": "fade",
-     "type": "text",
-     "x": 120,
-     "y": 210,
-     "w": 1680,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;안전의식 고취 → 실천 → 위험에 대응하는 행동능력 · 의도적 · 계획적인 교육",
-     "style": {
-      "fontSize": 28,
-      "color": "#6B7280",
-      "valign": "middle"
-     },
-     "dur": 0.5,
-     "delay": 0.26,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p3v0159"
-    },
-    {
      "step": 1,
      "anim": "fade",
      "type": "shape",
      "x": 120,
-     "y": 280,
+     "y": 260,
      "w": 540,
      "h": 400,
      "shape": "rect",
@@ -2439,7 +2370,7 @@
      "anim": "up",
      "type": "text",
      "x": 148,
-     "y": 300,
+     "y": 280,
      "w": 480,
      "h": 44,
      "role": "text",
@@ -2459,7 +2390,7 @@
      "anim": "up",
      "type": "text",
      "x": 148,
-     "y": 356,
+     "y": 336,
      "w": 490,
      "h": 310,
      "role": "text",
@@ -2479,7 +2410,7 @@
      "anim": "fade",
      "type": "shape",
      "x": 666,
-     "y": 462,
+     "y": 442,
      "w": 20,
      "h": 36,
      "shape": "chevron",
@@ -2504,7 +2435,7 @@
      "anim": "fade",
      "type": "shape",
      "x": 690,
-     "y": 280,
+     "y": 260,
      "w": 540,
      "h": 400,
      "shape": "rect",
@@ -2528,7 +2459,7 @@
      "anim": "up",
      "type": "text",
      "x": 718,
-     "y": 300,
+     "y": 280,
      "w": 480,
      "h": 44,
      "role": "text",
@@ -2548,7 +2479,7 @@
      "anim": "up",
      "type": "text",
      "x": 718,
-     "y": 356,
+     "y": 336,
      "w": 490,
      "h": 310,
      "role": "text",
@@ -2568,7 +2499,7 @@
      "anim": "fade",
      "type": "shape",
      "x": 1236,
-     "y": 462,
+     "y": 442,
      "w": 20,
      "h": 36,
      "shape": "chevron",
@@ -2593,7 +2524,7 @@
      "anim": "fade",
      "type": "shape",
      "x": 1260,
-     "y": 280,
+     "y": 260,
      "w": 540,
      "h": 400,
      "shape": "rect",
@@ -2617,7 +2548,7 @@
      "anim": "up",
      "type": "text",
      "x": 1288,
-     "y": 300,
+     "y": 280,
      "w": 480,
      "h": 44,
      "role": "text",
@@ -2637,7 +2568,7 @@
      "anim": "up",
      "type": "text",
      "x": 1288,
-     "y": 356,
+     "y": 336,
      "w": 490,
      "h": 310,
      "role": "text",
@@ -2991,28 +2922,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p3v0183"
-    },
-    {
-     "id": "exb00082",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FEF3C7;color:#92400E;padding:3px 16px;border-radius:999px;font-weight:800\">★★ 시험 가능</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#92400E",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -3570,28 +3479,6 @@
      "shadow": false,
      "dur": 0.6,
      "delay": 0.22
-    },
-    {
-     "id": "exb00083",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -3786,13 +3673,13 @@
      "w": 420,
      "h": 260,
      "role": "text",
-     "html": "<span style=\"background:linear-gradient(100deg,#111827,#2F4C9A);-webkit-background-clip:text;background-clip:text;color:transparent\">학 동 목 현<br>실 경 관</span>",
+     "html": "<span style=\"background:linear-gradient(100deg,#111827,#2F4C9A);-webkit-background-clip:text;background-clip:text;color:transparent\">학 동 목 </span><div><span style=\"background:linear-gradient(100deg,#111827,#2F4C9A);-webkit-background-clip:text;background-clip:text;color:transparent\">현 실 경 관</span></div>",
      "style": {
       "fontSize": 72,
       "color": "#111827",
       "bold": true,
       "lineHeight": 1.3,
-      "font": "blackhan"
+      "font": "nanum-coding"
      },
      "dur": 0.55,
      "delay": 0.05
@@ -3854,28 +3741,6 @@
      "shadow": false,
      "dur": 0.6,
      "delay": 0.22
-    },
-    {
-     "id": "exb00084",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -4426,28 +4291,6 @@
      "enter": true,
      "delay": 0.82,
      "dur": 0.5
-    },
-    {
-     "id": "exb00085",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -5392,28 +5235,6 @@
      "enter": true,
      "delay": 0.82,
      "dur": 0.5
-    },
-    {
-     "id": "exb00086",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FEF3C7;color:#92400E;padding:3px 16px;border-radius:999px;font-weight:800\">★★ 시험 가능</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#92400E",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -5871,28 +5692,6 @@
      "enter": true,
      "delay": 0.82,
      "dur": 0.5
-    },
-    {
-     "id": "exb00087",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -6731,28 +6530,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p3v0335"
-    },
-    {
-     "id": "exb00088",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -7183,28 +6960,6 @@
       "valign": "middle"
      },
      "dur": 0.55
-    },
-    {
-     "id": "exb00089",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -9146,28 +8901,6 @@
      "enter": true,
      "delay": 0.82,
      "dur": 0.5
-    },
-    {
-     "id": "exb00090",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#F3F4F6;color:#6B7280;padding:3px 16px;border-radius:999px;font-weight:800\">참고 · 시험 비중 낮음</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#6B7280",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -9842,28 +9575,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p3v0465"
-    },
-    {
-     "id": "exb00091",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FEF3C7;color:#92400E;padding:3px 16px;border-radius:999px;font-weight:800\">★★ 시험 가능</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#92400E",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -10098,28 +9809,6 @@
      "dur": 0.9
     },
     {
-     "id": "p3v0475",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 210,
-     "w": 1680,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;50분 배분은 교재의 교안 예시(법정 기준 아님). 강의 25 = 안내 5 + 설명 20, 실습 25 = 실습 23 + 마무리 2",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.26,
-     "dur": 0.5
-    },
-    {
      "id": "p3v0476",
      "step": 1,
      "anim": "fade",
@@ -10127,7 +9816,7 @@
      "opacity": 1,
      "type": "shape",
      "x": 120,
-     "y": 270,
+     "y": 250,
      "w": 560,
      "h": 300,
      "shape": "rect",
@@ -10151,7 +9840,7 @@
      "opacity": 1,
      "type": "text",
      "x": 150,
-     "y": 288,
+     "y": 268,
      "w": 500,
      "h": 44,
      "role": "text",
@@ -10172,7 +9861,7 @@
      "opacity": 1,
      "type": "text",
      "x": 150,
-     "y": 340,
+     "y": 320,
      "w": 510,
      "h": 220,
      "role": "text",
@@ -10193,7 +9882,7 @@
      "opacity": 1,
      "type": "shape",
      "x": 720,
-     "y": 270,
+     "y": 250,
      "w": 200,
      "h": 44,
      "shape": "rect",
@@ -10220,7 +9909,7 @@
      "opacity": 1,
      "type": "text",
      "x": 936,
-     "y": 270,
+     "y": 250,
      "w": 500,
      "h": 44,
      "role": "text",
@@ -10241,7 +9930,7 @@
      "opacity": 1,
      "type": "shape",
      "x": 720,
-     "y": 320,
+     "y": 300,
      "w": 200,
      "h": 44,
      "shape": "rect",
@@ -10269,7 +9958,7 @@
      "opacity": 1,
      "type": "text",
      "x": 936,
-     "y": 320,
+     "y": 300,
      "w": 500,
      "h": 44,
      "role": "text",
@@ -10291,7 +9980,7 @@
      "opacity": 1,
      "type": "shape",
      "x": 720,
-     "y": 370,
+     "y": 350,
      "w": 200,
      "h": 44,
      "shape": "rect",
@@ -10319,7 +10008,7 @@
      "opacity": 1,
      "type": "text",
      "x": 936,
-     "y": 370,
+     "y": 350,
      "w": 500,
      "h": 44,
      "role": "text",
@@ -10341,7 +10030,7 @@
      "opacity": 1,
      "type": "shape",
      "x": 720,
-     "y": 420,
+     "y": 400,
      "w": 200,
      "h": 44,
      "shape": "rect",
@@ -10369,7 +10058,7 @@
      "opacity": 1,
      "type": "text",
      "x": 936,
-     "y": 420,
+     "y": 400,
      "w": 500,
      "h": 44,
      "role": "text",
@@ -10391,7 +10080,7 @@
      "opacity": 1,
      "type": "shape",
      "x": 720,
-     "y": 470,
+     "y": 450,
      "w": 200,
      "h": 44,
      "shape": "rect",
@@ -10419,7 +10108,7 @@
      "opacity": 1,
      "type": "text",
      "x": 936,
-     "y": 470,
+     "y": 450,
      "w": 500,
      "h": 44,
      "role": "text",
@@ -10441,7 +10130,7 @@
      "opacity": 1,
      "type": "shape",
      "x": 720,
-     "y": 520,
+     "y": 500,
      "w": 200,
      "h": 44,
      "shape": "rect",
@@ -10469,7 +10158,7 @@
      "opacity": 1,
      "type": "text",
      "x": 936,
-     "y": 520,
+     "y": 500,
      "w": 500,
      "h": 44,
      "role": "text",
@@ -10491,7 +10180,7 @@
      "opacity": 1,
      "type": "image",
      "x": 1450,
-     "y": 270,
+     "y": 250,
      "w": 350,
      "h": 296,
      "src": "assets/ed-ext.jpg",
@@ -10508,7 +10197,7 @@
      "opacity": 1,
      "type": "shape",
      "x": 1466,
-     "y": 510,
+     "y": 490,
      "w": 240,
      "h": 44,
      "shape": "rect",
@@ -10945,28 +10634,6 @@
      "enter": true,
      "delay": 0.82,
      "dur": 0.5
-    },
-    {
-     "id": "exb00092",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#F3F4F6;color:#6B7280;padding:3px 16px;border-radius:999px;font-weight:800\">참고 · 시험 비중 낮음</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#6B7280",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -11670,28 +11337,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p3v0541"
-    },
-    {
-     "id": "exb00093",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -11863,28 +11508,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p3v0545"
-    },
-    {
-     "id": "exb00094",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#F3F4F6;color:#6B7280;padding:3px 16px;border-radius:999px;font-weight:800\">참고 · 시험 비중 낮음</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#6B7280",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -12206,7 +11829,7 @@
      "w": 1680,
      "h": 34,
      "role": "text",
-     "html": "1급 제2권 제3편 제1장 제2절 02 3) 소방교육 및 훈련의 소개 (p.294)",
+     "html": "1급 제2권 제3편 제1장 제2절 02 3) <b>소방교육 및 훈련의 소개</b> (p.294)",
      "style": {
       "fontSize": 24,
       "color": "#6B7280"
@@ -12217,28 +11840,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p3v0559"
-    },
-    {
-     "id": "exb00095",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -12670,28 +12271,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p3v0575"
-    },
-    {
-     "id": "exb00096",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -13399,28 +12978,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p3v0604"
-    },
-    {
-     "id": "exb00097",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#F3F4F6;color:#6B7280;padding:3px 16px;border-radius:999px;font-weight:800\">참고 · 시험 비중 낮음</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#6B7280",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -13459,28 +13016,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p3v0605"
-    },
-    {
-     "step": 0,
-     "anim": "fade",
-     "type": "text",
-     "x": 120,
-     "y": 210,
-     "w": 1680,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;편성인원이 부족하면 통합 운영, 통합 시 해당 임무 병행 · 공통: 상황 발생 시 지휘통제반에 보고",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827",
-      "valign": "middle"
-     },
-     "dur": 0.5,
-     "delay": 0.26,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p3v0606"
     },
     {
      "step": 1,
@@ -13655,28 +13190,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p3v0612"
-    },
-    {
-     "id": "exb00098",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FEF3C7;color:#92400E;padding:3px 16px;border-radius:999px;font-weight:800\">★★ 시험 가능</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#92400E",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -13717,33 +13230,11 @@
      "id": "p3v0613"
     },
     {
-     "step": 0,
-     "anim": "fade",
-     "type": "text",
-     "x": 120,
-     "y": 210,
-     "w": 1680,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;상 3 · 중 2 · 하 1 · 환산점수 = a × b / c · 85↑A 70↑B 55↑C 40↑D 40 미만 E",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827",
-      "valign": "middle"
-     },
-     "dur": 0.5,
-     "delay": 0.26,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p3v0614"
-    },
-    {
      "step": 1,
      "anim": "up",
      "type": "text",
      "x": 120,
-     "y": 272,
+     "y": 252,
      "w": 820,
      "h": 44,
      "role": "text",
@@ -13763,7 +13254,7 @@
      "anim": "fade",
      "type": "table",
      "x": 120,
-     "y": 324,
+     "y": 304,
      "w": 820,
      "h": 420,
      "rows": [
@@ -13833,7 +13324,7 @@
      "anim": "up",
      "type": "text",
      "x": 120,
-     "y": 760,
+     "y": 740,
      "w": 820,
      "h": 80,
      "role": "text",
@@ -13853,7 +13344,7 @@
      "anim": "up",
      "type": "text",
      "x": 980,
-     "y": 272,
+     "y": 252,
      "w": 820,
      "h": 44,
      "role": "text",
@@ -13873,7 +13364,7 @@
      "anim": "fade",
      "type": "shape",
      "x": 980,
-     "y": 324,
+     "y": 304,
      "w": 820,
      "h": 96,
      "shape": "rect",
@@ -13901,7 +13392,7 @@
      "anim": "up",
      "type": "text",
      "x": 980,
-     "y": 432,
+     "y": 412,
      "w": 820,
      "h": 150,
      "role": "text",
@@ -13921,7 +13412,7 @@
      "anim": "fade",
      "type": "shape",
      "x": 980,
-     "y": 594,
+     "y": 574,
      "w": 820,
      "h": 96,
      "shape": "rect",
@@ -13945,7 +13436,7 @@
      "anim": "up",
      "type": "text",
      "x": 1004,
-     "y": 594,
+     "y": 574,
      "w": 780,
      "h": 96,
      "role": "text",
@@ -13965,7 +13456,7 @@
      "anim": "fade",
      "type": "shape",
      "x": 980,
-     "y": 708,
+     "y": 688,
      "w": 152,
      "h": 96,
      "shape": "rect",
@@ -13994,7 +13485,7 @@
      "anim": "up",
      "type": "text",
      "x": 980,
-     "y": 810,
+     "y": 790,
      "w": 152,
      "h": 34,
      "role": "text",
@@ -14015,7 +13506,7 @@
      "anim": "fade",
      "type": "shape",
      "x": 1147,
-     "y": 708,
+     "y": 688,
      "w": 152,
      "h": 96,
      "shape": "rect",
@@ -14044,7 +13535,7 @@
      "anim": "up",
      "type": "text",
      "x": 1147,
-     "y": 810,
+     "y": 790,
      "w": 152,
      "h": 34,
      "role": "text",
@@ -14065,7 +13556,7 @@
      "anim": "fade",
      "type": "shape",
      "x": 1314,
-     "y": 708,
+     "y": 688,
      "w": 152,
      "h": 96,
      "shape": "rect",
@@ -14094,7 +13585,7 @@
      "anim": "up",
      "type": "text",
      "x": 1314,
-     "y": 810,
+     "y": 790,
      "w": 152,
      "h": 34,
      "role": "text",
@@ -14115,7 +13606,7 @@
      "anim": "fade",
      "type": "shape",
      "x": 1481,
-     "y": 708,
+     "y": 688,
      "w": 152,
      "h": 96,
      "shape": "rect",
@@ -14144,7 +13635,7 @@
      "anim": "up",
      "type": "text",
      "x": 1481,
-     "y": 810,
+     "y": 790,
      "w": 152,
      "h": 34,
      "role": "text",
@@ -14165,7 +13656,7 @@
      "anim": "fade",
      "type": "shape",
      "x": 1648,
-     "y": 708,
+     "y": 688,
      "w": 152,
      "h": 96,
      "shape": "rect",
@@ -14194,7 +13685,7 @@
      "anim": "up",
      "type": "text",
      "x": 1648,
-     "y": 810,
+     "y": 790,
      "w": 152,
      "h": 34,
      "role": "text",
@@ -14249,28 +13740,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p3v0634"
-    },
-    {
-     "id": "exb00099",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -14661,28 +14130,6 @@
       "align": "center"
      },
      "dur": 0.55
-    },
-    {
-     "id": "exb00100",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FEF3C7;color:#92400E;padding:3px 16px;border-radius:999px;font-weight:800\">★★ 시험 가능</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#92400E",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -15226,28 +14673,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p3v0666"
-    },
-    {
-     "id": "exb00101",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FEF3C7;color:#92400E;padding:3px 16px;border-radius:999px;font-weight:800\">★★ 시험 가능</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#92400E",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -15610,28 +15035,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p3v0681"
-    },
-    {
-     "id": "exb00102",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -16148,28 +15551,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p3v0702"
-    },
-    {
-     "id": "exb00103",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -16846,28 +16227,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p5r0026"
-    },
-    {
-     "id": "exb00104",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FEF3C7;color:#92400E;padding:3px 16px;border-radius:999px;font-weight:800\">★★ 시험 가능</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#92400E",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -17033,7 +16392,7 @@
      "w": 1680,
      "h": 34,
      "role": "text",
-     "html": "1급 제2권 제3편 제1장 제2절 05 5) (2) 훈련 시 행동요령 (p.312)",
+     "html": "1급 제2권 제3편 제1장 제2절 05 5) (2) <b>훈련 시 행동요령</b> (p.312)",
      "style": {
       "fontSize": 24,
       "color": "#6B7280"
@@ -17044,28 +16403,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p5r0030"
-    },
-    {
-     "id": "exb00105",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -17178,28 +16515,6 @@
      "enter": true,
      "delay": 0.23,
      "dur": 0.5
-    },
-    {
-     "id": "p3v0707",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 1000,
-     "w": 1680,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">보고 나서</span>&nbsp;&nbsp;&nbsp;영상 속 종합훈련 잘 보셨나요?",
-     "style": {
-      "fontSize": 30,
-      "color": "#111827",
-      "bold": false,
-      "lineHeight": 1.3
-     },
-     "mk": "spv005",
-     "dur": 0.55
     }
    ]
   },
@@ -21885,555 +21200,6 @@
    "noFooter": true
   },
   {
-   "id": "p3_q9",
-   "bg": {
-    "image": "assets/fp-bg2-f2_c1b.jpg",
-    "fit": "cover",
-    "color": "#F4F5F7"
-   },
-   "transition": "fade",
-   "elements": [
-    {
-     "step": 0,
-     "anim": "fade",
-     "type": "shape",
-     "x": 0,
-     "y": 0,
-     "w": 1920,
-     "h": 6,
-     "shape": "rect",
-     "fill": "#E3E7ED",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 0,
-     "shadow": false,
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827"
-     },
-     "dur": 0.5,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0215"
-    },
-    {
-     "step": 0,
-     "anim": "fade",
-     "type": "shape",
-     "x": 0,
-     "y": 0,
-     "w": 1329,
-     "h": 6,
-     "shape": "rect",
-     "fill": "#0F766E",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 0,
-     "shadow": false,
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827"
-     },
-     "dur": 0.5,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0216"
-    },
-    {
-     "step": 0,
-     "anim": "fade",
-     "type": "text",
-     "x": 120,
-     "y": 26,
-     "w": 800,
-     "h": 40,
-     "role": "text",
-     "html": "문제풀이 1",
-     "style": {
-      "fontSize": 24,
-      "color": "#6B7280",
-      "bold": true
-     },
-     "dur": 0.55,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0217"
-    },
-    {
-     "step": 0,
-     "anim": "fade",
-     "type": "text",
-     "x": 1500,
-     "y": 26,
-     "w": 300,
-     "h": 40,
-     "role": "text",
-     "html": "9 / 13",
-     "style": {
-      "fontSize": 24,
-      "color": "#6B7280",
-      "bold": true,
-      "align": "right"
-     },
-     "dur": 0.55,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0218"
-    },
-    {
-     "step": 0,
-     "anim": "type",
-     "type": "text",
-     "x": 120,
-     "y": 80,
-     "w": 1680,
-     "h": 200,
-     "role": "text",
-     "html": "9.&nbsp;&nbsp;분야별 점수 a = 15, 평가획득점수 b = 20, 해당분야 만점점수 합계 c = 24일 때 환산점수는?",
-     "style": {
-      "fontSize": 40,
-      "color": "#111827",
-      "bold": true,
-      "lineHeight": 1.3,
-      "valign": "middle",
-      "letterSpacing": -1
-     },
-     "dur": 1.2,
-     "delay": 0.25,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0219"
-    },
-    {
-     "step": 0,
-     "anim": "fade",
-     "type": "shape",
-     "x": 120,
-     "y": 302,
-     "w": 1680,
-     "h": 98,
-     "shape": "rect",
-     "fill": "#FFFFFF",
-     "stroke": "#E3E7ED",
-     "strokeWidth": 1.5,
-     "radius": 14,
-     "shadow": false,
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827"
-     },
-     "dur": 0.5,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0220"
-    },
-    {
-     "step": 0,
-     "anim": "fade",
-     "type": "shape",
-     "x": 120,
-     "y": 412,
-     "w": 1680,
-     "h": 98,
-     "shape": "rect",
-     "fill": "#FFFFFF",
-     "stroke": "#E3E7ED",
-     "strokeWidth": 1.5,
-     "radius": 14,
-     "shadow": false,
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827"
-     },
-     "dur": 0.5,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0221"
-    },
-    {
-     "step": 0,
-     "anim": "fade",
-     "type": "shape",
-     "x": 120,
-     "y": 522,
-     "w": 1680,
-     "h": 98,
-     "shape": "rect",
-     "fill": "#FFFFFF",
-     "stroke": "#E3E7ED",
-     "strokeWidth": 1.5,
-     "radius": 14,
-     "shadow": false,
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827"
-     },
-     "dur": 0.5,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0222"
-    },
-    {
-     "step": 0,
-     "anim": "fade",
-     "type": "shape",
-     "x": 120,
-     "y": 632,
-     "w": 1680,
-     "h": 98,
-     "shape": "rect",
-     "fill": "#FFFFFF",
-     "stroke": "#E3E7ED",
-     "strokeWidth": 1.5,
-     "radius": 14,
-     "shadow": false,
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827"
-     },
-     "dur": 0.5,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0223"
-    },
-    {
-     "step": 0,
-     "anim": "left",
-     "type": "text",
-     "x": 150,
-     "y": 300,
-     "w": 1500,
-     "h": 100,
-     "role": "text",
-     "html": "①&nbsp;&nbsp;&nbsp;10.0",
-     "style": {
-      "fontSize": 34,
-      "color": "#111827",
-      "valign": "middle"
-     },
-     "dur": 0.5,
-     "delay": 0.9,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0224"
-    },
-    {
-     "step": 0,
-     "anim": "left",
-     "type": "text",
-     "x": 150,
-     "y": 410,
-     "w": 1500,
-     "h": 100,
-     "role": "text",
-     "html": "②&nbsp;&nbsp;&nbsp;12.5",
-     "style": {
-      "fontSize": 34,
-      "color": "#111827",
-      "valign": "middle"
-     },
-     "dur": 0.5,
-     "delay": 1,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0225"
-    },
-    {
-     "step": 0,
-     "anim": "left",
-     "type": "text",
-     "x": 150,
-     "y": 520,
-     "w": 1500,
-     "h": 100,
-     "role": "text",
-     "html": "③&nbsp;&nbsp;&nbsp;15.0",
-     "style": {
-      "fontSize": 34,
-      "color": "#111827",
-      "valign": "middle"
-     },
-     "dur": 0.5,
-     "delay": 1.1,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0226"
-    },
-    {
-     "step": 0,
-     "anim": "left",
-     "type": "text",
-     "x": 150,
-     "y": 630,
-     "w": 1500,
-     "h": 100,
-     "role": "text",
-     "html": "④&nbsp;&nbsp;&nbsp;20.0",
-     "style": {
-      "fontSize": 34,
-      "color": "#111827",
-      "valign": "middle"
-     },
-     "dur": 0.5,
-     "delay": 1.2000000000000002,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0227"
-    },
-    {
-     "step": 1,
-     "anim": "fade",
-     "type": "shape",
-     "x": 120,
-     "y": 300,
-     "w": 1680,
-     "h": 102,
-     "shape": "rect",
-     "fill": "#F4F5F7",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 14,
-     "shadow": false,
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827"
-     },
-     "dur": 0.5,
-     "rotate": 0,
-     "opacity": 0.6,
-     "id": "p5r0228"
-    },
-    {
-     "step": 1,
-     "anim": "fade",
-     "type": "shape",
-     "x": 120,
-     "y": 520,
-     "w": 1680,
-     "h": 102,
-     "shape": "rect",
-     "fill": "#F4F5F7",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 14,
-     "shadow": false,
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827"
-     },
-     "dur": 0.5,
-     "rotate": 0,
-     "opacity": 0.6,
-     "id": "p5r0229"
-    },
-    {
-     "step": 1,
-     "anim": "fade",
-     "type": "shape",
-     "x": 120,
-     "y": 630,
-     "w": 1680,
-     "h": 102,
-     "shape": "rect",
-     "fill": "#F4F5F7",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 14,
-     "shadow": false,
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827"
-     },
-     "dur": 0.5,
-     "rotate": 0,
-     "opacity": 0.6,
-     "id": "p5r0230"
-    },
-    {
-     "step": 1,
-     "anim": "fade",
-     "type": "shape",
-     "x": 124,
-     "y": 412,
-     "w": 1676,
-     "h": 100,
-     "shape": "rect",
-     "fill": "#EEF3FF",
-     "stroke": "#1D4ED8",
-     "strokeWidth": 2,
-     "radius": 14,
-     "shadow": false,
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827"
-     },
-     "dur": 0.5,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0231"
-    },
-    {
-     "step": 1,
-     "anim": "wipe",
-     "type": "shape",
-     "x": 120,
-     "y": 426,
-     "w": 8,
-     "h": 70,
-     "shape": "rect",
-     "fill": "#1D4ED8",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 0,
-     "shadow": false,
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827"
-     },
-     "dur": 0.6,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0232"
-    },
-    {
-     "step": 1,
-     "anim": "up",
-     "type": "text",
-     "x": 150,
-     "y": 410,
-     "w": 1500,
-     "h": 100,
-     "role": "text",
-     "html": "②&nbsp;&nbsp;&nbsp;12.5",
-     "style": {
-      "fontSize": 34,
-      "color": "#1D4ED8",
-      "bold": true,
-      "valign": "middle"
-     },
-     "dur": 0.55,
-     "delay": 0.14,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0233"
-    },
-    {
-     "step": 1,
-     "anim": "scramble",
-     "type": "text",
-     "x": 1640,
-     "y": 410,
-     "w": 140,
-     "h": 100,
-     "role": "text",
-     "html": "<span style=\"background:#E8EFFE;color:#1D4ED8;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>",
-     "style": {
-      "fontSize": 28,
-      "color": "#1D4ED8",
-      "bold": true,
-      "valign": "middle",
-      "align": "right"
-     },
-     "dur": 0.7,
-     "delay": 0.14,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0234"
-    },
-    {
-     "step": 2,
-     "anim": "wipe",
-     "type": "shape",
-     "x": 120,
-     "y": 776,
-     "w": 1680,
-     "h": 2,
-     "shape": "rect",
-     "fill": "#E3E7ED",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 0,
-     "shadow": false,
-     "html": "",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827"
-     },
-     "dur": 0.6,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0235"
-    },
-    {
-     "step": 2,
-     "anim": "up",
-     "type": "text",
-     "x": 120,
-     "y": 790,
-     "w": 1680,
-     "h": 170,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">풀이</span>&nbsp;&nbsp;&nbsp;환산점수 = a × b / c = 15 × 20 / 24 = <b>12.5</b> (상 3 · 중 2 · 하 1점, 8항목이면 c = 24).<br><span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;&nbsp;a 를 빼먹거나 b / c 만 계산한 값",
-     "style": {
-      "fontSize": 28,
-      "color": "#374151",
-      "lineHeight": 1.45
-     },
-     "dur": 0.55,
-     "delay": 0.01,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0236"
-    },
-    {
-     "step": 2,
-     "anim": "up",
-     "type": "text",
-     "x": 120,
-     "y": 968,
-     "w": 1680,
-     "h": 34,
-     "role": "text",
-     "html": "1급 제2권 제3편 제1장 제2절 02 환산점수의 계산 (p.305)",
-     "style": {
-      "fontSize": 24,
-      "color": "#6B7280"
-     },
-     "dur": 0.55,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p5r0237"
-    }
-   ],
-   "decor": "none",
-   "notes": "[문제풀이 1 · 9번] 1분 혼자 풀기 → 번호별 손 들기 → 클릭 1 정답 → 많이 틀렸으면 클릭 2 풀이.\n정답 ② 12.5\n풀이: 환산점수 = a × b / c = 15 × 20 / 24 = 12.5 (상 3 · 중 2 · 하 1점, 8항목이면 c = 24).\n함정: a 를 빼먹거나 b / c 만 계산한 값\n근거: 1급 제2권 제3편 제1장 제2절 02 환산점수의 계산 (p.305)",
-   "noFooter": true
-  },
-  {
    "id": "p3_q10",
    "bg": {
     "image": "assets/fp-bg2-f2_c1b.jpg",
@@ -22544,7 +21310,7 @@
      "w": 1680,
      "h": 200,
      "role": "text",
-     "html": "10.&nbsp;&nbsp;특급·1급 소방안전관리대상물 관계인의 소방훈련·교육 실시 결과 제출로 옳은 것은?",
+     "html": "9.&nbsp;&nbsp;특급·1급 소방안전관리대상물 관계인의 소방훈련·교육 실시 결과 제출로 옳은 것은?",
      "style": {
       "fontSize": 40,
       "color": "#111827",
@@ -23093,7 +21859,7 @@
      "w": 1680,
      "h": 200,
      "role": "text",
-     "html": "11.&nbsp;&nbsp;훈련 시 행동요령에서 <b>물품반출</b>을 담당하는 팀은?",
+     "html": "10.&nbsp;&nbsp;훈련 시 행동요령에서 <b>물품반출</b>을 담당하는 팀은?",
      "style": {
       "fontSize": 40,
       "color": "#111827",
@@ -23642,7 +22408,7 @@
      "w": 1680,
      "h": 200,
      "role": "text",
-     "html": "12.&nbsp;&nbsp;학습자 중심의 원칙에 대한 설명으로 옳지 <u>않은</u> 것은?",
+     "html": "11.&nbsp;&nbsp;학습자 중심의 원칙에 대한 설명으로 옳지 <u>않은</u> 것은?",
      "style": {
       "fontSize": 40,
       "color": "#111827",
@@ -24191,7 +22957,7 @@
      "w": 1680,
      "h": 200,
      "role": "text",
-     "html": "13.&nbsp;&nbsp;실제 일어났던 상황을 기술한 사례를 정독한 뒤 문제점과 해결방안을 도출 · 토의하여, 경영자적 입장에서 생각해 보는 능력을 키우는 교수기법은?",
+     "html": "12.&nbsp;&nbsp;실제 일어났던 상황을 기술한 사례를 정독한 뒤 문제점과 해결방안을 도출 · 토의하여, 경영자적 입장에서 생각해 보는 능력을 키우는 교수기법은?",
      "style": {
       "fontSize": 40,
       "color": "#111827",
