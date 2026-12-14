@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-12-12T16:00:00.000Z",
- "modified": "2026-12-13T12:34:50.000Z",
+ "modified": "2026-12-14T00:17:02.399Z",
  "colors": {
   "bg": "#F4F5F7",
   "fg": "#374151",
@@ -2281,28 +2281,6 @@
      "enter": true,
      "delay": 0.82,
      "dur": 0.5
-    },
-    {
-     "id": "exb00001",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -3106,7 +3084,7 @@
      "w": 1680,
      "h": 34,
      "role": "text",
-     "html": "1급 제2권 제2편 제3장 제2절 01·02 (p.193~194)",
+     "html": "1급 제2권 제2편 제3장 제2절 01·02 <b>화재 시 일반적 피난행동</b>(p.193~194)",
      "style": {
       "fontSize": 24,
       "color": "#6B7280"
@@ -3114,28 +3092,6 @@
      "enter": true,
      "delay": 0.82,
      "dur": 0.5
-    },
-    {
-     "id": "exb00002",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -3361,7 +3317,7 @@
      "w": 1680,
      "h": 44,
      "role": "text",
-     "html": "<span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;사전 피난준비 → 피난개시 명령 → 피난유도 → 피난안전구역 → 집결 · 붕괴 · 폭발 우려 = 전원 즉시",
+     "html": "<span style=\"color:#0F766E; font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;피난 계획 수립 흐름 진행 순서",
      "style": {
       "fontSize": 28,
       "color": "#6B7280",
@@ -3995,48 +3951,6 @@
      "enter": true,
      "delay": 0.82,
      "dur": 0.5
-    },
-    {
-     "id": "p2v1228",
-     "step": 7,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 860,
-     "y": 678,
-     "w": 900,
-     "h": 52,
-     "role": "text",
-     "html": "<span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">질문</span>&nbsp;&nbsp;&nbsp;6단계 첫 글자",
-     "style": {
-      "fontSize": 28,
-      "color": "#111827",
-      "valign": "middle"
-     },
-     "dur": 0.55
-    },
-    {
-     "id": "exb00003",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -5001,28 +4915,6 @@
      "enter": true,
      "delay": 0.82,
      "dur": 0.5
-    },
-    {
-     "id": "exb00004",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FEF3C7;color:#92400E;padding:3px 16px;border-radius:999px;font-weight:800\">★★ 시험 가능</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#92400E",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none"
@@ -5353,7 +5245,7 @@
      "w": 1680,
      "h": 44,
      "role": "text",
-     "html": "<span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;청각 = 표정 · 조명 · 메모 · 지적 = 차분하고 느린 어조 · 지체 = 2인 이상 1조",
+     "html": "<span style=\"color:#0F766E; font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;유형별 보조 방법",
      "style": {
       "fontSize": 28,
       "color": "#6B7280",
@@ -6072,7 +5964,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -6621,7 +6513,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -7170,7 +7062,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -7719,7 +7611,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -8268,7 +8160,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -8817,7 +8709,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -9366,7 +9258,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -9915,7 +9807,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -10464,7 +10356,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -11013,7 +10905,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -11434,7 +11326,7 @@
      "w": 766,
      "h": 144,
      "role": "text",
-     "html": "<span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;화재전파·접수 → 119 신고 → 비상방송 → 대원소집·임무부여 → 관계기관 통보 → 초기소화",
+     "html": "<span style=\"color:#0F766E; font-weight:700\">정답</span>&nbsp;&nbsp;화재전파·접수 → 119 신고 → 비상방송 → 대원소집·임무부여 → <div>         관계기관 통보 → 초기소화</div>",
      "style": {
       "fontSize": 26,
       "color": "#374151",
@@ -11527,7 +11419,7 @@
      "w": 766,
      "h": 144,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">바로 끊기 · 끝까지 진압</s><br><span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;위치(주소·명칭)·상황·피해, <b>알았다고 할 때까지</b> 끊지 않기 · 어려우면 문 닫고 피난",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">바로 끊기 · 끝까지 진압</s><br><span style=\"color:#0F766E; font-weight:700\">정답</span>&nbsp;&nbsp;위치(주소·명칭)·상황·피해, <b>알았다고 할 때까지</b> 끊지 않기 · 어려우면 <div>          문 닫고 피난</div>",
      "style": {
       "fontSize": 26,
       "color": "#374151",
@@ -11617,7 +11509,7 @@
      "type": "text",
      "x": 152,
      "y": 550,
-     "w": 766,
+     "w": 798,
      "h": 144,
      "role": "text",
      "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">엘리베이터로 1층</s><br><span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;엘리베이터 금지 · 손잡이 뜨거우면 열지 않기 · 낮은 자세 · 재진입 금지",
@@ -11806,7 +11698,7 @@
      "w": 766,
      "h": 144,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">준비 ↔ 명령 순서</s><br><span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;사전 피난준비 → 피난개시 명령 → 피난유도 → 피난안전구역 → 집결(재진입 방지)",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">준비 ↔ 명령 순서</s><br><span style=\"color:#0F766E; font-weight:700\">정답</span>&nbsp;&nbsp;사전 피난준비 → 피난개시 명령 → 피난유도 → 피난안전구역 → <div>         집결(재진입 방지)</div>",
      "style": {
       "fontSize": 26,
       "color": "#374151",
@@ -11899,7 +11791,7 @@
      "w": 766,
      "h": 144,
      "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#DC3B1F;padding:2px 14px;border-radius:999px;font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">「여기, 저기」</s><br><span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">정답</span>&nbsp;&nbsp;우선 피난대상 · 시각: 「좌측 1 m」 · 청각: 표정 · 조명 · 메모 · 지적: 차분 · 느린 어조 · 전동휠체어: 전원 끄고 업거나 안아서",
+     "html": "<span style=\"color:#DC3B1F; font-weight:700\">함정</span>&nbsp;&nbsp;<s style=\"color:#9CA3AF\">「여기, 저기」</s><br><span style=\"color:#0F766E; font-weight:700\">정답</span>&nbsp;&nbsp;우선 피난대상 · 시각: 「좌측 1 m」 · 청각: 표정 · 조명 · 메모 · 지적: <div>          차분 · 느린 어조 · 전동휠체어: 전원 끄고 업거나 안아서</div>",
      "style": {
       "fontSize": 26,
       "color": "#374151",
@@ -13189,7 +13081,7 @@
       "color": "#111827"
      },
      "dur": 0.5,
-     "delay": 0.0,
+     "delay": 0,
      "rotate": 0,
      "opacity": 1,
      "id": "p2v1614"
@@ -13210,7 +13102,7 @@
       "bold": true
      },
      "dur": 0.55,
-     "delay": 0.0,
+     "delay": 0,
      "rotate": 0,
      "opacity": 1,
      "id": "p2v1615"
@@ -13231,7 +13123,7 @@
       "lineHeight": 1.45
      },
      "dur": 0.55,
-     "delay": 0.0,
+     "delay": 0,
      "rotate": 0,
      "opacity": 1,
      "id": "p2v1616"
@@ -13457,28 +13349,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p2v1626"
-    },
-    {
-     "id": "exb00007",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FDEDE9;color:#B42318;padding:3px 16px;border-radius:999px;font-weight:800\">★★★ 시험 핵심</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -13519,33 +13389,11 @@
      "id": "p2v1627"
     },
     {
-     "step": 0,
-     "anim": "fade",
-     "type": "text",
-     "x": 120,
-     "y": 210,
-     "w": 1680,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#E6F4F1;color:#0F766E;padding:2px 14px;border-radius:999px;font-weight:700\">시험 포인트</span>&nbsp;&nbsp;&nbsp;항목별 확인내용 4칸 = 소방시설 · 피난방화시설 · 화기취급감독 · 기타사항",
-     "style": {
-      "fontSize": 28,
-      "color": "#6B7280",
-      "valign": "middle"
-     },
-     "dur": 0.5,
-     "delay": 0.26,
-     "enter": true,
-     "rotate": 0,
-     "opacity": 1,
-     "id": "p2v1628"
-    },
-    {
      "step": 1,
      "anim": "fade",
      "type": "shape",
      "x": 120,
-     "y": 280,
+     "y": 250,
      "w": 405,
      "h": 380,
      "shape": "rect",
@@ -13569,7 +13417,7 @@
      "anim": "up",
      "type": "text",
      "x": 144,
-     "y": 296,
+     "y": 266,
      "w": 360,
      "h": 56,
      "role": "text",
@@ -13589,7 +13437,7 @@
      "anim": "up",
      "type": "text",
      "x": 144,
-     "y": 362,
+     "y": 332,
      "w": 360,
      "h": 280,
      "role": "text",
@@ -13609,7 +13457,7 @@
      "anim": "fade",
      "type": "shape",
      "x": 545,
-     "y": 280,
+     "y": 250,
      "w": 405,
      "h": 380,
      "shape": "rect",
@@ -13633,7 +13481,7 @@
      "anim": "up",
      "type": "text",
      "x": 569,
-     "y": 296,
+     "y": 266,
      "w": 360,
      "h": 56,
      "role": "text",
@@ -13653,7 +13501,7 @@
      "anim": "up",
      "type": "text",
      "x": 569,
-     "y": 362,
+     "y": 332,
      "w": 360,
      "h": 280,
      "role": "text",
@@ -13673,7 +13521,7 @@
      "anim": "fade",
      "type": "shape",
      "x": 970,
-     "y": 280,
+     "y": 250,
      "w": 405,
      "h": 380,
      "shape": "rect",
@@ -13697,7 +13545,7 @@
      "anim": "up",
      "type": "text",
      "x": 994,
-     "y": 296,
+     "y": 266,
      "w": 360,
      "h": 56,
      "role": "text",
@@ -13717,7 +13565,7 @@
      "anim": "up",
      "type": "text",
      "x": 994,
-     "y": 362,
+     "y": 332,
      "w": 360,
      "h": 280,
      "role": "text",
@@ -13737,7 +13585,7 @@
      "anim": "fade",
      "type": "shape",
      "x": 1395,
-     "y": 280,
+     "y": 250,
      "w": 405,
      "h": 380,
      "shape": "rect",
@@ -13761,7 +13609,7 @@
      "anim": "up",
      "type": "text",
      "x": 1419,
-     "y": 296,
+     "y": 266,
      "w": 360,
      "h": 56,
      "role": "text",
@@ -13781,7 +13629,7 @@
      "anim": "up",
      "type": "text",
      "x": 1419,
-     "y": 362,
+     "y": 332,
      "w": 360,
      "h": 280,
      "role": "text",
@@ -13801,7 +13649,7 @@
      "anim": "wipe",
      "type": "shape",
      "x": 120,
-     "y": 690,
+     "y": 660,
      "w": 1680,
      "h": 2,
      "shape": "rect",
@@ -13869,7 +13717,7 @@
      "w": 1680,
      "h": 34,
      "role": "text",
-     "html": "1급 제2권 제2편 제4장 03 업무 수행 기록표 작성방법 예시 (p.200~204)",
+     "html": "1급 제2권 제2편 제4장 03 <b>업무 수행 기록표 작성방법 예시</b> (p.200~204)",
      "style": {
       "fontSize": 24,
       "color": "#6B7280"
@@ -13880,28 +13728,6 @@
      "rotate": 0,
      "opacity": 1,
      "id": "p2v1644"
-    },
-    {
-     "id": "exb00008",
-     "step": 0,
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1300,
-     "y": 34,
-     "w": 500,
-     "h": 44,
-     "role": "text",
-     "html": "<span style=\"background:#FEF3C7;color:#92400E;padding:3px 16px;border-radius:999px;font-weight:800\">★★ 시험 가능</span>",
-     "style": {
-      "fontSize": 24,
-      "color": "#92400E",
-      "align": "right",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1,
-     "dur": 0.4
     }
    ],
    "decor": "none",
@@ -14461,7 +14287,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -15010,7 +14836,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -15559,7 +15385,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
@@ -16108,7 +15934,7 @@
       "valign": "middle"
      },
      "dur": 0.5,
-     "delay": 1.0,
+     "delay": 1,
      "enter": true,
      "rotate": 0,
      "opacity": 1,
