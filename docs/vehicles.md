@@ -16,3 +16,9 @@
 - 원본 사진: 브랜치 `claude/profile-truck-gpt` 의 `assets/profile-truck/gpt/`
 - 쓰는 곳: `1000. 강사 프로필 (출동 경로)` 교안(`fx/profile-truck/index.html`)
 - 이전 코드 모델: `fx/profile-truck/truck3d.js`
+
+### 내보낸 파일(XVR 등 다른 프로그램용, 2026-12-15)
+
+- FBX(cm 단위): `downloads/pumper-incheon-fbx.zip` → https://kwonyujin119.github.io/test0/downloads/pumper-incheon-fbx.zip
+- OBJ(m 단위): `downloads/pumper-incheon-obj.zip` → https://kwonyujin119.github.io/test0/downloads/pumper-incheon-obj.zip
+- 만드는 법: 브라우저에서 `PTTruck.build` → GLTFExporter(모든 변환을 형태에 굽고, 거울 면은 삼각형 순서 뒤집기, 사진 재질의 발광은 빼기) → assimp 로 FBX · OBJ 변환. 내보낸 뒤 FBXLoader · OBJLoader 로 다시 열어 모양 · 크기를 확인함.
