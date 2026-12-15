@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>인천소방 펌프차 3D</title>
+<style>
+html, body { margin:0; height:100%; overflow:hidden; background:#121726; color:#e9ecf3; font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif; }
+#c { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab; }
+#c:active { cursor:grabbing; }
+.top { position:fixed; left:max(16px,env(safe-area-inset-left)); top:calc(14px + env(safe-area-inset-top)); font-weight:800; font-size:18px; pointer-events:none; }
+.top small { display:block; font-weight:500; font-size:13px; color:#a9b0c2; margin-top:3px; }
+.bar { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(16px + env(safe-area-inset-bottom)); display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+.bar button { min-height:40px; padding:0 14px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:rgba(20,26,42,.8); color:#fff; font-size:14px; font-weight:700; cursor:pointer; }
+.bar button.on { background:#E2231A; border-color:#E2231A; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="인천소방 펌프차 3D — 끌어서 돌리기, 휠·두 손가락으로 확대"></canvas>
+<div class="top">인천소방 펌프차 3D<small>끌어서 돌리기 · 휠 또는 두 손가락으로 확대</small></div>
+<div class="bar">
+  <button data-v="front">정면</button><button data-v="fl">앞 비스듬</button><button data-v="side">옆</button><button data-v="rear">뒤</button>
+  <button id="spin" class="on">자동 회전</button><button id="lights">경광등</button>
+</div>
+<script src="../../sim/scene3d/vendor/three.min.js"></script>
+<script src="truck.js"></script>
+<script>
+{
+const c = document.getElementById('c');
+const R = new THREE.WebGLRenderer({ canvas:c, antialias:true }); R.outputColorSpace = THREE.SRGBColorSpace; R.useLegacyLights = true;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.15; R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+const sc = new THREE.Scene(); sc.background = new THREE.Color('#151b2b'); sc.fog = new THREE.Fog('#151b2b', 30, 70);
+{ const es = new THREE.Scene(); es.add(new THREE.Mesh(new THREE.SphereGeometry(50, 16, 8), new THREE.MeshBasicMaterial({ color:'#2b3358', side:THREE.BackSide })));
+  [[0,30,0,40,6,'#ffe6c0'],[30,8,10,14,4,'#ffd9a0'],[-30,10,-8,14,4,'#bcd2ff']].forEach(([x,y,z,w,h,col]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({ color:col, side:THREE.DoubleSide })); m.position.set(x,y,z); m.lookAt(0,0,0); es.add(m); });
+  const pm = new THREE.PMREMGenerator(R); sc.environment = pm.fromScene(es, .03).texture; }
+sc.add(new THREE.HemisphereLight('#a9b4dc', '#2a2418', 1.0)); const d = new THREE.DirectionalLight('#fff4e0', .8); d.position.set(-20, 30, 25); sc.add(d);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(16, 64), new THREE.MeshStandardMaterial({ color:'#262b38', roughness:.8 })); floor.rotation.x = -Math.PI / 2; sc.add(floor);
+const T = PTTruck.build(THREE); sc.add(T.group);
+const cam = new THREE.PerspectiveCamera(34, 1, .1, 200);
+let az = .75, el = .2, dist = 17, autoSpin = true, lightsOn = false, drag = null, pinch = null;
+const V = { front:[0,.08], fl:[.75,.2], side:[Math.PI/2,.12], rear:[Math.PI,.12] };
+function size() { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dist = w / h < .8 ? 34 : 17; }
+size(); addEventListener('resize', size);
+c.addEventListener('pointerdown', (e) => { c.setPointerCapture(e.pointerId); drag = { x:e.clientX, y:e.clientY, az, el }; autoSpin = false; document.getElementById('spin').classList.remove('on'); });
+c.addEventListener('pointermove', (e) => { if (!drag || pinch) return; az = drag.az - (e.clientX - drag.x) * .008; el = Math.max(-.05, Math.min(1.2, drag.el + (e.clientY - drag.y) * .006)); });
+c.addEventListener('pointerup', () => { drag = null; });
+c.addEventListener('wheel', (e) => { e.preventDefault(); dist = Math.max(9, Math.min(40, dist * (1 + Math.sign(e.deltaY) * .08))); }, { passive:false });
+c.addEventListener('touchstart', (e) => { if (e.touches.length === 2) pinch = { d:Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY), dist }; });
+c.addEventListener('touchmove', (e) => { if (pinch && e.touches.length === 2) { const dd = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); dist = Math.max(9, Math.min(40, pinch.dist * pinch.d / dd)); } });
+c.addEventListener('touchend', () => { pinch = null; });
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { [az, el] = V[b.dataset.v]; autoSpin = false; document.getElementById('spin').classList.remove('on'); });
+document.getElementById('spin').onclick = (e) => { autoSpin = !autoSpin; e.target.classList.toggle('on', autoSpin); };
+document.getElementById('lights').onclick = (e) => { lightsOn = !lightsOn; e.target.classList.toggle('on', lightsOn); };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0 = performance.now(), roll = 0;
+(function loop(now) {
+  requestAnimationFrame(loop); const dt = Math.min(.05, (now - t0) / 1000); t0 = now;
+  if (autoSpin && !RM) az += dt * .25;
+  if (lightsOn) roll += dt * 2;
+  cam.position.set(Math.sin(az) * Math.cos(el) * dist, 1.7 + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist); cam.lookAt(0, 1.7, 0);
+  T.update(now / 1000, roll, lightsOn); R.render(sc, cam);
+})(t0);
+}
+</script>
+</body>
+</html>
