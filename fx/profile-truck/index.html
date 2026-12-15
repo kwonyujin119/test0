@@ -77,6 +77,8 @@ const Q = new URLSearchParams(location.search);
 const EMBED = window.parent !== window;
 if (EMBED) document.body.classList.add('embed');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let NOTES = false; try { NOTES = EMBED && /role=notes/.test(parent.location.search); } catch (e) { }
+if (NOTES) { document.body.innerHTML = '<img src="../../assets/profile-truck/still.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">'; throw new Error('notes-view: still only'); }
 
 /* ── 장면 내용 ───────────────────────── */
 const SC = [
@@ -96,11 +98,12 @@ const stage = $('stage'), canvas = $('c');
 const R = new THREE.WebGLRenderer({ canvas, antialias:true, powerPreference:'high-performance' });
 R.outputColorSpace = THREE.SRGBColorSpace;
 R.useLegacyLights = true;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.15;
 let scaleS = 1;
 function fit() {
   scaleS = Math.min(innerWidth / 1920, innerHeight / 1080);
   stage.style.transform = `translate(${-960 * scaleS}px, ${-540 * scaleS}px) scale(${scaleS})`;
-  const q = Math.min(1.5, Math.max(.6, scaleS * (devicePixelRatio || 1)));
+  const small = Math.min(innerWidth, innerHeight) < 700, q = Math.min(small ? 1 : 1.5, Math.max(.6, scaleS * (devicePixelRatio || 1)));
   R.setPixelRatio(1); R.setSize(Math.round(1920 * q), Math.round(1080 * q), false);
   canvas.style.width = '1920px'; canvas.style.height = '1080px';
 }
@@ -125,6 +128,18 @@ const cam = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 600);
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
   const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color:'#cfd8ff', size:1.4, sizeAttenuation:false, fog:false, transparent:true, opacity:.8 }));
   scene.add(stars); scene.userData.stars = stars;
+}
+/* 반사 환경: 밤하늘 + 가로등 · 간판 빛 띠를 구워 차 도장 · 크롬에 비치게 */
+{
+  const es = new THREE.Scene();
+  const c = document.createElement('canvas'); c.width = 16; c.height = 256; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#0a1024'); gr.addColorStop(.48, '#2b3358'); gr.addColorStop(.52, '#5a3a3a'); gr.addColorStop(1, '#101010');
+  g.fillStyle = gr; g.fillRect(0, 0, 16, 256);
+  const et = new THREE.CanvasTexture(c); et.colorSpace = THREE.SRGBColorSpace;
+  es.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.MeshBasicMaterial({ map:et, side:THREE.BackSide })));
+  const strip = (x, y, z, w, h, col) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color:col, side:THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m); };
+  strip(0, 30, 0, 40, 6, '#ffe6c0'); strip(30, 8, 10, 14, 4, '#ffd9a0'); strip(-30, 10, -8, 14, 4, '#bcd2ff'); strip(10, 6, -32, 20, 3, '#ffffff'); strip(-14, 4, 30, 18, 2.5, '#ff6a4a');
+  const pm = new THREE.PMREMGenerator(R); scene.environment = pm.fromScene(es, 0.03).texture; pm.dispose();
 }
 scene.add(new THREE.HemisphereLight('#8a98c8', '#2a2418', .85));
 const moon = new THREE.DirectionalLight('#b8c6ff', .55); moon.position.set(-40, 60, 30); scene.add(moon);
@@ -303,7 +318,11 @@ function arrive(i) {
   else if (i === 3) { special = { t0, dur:2200, a:shot(3, { f:32, r:-8, h:5.2 }), b:shot(3, { f:22, r:-5, h:4.6, lh:4 }), ladder:true }; } // 푸시인 + 사다리
   else special = { t0, dur:1800, a:shot(i, { f:32, r:-8, h:5.2 }), b:shot(i) };                                         // 기본 푸시인
 }
+let pend = null, pendT = 0;
+function settle() { if (pend != null) { clearTimeout(pendT); const i = pend; pend = null; arrive(i); const s = shot(i); camP.copy(s.p); camL.copy(s.l); camF = s.fov; $('fade').classList.remove('on'); } }
+function later(i) { pend = i; clearTimeout(pendT); pendT = setTimeout(settle, 360); }
 function go(d) {
+  settle();
   if (mv) { mv.k = 1; return; } // 이동 중 누르면 바로 도착
   const to = cur + d;
   if (to < 0 || to >= N) return false;
@@ -311,8 +330,7 @@ function go(d) {
   $('card').classList.remove('on');
   if (truck && truck.ladderPivot && cur === 3) truck.ladderPivot.userData.target = 0;
   if (d < 0 || RM) { // 되돌리기 · 동작 줄이기: 짧은 암전 후 바로
-    $('fade').classList.add('on');
-    setTimeout(() => { arrive(to); const s = shot(to); camP.copy(s.p); camL.copy(s.l); camF = s.fov; $('fade').classList.remove('on'); }, 360);
+    $('fade').classList.add('on'); later(to);
     return true;
   }
   special = null; setLB(false); $('vig').classList.add('on');
@@ -321,14 +339,14 @@ function go(d) {
   return true;
 }
 function jump(i) { // 여러 칸을 건너뛸 때: 짧은 암전 후 그 장면으로
-  if (mv) { mv = null; }
-  zones && zones.onLeave && zones.onLeave(cur); $('card').classList.remove('on'); $('fade').classList.add('on');
-  setTimeout(() => { arrive(i); const s = shot(i); camP.copy(s.p); camL.copy(s.l); camF = s.fov; $('fade').classList.remove('on'); }, 360);
+  settle(); if (mv) { mv = null; }
+  zones && zones.onLeave && zones.onLeave(cur); $('card').classList.remove('on'); $('fade').classList.add('on'); later(i);
 }
 function goTo(i) {
   i = Math.max(0, Math.min(N - 1, i | 0));
-  const at = mv ? mv.to : cur;
+  const at = pend != null ? pend : mv ? mv.to : cur;
   if (i === at) return;
+  settle();
   if (mv) { mv.k = 1; frameStep(performance.now()); } // 이동 중이면 먼저 도착시키고
   if (i === cur + 1) go(1); else if (i === cur - 1) go(-1); else jump(i);
 }
@@ -378,7 +396,8 @@ function frameStep(now) {
   scene.userData.sky.position.copy(cam.position); scene.userData.stars.position.copy(cam.position);
   R.render(scene, cam);
 }
-function loop(now) { requestAnimationFrame(loop); frameStep(now); }
+let odd = false;
+function loop(now) { requestAnimationFrame(loop); odd = !odd; if (!mv && !(special && !special.idle) && odd && shake <= 0) return; frameStep(now); }
 
 /* ── 입력 ───────────────────────── */
 stage.addEventListener('click', () => { if (!window.PRES_LINKED) go(1); });
@@ -412,7 +431,7 @@ function ready() {
   const K = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'PageDown', 'PageUp', ' ', 'Enter', 'Home', 'End', 'Backspace', 'b', 'B', 'f', 'F', 'F5', 'Escape'];
   addEventListener('keydown', (ev) => { if (!K.includes(ev.key)) return; ev.preventDefault(); ev.stopImmediatePropagation();
     parent.document.dispatchEvent(new KeyboardEvent('keydown', { key:ev.key, bubbles:true, cancelable:true })); }, true);
-  addEventListener('click', () => parent.document.dispatchEvent(new KeyboardEvent('keydown', { key:'ArrowRight', bubbles:true, cancelable:true })));
+  addEventListener('click', (ev) => parent.document.dispatchEvent(new KeyboardEvent('keydown', { key:ev.clientX < innerWidth * .3 ? 'ArrowLeft' : 'ArrowRight', bubbles:true, cancelable:true })));
 })();
 requestAnimationFrame(loop);
 if (!pending) ready();
