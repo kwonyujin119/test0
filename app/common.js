@@ -1240,6 +1240,9 @@ function renderMath(e, node, theme, mode) {
 /* ---------- 동영상 · 웹 페이지 ---------- */
 function parseEmbed(url) {
   url = String(url || '').trim();
+  // 발표 사이트 주소로 넣은 우리 페이지는, 로컬 PC 모드(localhost 등)에서는 같은 서버의 파일로 연다(같은 출처 → 리모컨 연동 · 오프라인)
+  const SITE = 'https://kwonyujin119.github.io/test0/';
+  try { if (url.startsWith(SITE) && /^https?:$/.test(location.protocol) && location.hostname !== 'kwonyujin119.github.io') url = new URL(url.slice(SITE.length), new URL('.', location.href)).href; } catch (e) { }
   let m = url.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
   if (m) {
     const t = url.match(/[?&#](?:t|start)=([\dhms]+)/i); let st = 0;
