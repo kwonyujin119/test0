@@ -1,0 +1,176 @@
+{
+ "title": "1000. 강사 프로필 (출동 경로)",
+ "theme": "clean",
+ "transition": "fade",
+ "decor": "none",
+ "created": "2026-12-15T09:45:05.000Z",
+ "modified": "2026-12-15T09:45:05.000Z",
+ "titleFont": "sans",
+ "bodyFont": "sans",
+ "slides": [
+  {
+   "id": "pt-s1",
+   "notes": "[강사 소개 · 약 3분] 3D 출동 경로 프로필. 리모컨 → 한 번에 소방차가 한 장면씩 이동합니다(표지 + 7장면). 7장면 다음 → 는 다음 장.\n1 (2008~2012) 육군 특수전사령부 제11공수특전여단 중사 만기 전역\n2 (2015~2020) 119구조대 — 강화, 서부소방서\n3 (2020~2025) 현장대응단 — 서부, 검단소방서\n4 (2025) APEC 2025 KOREA 소방안전대책, 화재대응 유공자(특별승진)\n5 (2026) 인천소방학교 지휘역량강화센터\n6 (2026) 제31회 중앙소방 교육혁신 경연대회 4위(피지컬 AI 현장소방활동 도입 연구)\n7 (2026) 인천소방본부 119 AI 챌린지 대상\n주의: 발표 사이트(kwonyujin119.github.io/test0)에서 열 때만 리모컨 연동이 됩니다. 이동 중 한 번 더 누르면 바로 도착합니다.",
+   "bg": {
+    "color": "#070A12"
+   },
+   "transition": "fade",
+   "decor": "none",
+   "noFooter": true,
+   "elements": [
+    {
+     "id": "pt-bg",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/profile-truck/still.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "pt-embed",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "https://kwonyujin119.github.io/test0/fx/profile-truck/index.html",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "po": true
+    },
+    {
+     "id": "pt-step-1",
+     "step": 1,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 0,
+     "type": "text",
+     "x": 0,
+     "y": 0,
+     "w": 4,
+     "h": 4,
+     "html": "1",
+     "style": {
+      "fontSize": 2,
+      "color": "#000000"
+     }
+    },
+    {
+     "id": "pt-step-2",
+     "step": 2,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 0,
+     "type": "text",
+     "x": 0,
+     "y": 0,
+     "w": 4,
+     "h": 4,
+     "html": "2",
+     "style": {
+      "fontSize": 2,
+      "color": "#000000"
+     }
+    },
+    {
+     "id": "pt-step-3",
+     "step": 3,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 0,
+     "type": "text",
+     "x": 0,
+     "y": 0,
+     "w": 4,
+     "h": 4,
+     "html": "3",
+     "style": {
+      "fontSize": 2,
+      "color": "#000000"
+     }
+    },
+    {
+     "id": "pt-step-4",
+     "step": 4,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 0,
+     "type": "text",
+     "x": 0,
+     "y": 0,
+     "w": 4,
+     "h": 4,
+     "html": "4",
+     "style": {
+      "fontSize": 2,
+      "color": "#000000"
+     }
+    },
+    {
+     "id": "pt-step-5",
+     "step": 5,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 0,
+     "type": "text",
+     "x": 0,
+     "y": 0,
+     "w": 4,
+     "h": 4,
+     "html": "5",
+     "style": {
+      "fontSize": 2,
+      "color": "#000000"
+     }
+    },
+    {
+     "id": "pt-step-6",
+     "step": 6,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 0,
+     "type": "text",
+     "x": 0,
+     "y": 0,
+     "w": 4,
+     "h": 4,
+     "html": "6",
+     "style": {
+      "fontSize": 2,
+      "color": "#000000"
+     }
+    },
+    {
+     "id": "pt-step-7",
+     "step": 7,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 0,
+     "type": "text",
+     "x": 0,
+     "y": 0,
+     "w": 4,
+     "h": 4,
+     "html": "7",
+     "style": {
+      "fontSize": 2,
+      "color": "#000000"
+     }
+    }
+   ]
+  }
+ ]
+}

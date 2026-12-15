@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>출동 경로 프로필 · 권유진</title>
+<style>
+:root { --red:#E2231A; --lime:#C8F03C; --ink:#F4F1EA; --mut:#A9B0C2; --bg:#05070D; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--ink);
+  font-family:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif; user-select:none; -webkit-tap-highlight-color:transparent; }
+/* 16:9 무대(1920×1080)를 화면에 맞춰 축소 · 확대 */
+#stage { position:absolute; left:50%; top:50%; width:1920px; height:1080px; transform-origin:0 0; overflow:hidden; background:#070A12; cursor:pointer; }
+#c { position:absolute; inset:0; width:1920px; height:1080px; display:block; }
+.vig { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%); opacity:.55; transition:opacity .8s; }
+.vig.on { opacity:1; }
+.lb { position:absolute; left:0; right:0; height:0; background:#000; z-index:4; transition:height .9s cubic-bezier(.6,0,.2,1); pointer-events:none; }
+.lb.t { top:0; } .lb.b { bottom:0; }
+.lb.on { height:96px; }
+.fade { position:absolute; inset:0; background:#000; opacity:0; pointer-events:none; z-index:8; transition:opacity .35s; }
+.fade.on { opacity:1; }
+
+.brand { position:absolute; left:72px; top:56px; z-index:5; display:flex; align-items:center; gap:18px; transition:opacity .5s; }
+.brand img { width:58px; height:58px; }
+.brand b { display:block; font-size:22px; font-weight:800; letter-spacing:.02em; }
+.brand span { display:block; font-size:16px; color:var(--mut); margin-top:2px; }
+.odo { position:absolute; right:72px; top:48px; z-index:5; text-align:right; }
+.odo small { display:block; font-size:15px; letter-spacing:.24em; color:var(--mut); font-weight:700; }
+.odo b { display:block; font-size:72px; line-height:1; font-weight:900; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:#fff; text-shadow:0 0 24px rgba(226,35,26,.55); }
+
+.card { position:absolute; right:72px; bottom:84px; z-index:5; width:760px; padding:34px 40px 36px; border-radius:22px;
+  background:linear-gradient(135deg, rgba(10,14,26,.86), rgba(10,14,26,.66)); border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 30px 80px rgba(0,0,0,.45); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  opacity:0; transform:translateY(26px); transition:opacity .55s ease, transform .55s ease; }
+.card.on { opacity:1; transform:none; }
+.card .k { display:flex; align-items:center; gap:14px; font-size:18px; font-weight:800; color:var(--lime); letter-spacing:.06em; }
+.card .k i { width:46px; height:4px; background:var(--red); display:block; }
+.card .yr { margin-top:14px; font-size:78px; line-height:1; font-weight:900; letter-spacing:-.03em; color:#fff; font-variant-numeric:tabular-nums; }
+.card .t { margin-top:18px; font-size:46px; line-height:1.18; font-weight:900; letter-spacing:-.03em; word-break:keep-all; }
+.card .s { margin-top:12px; font-size:30px; line-height:1.4; color:#D9DCE6; font-weight:600; word-break:keep-all; }
+.card .s em { font-style:normal; color:#FFD24A; font-weight:900; }
+.card.cover { width:900px; }
+.card.cover .t { font-size:112px; margin-top:6px; letter-spacing:-.04em; }
+.card.cover .s { font-size:34px; }
+
+.map { position:absolute; right:72px; top:150px; z-index:5; width:280px; height:210px; padding:18px; border-radius:18px; background:rgba(10,14,26,.62); border:1px solid rgba(255,255,255,.1); }
+.map svg { width:100%; height:100%; overflow:visible; }
+.hint { position:absolute; left:50%; bottom:26px; transform:translateX(-50%); z-index:5; font-size:17px; color:var(--mut); display:flex; align-items:center; gap:10px; transition:opacity .5s; }
+.hint i { width:9px; height:9px; border-radius:50%; background:var(--red); animation:pl 1.6s infinite; }
+@keyframes pl { 50% { opacity:.25; } }
+.load { position:absolute; inset:0; z-index:9; display:grid; place-items:center; background:#05070D; font-size:26px; font-weight:700; color:var(--mut); transition:opacity .6s; }
+.load.off { opacity:0; pointer-events:none; }
+body.embed .hint { display:none; }
+@media (prefers-reduced-motion: reduce) { .hint i { animation:none; } }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" aria-label="출동 경로 프로필 — 누를 때마다 소방차가 다음 장면으로 이동"></canvas>
+  <div class="vig" id="vig"></div>
+  <div class="lb t" id="lbt"></div><div class="lb b" id="lbb"></div>
+  <div class="brand" id="brand"><img src="../../assets/logo-incheon119.png" alt=""><div><b>INCHEON FIRE · 119</b><span>출동 경로로 보는 프로필</span></div></div>
+  <div class="odo" id="odo"><small>YEAR</small><b id="odoY">2026</b></div>
+  <div class="card" id="card"></div>
+  <div class="map"><svg id="map" viewBox="0 0 100 76"></svg></div>
+  <div class="hint" id="hint"><i></i><span id="hintT">누르면 출동합니다 (→ · PageDown · 클릭)</span></div>
+  <div class="fade" id="fade"></div>
+  <div class="load" id="load">출동 준비 중…</div>
+</div>
+<script src="../../sim/scene3d/vendor/three.min.js"></script>
+<script src="truck.js"></script>
+<script src="zones.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const Q = new URLSearchParams(location.search);
+const EMBED = window.parent !== window;
+if (EMBED) document.body.classList.add('embed');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── 장면 내용 ───────────────────────── */
+const SC = [
+  { cover:true, k:'PROFILE', y0:2008, t:'권유진', s:'소방위 · 인천소방학교 지휘역량강화센터' },
+  { k:'SCENE 01', yr:'2008 – 2012', y0:2008, y1:2012, t:'육군 특수전사령부', s:'제11공수특전여단 · 중사 만기 전역' },
+  { k:'SCENE 02', yr:'2015 – 2020', y0:2015, y1:2020, t:'119구조대', s:'강화소방서 · 서부소방서' },
+  { k:'SCENE 03', yr:'2020 – 2025', y0:2020, y1:2025, t:'현장대응단', s:'서부소방서 · 검단소방서' },
+  { k:'SCENE 04', yr:'2025', y0:2025, y1:2025, t:'APEC 2025 KOREA 소방안전대책', s:'2025년 화재대응 유공자 <em>특별승진</em>' },
+  { k:'SCENE 05', yr:'2026', y0:2026, y1:2026, t:'인천소방학교', s:'지휘역량강화센터' },
+  { k:'SCENE 06', yr:'2026', y0:2026, y1:2026, t:'제31회 중앙소방 교육혁신 경연대회 <em>4위</em>', s:'피지컬 AI 현장소방활동 도입 연구' },
+  { k:'SCENE 07', yr:'2026', y0:2026, y1:2026, t:'인천소방본부 119 AI 챌린지', s:'<em>대상</em>' }
+];
+const N = SC.length;
+
+/* ── 무대 크기 ───────────────────────── */
+const stage = $('stage'), canvas = $('c');
+const R = new THREE.WebGLRenderer({ canvas, antialias:true, powerPreference:'high-performance' });
+R.outputColorSpace = THREE.SRGBColorSpace;
+R.useLegacyLights = true;
+let scaleS = 1;
+function fit() {
+  scaleS = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `translate(${-960 * scaleS}px, ${-540 * scaleS}px) scale(${scaleS})`;
+  const q = Math.min(1.5, Math.max(.6, scaleS * (devicePixelRatio || 1)));
+  R.setPixelRatio(1); R.setSize(Math.round(1920 * q), Math.round(1080 * q), false);
+  canvas.style.width = '1920px'; canvas.style.height = '1080px';
+}
+fit(); addEventListener('resize', fit);
+
+const scene = new THREE.Scene();
+const FOG = new THREE.Color('#141a2c');
+scene.fog = new THREE.Fog(FOG, 40, 190);
+scene.background = FOG;
+const cam = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 600);
+
+/* 하늘(세로 그라데이션 구) + 별 */
+{
+  const c = document.createElement('canvas'); c.width = 8; c.height = 512; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 512);
+  gr.addColorStop(0, '#03050B'); gr.addColorStop(.42, '#0B1226'); gr.addColorStop(.5, '#1D2440'); gr.addColorStop(.53, '#3A2A36'); gr.addColorStop(1, '#0A0D16');
+  g.fillStyle = gr; g.fillRect(0, 0, 8, 512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), new THREE.MeshBasicMaterial({ map:t, side:THREE.BackSide, fog:false, depthWrite:false }));
+  scene.add(sky); scene.userData.sky = sky;
+  const sp = []; for (let i = 0; i < 900; i++) { const th = Math.random() * Math.PI * 2, ph = Math.random() * 1.2; sp.push(380 * Math.cos(th) * Math.sin(ph), 380 * Math.cos(ph) * .9 + 20, 380 * Math.sin(th) * Math.sin(ph)); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+  const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color:'#cfd8ff', size:1.4, sizeAttenuation:false, fog:false, transparent:true, opacity:.8 }));
+  scene.add(stars); scene.userData.stars = stars;
+}
+scene.add(new THREE.HemisphereLight('#8a98c8', '#2a2418', .85));
+const moon = new THREE.DirectionalLight('#b8c6ff', .55); moon.position.set(-40, 60, 30); scene.add(moon);
+
+/* ── 도로 경로 ───────────────────────── */
+const GAP = 52;
+const stopPts = SC.map((_, i) => new THREE.Vector3(i === 0 ? 0 : Math.sin(i * 1.05) * 16, 0, -i * GAP));
+const ctrl = [new THREE.Vector3(0, 0, 30), new THREE.Vector3(0, 0, 14), ...stopPts, new THREE.Vector3(stopPts[N - 1].x + 4, 0, stopPts[N - 1].z - 30), new THREE.Vector3(stopPts[N - 1].x + 10, 0, stopPts[N - 1].z - 70)];
+const curve = new THREE.CatmullRomCurve3(ctrl, false, 'centripetal', .5);
+const SAMP = 2400, samples = []; for (let i = 0; i <= SAMP; i++) samples.push(curve.getPointAt(i / SAMP));
+const LEN = curve.getLength();
+const stopU = stopPts.map(p => { let b = 0, bd = 1e9; samples.forEach((s, i) => { const d = s.distanceToSquared(p); if (d < bd) { bd = d; b = i; } }); return b / SAMP; });
+const UP = new THREE.Vector3(0, 1, 0);
+function frameAt(u) {
+  const p = curve.getPointAt(THREE.MathUtils.clamp(u, 0, 1));
+  const T = curve.getTangentAt(THREE.MathUtils.clamp(u, 0, 1)).setY(0).normalize();
+  const Rv = new THREE.Vector3().crossVectors(T, UP).normalize();
+  return { p, T, R:Rv };
+}
+const stops = stopU.map((u, i) => { const f = frameAt(u); return { pos:f.p.clone(), T:f.T, R:f.R, i, u }; });
+
+/* 바닥 */
+{
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#10141f'; g.fillRect(0, 0, 256, 256); g.strokeStyle = 'rgba(120,140,200,.07)'; g.lineWidth = 2;
+  for (let i = 0; i <= 256; i += 64) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 256); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(256, i); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(120, 120); t.colorSpace = THREE.SRGBColorSpace;
+  const gnd = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.MeshStandardMaterial({ map:t, roughness:.95 }));
+  gnd.rotation.x = -Math.PI / 2; gnd.position.set(0, -0.02, -180); scene.add(gnd);
+}
+/* 도로 띠 */
+{
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#23262e'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .05})`; g.fillRect(Math.random() * 256, Math.random() * 256, 2, 2); }
+  g.fillStyle = '#E9E4D6'; g.fillRect(10, 0, 7, 256); g.fillRect(239, 0, 7, 256);
+  g.fillStyle = '#F2B632'; g.fillRect(121, 0, 6, 150); g.fillRect(131, 0, 6, 150);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const W = 5.2, pos = [], uv = [], idx = []; let dist = 0;
+  for (let i = 0; i <= SAMP; i++) {
+    const u = i / SAMP, f = frameAt(u);
+    if (i) dist += samples[i].distanceTo(samples[i - 1]);
+    const a = f.p.clone().addScaledVector(f.R, -W), b = f.p.clone().addScaledVector(f.R, W);
+    pos.push(a.x, .015, a.z, b.x, .015, b.z); uv.push(0, dist / 14, 1, dist / 14);
+    if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+  scene.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map:t, roughness:.75, side:THREE.DoubleSide })));
+}
+/* 가로등 + 바닥 빛 웅덩이 */
+const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,220,160,.9)'); r.addColorStop(1, 'rgba(255,220,160,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+{
+  const poleM = new THREE.MeshStandardMaterial({ color:'#3a3f4c', roughness:.6, metalness:.4 }), headM = new THREE.MeshBasicMaterial({ color:'#FFE2A8' });
+  const poolM = new THREE.MeshBasicMaterial({ map:glowTex, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, opacity:.55 });
+  for (let d = 10, k = 0; d < LEN - 20; d += 26, k++) {
+    const u = d / LEN, f = frameAt(u), side = k % 2 ? 1 : -1;
+    if (stops.some(s => Math.abs(s.u - u) * LEN < 14)) continue;
+    const base = f.p.clone().addScaledVector(f.R, side * 6.6);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.09, .12, 7, 8), poleM); pole.position.copy(base).setY(3.5); scene.add(pole);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(.12, .12, 2), poleM); arm.position.copy(base).addScaledVector(f.R, -side * .9).setY(6.95); arm.lookAt(base.clone().setY(6.95)); scene.add(arm);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(.5, .12, .9), headM); head.position.copy(base).addScaledVector(f.R, -side * 1.7).setY(6.85); scene.add(head);
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), poolM); pool.rotation.x = -Math.PI / 2; pool.position.copy(base).addScaledVector(f.R, -side * 2.2).setY(.03); scene.add(pool);
+  }
+}
+/* 먼 도시 실루엣 */
+{
+  const c = document.createElement('canvas'); c.width = 64; c.height = 128; const g = c.getContext('2d');
+  g.fillStyle = '#0c101b'; g.fillRect(0, 0, 64, 128);
+  for (let y = 6; y < 128; y += 10) for (let x = 5; x < 64; x += 10) if (Math.random() < .32) { g.fillStyle = Math.random() < .8 ? 'rgba(255,214,150,.85)' : 'rgba(170,200,255,.8)'; g.fillRect(x, y, 4, 5); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  const m = new THREE.MeshBasicMaterial({ map:t, fog:true });
+  let made = 0, tries = 0;
+  while (made < 80 && tries++ < 2000) {
+    const h = 14 + Math.random() * 50, w = 8 + Math.random() * 14;
+    const x = (Math.random() * 2 - 1) * 170, z = 60 - Math.random() * 520;
+    let near = 1e9; for (let i = 0; i <= SAMP; i += 12) near = Math.min(near, Math.hypot(samples[i].x - x, samples[i].z - z));
+    if (near < 46 + w) continue; // 도로 · 디오라마 · 카메라 자리는 비운다
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), m); b.position.set(x, h / 2, z); scene.add(b); made++;
+  }
+}
+/* 정거장 위 문형 표지판(도로를 가로지름) */
+function signTex(s) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#0E3B2E'; g.fillRect(0, 0, 1024, 256); g.strokeStyle = '#EDEDED'; g.lineWidth = 10; g.strokeRect(14, 14, 996, 228);
+  g.fillStyle = '#C8F03C'; g.font = '800 54px "Malgun Gothic","Apple SD Gothic Neo",sans-serif'; g.fillText(s.cover ? 'START' : s.k, 54, 108);
+  g.fillStyle = '#FFFFFF'; g.font = '900 92px "Malgun Gothic","Apple SD Gothic Neo",sans-serif'; g.fillText(s.cover ? '출동' : s.yr, 54, 212);
+  g.fillStyle = '#E2231A'; g.fillRect(860, 50, 120, 120); g.fillStyle = '#fff'; g.font = '900 64px Arial,sans-serif'; g.fillText('119', 862, 132);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+{
+  const postM = new THREE.MeshStandardMaterial({ color:'#9aa3b5', metalness:.6, roughness:.35 });
+  stops.forEach((s, i) => {
+    if (i === 0) return;
+    const at = s.pos.clone().addScaledVector(s.T, -9);
+    [-1, 1].forEach(sd => { const p = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, 8.4, 10), postM); p.position.copy(at).addScaledVector(s.R, sd * 6.4).setY(4.2); scene.add(p); });
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(13.2, .3, .3), postM); beam.position.copy(at).setY(8.2); beam.lookAt(at.clone().add(s.T).setY(8.2)); scene.add(beam);
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(8, 2), new THREE.MeshBasicMaterial({ map:signTex(SC[i]), side:THREE.DoubleSide }));
+    sign.position.copy(at).setY(7.0); sign.lookAt(at.clone().add(s.T).setY(7.0)); scene.add(sign);
+  });
+}
+
+/* ── 그림(심벌) ───────────────────────── */
+const TL = new THREE.TextureLoader();
+let pending = 0;
+const tex = {};
+[['logo', 'logo-incheon119.png'], ['eagle', '%EC%86%8C%EB%B0%A9%EC%B2%AD_symbol-cmf6zv0.png'], ['w119', 'symbol-ils0y4l.png'], ['patch', 'symbol-b6xnb04.png'], ['ifa', 'ifa-emblem.png']].forEach(([k, f]) => {
+  pending++; tex[k] = TL.load('../../assets/' + f, () => { if (--pending === 0) ready(); }, undefined, () => { if (--pending === 0) ready(); });
+  tex[k].colorSpace = THREE.SRGBColorSpace; tex[k].anisotropy = 8;
+});
+
+/* ── 소방차 · 디오라마 ───────────────────── */
+const truck = window.PTTruck ? PTTruck.build(THREE, tex) : null;
+if (truck) scene.add(truck.group);
+const zones = window.PTZones ? PTZones.build(THREE, { scene, stops, tex }) : null;
+
+/* ── 지도(오른쪽 아래) ───────────────────── */
+{
+  let minX = 1e9, maxX = -1e9, minZ = 1e9, maxZ = -1e9;
+  stopPts.forEach(p => { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minZ = Math.min(minZ, p.z); maxZ = Math.max(maxZ, p.z); });
+  const sx = (x) => 10 + (x - minX) / (maxX - minX || 1) * 80, sy = (z) => 70 - (z - minZ) / (maxZ - minZ || 1) * 64 - 2;
+  const pts = []; for (let i = 0; i <= 200; i++) { const u = stopU[0] + (stopU[N - 1] - stopU[0]) * i / 200, p = curve.getPointAt(u); pts.push(sx(p.x).toFixed(1) + ',' + sy(p.z).toFixed(1)); }
+  $('map').innerHTML = `<polyline points="${pts.join(' ')}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2.4" stroke-linecap="round"/>` +
+    stopPts.map((p, i) => `<circle class="md" data-i="${i}" cx="${sx(p.x)}" cy="${sy(p.z)}" r="2.6" fill="#59607a"/>`).join('') +
+    `<circle id="mt" r="3.6" fill="#E2231A" stroke="#fff" stroke-width="1.2"/>`;
+  window.__map = (u) => { const p = curve.getPointAt(THREE.MathUtils.clamp(u, 0, 1)); const m = $('mt'); m.setAttribute('cx', sx(p.x)); m.setAttribute('cy', sy(p.z)); };
+}
+
+/* ── 카메라 샷 ───────────────────────── */
+const V = (a) => new THREE.Vector3().copy(a);
+function shot(i, extra) {
+  const s = stops[i], e = extra || {};
+  const p = V(s.pos).addScaledVector(s.T, e.f ?? 25).addScaledVector(s.R, e.r ?? -6).setY(e.h ?? 4.4);
+  const l = V(s.pos).addScaledVector(s.T, e.lf ?? -2).addScaledVector(s.R, e.lr ?? -0.8).setY(e.lh ?? 2.8);
+  return { p, l, fov:e.fov ?? 42 };
+}
+function track(u) { // 이동 중 기본: 왼쪽 옆에서 따라가기
+  const f = frameAt(u);
+  return { p:V(f.p).addScaledVector(f.R, -11).addScaledVector(f.T, 3.5).setY(3.2), l:V(f.p).addScaledVector(f.T, 5).setY(1.6), fov:46 };
+}
+const drone = () => { const s = stops[0]; return { p:V(s.pos).addScaledVector(s.T, -30).setY(70), l:V(stops[3].pos).setY(0), fov:50 }; };
+
+/* ── 상태 ───────────────────────── */
+let cur = 0, mv = null, special = null, dist = 0, tPrev = performance.now(), truckU = stopU[0], camS = shot(0), shake = 0;
+const camP = new THREE.Vector3(), camL = new THREE.Vector3(); let camF = 42;
+const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const smooth = (t) => t * t * (3 - 2 * t);
+
+function placeTruck(u) {
+  if (!truck) return;
+  const f = frameAt(u); truck.group.position.copy(f.p); truck.group.lookAt(V(f.p).add(f.T));
+  window.__map && __map(u);
+}
+function card(i) {
+  const s = SC[i], c = $('card');
+  c.className = 'card' + (s.cover ? ' cover' : '');
+  c.innerHTML = s.cover
+    ? `<div class="k"><i></i>${s.k}</div><div class="t">${s.t}</div><div class="s">${s.s}</div>`
+    : `<div class="k"><i></i>${s.k} / 07</div><div class="yr">${s.yr}</div><div class="t">${s.t}</div><div class="s">${s.s}</div>`;
+  requestAnimationFrame(() => c.classList.add('on'));
+  document.querySelectorAll('.md').forEach((d, k) => d.setAttribute('fill', k <= i ? '#C8F03C' : '#59607a'));
+  $('hintT').textContent = i === N - 1 ? '마지막 장면입니다' : '누르면 다음 장면으로 (→ · PageDown · 클릭)';
+}
+function setLB(on) { $('lbt').classList.toggle('on', on); $('lbb').classList.toggle('on', on); }
+
+/* 도착 연출 */
+function arrive(i) {
+  cur = i; mv = null; truckU = stopU[i]; placeTruck(truckU);
+  card(i); $('odoY').textContent = SC[i].y1 || SC[i].y0;
+  $('vig').classList.remove('on');
+  setLB(i === 0 || i === N - 1);
+  zones && zones.onArrive && zones.onArrive(i);
+  const t0 = performance.now();
+  if (RM) { special = null; camS = shot(i); return; }
+  if (i === 4) { special = { t0, dur:2600, a:shot(4, { f:9, r:-3.2, h:.9, lh:3.4, fov:48 }), b:shot(4) }; shake = .6; }      // 로우앵글 → 크레인 업
+  else if (i === N - 1) { special = { t0, dur:7000, orbit:true }; }                                                         // 반 바퀴 오빗 + 약한 돌리 줌
+  else if (i === 3) { special = { t0, dur:2200, a:shot(3, { f:32, r:-8, h:5.2 }), b:shot(3, { f:22, r:-5, h:4.6, lh:4 }), ladder:true }; } // 푸시인 + 사다리
+  else special = { t0, dur:1800, a:shot(i, { f:32, r:-8, h:5.2 }), b:shot(i) };                                         // 기본 푸시인
+}
+function go(d) {
+  if (mv) { mv.k = 1; return; } // 이동 중 누르면 바로 도착
+  const to = cur + d;
+  if (to < 0 || to >= N) return false;
+  zones && zones.onLeave && zones.onLeave(cur);
+  $('card').classList.remove('on');
+  if (truck && truck.ladderPivot && cur === 3) truck.ladderPivot.userData.target = 0;
+  if (d < 0 || RM) { // 되돌리기 · 동작 줄이기: 짧은 암전 후 바로
+    $('fade').classList.add('on');
+    setTimeout(() => { arrive(to); const s = shot(to); camP.copy(s.p); camL.copy(s.l); camF = s.fov; $('fade').classList.remove('on'); }, 360);
+    return true;
+  }
+  special = null; setLB(false); $('vig').classList.add('on');
+  const len = Math.abs(stopU[to] - stopU[cur]) * LEN;
+  mv = { from:cur, to, u0:stopU[cur], u1:stopU[to], k:0, t0:performance.now(), dur:Math.min(4200, 1600 + len * 34), A:{ p:V(camP), l:V(camL), fov:camF } };
+  return true;
+}
+function jump(i) { // 여러 칸을 건너뛸 때: 짧은 암전 후 그 장면으로
+  if (mv) { mv = null; }
+  zones && zones.onLeave && zones.onLeave(cur); $('card').classList.remove('on'); $('fade').classList.add('on');
+  setTimeout(() => { arrive(i); const s = shot(i); camP.copy(s.p); camL.copy(s.l); camF = s.fov; $('fade').classList.remove('on'); }, 360);
+}
+function goTo(i) {
+  i = Math.max(0, Math.min(N - 1, i | 0));
+  const at = mv ? mv.to : cur;
+  if (i === at) return;
+  if (mv) { mv.k = 1; frameStep(performance.now()); } // 이동 중이면 먼저 도착시키고
+  if (i === cur + 1) go(1); else if (i === cur - 1) go(-1); else jump(i);
+}
+window.PT = { go, goTo, get cur() { return cur; }, N };
+
+/* ── 프레임 ───────────────────────── */
+const tmp = new THREE.Vector3();
+function lerpShot(a, b, t) { return { p:V(a.p).lerp(b.p, t), l:V(a.l).lerp(b.l, t), fov:a.fov + (b.fov - a.fov) * t }; }
+function frameStep(now) {
+  const dt = Math.min(.05, (now - tPrev) / 1000); tPrev = now;
+  let moving = false, target;
+  if (mv) {
+    if (mv.k < 1) mv.k = Math.min(1, (now - mv.t0) / mv.dur);
+    const k = mv.k, e = ease(k), u = mv.u0 + (mv.u1 - mv.u0) * e;
+    dist += Math.abs(u - truckU) * LEN; truckU = u; placeTruck(u); moving = true;
+    const M = track(u), B = shot(mv.to, { f:32, r:-8, h:5.2 });
+    if (k < .22) target = lerpShot(mv.A, M, smooth(k / .22));
+    else if (k > .8) target = lerpShot(M, B, smooth((k - .8) / .2));
+    else target = M;
+    const y0 = SC[mv.from].y1 || SC[mv.from].y0, y1 = SC[mv.to].y0;
+    $('odoY').textContent = Math.round(y0 + (y1 - y0) * e);
+    camP.copy(target.p); camL.copy(target.l); camF = target.fov;
+    if (k >= 1) { const to = mv.to; arrive(to); }
+  } else if (special && !special.idle) {
+    const k = Math.min(1, (now - special.t0) / special.dur), e = ease(k);
+    if (special.orbit) {
+      const s = stops[cur], ang = -0.35 + e * 1.25, rad = 17 - e * 3;
+      const c = V(s.pos).addScaledVector(s.R, 3);
+      camP.copy(c).addScaledVector(s.T, Math.cos(ang) * rad).addScaledVector(s.R, -Math.sin(ang) * rad).setY(3.6 + e * 1.2);
+      camL.copy(c).setY(2.8); camF = 44 - e * 8; // 다가가며 화각을 좁히는 약한 돌리 줌
+    } else { const t = lerpShot(special.a, special.b, e); camP.copy(t.p); camL.copy(t.l); camF = t.fov; }
+    if (special.ladder && truck && truck.ladderPivot) truck.ladderPivot.userData.target = 1;
+    if (k >= 1 && !special.orbit) { camS = special.b; special = { idle:true, t0:now, base:special.b }; }
+  }
+  if (special && special.idle) { // 정지 중 아주 느린 흔들림(살아 있는 느낌)
+    const t = (now - special.t0) / 1000; camP.copy(special.base.p).add(tmp.set(Math.sin(t * .35) * .35, Math.sin(t * .27) * .18, 0)); camL.copy(special.base.l); camF = special.base.fov;
+  }
+  // 사다리
+  if (truck && truck.ladderPivot) { const lp = truck.ladderPivot, tg = (lp.userData.target || 0) * (lp.userData.up ?? -0.9); lp.rotation.x += (tg - lp.rotation.x) * Math.min(1, dt * 1.6); }
+  // 흔들림(트라우마 제곱)
+  cam.position.copy(camP);
+  if (shake > 0 && !RM) { const s = shake * shake * .35; cam.position.x += (Math.random() - .5) * s; cam.position.y += (Math.random() - .5) * s; shake = Math.max(0, shake - dt * 1.4); }
+  cam.lookAt(camL);
+  if (Math.abs(cam.fov - camF) > .01) { cam.fov = camF; cam.updateProjectionMatrix(); }
+  truck && truck.update(now / 1000, dist, moving);
+  zones && zones.update(now / 1000, dt, cur);
+  scene.userData.sky.position.copy(cam.position); scene.userData.stars.position.copy(cam.position);
+  R.render(scene, cam);
+}
+function loop(now) { requestAnimationFrame(loop); frameStep(now); }
+
+/* ── 입력 ───────────────────────── */
+stage.addEventListener('click', () => { if (!window.PRES_LINKED) go(1); });
+addEventListener('keydown', (e) => {
+  if (window.PRES_LINKED) return; // 교안 안에서는 PRES 단계가 진행을 맡음
+  if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); go(1); }
+  if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(-1); }
+});
+
+/* ── 시작: 드론 탑뷰에서 차고로 내려오기 ───── */
+let started = false;
+function ready() {
+  if (started) return; started = true;
+  $('load').classList.add('off');
+  placeTruck(stopU[0]);
+  const s0 = window.__startAt != null ? window.__startAt : Q.has('s') ? Math.max(0, Math.min(N - 1, +Q.get('s') || 0)) : 0;
+  if (s0) { arrive(s0); const s = shot(s0); camP.copy(s.p); camL.copy(s.l); camF = s.fov; return; }
+  const a = drone(), b = shot(0);
+  camP.copy(a.p); camL.copy(a.l); camF = a.fov;
+  arrive(0);
+  if (!RM) special = { t0:performance.now(), dur:4200, a, b };
+}
+(function presLink() {
+  const P = 'pt-step-'; let marks = [];
+  try { const sl = window.frameElement && window.frameElement.closest('.slide'); if (sl) marks = [...sl.querySelectorAll('.el[data-id^="' + P + '"]')]; } catch (e) { } // 다른 출처면 단독 모드
+  window.PRES_LINKED = marks.length > 0;
+  if (!window.PRES_LINKED) return;
+  const stepNow = () => marks.filter(n => !n.classList.contains('step-hidden')).length;
+  let last = -1; const sync = () => { const v = stepNow(); if (v === last) return; last = v; if (started) goTo(v); else window.__startAt = v; };
+  const mo = new MutationObserver(sync); marks.forEach(n => mo.observe(n, { attributes:true, attributeFilter:['class'] })); sync();
+  const K = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'PageDown', 'PageUp', ' ', 'Enter', 'Home', 'End', 'Backspace', 'b', 'B', 'f', 'F', 'F5', 'Escape'];
+  addEventListener('keydown', (ev) => { if (!K.includes(ev.key)) return; ev.preventDefault(); ev.stopImmediatePropagation();
+    parent.document.dispatchEvent(new KeyboardEvent('keydown', { key:ev.key, bubbles:true, cancelable:true })); }, true);
+  addEventListener('click', () => parent.document.dispatchEvent(new KeyboardEvent('keydown', { key:'ArrowRight', bubbles:true, cancelable:true })));
+})();
+requestAnimationFrame(loop);
+if (!pending) ready();
+setTimeout(() => { if (!$('load').classList.contains('off')) ready(); }, 6000);
+}
+</script>
+</body>
+</html>
