@@ -176,7 +176,6 @@ const stops = stopU.map((u, i) => { const f = frameAt(u); return { pos:f.p.clone
   g.fillStyle = '#23262e'; g.fillRect(0, 0, 256, 256);
   for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .05})`; g.fillRect(Math.random() * 256, Math.random() * 256, 2, 2); }
   g.fillStyle = '#E9E4D6'; g.fillRect(10, 0, 7, 256); g.fillRect(239, 0, 7, 256);
-  g.fillStyle = '#F2B632'; g.fillRect(121, 0, 6, 150); g.fillRect(131, 0, 6, 150);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   const W = 5.2, pos = [], uv = [], idx = []; let dist = 0;
   for (let i = 0; i <= SAMP; i++) {
