@@ -67,30 +67,82 @@
           group.add(g); wheels.push({ g, R });
         });
       });
-      /* 사이드미러 · 팔 */
-      const blk = new THREE.MeshStandardMaterial({ color: '#111', roughness: .4, metalness: .3 });
+      /* 사이드미러(실물형): 둥근 하우징 2개(위 큰 평면경 · 아래 볼록경) + 굽은 파이프 팔 2개 + 받침 */
+      const blk = new THREE.MeshPhysicalMaterial({ color: '#0d0d0f', roughness: .32, clearcoat: .8, clearcoatRoughness: .2 });
+      const glass = new THREE.MeshStandardMaterial({ color: '#cfd6e0', metalness: 1, roughness: .04 });
+      const rbox = (w, h, d, r) => { const sh = new THREE.Shape(); const x = -w / 2, y = -h / 2; sh.moveTo(x + r, y); sh.lineTo(x + w - r, y); sh.quadraticCurveTo(x + w, y, x + w, y + r); sh.lineTo(x + w, y + h - r); sh.quadraticCurveTo(x + w, y + h, x + w - r, y + h); sh.lineTo(x + r, y + h); sh.quadraticCurveTo(x, y + h, x, y + h - r); sh.lineTo(x, y + r); sh.quadraticCurveTo(x, y, x + r, y);
+        const g = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: d * .35, bevelSize: Math.min(w, h) * .08, bevelSegments: 4, curveSegments: 6 }); g.translate(0, 0, -d / 2); return g; };
+      const tube = (pts, r) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), 24, r, 8), blk);
       [1, -1].forEach(sd => {
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(.5, .05, .05), blk); arm.position.set(sd * (W / 2 + .2), 2.55, L / 2 - .55); group.add(arm);
-        const m = new THREE.Mesh(new THREE.BoxGeometry(.32, .55, .06), blk); m.position.set(sd * (W / 2 + .45), 2.3, L / 2 - .55); group.add(m);
-        const m2 = new THREE.Mesh(new THREE.BoxGeometry(.28, .26, .06), blk); m2.position.set(sd * (W / 2 + .45), 1.85, L / 2 - .55); group.add(m2);
+        const zm = L / 2 - .62, xm = sd * (W / 2 + .3);
+        const up = new THREE.Group(); up.position.set(xm, 2.5, zm);
+        up.add(new THREE.Mesh(rbox(.2, .42, .08, .05), blk));
+        const gl = new THREE.Mesh(new THREE.PlaneGeometry(.17, .37), glass); gl.position.z = -.1; gl.rotation.y = Math.PI; up.add(gl);
+        up.rotation.y = sd * .12; group.add(up);
+        const lo = new THREE.Group(); lo.position.set(xm, 2.03, zm + .02);
+        lo.add(new THREE.Mesh(rbox(.19, .17, .08, .06), blk));
+        const g2 = new THREE.Mesh(new THREE.SphereGeometry(.13, 20, 12, 0, Math.PI * 2, 0, .55), glass); g2.rotation.x = -Math.PI / 2; g2.scale.set(.7, .62, .35); g2.position.z = -.06; lo.add(g2);
+        lo.rotation.y = sd * .12; group.add(lo);
+        const ax = sd * (W / 2 + .01);
+        group.add(tube([[ax, 2.86, L / 2 - .32], [sd * (W / 2 + .16), 2.92, L / 2 - .42], [xm, 2.8, zm + .02]], .022));
+        group.add(tube([[ax, 1.95, L / 2 - .78], [sd * (W / 2 + .18), 1.92, L / 2 - .7], [xm, 1.9, zm + .04]], .022));
+        group.add(tube([[xm, 2.8, zm + .02], [xm, 1.9, zm + .04]], .018));
+        const ft1 = new THREE.Mesh(new THREE.BoxGeometry(.04, .14, .1), blk); ft1.position.set(ax, 2.86, L / 2 - .32); group.add(ft1);
       });
-      /* 경광등(사진 위치 · 크기): px x 125~405, y 30~65 */
-      const zF = L / 2 - 125 * S, zB = L / 2 - 405 * S, yT = (PX.h - 30) * S, yB = (PX.h - 65) * S;
-      const red = new THREE.MeshStandardMaterial({ color: '#ff2a2a', emissive: '#ff1a1a', emissiveIntensity: 0, roughness: .2 });
-      const blue = new THREE.MeshStandardMaterial({ color: '#2a5cff', emissive: '#1a4dff', emissiveIntensity: 0, roughness: .2 });
-      const lbR = new THREE.Mesh(new THREE.BoxGeometry(W * .42, yT - yB, zF - zB), red); lbR.position.set(W * .22, (yT + yB) / 2, (zF + zB) / 2); group.add(lbR);
-      const lbB = new THREE.Mesh(new THREE.BoxGeometry(W * .42, yT - yB, zF - zB), blue); lbB.position.set(-W * .22, (yT + yB) / 2, (zF + zB) / 2); group.add(lbB);
-      const foot = new THREE.Mesh(new THREE.BoxGeometry(W * .7, (PX.h - 65) * S - (PX.h - 72) * S + .02, .12), blk); foot.position.set(0, yB - .02, (zF + zB) / 2); group.add(foot);
-      const pr = new THREE.PointLight('#ff2a2a', 0, 12); pr.position.set(W * .3, yT + .2, (zF + zB) / 2); group.add(pr);
-      const pb = new THREE.PointLight('#2a5cff', 0, 12); pb.position.set(-W * .3, yT + .2, (zF + zB) / 2); group.add(pb);
-      /* 지붕 짐(사다리 · 빨간 덮개): 옆 사진 위쪽 띠(px y 0~100, x 430~1500)를 양쪽 가장자리에 세운 판 + 덮개 상자 */
-      const strip = (sd) => { const t = tex(sd > 0 ? 'left' : 'right'); t.repeat.set(1070 / PX.w, 100 / PX.h);
-        t.offset.set((sd > 0 ? 430 : PX.w - 1500) / PX.w, 1 - 100 / PX.h);
-        const m = new THREE.Mesh(new THREE.PlaneGeometry(1070 * S, 100 * S), photo(t, { transparent: true, alphaTest: .5, side: THREE.DoubleSide }));
-        m.position.set(sd * (W / 2 - .12), (PX.h - 50) * S, L / 2 - (430 + 535) * S); m.rotation.y = sd * Math.PI / 2; group.add(m); };
+      /* 경광등(실물형 LED 바): 검정 받침 · 크롬 끝 마개 · 투명 렌즈 덮개 · 안쪽 LED 모듈(빨강 · 흰 · 파랑) · 받침 다리 */
+      const yT = (PX.h - 40) * S, yB = (PX.h - 72) * S + .02, zc = L / 2 - .62, depth = .42, hh = yT - yB, bw = W * .92;
+      const chrome = new THREE.MeshStandardMaterial({ color: '#e6e9ee', metalness: 1, roughness: .12 });
+      const tray = new THREE.Mesh(rbox(bw, depth, hh * .35, .06), blk); tray.rotation.x = -Math.PI / 2; tray.position.set(0, yB + hh * .18, zc); group.add(tray);
+      const lensM = new THREE.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: .14, roughness: .03, clearcoat: 1, metalness: 0, depthWrite: false });
+      const lens = new THREE.Mesh(rbox(bw * .98, depth * .96, hh * .62, .12), lensM); lens.rotation.x = -Math.PI / 2; lens.position.set(0, yB + hh * .62, zc); group.add(lens);
+      [1, -1].forEach(sd => { const cap = new THREE.Mesh(new THREE.CylinderGeometry(hh * .45, hh * .45, depth * .96, 20, 1, false, 0, Math.PI), chrome); cap.rotation.x = Math.PI / 2; cap.rotation.y = sd > 0 ? -Math.PI / 2 : Math.PI / 2; cap.position.set(sd * bw * .49, yB + hh * .55, zc); group.add(cap);
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(.06, yB - (PX.h - 75) * S + .04, .3), blk); leg.position.set(sd * bw * .36, (yB + (PX.h - 75) * S) / 2, zc); group.add(leg); });
+      const leds = []; const NX = 12, NZ = 1;
+      for (let i = 0; i < NX; i++) for (let k = 0; k < NZ; k++) {
+        const isW = i === 5 || i === 6, side = i < 6 ? 1 : -1;
+        const m = new THREE.MeshStandardMaterial({ color: isW ? '#f4f6ff' : side > 0 ? '#ff2b2b' : '#2e60ff', emissive: isW ? '#ffffff' : side > 0 ? '#ff0000' : '#0030ff', emissiveIntensity: 0, roughness: .3 });
+        const b = new THREE.Mesh(new THREE.BoxGeometry(bw / NX * .82, hh * .4, depth / NZ * .78), m);
+        b.position.set(bw / 2 - (i + .5) * bw / NX, yB + hh * .55, zc + (k - .5) * depth / NZ); group.add(b); leds.push({ m, i, side, isW });
+      }
+      const pr = new THREE.PointLight('#ff2a2a', 0, 12); pr.position.set(W * .3, yT + .2, zc); group.add(pr);
+      const pb = new THREE.PointLight('#2a5cff', 0, 12); pb.position.set(-W * .3, yT + .2, zc); group.add(pb);
+      /* 뒤 사다리(왼쪽에만): 크롬 기둥 2개 + 체크 무늬 발판 4단, 차체에서 조금 띄움 */
+      {
+        const dc = document.createElement('canvas'); dc.width = dc.height = 64; const dg = dc.getContext('2d'); dg.fillStyle = '#b9bec6'; dg.fillRect(0, 0, 64, 64);
+        dg.strokeStyle = '#8f959e'; dg.lineWidth = 3; for (let i = -64; i < 128; i += 12) { dg.beginPath(); dg.moveTo(i, 0); dg.lineTo(i + 10, 10); dg.stroke(); dg.beginPath(); dg.moveTo(i + 6, 40); dg.lineTo(i - 4, 50); dg.stroke(); }
+        const dt = new THREE.CanvasTexture(dc); dt.wrapS = dt.wrapT = THREE.RepeatWrapping; dt.repeat.set(3, 1);
+        const plate = new THREE.MeshStandardMaterial({ map: dt, metalness: .7, roughness: .35 });
+        const zr = -L / 2 - .1, xA = W / 2 - .12, xB = W / 2 - .48, y0 = 1.08, y1 = 2.62;
+        [xA, xB].forEach(x => { const r = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, y1 - y0, 12), chrome); r.position.set(x, (y0 + y1) / 2, zr); group.add(r);
+          [y0 + .05, y1 - .05].forEach(y => { const st = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, .12, 8), chrome); st.rotation.x = Math.PI / 2; st.position.set(x, y, zr + .06); group.add(st); }); });
+        [1.37, 1.73, 2.07, 2.43].forEach(y => { const st = new THREE.Mesh(new THREE.BoxGeometry(xA - xB + .02, .04, .14), plate); st.position.set((xA + xB) / 2, y, zr - .02); group.add(st); });
+      }
+      /* 지붕: 사다리(옆 사진 위쪽 띠 x 430~1085 를 양쪽에 세운 판) + 에어매트(붉은 천 덮개, 부풀어 오른 모양, 검은 고정끈 2줄 · 버클) */
+      const strip = (sd) => { const t = tex(sd > 0 ? 'left' : 'right'); const x0 = sd > 0 ? 430 : PX.w - 1085; t.repeat.set(655 / PX.w, 100 / PX.h); t.offset.set(x0 / PX.w, 1 - 100 / PX.h);
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(655 * S, 100 * S), photo(t, { transparent: true, alphaTest: .5, side: THREE.DoubleSide }));
+        m.position.set(sd * (W / 2 - .12), (PX.h - 50) * S, L / 2 - (430 + 327) * S); m.rotation.y = sd * Math.PI / 2; group.add(m); };
       strip(1); strip(-1);
-      const bag = new THREE.Mesh(new THREE.BoxGeometry(W * .76, 70 * S, 300 * S), new THREE.MeshStandardMaterial({ color: '#b3161a', roughness: .7 }));
-      bag.position.set(0, (PX.h - 100) * S + 35 * S, L / 2 - 1255 * S); group.add(bag);
+      {
+        const fc = document.createElement('canvas'); fc.width = fc.height = 256; const fg = fc.getContext('2d'); fg.fillStyle = '#b5121a'; fg.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 2600; i++) { fg.fillStyle = `rgba(${Math.random() < .5 ? '0,0,0' : '255,255,255'},${Math.random() * .05})`; fg.fillRect(Math.random() * 256, Math.random() * 256, 2, 1); }
+        for (let y = 0; y < 256; y += 4) { fg.fillStyle = 'rgba(0,0,0,.035)'; fg.fillRect(0, y, 256, 1); }
+        const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace; ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(2, 2);
+        const fabric = new THREE.MeshPhysicalMaterial({ map: ft, roughness: .78, sheen: 1, sheenColor: new THREE.Color('#ff6a6a'), sheenRoughness: .6 });
+        const bw2 = W * .86, bh = 92 * S, bd = 330 * S;
+        const g = new THREE.BoxGeometry(bw2, bh, bd, 24, 8, 24), P = g.attributes.position, v = new THREE.Vector3();
+        for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); const nx = v.x / (bw2 / 2), ny = v.y / (bh / 2), nz = v.z / (bd / 2);
+          const k = Math.pow(Math.max(Math.abs(nx), Math.abs(nz)), 6); v.y *= 1 - .45 * k * (ny > 0 ? 1 : .2);          // 가장자리는 낮고 가운데가 부푼 쿠션
+          v.x *= 1 - .06 * Math.pow(Math.abs(ny), 3); v.z *= 1 - .06 * Math.pow(Math.abs(ny), 3);
+          v.y += .012 * Math.sin(nx * 9) * Math.sin(nz * 7) * (ny > 0 ? 1 : 0);                                         // 천 주름
+          P.setXYZ(i, v.x, v.y, v.z); }
+        g.computeVertexNormals();
+        const mat = new THREE.Mesh(g, fabric); const yb = (PX.h - 100) * S; mat.position.set(0, yb + bh / 2 - .02, L / 2 - 1250 * S); group.add(mat);
+        const strapM = new THREE.MeshStandardMaterial({ color: '#141414', roughness: .7 });
+        [-.25, .25].forEach(f => { const z = mat.position.z + f * bd;
+          const st = new THREE.Mesh(new THREE.BoxGeometry(bw2 + .03, bh * .62, .07), strapM); st.position.set(0, yb + bh * .5, z); group.add(st);
+          const top = new THREE.Mesh(new THREE.BoxGeometry(bw2 * .9, .012, .07), strapM); top.position.set(0, yb + bh + .005, z); group.add(top);
+          const bk = new THREE.Mesh(new THREE.BoxGeometry(.06, .1, .09), chrome); bk.position.set(W * .3, yb + bh * .7, z); group.add(bk); });
+      }
       /* 바닥 그림자 */
       { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
         const rg = g.createRadialGradient(64, 64, 6, 64, 64, 64); rg.addColorStop(0, 'rgba(0,0,0,.6)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
@@ -104,7 +156,8 @@
           let p, q;
           if (moving) { const ph = (time * 1.2) % 1; p = ph < .5 ? 1 : .08; q = ph < .5 ? .08 : 1; }
           else { const k = .35 + .25 * Math.sin(time * Math.PI * .5); p = k; q = .6 - k * .5; }
-          red.emissiveIntensity = p * 2.2; blue.emissiveIntensity = q * 2.2; pr.intensity = p * 10; pb.intensity = q * 10;
+          leds.forEach(L2 => { const on = L2.isW ? (moving ? .5 : .15) : (L2.side > 0 ? p : q); L2.m.emissiveIntensity = on * (L2.isW ? .9 : 1.25); });
+          pr.intensity = p * 10; pb.intensity = q * 10;
         }
       };
     }
