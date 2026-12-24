@@ -104,13 +104,22 @@ def encode(src, keep):
     try:
         im = Image.open(io.BytesIO(raw))
         fmt = im.format
-        if getattr(im, 'is_animated', False):  # 움직이는 GIF · WebP 는 다시 저장하면 첫 장면만 남음 → 그대로(2MB 까지)
-            if len(raw) > KEEP_MAX:
-                sys.exit(f'움직이는 그림 {len(raw) // 1024}KB — 2MB 를 넘어 올리지 않습니다')
+        if getattr(im, 'is_animated', False):  # 움직이는 GIF · WebP: 모든 장면을 다시 저장해 정보(EXIF · 주석)를 지움, 크기는 그대로(2MB 까지)
             if fmt not in ('GIF', 'WEBP'):
                 sys.exit('움직이는 그림은 GIF · WebP 만 받습니다')
-            print('알림: 움직이는 그림이라 줄이지 않고 그대로 올립니다')
-            return raw, fmt.lower(), im.size
+            from PIL import ImageSequence
+            frames, durs = [], []
+            for fr in ImageSequence.Iterator(im):
+                durs.append(int(fr.info.get('duration', 100) or 100))
+                c = Image.new('RGBA', fr.size); c.paste(fr.convert('RGBA'))  # 새 그림에 옮겨 정보가 따라오지 않게
+                frames.append(c)
+            b = io.BytesIO()
+            frames[0].save(b, fmt, save_all=True, append_images=frames[1:], duration=durs, loop=int(im.info.get('loop', 0) or 0), **({'lossless': True} if fmt == 'WEBP' else {'disposal': 2}))
+            data = b.getvalue()
+            if len(data) > KEEP_MAX:
+                sys.exit(f'움직이는 그림 {len(data) // 1024}KB — 2MB 를 넘어 올리지 않습니다')
+            print(f'알림: 움직이는 그림({len(frames)}장면)이라 크기는 줄이지 않고 정보만 지워 올립니다')
+            return data, fmt.lower(), im.size
         if fmt == 'JPEG' and not keep:
             im.draft('RGB', (MAX_SIDE, MAX_SIDE))  # 큰 사진을 읽을 때부터 줄여 메모리를 아낌
         im = ImageOps.exif_transpose(im)  # 회전 정보대로 돌린 뒤, 저장할 때는 정보를 모두 버림
@@ -139,10 +148,12 @@ def encode(src, keep):
             sys.exit('--keep: 다시 저장하니 2MB 를 넘습니다(--keep 없이 올리세요)')
         return data, 'png', im.size
     im = im.convert('RGB')
-    for q in ((95,) if keep else (88, 82, 75, 68, 60, 52)):
+    for q in ((95, 90, 85, 80) if keep else (88, 82, 75, 68, 60, 52)):
         b = io.BytesIO(); im.save(b, 'JPEG', quality=q, optimize=True, progressive=True); data = b.getvalue()
         if len(data) <= limit:
             break
+    if keep and len(data) > KEEP_MAX:
+        sys.exit('--keep: 다시 저장해도 2MB 를 넘습니다(--keep 없이 올리세요)')
     if fmt != 'JPEG':  # 도표 · 그림판 같은 그림은 PNG 가 더 작고 글자도 안 뭉개짐 (사진은 시도하지 않음)
         p = png(im)
         if len(p) < len(data) or (keep and fmt == 'PNG' and len(p) <= KEEP_MAX):
@@ -150,9 +161,12 @@ def encode(src, keep):
     return data, 'jpg', im.size
 
 
-def find(items, key):
+def find(items, key, exact=False):
     k = unicodedata.normalize('NFC', key.strip())
     hit = [x for x in items if x['name'] == k or x['file'] == k or x['file'].rsplit('.', 1)[0] == k]
+    if not hit and exact:  # rm 은 정확히 맞을 때만 — 한 글자로 남의 그림이 빠지지 않게
+        part = [x for x in items if k.lower() in x['name'].lower()]
+        sys.exit('정확히 맞는 그림이 없습니다: ' + key + ('\n비슷한 것 — 이름이나 파일 이름을 그대로 쓰세요:\n' + '\n'.join(f"  {x['file']}  ({x['name']})" for x in part) if part else ''))
     if not hit:
         hit = [x for x in items if k.lower() in x['name'].lower()]
     if len(hit) > 1:
@@ -219,7 +233,7 @@ def cmd_get(a):
 
 def cmd_rm(a):
     def mutate(j):
-        x = find(j['items'], a.key)
+        x = find(j['items'], a.key, exact=True)
         if not a.force:
             r = git('grep', '-l', '-F', f'{DIR}/{x["file"]}', 'origin/main', '--', 'decks', 'documents', '*.html', '*.js', '*.json', check=False)
             used = [l.split(':', 1)[1] for l in r.stdout.decode('utf-8', 'replace').splitlines() if not l.endswith(IDX)]
