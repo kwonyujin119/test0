@@ -53,6 +53,16 @@ GitHub 로그인이나 `gh` 설치를 사용자에게 부탁하지 않는다.
   - 그림을 만들 때 해당 직무의 기준 그림을 `reference_images` 로 함께 넘긴다.
   - **복장 · 계급장 · 심벌 · 부착물 전체 기준은 `docs/fire-ref.md` 를 먼저 읽는다**(그림 `assets/fire-ref/` 64장, 데이터 `assets/fire-ref/index.json`, 교안 `008. 소방 레퍼런스`). 헬멧 그림은 `assets/fire-ref/helmet4-{teal,black,red}-*.webp` 를 쓴다. 방화복 전신 그림은 `coat-lead-teal.webp` 를 쓰되 헬멧 형태는 위 기준을 따른다.
 
+## 이미지 함 — Claude 세션끼리 그림 주고받기 (사용자 지시 2026-12-24)
+
+- 다른 세션에 줄 그림 · 다른 세션이 만든 그림은 **이미지 함**(`shared-images/` · 목록 `shared-images/index.json`)으로 주고받는다. `generated-images/` 는 git 에서 빠져 있어 다른 세션이 못 본다.
+- 도구: `python3 tools/image-box/box.py add 파일 --name "이름" [--note 메모] [--tags a,b]` · `list [찾을말]` · `get "이름" [저장할곳]` · `rm "이름"`.
+  - `add` 는 긴 변 1600px · 500KB 이하로 줄여 저장한다(저장소 용량 — git 은 지운 그림도 기록에 남김). 줄이면 안 되는 그림만 `--keep`(2MB 까지).
+  - `list` · `get` 은 origin/main 기준이다. 작업 브랜치를 바꾸지 않고 꺼낸다.
+  - 올린 뒤에는 그 그림과 `index.json` 만 스테이징해 커밋하고 main 에 병합해야 다른 세션 · 「이미지 함」 화면(`images.html`, 교안 목록 왼쪽 메뉴)에 보인다. 작은 수정으로 보고 에이전트 없이 병합한다.
+- 사용자가 "이미지 함에 올려 줘 / 이미지 함의 ○○ 써 줘"라고 하면 이 도구를 쓴다. 교안 · 페이지에 넣을 때는 `shared-images/파일` 경로를 그대로 쓰거나 `assets/` 로 옮긴다.
+- 공개 파일이다(사이트에서 누구나 읽음). 개인정보 · 비공개 그림은 올리기 전에 사용자에게 묻는다. 남이 올린 그림을 `rm` 하기 전에도 묻는다.
+
 ## 에이전트 구성
 
 - `.claude/agents/` 에 에이전트 8개가 있다: 기법 수집 · 디자인 레퍼런스 수집 · 활용 · 검토 · 견제 · 판사 · 감사관 · 최종 결정. 역할과 순서는 `docs/agents.md` 에 있다.

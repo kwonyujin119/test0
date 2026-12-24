@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이미지 함</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>try{var t=localStorage.getItem('ws:theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* 이미지 함 — Claude 세션끼리 주고받는 그림(shared-images/)을 보는 화면. 올리기 · 꺼내기는 세션이 tools/image-box/box.py 로 한다 */
+:root { --bg:#f6f5f2; --card:#fff; --line:#e3e0da; --ink:#111827; --sub:#5b6168; --acc:#1d4ed8; }
+:root[data-theme="dark"] { --bg:#16181c; --card:#1f2228; --line:#2e333a; --ink:#f1f2f4; --sub:#9aa1aa; --acc:#9cc0ff; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif; word-break:keep-all; }
+header { position:sticky; top:0; z-index:3; background:var(--card); border-bottom:1px solid var(--line); }
+header .in { max-width:1200px; margin:0 auto; padding:12px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+header a { color:var(--sub); text-decoration:none; font-size:14px; }
+h1 { font-size:18px; margin:0 auto 0 0; }
+input[type=search] { font:inherit; font-size:15px; padding:8px 12px; border:1px solid var(--line); border-radius:999px; background:var(--bg); color:var(--ink); width:min(320px,100%); }
+main { max-width:1200px; margin:0 auto; padding:16px; }
+.help { color:var(--sub); font-size:13px; line-height:1.6; margin:0 0 14px; }
+.help code { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:12px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+.it { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+.it button.th { border:0; padding:0; background:repeating-conic-gradient(#0000000d 0 25%,transparent 0 50%) 0 0/16px 16px; cursor:zoom-in; aspect-ratio:4/3; display:block; width:100%; }
+.it img { width:100%; height:100%; object-fit:contain; display:block; }
+.it .tx { padding:10px 12px 12px; font-size:13px; line-height:1.5; }
+.it .nm { font-weight:700; font-size:14px; }
+.it .mt { color:var(--sub); font-size:12px; }
+.it .tg { color:var(--acc); font-size:12px; }
+.it .ac { display:flex; gap:6px; margin-top:8px; }
+.btn { border:1px solid var(--acc); color:var(--acc); background:transparent; border-radius:999px; padding:5px 12px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; text-decoration:none; }
+.empty { color:var(--sub); padding:40px 0; text-align:center; }
+.big { position:fixed; inset:0; z-index:9; background:rgba(0,0,0,.85); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px; gap:10px; }
+.big img { max-width:100%; max-height:calc(100vh - 90px); object-fit:contain; }
+.big .cap { color:#fff; font-size:14px; text-align:center; }
+.big button { position:absolute; top:12px; right:12px; }
+.big .btn { color:#fff; border-color:#fff; }
+.toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#111827; color:#fff; padding:10px 16px; border-radius:999px; font-size:14px; z-index:10; }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a href="gyoan.html">← 교안 목록</a>
+  <h1>이미지 함</h1>
+  <input type="search" id="q" placeholder="이름 · 메모 · 태그로 찾기" aria-label="이미지 찾기">
+</div></header>
+<main>
+  <p class="help">Claude 세션끼리 주고받는 그림입니다. 세션에게 <code>이미지 함에 올려 줘</code> · <code>이미지 함의 ○○ 써 줘</code> 라고 말하면 됩니다. 공개 파일이므로 개인정보가 든 그림은 올리지 않습니다.</p>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</main>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeFile = (f) => /^[^\\/]+\.(jpe?g|png|webp|gif)$/i.test(String(f || '')) && !String(f).startsWith('.'); // 폴더 밖 · 다른 형식 거름
+const url = (f) => 'shared-images/' + encodeURIComponent(f);
+let items = [];
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+function paint() {
+  const q = $('q').value.trim().toLowerCase();
+  const list = items.filter(x => !q || (x.name + ' ' + (x.note || '') + ' ' + (x.tags || []).join(' ') + ' ' + (x.by || '')).toLowerCase().includes(q));
+  $('grid').innerHTML = list.length ? list.map((x, i) => `<div class="it">
+    <button class="th" type="button" data-i="${items.indexOf(x)}" aria-label="${esc(x.name)} 크게 보기"><img loading="lazy" src="${url(x.file)}" alt="${esc(x.name)}"></button>
+    <div class="tx"><div class="nm">${esc(x.name)}</div>
+      <div class="mt">${esc(x.by || '')} · ${esc(String(x.created || '').slice(0, 10))} · ${Number(x.w) || '?'}×${Number(x.h) || '?'} · ${Math.round((Number(x.size) || 0) / 1024)}KB</div>
+      ${x.note ? `<div>${esc(x.note)}</div>` : ''}${x.tags && x.tags.length ? `<div class="tg">${x.tags.map(t => '#' + esc(t)).join(' ')}</div>` : ''}
+      <div class="ac"><button class="btn" type="button" data-copy="${items.indexOf(x)}">경로 복사</button><a class="btn" href="${url(x.file)}" download="${esc(x.file)}">내려받기</a></div>
+    </div></div>`).join('') : `<div class="empty">${items.length ? '찾는 그림이 없습니다' : '아직 올린 그림이 없습니다'}</div>`;
+}
+$('grid').onclick = (e) => {
+  const th = e.target.closest('[data-i]'), cp = e.target.closest('[data-copy]');
+  if (cp) { const x = items[+cp.dataset.copy]; const t = 'shared-images/' + x.file; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('복사함: ' + t), () => prompt('경로', t)); return; }
+  if (th) big(items[+th.dataset.i], th);
+};
+function big(x, from) {
+  const d = document.createElement('div'); d.className = 'big'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', x.name);
+  d.innerHTML = `<img src="${url(x.file)}" alt="${esc(x.name)}"><div class="cap">${esc(x.name)}${x.note ? ' — ' + esc(x.note) : ''}</div><button class="btn" type="button">닫기</button>`;
+  const close = () => { d.remove(); document.removeEventListener('keydown', key); if (from) from.focus(); };
+  const key = (e) => { if (e.key === 'Escape') close(); };
+  d.onclick = (e) => { if (e.target === d || e.target.tagName === 'BUTTON') close(); };
+  document.addEventListener('keydown', key); document.body.appendChild(d); d.querySelector('button').focus();
+}
+$('q').oninput = paint;
+fetch('shared-images/index.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] })).then(j => {
+  items = (Array.isArray(j.items) ? j.items : []).filter(x => x && safeFile(x.file) && x.name);
+  paint();
+});
+})();
+</script>
+</body>
+</html>
