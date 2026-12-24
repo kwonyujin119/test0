@@ -30,6 +30,7 @@ main { max-width:1200px; margin:0 auto; padding:16px; }
 .it .tg { color:var(--acc); font-size:12px; }
 .it .ac { display:flex; gap:6px; margin-top:8px; }
 .btn { border:1px solid var(--acc); color:var(--acc); background:transparent; border-radius:999px; padding:5px 12px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; text-decoration:none; }
+.st { color:var(--sub); font-size:13px; margin:0 0 10px; min-height:1em; }
 .empty { color:var(--sub); padding:40px 0; text-align:center; }
 .big { position:fixed; inset:0; z-index:9; background:rgba(0,0,0,.85); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px; gap:10px; }
 .big img { max-width:100%; max-height:calc(100vh - 90px); object-fit:contain; }
@@ -47,7 +48,8 @@ main { max-width:1200px; margin:0 auto; padding:16px; }
 </div></header>
 <main>
   <p class="help">Claude 세션끼리 주고받는 그림입니다. 세션에게 <code>이미지 함에 올려 줘</code> · <code>이미지 함의 ○○ 써 줘</code> 라고 말하면 됩니다. 공개 파일이므로 개인정보가 든 그림은 올리지 않습니다.</p>
-  <div class="grid" id="grid" aria-live="polite"></div>
+  <div class="st" id="st" role="status"></div>
+  <div class="grid" id="grid"></div>
 </main>
 <script>
 (() => {
@@ -55,18 +57,19 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const safeFile = (f) => /^[^\\/]+\.(jpe?g|png|webp|gif)$/i.test(String(f || '')) && !String(f).startsWith('.'); // 폴더 밖 · 다른 형식 거름
 const url = (f) => 'shared-images/' + encodeURIComponent(f);
-let items = [];
+let items = [], failed = false;
 function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
 function paint() {
   const q = $('q').value.trim().toLowerCase();
-  const list = items.filter(x => !q || (x.name + ' ' + (x.note || '') + ' ' + (x.tags || []).join(' ') + ' ' + (x.by || '')).toLowerCase().includes(q));
+  const list = items.filter(x => !q || (x.name + ' ' + (x.note || '') + ' ' + x.tags.join(' ') + ' ' + (x.by || '')).toLowerCase().includes(q));
+  $('st').textContent = failed ? '' : q ? `${list.length}장 찾음` : `${items.length}장`;
   $('grid').innerHTML = list.length ? list.map((x, i) => `<div class="it">
     <button class="th" type="button" data-i="${items.indexOf(x)}" aria-label="${esc(x.name)} 크게 보기"><img loading="lazy" src="${url(x.file)}" alt="${esc(x.name)}"></button>
     <div class="tx"><div class="nm">${esc(x.name)}</div>
       <div class="mt">${esc(x.by || '')} · ${esc(String(x.created || '').slice(0, 10))} · ${Number(x.w) || '?'}×${Number(x.h) || '?'} · ${Math.round((Number(x.size) || 0) / 1024)}KB</div>
-      ${x.note ? `<div>${esc(x.note)}</div>` : ''}${x.tags && x.tags.length ? `<div class="tg">${x.tags.map(t => '#' + esc(t)).join(' ')}</div>` : ''}
+      ${x.note ? `<div>${esc(x.note)}</div>` : ''}${x.tags.length ? `<div class="tg">${x.tags.map(t => '#' + esc(t)).join(' ')}</div>` : ''}
       <div class="ac"><button class="btn" type="button" data-copy="${items.indexOf(x)}">경로 복사</button><a class="btn" href="${url(x.file)}" download="${esc(x.file)}">내려받기</a></div>
-    </div></div>`).join('') : `<div class="empty">${items.length ? '찾는 그림이 없습니다' : '아직 올린 그림이 없습니다'}</div>`;
+    </div></div>`).join('') : `<div class="empty">${failed ? '목록을 받지 못했습니다 — 인터넷 연결을 확인해 주세요' : items.length ? '찾는 그림이 없습니다' : '아직 올린 그림이 없습니다'}</div>`;
 }
 $('grid').onclick = (e) => {
   const th = e.target.closest('[data-i]'), cp = e.target.closest('[data-copy]');
@@ -77,13 +80,13 @@ function big(x, from) {
   const d = document.createElement('div'); d.className = 'big'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', x.name);
   d.innerHTML = `<img src="${url(x.file)}" alt="${esc(x.name)}"><div class="cap">${esc(x.name)}${x.note ? ' — ' + esc(x.note) : ''}</div><button class="btn" type="button">닫기</button>`;
   const close = () => { d.remove(); document.removeEventListener('keydown', key); if (from) from.focus(); };
-  const key = (e) => { if (e.key === 'Escape') close(); };
+  const key = (e) => { if (e.key === 'Escape') close(); else if (e.key === 'Tab') { e.preventDefault(); d.querySelector('button').focus(); } }; // 창 밖으로 나가지 않게
   d.onclick = (e) => { if (e.target === d || e.target.tagName === 'BUTTON') close(); };
   document.addEventListener('keydown', key); document.body.appendChild(d); d.querySelector('button').focus();
 }
 $('q').oninput = paint;
-fetch('shared-images/index.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] })).then(j => {
-  items = (Array.isArray(j.items) ? j.items : []).filter(x => x && safeFile(x.file) && x.name);
+fetch('shared-images/index.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : r.status === 404 ? { items: [] } : Promise.reject()).catch(() => { failed = true; return { items: [] }; }).then(j => {
+  items = (Array.isArray(j.items) ? j.items : []).filter(x => x && safeFile(x.file) && x.name).map(x => Object.assign({}, x, { name: String(x.name), tags: Array.isArray(x.tags) ? x.tags.map(String) : [] }));
   paint();
 });
 })();

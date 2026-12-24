@@ -87,7 +87,7 @@ self.addEventListener('fetch', e => {
     const rel = u.pathname.slice(new URL(self.registration.scope).pathname.length); // 앱 폴더 기준 경로
     const bv = BIGV.exec(rel); if (bv) { e.respondWith(bigVideo(req, bv)); return; }      // 조각으로 올린 큰 영상
     if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(u.hostname)) return;
-    if (/^(api|decks|hwp|best)\//.test(rel) || (/^assets\//.test(rel) && !/^assets\/ui\//.test(rel)) || req.headers.has('range')) return;  // 교안·이미지·문서 같은 데이터는 그대로 둠 (화면 그림 assets/ui/ 는 사본으로 오프라인에서도 보이게)
+    if (/^(api|decks|hwp|best|shared-images)\//.test(rel) || (/^assets\//.test(rel) && !/^assets\/ui\//.test(rel)) || req.headers.has('range')) return;  // 교안·이미지·문서 같은 데이터는 그대로 둠 (화면 그림 assets/ui/ 는 사본으로 오프라인에서도 보이게)
     if (req.mode !== 'navigate' && !SHELL.test(u.pathname)) return;
     e.respondWith(netFirst(req).catch(() => fetch(req)));
   } catch (err) { /* 문제가 생기면 끼어들지 않음 */ }
