@@ -1,110 +1,111 @@
 {
- "about": "교안 목록의 폴더 — 교안 파일 이름 → 폴더. 교안 파일과 따로 저장합니다.",
- "folders": [
-  {
-   "id": "fmwb7jetv1yg",
-   "name": "3. AI",
-   "locked": true
+  "about": "교안 목록의 폴더 — 교안 파일 이름 → 폴더. 교안 파일과 따로 저장합니다.",
+  "folders": [
+    {
+      "id": "fmwb7jetv1yg",
+      "name": "3. AI",
+      "locked": true
+    },
+    {
+      "id": "fmwb7kdmx5ge",
+      "name": "999. 작업",
+      "locked": true
+    },
+    {
+      "id": "fmwlvczocky4",
+      "name": "2. 안전원",
+      "locked": true
+    },
+    {
+      "id": "fmwn455uwtai",
+      "name": "1. 소방학교",
+      "locked": true
+    },
+    {
+      "id": "fjh4qqgbohqz",
+      "name": "4. 영어학습지(A4+S펜)",
+      "locked": true
+    },
+    {
+      "id": "fmwxfiysgdxc",
+      "name": "0. 레퍼런스",
+      "locked": true
+    },
+    {
+      "id": "fmx0bfu40bg9",
+      "name": ".OPEN PT",
+      "locked": true,
+      "code": {
+        "s": "1afb290036e7fc35205c7bdb",
+        "h": "bf5f26ee5606e4fac5cb6fbbcfc8c616681b6490aa3e582ee828ce5eab851dde",
+        "i": 150000
+      }
+    },
+    {
+      "id": "fmx0few5l769",
+      "name": "999. 방명록"
+    },
+    {
+      "id": "fmxl5yaoyvhh",
+      "name": "6. 아이스브레이킹"
+    },
+    {
+      "id": "fmxl5zm20s2v",
+      "name": "1A-지휘역량강화센터"
+    }
+  ],
+  "decks": {
+    "2027년도 현장지휘관 자격인증제 운영계획": "fmwb7kdmx5ge",
+    "2027년도 현장지휘관 자격인증제 운영계획(설문 슬라이드 추가본)": "fmwb7kdmx5ge",
+    "소방위 승진자 현황 2022-2026": "fmwb7kdmx5ge",
+    "소방 교육 훈련 CASE": "fmwb7kdmx5ge",
+    "38. 응급약물 정맥로확보": "fmx0bfu40bg9",
+    "NPT-L": "fmwxfiysgdxc",
+    "NPT-D": "fmwxfiysgdxc",
+    "303. Let's Make PT Together": "fmwb7jetv1yg",
+    "302.SACHIL 지휘역량강화 플랫폼": "fmwb7jetv1yg",
+    "101.소방 용수v6": "fmwn455uwtai",
+    "301. AI로 나만의 PT 툴 만들기 (입문) 증강판": "fmwb7jetv1yg",
+    "304. 47플랫폼": "fmwb7jetv1yg",
+    "901. 부가 가치 창출 전략": "fmwb7jetv1yg",
+    "306. 지휘 강화 롤플레잉 설명서": "fmwb7jetv1yg",
+    "002. 3D, 인터랙티브 UI 레퍼런스": "fmx0bfu40bg9",
+    "001. ThreeUI 레퍼런스": "fmx0bfu40bg9",
+    "000. UI - UX - PT증강 효과": "fmx0bfu40bg9",
+    "111응급약물 정맥로확보 PPTX용": "fmx0bfu40bg9",
+    "112. 현장지휘관 실기 평가표": "fmwn455uwtai",
+    "113. 현장지휘관의 두 번째 눈, 드론 활용 전략": "fmwn455uwtai",
+    "010. 주식 레퍼런스": "fmwxfiysgdxc",
+    "003. 웹-앱 UI 레퍼런스": "fmx0bfu40bg9",
+    "999. SACHIL 방명록": "fmx0few5l769",
+    "004. 대시보드 UI 레퍼런스": "fmx0bfu40bg9",
+    "005. 혁신 UI": "fmx0bfu40bg9",
+    "005. 혁신 UI v2": "fmx0bfu40bg9",
+    "006. 혁신 디자인 UI": "fmx0bfu40bg9",
+    "111. 고급 현장지휘관 운영 관련": "fmwn455uwtai",
+    "007. Claude 이미지 · 영상 스킬": "fmwxfiysgdxc",
+    "902. 처음 사업자 등록": "fmwb7kdmx5ge",
+    "111-3. 고급현장지휘관 과정평가 안내": "fmwn455uwtai",
+    "008. 소방 레퍼런스": "fmwxfiysgdxc",
+    "301-low. AI로 나만의 PT 툴 만들기 (입문) 증강판 (저사양)": "fmwb7jetv1yg",
+    "002. 최근 10년 화재 통계 (2016–2025)": "fmwxfiysgdxc",
+    "003. 2027 현장지휘관 운영계획": "fmwxfiysgdxc",
+    "503. 현장지휘관 설문조사": "fmwb7kdmx5ge",
+    "202v2. 소방계획의 수립": "fmwb7kdmx5ge",
+    "202v3. 소방계획의 수립": "fmwb7kdmx5ge",
+    "203v4. 소방안전교육 및 훈련": "fmwb7kdmx5ge",
+    "401. 영어 문법 진단 테스트 (Intermediate)": "fjh4qqgbohqz",
+    "402. 영어 문법 ① 시간의 기준점 (과거 · 현재완료 · 과거완료)": "fjh4qqgbohqz",
+    "환기 퀴즈": "fmxl5yaoyvhh",
+    "예상문제 100 문제풀이": "fmxl5yaoyvhh",
+    "290. 1급 소방안전관리자 교재 바로가기": "fmwlvczocky4",
+    "291. 소방계획과 교육훈련 예상문제 100": "fmwlvczocky4",
+    "205. 옥내외소화전설비": "fmwlvczocky4",
+    "101A. 현장 지휘 훈련": "fmxl5zm20s2v",
+    "102A. 지휘 강화 워게임": "fmxl5zm20s2v",
+    "1000. 강사 프로필 (출동 경로)": "fmxl5yaoyvhh",
+    "1001. 소방관 · 소방차 이미지 레퍼런스": "fmwxfiysgdxc",
+    "1002. 현장지휘관-인트로": "fmxl5zm20s2v"
   },
-  {
-   "id": "fmwb7kdmx5ge",
-   "name": "999. 작업",
-   "locked": true
-  },
-  {
-   "id": "fmwlvczocky4",
-   "name": "2. 안전원",
-   "locked": true
-  },
-  {
-   "id": "fmwn455uwtai",
-   "name": "1. 소방학교",
-   "locked": true
-  },
-  {
-   "id": "fjh4qqgbohqz",
-   "name": "4. 영어학습지(A4+S펜)",
-   "locked": true
-  },
-  {
-   "id": "fmwxfiysgdxc",
-   "name": "0. 레퍼런스",
-   "locked": true
-  },
-  {
-   "id": "fmx0bfu40bg9",
-   "name": ".OPEN PT",
-   "locked": true,
-   "code": {
-    "s": "1afb290036e7fc35205c7bdb",
-    "h": "bf5f26ee5606e4fac5cb6fbbcfc8c616681b6490aa3e582ee828ce5eab851dde",
-    "i": 150000
-   }
-  },
-  {
-   "id": "fmx0few5l769",
-   "name": "999. 방명록"
-  },
-  {
-   "id": "fmxl5yaoyvhh",
-   "name": "6. 아이스브레이킹"
-  },
-  {
-   "id": "fmxl5zm20s2v",
-   "name": "1A-지휘역량강화센터"
-  }
- ],
- "decks": {
-  "2027년도 현장지휘관 자격인증제 운영계획": "fmwb7kdmx5ge",
-  "2027년도 현장지휘관 자격인증제 운영계획(설문 슬라이드 추가본)": "fmwb7kdmx5ge",
-  "소방위 승진자 현황 2022-2026": "fmwb7kdmx5ge",
-  "소방 교육 훈련 CASE": "fmwb7kdmx5ge",
-  "38. 응급약물 정맥로확보": "fmx0bfu40bg9",
-  "NPT-L": "fmwxfiysgdxc",
-  "NPT-D": "fmwxfiysgdxc",
-  "303. Let's Make PT Together": "fmwb7jetv1yg",
-  "302.SACHIL 지휘역량강화 플랫폼": "fmwb7jetv1yg",
-  "101.소방 용수v6": "fmwn455uwtai",
-  "301. AI로 나만의 PT 툴 만들기 (입문) 증강판": "fmwb7jetv1yg",
-  "304. 47플랫폼": "fmwb7jetv1yg",
-  "901. 부가 가치 창출 전략": "fmwb7jetv1yg",
-  "306. 지휘 강화 롤플레잉 설명서": "fmwb7jetv1yg",
-  "002. 3D, 인터랙티브 UI 레퍼런스": "fmx0bfu40bg9",
-  "001. ThreeUI 레퍼런스": "fmx0bfu40bg9",
-  "000. UI - UX - PT증강 효과": "fmx0bfu40bg9",
-  "111응급약물 정맥로확보 PPTX용": "fmx0bfu40bg9",
-  "112. 현장지휘관 실기 평가표": "fmwn455uwtai",
-  "113. 현장지휘관의 두 번째 눈, 드론 활용 전략": "fmwn455uwtai",
-  "010. 주식 레퍼런스": "fmwxfiysgdxc",
-  "003. 웹-앱 UI 레퍼런스": "fmx0bfu40bg9",
-  "999. SACHIL 방명록": "fmx0few5l769",
-  "004. 대시보드 UI 레퍼런스": "fmx0bfu40bg9",
-  "005. 혁신 UI": "fmx0bfu40bg9",
-  "005. 혁신 UI v2": "fmx0bfu40bg9",
-  "006. 혁신 디자인 UI": "fmx0bfu40bg9",
-  "111. 고급 현장지휘관 운영 관련": "fmwn455uwtai",
-  "007. Claude 이미지 · 영상 스킬": "fmwxfiysgdxc",
-  "902. 처음 사업자 등록": "fmwb7kdmx5ge",
-  "111-3. 고급현장지휘관 과정평가 안내": "fmwn455uwtai",
-  "008. 소방 레퍼런스": "fmwxfiysgdxc",
-  "301-low. AI로 나만의 PT 툴 만들기 (입문) 증강판 (저사양)": "fmwb7jetv1yg",
-  "002. 최근 10년 화재 통계 (2016–2025)": "fmwxfiysgdxc",
-  "003. 2027 현장지휘관 운영계획": "fmwxfiysgdxc",
-  "503. 현장지휘관 설문조사": "fmwb7kdmx5ge",
-  "202v2. 소방계획의 수립": "fmwb7kdmx5ge",
-  "202v3. 소방계획의 수립": "fmwb7kdmx5ge",
-  "203v4. 소방안전교육 및 훈련": "fmwb7kdmx5ge",
-  "401. 영어 문법 진단 테스트 (Intermediate)": "fjh4qqgbohqz",
-  "402. 영어 문법 ① 시간의 기준점 (과거 · 현재완료 · 과거완료)": "fjh4qqgbohqz",
-  "환기 퀴즈": "fmxl5yaoyvhh",
-  "예상문제 100 문제풀이": "fmxl5yaoyvhh",
-  "290. 1급 소방안전관리자 교재 바로가기": "fmwlvczocky4",
-  "291. 소방계획과 교육훈련 예상문제 100": "fmwlvczocky4",
-  "205. 옥내외소화전설비": "fmwlvczocky4",
-  "101A. 현장 지휘 훈련": "fmxl5zm20s2v",
-  "102A. 지휘 강화 워게임": "fmxl5zm20s2v",
-  "1000. 강사 프로필 (출동 경로)": "fmxl5yaoyvhh",
-  "1001. 소방관 · 소방차 이미지 레퍼런스": "fmwxfiysgdxc"
- },
- "modified": "2026-12-14T03:58:09.220Z"
+  "modified": "2026-12-14T03:58:09.220Z"
 }
