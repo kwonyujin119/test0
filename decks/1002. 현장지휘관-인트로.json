@@ -12,8 +12,8 @@
  },
  "transition": "fade",
  "decor": "none",
- "created": "2026-12-27T03:00:03.000Z",
- "modified": "2026-12-27T03:00:03.000Z",
+ "created": "2026-12-27T03:10:25.000Z",
+ "modified": "2026-12-27T03:10:25.000Z",
  "titleFont": "sans",
  "bodyFont": "sans",
  "footer": {
@@ -31,7 +31,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0643",
+     "id": "ci0656",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -91,8 +91,8 @@
     },
     {
      "id": "ci0004",
-     "step": "up",
-     "anim": "fade",
+     "step": 0,
+     "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
@@ -280,7 +280,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0565",
+     "id": "ci0569",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -696,8 +696,8 @@
     },
     {
      "id": "ci0033",
-     "step": "up",
-     "anim": "fade",
+     "step": 0,
+     "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
@@ -761,7 +761,7 @@
      "style": {}
     },
     {
-     "id": "ci0583",
+     "id": "ci0587",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -811,7 +811,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0566",
+     "id": "ci0570",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -1851,7 +1851,7 @@
      }
     },
     {
-     "id": "ci0584",
+     "id": "ci0588",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -1871,7 +1871,7 @@
      "style": {}
     },
     {
-     "id": "ci0585",
+     "id": "ci0589",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -1891,7 +1891,7 @@
      "style": {}
     },
     {
-     "id": "ci0586",
+     "id": "ci0590",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -1909,6 +1909,28 @@
      "shadow": false,
      "html": "",
      "style": {}
+    },
+    {
+     "id": "ci0591",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1180,
+     "y": 34,
+     "w": 440,
+     "h": 32,
+     "role": "text",
+     "html": "실패 사례",
+     "style": {
+      "fontSize": 24,
+      "color": "#B42318",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "right",
+      "valign": "top"
+     }
     }
    ]
   },
@@ -1922,7 +1944,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0567",
+     "id": "ci0571",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -1939,8 +1961,8 @@
     },
     {
      "id": "ci0084",
-     "step": "up",
-     "anim": "fade",
+     "step": 0,
+     "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
@@ -2214,7 +2236,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0568",
+     "id": "ci0572",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -2800,7 +2822,7 @@
      }
     },
     {
-     "id": "ci0587",
+     "id": "ci0592",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -2820,7 +2842,7 @@
      "style": {}
     },
     {
-     "id": "ci0588",
+     "id": "ci0593",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -2840,7 +2862,7 @@
      "style": {}
     },
     {
-     "id": "ci0589",
+     "id": "ci0594",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -2858,6 +2880,28 @@
      "shadow": false,
      "html": "",
      "style": {}
+    },
+    {
+     "id": "ci0595",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1180,
+     "y": 34,
+     "w": 440,
+     "h": 32,
+     "role": "text",
+     "html": "실패 사례",
+     "style": {
+      "fontSize": 24,
+      "color": "#B42318",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "right",
+      "valign": "top"
+     }
     }
    ]
   },
@@ -2871,7 +2915,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0569",
+     "id": "ci0573",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -2936,16 +2980,16 @@
      "opacity": 1,
      "type": "text",
      "x": 780,
-     "y": 210,
+     "y": 208,
      "w": 170,
-     "h": 80,
+     "h": 90,
      "role": "text",
      "html": "정보 미전달",
      "style": {
-      "fontSize": 24,
+      "fontSize": 26,
       "color": "#1C5FAE",
       "bold": true,
-      "lineHeight": 1.25,
+      "lineHeight": 1.15,
       "align": "center",
       "valign": "top"
      }
@@ -2978,16 +3022,16 @@
      "opacity": 1,
      "type": "text",
      "x": 950,
-     "y": 210,
+     "y": 208,
      "w": 170,
-     "h": 80,
+     "h": 90,
      "role": "text",
      "html": "소강 판단 뒤 진입",
      "style": {
-      "fontSize": 24,
+      "fontSize": 26,
       "color": "#B0440E",
       "bold": true,
-      "lineHeight": 1.25,
+      "lineHeight": 1.15,
       "align": "center",
       "valign": "top"
      }
@@ -3020,16 +3064,16 @@
      "opacity": 1,
      "type": "text",
      "x": 1120,
-     "y": 210,
+     "y": 208,
      "w": 170,
-     "h": 80,
+     "h": 90,
      "role": "text",
      "html": "붕괴 위험 평가 누락",
      "style": {
-      "fontSize": 24,
+      "fontSize": 26,
       "color": "#B0440E",
       "bold": true,
-      "lineHeight": 1.25,
+      "lineHeight": 1.15,
       "align": "center",
       "valign": "top"
      }
@@ -3062,16 +3106,16 @@
      "opacity": 1,
      "type": "text",
      "x": 1290,
-     "y": 210,
+     "y": 208,
      "w": 170,
-     "h": 80,
+     "h": 90,
      "role": "text",
      "html": "불확실한 인명 정보",
      "style": {
-      "fontSize": 24,
+      "fontSize": 26,
       "color": "#06776A",
       "bold": true,
-      "lineHeight": 1.25,
+      "lineHeight": 1.15,
       "align": "center",
       "valign": "top"
      }
@@ -3104,16 +3148,16 @@
      "opacity": 1,
      "type": "text",
      "x": 1460,
-     "y": 210,
+     "y": 208,
      "w": 170,
-     "h": 80,
+     "h": 90,
      "role": "text",
      "html": "절차·장비 운용 미흡",
      "style": {
-      "fontSize": 24,
+      "fontSize": 26,
       "color": "#7E5900",
       "bold": true,
-      "lineHeight": 1.25,
+      "lineHeight": 1.15,
       "align": "center",
       "valign": "top"
      }
@@ -3146,16 +3190,16 @@
      "opacity": 1,
      "type": "text",
      "x": 1630,
-     "y": 210,
+     "y": 208,
      "w": 170,
-     "h": 80,
+     "h": 90,
      "role": "text",
      "html": "최초 계획 고수",
      "style": {
-      "fontSize": 24,
+      "fontSize": 26,
       "color": "#AD2F6C",
       "bold": true,
-      "lineHeight": 1.25,
+      "lineHeight": 1.15,
       "align": "center",
       "valign": "top"
      }
@@ -3253,10 +3297,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1187,
-     "y": 313,
-     "w": 36,
-     "h": 36,
+     "x": 1183,
+     "y": 309,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#e8601c",
      "stroke": "#e8601c",
@@ -3274,10 +3318,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1357,
-     "y": 313,
-     "w": 36,
-     "h": 36,
+     "x": 1353,
+     "y": 309,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#0a9a84",
      "stroke": "#0a9a84",
@@ -3381,10 +3425,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1187,
-     "y": 377,
-     "w": 36,
-     "h": 36,
+     "x": 1183,
+     "y": 373,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#e8601c",
      "stroke": "#e8601c",
@@ -3488,10 +3532,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1017,
-     "y": 441,
-     "w": 36,
-     "h": 36,
+     "x": 1013,
+     "y": 437,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#e8601c",
      "stroke": "#e8601c",
@@ -3509,10 +3553,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1187,
-     "y": 441,
-     "w": 36,
-     "h": 36,
+     "x": 1183,
+     "y": 437,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#e8601c",
      "stroke": "#e8601c",
@@ -3616,10 +3660,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 847,
-     "y": 505,
-     "w": 36,
-     "h": 36,
+     "x": 843,
+     "y": 501,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#257de0",
      "stroke": "#257de0",
@@ -3637,10 +3681,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1697,
-     "y": 505,
-     "w": 36,
-     "h": 36,
+     "x": 1693,
+     "y": 501,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#d6478f",
      "stroke": "#d6478f",
@@ -3744,10 +3788,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1017,
-     "y": 569,
-     "w": 36,
-     "h": 36,
+     "x": 1013,
+     "y": 565,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#e8601c",
      "stroke": "#e8601c",
@@ -3851,10 +3895,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1017,
-     "y": 633,
-     "w": 36,
-     "h": 36,
+     "x": 1013,
+     "y": 629,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#e8601c",
      "stroke": "#e8601c",
@@ -3958,10 +4002,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1357,
-     "y": 697,
-     "w": 36,
-     "h": 36,
+     "x": 1353,
+     "y": 693,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#0a9a84",
      "stroke": "#0a9a84",
@@ -3979,10 +4023,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1527,
-     "y": 697,
-     "w": 36,
-     "h": 36,
+     "x": 1523,
+     "y": 693,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#bd8200",
      "stroke": "#bd8200",
@@ -4086,10 +4130,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1527,
-     "y": 761,
-     "w": 36,
-     "h": 36,
+     "x": 1523,
+     "y": 757,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#bd8200",
      "stroke": "#bd8200",
@@ -4193,10 +4237,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 847,
-     "y": 825,
-     "w": 36,
-     "h": 36,
+     "x": 843,
+     "y": 821,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#257de0",
      "stroke": "#257de0",
@@ -4214,10 +4258,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1527,
-     "y": 825,
-     "w": 36,
-     "h": 36,
+     "x": 1523,
+     "y": 821,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#bd8200",
      "stroke": "#bd8200",
@@ -4321,10 +4365,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 847,
-     "y": 889,
-     "w": 36,
-     "h": 36,
+     "x": 843,
+     "y": 885,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#257de0",
      "stroke": "#257de0",
@@ -4342,10 +4386,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1357,
-     "y": 889,
-     "w": 36,
-     "h": 36,
+     "x": 1353,
+     "y": 885,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#0a9a84",
      "stroke": "#0a9a84",
@@ -4363,10 +4407,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1527,
-     "y": 889,
-     "w": 36,
-     "h": 36,
+     "x": 1523,
+     "y": 885,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#bd8200",
      "stroke": "#bd8200",
@@ -4384,10 +4428,10 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1697,
-     "y": 889,
-     "w": 36,
-     "h": 36,
+     "x": 1693,
+     "y": 885,
+     "w": 44,
+     "h": 44,
      "shape": "ellipse",
      "fill": "#d6478f",
      "stroke": "#d6478f",
@@ -4421,7 +4465,7 @@
      }
     },
     {
-     "id": "ci0590",
+     "id": "ci0596",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -4441,7 +4485,7 @@
      "style": {}
     },
     {
-     "id": "ci0591",
+     "id": "ci0597",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -4461,7 +4505,7 @@
      "style": {}
     },
     {
-     "id": "ci0592",
+     "id": "ci0598",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -4479,6 +4523,28 @@
      "shadow": false,
      "html": "",
      "style": {}
+    },
+    {
+     "id": "ci0599",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1180,
+     "y": 34,
+     "w": 440,
+     "h": 32,
+     "role": "text",
+     "html": "실패 사례",
+     "style": {
+      "fontSize": 24,
+      "color": "#B42318",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "right",
+      "valign": "top"
+     }
     }
    ]
   },
@@ -4492,7 +4558,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0570",
+     "id": "ci0574",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -4521,7 +4587,7 @@
      "role": "text",
      "html": "<span style=\"background:#E2EEFC;color:#1C5FAE;padding:4px 18px;border-radius:999px;font-weight:700\">1 정보 공유</span>",
      "style": {
-      "fontSize": 26,
+      "fontSize": 24,
       "color": "#1C5FAE",
       "bold": true,
       "lineHeight": 1.4,
@@ -4565,8 +4631,8 @@
      "role": "text",
      "html": "상황실 정보나 건물 · 위험물 정보가 지휘관과 출동대에 닿지 않았습니다.",
      "style": {
-      "fontSize": 30,
-      "color": "$fg",
+      "fontSize": 28,
+      "color": "$muted",
       "bold": false,
       "lineHeight": 1.4,
       "align": "left",
@@ -4574,7 +4640,7 @@
      }
     },
     {
-     "id": "ci0597",
+     "id": "ci0604",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4613,8 +4679,8 @@
     },
     {
      "id": "ci0253",
-     "step": "count",
-     "anim": "fade",
+     "step": 0,
+     "anim": "count",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
@@ -4642,13 +4708,13 @@
      "opacity": 1,
      "type": "text",
      "x": 230,
-     "y": 670,
+     "y": 660,
      "w": 200,
-     "h": 60,
+     "h": 70,
      "role": "text",
      "html": "건",
      "style": {
-      "fontSize": 40,
+      "fontSize": 48,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
@@ -4736,7 +4802,7 @@
      "html": "29명 사망",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -4753,13 +4819,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 353,
+     "y": 355,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "제천 스포츠센터",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -4853,7 +4919,7 @@
      "html": "소방관 2명 순직",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -4870,13 +4936,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 547,
+     "y": 549,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "완도 저온창고",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -4970,7 +5036,7 @@
      "html": "소방관 1명 순직",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -4987,13 +5053,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 741,
+     "y": 743,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "부천 도장공장",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -5061,7 +5127,7 @@
      "role": "text",
      "html": "<b>현장에서 스스로 물을 것</b>&nbsp;&nbsp;&nbsp;상황실 정보와 건물·위험물 정보가 지휘관과 출동대에 닿았는가",
      "style": {
-      "fontSize": 32,
+      "fontSize": 28,
       "color": "#1C5FAE",
       "bold": false,
       "lineHeight": 1.4,
@@ -5070,7 +5136,7 @@
      }
     },
     {
-     "id": "ci0593",
+     "id": "ci0600",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5090,7 +5156,7 @@
      "style": {}
     },
     {
-     "id": "ci0594",
+     "id": "ci0601",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5110,7 +5176,7 @@
      "style": {}
     },
     {
-     "id": "ci0595",
+     "id": "ci0602",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5130,7 +5196,7 @@
      "style": {}
     },
     {
-     "id": "ci0596",
+     "id": "ci0603",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5141,10 +5207,10 @@
      "w": 440,
      "h": 32,
      "role": "text",
-     "html": "유형 1/6",
+     "html": "실패 사례 · 유형 1/6",
      "style": {
       "fontSize": 24,
-      "color": "$muted",
+      "color": "#B42318",
       "bold": true,
       "lineHeight": 1.4,
       "align": "right",
@@ -5163,7 +5229,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0571",
+     "id": "ci0575",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5192,7 +5258,7 @@
      "role": "text",
      "html": "<span style=\"background:#FCEAE0;color:#B0440E;padding:4px 18px;border-radius:999px;font-weight:700\">2 상황평가</span>",
      "style": {
-      "fontSize": 26,
+      "fontSize": 24,
       "color": "#B0440E",
       "bold": true,
       "lineHeight": 1.4,
@@ -5236,8 +5302,8 @@
      "role": "text",
      "html": "소강 판단 뒤 진입했다가 재연소나 급격한 연소를 만났습니다.",
      "style": {
-      "fontSize": 30,
-      "color": "$fg",
+      "fontSize": 28,
+      "color": "$muted",
       "bold": false,
       "lineHeight": 1.4,
       "align": "left",
@@ -5245,7 +5311,7 @@
      }
     },
     {
-     "id": "ci0602",
+     "id": "ci0609",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5284,8 +5350,8 @@
     },
     {
      "id": "ci0281",
-     "step": "count",
-     "anim": "fade",
+     "step": 0,
+     "anim": "count",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
@@ -5313,13 +5379,13 @@
      "opacity": 1,
      "type": "text",
      "x": 230,
-     "y": 670,
+     "y": 660,
      "w": 200,
-     "h": 60,
+     "h": 70,
      "role": "text",
      "html": "건",
      "style": {
-      "fontSize": 40,
+      "fontSize": 48,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
@@ -5407,7 +5473,7 @@
      "html": "소방관 2명 순직",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -5424,13 +5490,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 353,
+     "y": 355,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "강릉 석란정",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -5524,7 +5590,7 @@
      "html": "소방관 1명 순직",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -5541,13 +5607,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 547,
+     "y": 549,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "이천 쿠팡 덕평물류센터",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -5641,7 +5707,7 @@
      "html": "소방관 3명 순직",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -5658,13 +5724,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 741,
+     "y": 743,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "평택 냉동창고 신축공사장",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -5732,7 +5798,7 @@
      "role": "text",
      "html": "<b>현장에서 스스로 물을 것</b>&nbsp;&nbsp;&nbsp;불이 잡혔다는 판단, 건물이 버틴다는 판단의 근거는 무엇인가",
      "style": {
-      "fontSize": 32,
+      "fontSize": 28,
       "color": "#B0440E",
       "bold": false,
       "lineHeight": 1.4,
@@ -5741,7 +5807,7 @@
      }
     },
     {
-     "id": "ci0598",
+     "id": "ci0605",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5761,7 +5827,7 @@
      "style": {}
     },
     {
-     "id": "ci0599",
+     "id": "ci0606",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5781,7 +5847,7 @@
      "style": {}
     },
     {
-     "id": "ci0600",
+     "id": "ci0607",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5801,7 +5867,7 @@
      "style": {}
     },
     {
-     "id": "ci0601",
+     "id": "ci0608",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5812,10 +5878,10 @@
      "w": 440,
      "h": 32,
      "role": "text",
-     "html": "유형 2/6",
+     "html": "실패 사례 · 유형 2/6",
      "style": {
       "fontSize": 24,
-      "color": "$muted",
+      "color": "#B42318",
       "bold": true,
       "lineHeight": 1.4,
       "align": "right",
@@ -5834,7 +5900,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0572",
+     "id": "ci0576",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5863,7 +5929,7 @@
      "role": "text",
      "html": "<span style=\"background:#FCEAE0;color:#B0440E;padding:4px 18px;border-radius:999px;font-weight:700\">2 상황평가</span>",
      "style": {
-      "fontSize": 26,
+      "fontSize": 24,
       "color": "#B0440E",
       "bold": true,
       "lineHeight": 1.4,
@@ -5907,8 +5973,8 @@
      "role": "text",
      "html": "붕괴 위험 평가 누락. 건물 구조와 진화 후 상태를 진입 판단에 반영하지 못했습니다.",
      "style": {
-      "fontSize": 30,
-      "color": "$fg",
+      "fontSize": 28,
+      "color": "$muted",
       "bold": false,
       "lineHeight": 1.4,
       "align": "left",
@@ -5916,7 +5982,7 @@
      }
     },
     {
-     "id": "ci0607",
+     "id": "ci0614",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5955,8 +6021,8 @@
     },
     {
      "id": "ci0309",
-     "step": "count",
-     "anim": "fade",
+     "step": 0,
+     "anim": "count",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
@@ -5984,13 +6050,13 @@
      "opacity": 1,
      "type": "text",
      "x": 230,
-     "y": 670,
+     "y": 660,
      "w": 200,
-     "h": 60,
+     "h": 70,
      "role": "text",
      "html": "건",
      "style": {
-      "fontSize": 40,
+      "fontSize": 48,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
@@ -6078,7 +6144,7 @@
      "html": "소방관 6명 순직",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -6095,13 +6161,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 353,
+     "y": 355,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "홍제동 주택",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -6195,7 +6261,7 @@
      "html": "소방관 3명 순직",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -6212,13 +6278,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 547,
+     "y": 549,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "은평 대조동 나이트클럽",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -6312,7 +6378,7 @@
      "html": "소방관 2명 순직",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -6329,13 +6395,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 741,
+     "y": 743,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "강릉 석란정",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -6403,7 +6469,7 @@
      "role": "text",
      "html": "<b>현장에서 스스로 물을 것</b>&nbsp;&nbsp;&nbsp;불이 잡혔다는 판단, 건물이 버틴다는 판단의 근거는 무엇인가",
      "style": {
-      "fontSize": 32,
+      "fontSize": 28,
       "color": "#B0440E",
       "bold": false,
       "lineHeight": 1.4,
@@ -6412,7 +6478,7 @@
      }
     },
     {
-     "id": "ci0603",
+     "id": "ci0610",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -6432,7 +6498,7 @@
      "style": {}
     },
     {
-     "id": "ci0604",
+     "id": "ci0611",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -6452,7 +6518,7 @@
      "style": {}
     },
     {
-     "id": "ci0605",
+     "id": "ci0612",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -6472,7 +6538,7 @@
      "style": {}
     },
     {
-     "id": "ci0606",
+     "id": "ci0613",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -6483,10 +6549,10 @@
      "w": 440,
      "h": 32,
      "role": "text",
-     "html": "유형 3/6",
+     "html": "실패 사례 · 유형 3/6",
      "style": {
       "fontSize": 24,
-      "color": "$muted",
+      "color": "#B42318",
       "bold": true,
       "lineHeight": 1.4,
       "align": "right",
@@ -6505,7 +6571,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0573",
+     "id": "ci0577",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -6534,7 +6600,7 @@
      "role": "text",
      "html": "<span style=\"background:#DDF3EE;color:#06776A;padding:4px 18px;border-radius:999px;font-weight:700\">3 진입 결정</span>",
      "style": {
-      "fontSize": 26,
+      "fontSize": 24,
       "color": "#06776A",
       "bold": true,
       "lineHeight": 1.4,
@@ -6578,8 +6644,8 @@
      "role": "text",
      "html": "불확실한 인명 정보만으로 위험을 감수했습니다.",
      "style": {
-      "fontSize": 30,
-      "color": "$fg",
+      "fontSize": 28,
+      "color": "$muted",
       "bold": false,
       "lineHeight": 1.4,
       "align": "left",
@@ -6587,7 +6653,7 @@
      }
     },
     {
-     "id": "ci0612",
+     "id": "ci0619",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -6626,8 +6692,8 @@
     },
     {
      "id": "ci0337",
-     "step": "count",
-     "anim": "fade",
+     "step": 0,
+     "anim": "count",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
@@ -6655,13 +6721,13 @@
      "opacity": 1,
      "type": "text",
      "x": 230,
-     "y": 670,
+     "y": 660,
      "w": 200,
-     "h": 60,
+     "h": 70,
      "role": "text",
      "html": "건",
      "style": {
-      "fontSize": 40,
+      "fontSize": 48,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
@@ -6749,7 +6815,7 @@
      "html": "소방관 6명 순직",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -6766,13 +6832,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 353,
+     "y": 355,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "홍제동 주택",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -6866,7 +6932,7 @@
      "html": "소방관 2명 순직",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -6883,13 +6949,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 547,
+     "y": 549,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "문경 육가공공장",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -6983,7 +7049,7 @@
      "html": "소방관 1명 순직",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -7000,13 +7066,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 741,
+     "y": 743,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "부천 도장공장",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -7074,7 +7140,7 @@
      "role": "text",
      "html": "<b>현장에서 스스로 물을 것</b>&nbsp;&nbsp;&nbsp;인명 정보는 어디까지 확인된 것인가",
      "style": {
-      "fontSize": 32,
+      "fontSize": 28,
       "color": "#06776A",
       "bold": false,
       "lineHeight": 1.4,
@@ -7083,7 +7149,7 @@
      }
     },
     {
-     "id": "ci0608",
+     "id": "ci0615",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7103,7 +7169,7 @@
      "style": {}
     },
     {
-     "id": "ci0609",
+     "id": "ci0616",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7123,7 +7189,7 @@
      "style": {}
     },
     {
-     "id": "ci0610",
+     "id": "ci0617",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7143,7 +7209,7 @@
      "style": {}
     },
     {
-     "id": "ci0611",
+     "id": "ci0618",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7154,10 +7220,10 @@
      "w": 440,
      "h": 32,
      "role": "text",
-     "html": "유형 4/6",
+     "html": "실패 사례 · 유형 4/6",
      "style": {
       "fontSize": 24,
-      "color": "$muted",
+      "color": "#B42318",
       "bold": true,
       "lineHeight": 1.4,
       "align": "right",
@@ -7176,7 +7242,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0574",
+     "id": "ci0578",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7205,7 +7271,7 @@
      "role": "text",
      "html": "<span style=\"background:#F6EBD2;color:#7E5900;padding:4px 18px;border-radius:999px;font-weight:700\">4 실행</span>",
      "style": {
-      "fontSize": 26,
+      "fontSize": 24,
       "color": "#7E5900",
       "bold": true,
       "lineHeight": 1.4,
@@ -7249,8 +7315,8 @@
      "role": "text",
      "html": "진입과 배연 절차, 구조 장비 운용, 특수화재 대응 절차가 지켜지지 않았거나 없었습니다.",
      "style": {
-      "fontSize": 30,
-      "color": "$fg",
+      "fontSize": 28,
+      "color": "$muted",
       "bold": false,
       "lineHeight": 1.4,
       "align": "left",
@@ -7258,7 +7324,7 @@
      }
     },
     {
-     "id": "ci0617",
+     "id": "ci0624",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -7297,8 +7363,8 @@
     },
     {
      "id": "ci0365",
-     "step": "count",
-     "anim": "fade",
+     "step": 0,
+     "anim": "count",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
@@ -7326,13 +7392,13 @@
      "opacity": 1,
      "type": "text",
      "x": 230,
-     "y": 670,
+     "y": 660,
      "w": 200,
-     "h": 60,
+     "h": 70,
      "role": "text",
      "html": "건",
      "style": {
-      "fontSize": 40,
+      "fontSize": 48,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
@@ -7420,7 +7486,7 @@
      "html": "소방관 2명 순직",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -7437,13 +7503,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 329,
+     "y": 331,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "문경 육가공공장",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -7467,7 +7533,7 @@
      "role": "text",
      "html": "구획 화재 진압절차에 따른 진입과 연기 · 가연성 가스 배출이 지켜지지 않았습니다.",
      "style": {
-      "fontSize": 26,
+      "fontSize": 28,
       "color": "$fg",
       "bold": false,
       "lineHeight": 1.45,
@@ -7537,7 +7603,7 @@
      "html": "7명 사망",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -7554,13 +7620,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 475,
+     "y": 477,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "부천 호텔",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -7584,7 +7650,7 @@
      "role": "text",
      "html": "에어매트가 뒤집혀 뛰어내린 2명이 숨졌습니다. 매트를 잡아 줄 인원이 부족했고, 경사지 설치와 낡은 장비가 지적됐습니다.",
      "style": {
-      "fontSize": 26,
+      "fontSize": 28,
       "color": "$fg",
       "bold": false,
       "lineHeight": 1.45,
@@ -7654,7 +7720,7 @@
      "html": "소방관 2명 순직",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -7671,13 +7737,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 621,
+     "y": 623,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "완도 저온창고",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -7701,7 +7767,7 @@
      "role": "text",
      "html": "특수화재 표준작전절차가 없었고 인력도 부족했습니다. 현장 지휘와 전략 · 전술 판단이 미흡했습니다.",
      "style": {
-      "fontSize": 26,
+      "fontSize": 28,
       "color": "$fg",
       "bold": false,
       "lineHeight": 1.45,
@@ -7771,7 +7837,7 @@
      "html": "소방관 1명 순직",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -7788,13 +7854,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 767,
+     "y": 769,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "부천 도장공장",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -7818,7 +7884,7 @@
      "role": "text",
      "html": "임무 지시와 지휘권 이양 등 절차가 미흡했습니다.",
      "style": {
-      "fontSize": 26,
+      "fontSize": 28,
       "color": "$fg",
       "bold": false,
       "lineHeight": 1.45,
@@ -7862,7 +7928,7 @@
      "role": "text",
      "html": "<b>현장에서 스스로 물을 것</b>&nbsp;&nbsp;&nbsp;진입과 배연 절차, 장비 운용이 지켜지고 있는가",
      "style": {
-      "fontSize": 32,
+      "fontSize": 28,
       "color": "#7E5900",
       "bold": false,
       "lineHeight": 1.4,
@@ -7871,7 +7937,7 @@
      }
     },
     {
-     "id": "ci0613",
+     "id": "ci0620",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7891,7 +7957,7 @@
      "style": {}
     },
     {
-     "id": "ci0614",
+     "id": "ci0621",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7911,7 +7977,7 @@
      "style": {}
     },
     {
-     "id": "ci0615",
+     "id": "ci0622",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7931,7 +7997,7 @@
      "style": {}
     },
     {
-     "id": "ci0616",
+     "id": "ci0623",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7942,10 +8008,10 @@
      "w": 440,
      "h": 32,
      "role": "text",
-     "html": "유형 5/6",
+     "html": "실패 사례 · 유형 5/6",
      "style": {
       "fontSize": 24,
-      "color": "$muted",
+      "color": "#B42318",
       "bold": true,
       "lineHeight": 1.4,
       "align": "right",
@@ -7964,7 +8030,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0575",
+     "id": "ci0579",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7993,7 +8059,7 @@
      "role": "text",
      "html": "<span style=\"background:#FAE4EE;color:#AD2F6C;padding:4px 18px;border-radius:999px;font-weight:700\">5 재평가</span>",
      "style": {
-      "fontSize": 26,
+      "fontSize": 24,
       "color": "#AD2F6C",
       "bold": true,
       "lineHeight": 1.4,
@@ -8037,8 +8103,8 @@
      "role": "text",
      "html": "최초 계획 고수. 상황이 바뀌었는데 전술을 바꾸지 않았습니다.",
      "style": {
-      "fontSize": 30,
-      "color": "$fg",
+      "fontSize": 28,
+      "color": "$muted",
       "bold": false,
       "lineHeight": 1.4,
       "align": "left",
@@ -8046,7 +8112,7 @@
      }
     },
     {
-     "id": "ci0622",
+     "id": "ci0629",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -8085,8 +8151,8 @@
     },
     {
      "id": "ci0399",
-     "step": "count",
-     "anim": "fade",
+     "step": 0,
+     "anim": "count",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
@@ -8114,13 +8180,13 @@
      "opacity": 1,
      "type": "text",
      "x": 230,
-     "y": 670,
+     "y": 660,
      "w": 200,
-     "h": 60,
+     "h": 70,
      "role": "text",
      "html": "건",
      "style": {
-      "fontSize": 40,
+      "fontSize": 48,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
@@ -8208,7 +8274,7 @@
      "html": "29명 사망",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -8225,13 +8291,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 402,
+     "y": 404,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "제천 스포츠센터",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -8325,7 +8391,7 @@
      "html": "소방관 1명 순직",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
+      "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -8342,13 +8408,13 @@
      "opacity": 1,
      "type": "text",
      "x": 600,
-     "y": 694,
+     "y": 696,
      "w": 380,
      "h": 44,
      "role": "text",
      "html": "부천 도장공장",
      "style": {
-      "fontSize": 30,
+      "fontSize": 28,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.2,
@@ -8416,7 +8482,7 @@
      "role": "text",
      "html": "<b>현장에서 스스로 물을 것</b>&nbsp;&nbsp;&nbsp;상황이 바뀌었는데 최초 계획을 그대로 두고 있지 않은가",
      "style": {
-      "fontSize": 32,
+      "fontSize": 28,
       "color": "#AD2F6C",
       "bold": false,
       "lineHeight": 1.4,
@@ -8425,7 +8491,7 @@
      }
     },
     {
-     "id": "ci0618",
+     "id": "ci0625",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8445,7 +8511,7 @@
      "style": {}
     },
     {
-     "id": "ci0619",
+     "id": "ci0626",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8465,7 +8531,7 @@
      "style": {}
     },
     {
-     "id": "ci0620",
+     "id": "ci0627",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8485,7 +8551,7 @@
      "style": {}
     },
     {
-     "id": "ci0621",
+     "id": "ci0628",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8496,10 +8562,10 @@
      "w": 440,
      "h": 32,
      "role": "text",
-     "html": "유형 6/6",
+     "html": "실패 사례 · 유형 6/6",
      "style": {
       "fontSize": 24,
-      "color": "$muted",
+      "color": "#B42318",
       "bold": true,
       "lineHeight": 1.4,
       "align": "right",
@@ -8518,7 +8584,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0576",
+     "id": "ci0580",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8901,7 +8967,7 @@
      "delay": 0.32
     },
     {
-     "id": "ci0623",
+     "id": "ci0630",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8921,7 +8987,7 @@
      "style": {}
     },
     {
-     "id": "ci0624",
+     "id": "ci0631",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8941,7 +9007,7 @@
      "style": {}
     },
     {
-     "id": "ci0625",
+     "id": "ci0632",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8959,6 +9025,28 @@
      "shadow": false,
      "html": "",
      "style": {}
+    },
+    {
+     "id": "ci0633",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1180,
+     "y": 34,
+     "w": 440,
+     "h": 32,
+     "role": "text",
+     "html": "실패 사례",
+     "style": {
+      "fontSize": 24,
+      "color": "#B42318",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "right",
+      "valign": "top"
+     }
     }
    ]
   },
@@ -8972,7 +9060,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0577",
+     "id": "ci0581",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -9011,8 +9099,8 @@
     },
     {
      "id": "ci0439",
-     "step": "up",
-     "anim": "fade",
+     "step": 0,
+     "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
@@ -9132,8 +9220,8 @@
     },
     {
      "id": "ci0444",
-     "step": "up",
-     "anim": "fade",
+     "step": 0,
+     "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
@@ -9197,7 +9285,7 @@
      "style": {}
     },
     {
-     "id": "ci0626",
+     "id": "ci0634",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -9247,7 +9335,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0578",
+     "id": "ci0582",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -9264,8 +9352,8 @@
     },
     {
      "id": "ci0449",
-     "step": "count",
-     "anim": "fade",
+     "step": 0,
+     "anim": "count",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
@@ -9374,7 +9462,7 @@
      }
     },
     {
-     "id": "ci0627",
+     "id": "ci0635",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -9394,7 +9482,7 @@
      "style": {}
     },
     {
-     "id": "ci0628",
+     "id": "ci0636",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -9414,7 +9502,7 @@
      "style": {}
     },
     {
-     "id": "ci0629",
+     "id": "ci0637",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -9432,12 +9520,34 @@
      "shadow": false,
      "html": "",
      "style": {}
+    },
+    {
+     "id": "ci0638",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1180,
+     "y": 34,
+     "w": 440,
+     "h": 32,
+     "role": "text",
+     "html": "화재 통계",
+     "style": {
+      "fontSize": 24,
+      "color": "#1F4E99",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "right",
+      "valign": "top"
+     }
     }
    ]
   },
   {
    "id": "ci-stat1",
-   "notes": "건수는 거의 그대로인데 피해액은 해마다 크게 흔들립니다. 2022년과 2024년은 화재 1건이 그해 피해액의 절반 가까이를 차지했습니다(송현동 ESS센터, 왕길동 공장 밀집지). 막대에 마우스를 올리면 값이 나옵니다.\n차트는 웹 화면이라 마우스를 올리면 값이 나옵니다.",
+   "notes": "건수는 거의 그대로인데 피해액은 해마다 크게 흔들립니다. 2022년과 2024년은 화재 1건이 그해 피해액의 절반 가까이를 차지했습니다(송현동 ESS센터, 왕길동 공장 밀집지). 막대에 마우스를 올리면 값이 나옵니다.\n클릭 1: 짚을 곳 — 건수는 그대로인데, 피해액은 화재 한두 건에 따라 해마다 크게 흔들립니다\n차트는 웹 화면이라 마우스를 올리면 값이 나옵니다.",
    "bg": {
     "color": "#F1F3F7"
    },
@@ -9496,9 +9606,9 @@
      "opacity": 1,
      "type": "image",
      "x": 96,
-     "y": 214,
+     "y": 196,
      "w": 1728,
-     "h": 742,
+     "h": 700,
      "src": "assets/cmd-intro/stat1.png",
      "fit": "contain",
      "radius": 0,
@@ -9512,9 +9622,9 @@
      "opacity": 1,
      "type": "embed",
      "x": 96,
-     "y": 214,
+     "y": 196,
      "w": 1728,
-     "h": 742,
+     "h": 700,
      "url": "https://kwonyujin119.github.io/test0/fx/cmd-intro/stats.html?s=1",
      "radius": 0,
      "shadow": false,
@@ -9523,6 +9633,31 @@
     },
     {
      "id": "ci0459",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 902,
+     "w": 1680,
+     "h": 60,
+     "role": "text",
+     "html": "<b>짚을 곳</b>&nbsp;&nbsp;&nbsp;건수는 그대로인데, 피해액은 화재 한두 건에 따라 해마다 크게 흔들립니다",
+     "style": {
+      "fontSize": 28,
+      "color": "#1F4E99",
+      "bold": false,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "middle",
+      "bg": "#E3EAF6",
+      "radius": 12,
+      "padding": 18
+     }
+    },
+    {
+     "id": "ci0460",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -9534,516 +9669,6 @@
      "h": 80,
      "role": "text",
      "html": "자료: 인천소방본부 「화재와 인천」 2026년판 143쪽(연도별 추세), 79~80쪽(주요 대형화재 사례)",
-     "style": {
-      "fontSize": 24,
-      "color": "$muted",
-      "bold": false,
-      "lineHeight": 1.35,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0630",
-     "step": 0,
-     "anim": "none",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 1640,
-     "y": 48,
-     "w": 48,
-     "h": 6,
-     "shape": "rect",
-     "fill": "#9AA6B8",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 3,
-     "shadow": false,
-     "html": "",
-     "style": {}
-    },
-    {
-     "id": "ci0631",
-     "step": 0,
-     "anim": "none",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 1696,
-     "y": 48,
-     "w": 48,
-     "h": 6,
-     "shape": "rect",
-     "fill": "#1F4E99",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 3,
-     "shadow": false,
-     "html": "",
-     "style": {}
-    },
-    {
-     "id": "ci0632",
-     "step": 0,
-     "anim": "none",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 1752,
-     "y": 48,
-     "w": 48,
-     "h": 6,
-     "shape": "rect",
-     "fill": "#D5DCE5",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 3,
-     "shadow": false,
-     "html": "",
-     "style": {}
-    }
-   ]
-  },
-  {
-   "id": "ci-stat2",
-   "notes": "한 칸이 대형화재 1건입니다. 원의 넓이가 피해액입니다. 원인은 미상이 가장 많고, 확인된 것 가운데는 전기가 가장 많습니다.\n차트는 웹 화면이라 마우스를 올리면 값이 나옵니다.",
-   "bg": {
-    "color": "#F1F3F7"
-   },
-   "transition": "fade",
-   "decor": "none",
-   "elements": [
-    {
-     "id": "ci0460",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 56,
-     "w": 1500,
-     "h": 80,
-     "role": "text",
-     "html": "대형화재 48건이 6년 재산피해의 63%를 차지했다",
-     "style": {
-      "fontSize": 52,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.2,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0462",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 140,
-     "w": 1680,
-     "h": 50,
-     "role": "text",
-     "html": "48건 가운데 34건이 2022~2024년에 일어났다.",
-     "style": {
-      "fontSize": 28,
-      "color": "$muted",
-      "bold": false,
-      "lineHeight": 1.35,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0463",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "image",
-     "x": 96,
-     "y": 214,
-     "w": 1728,
-     "h": 742,
-     "src": "assets/cmd-intro/stat2.png",
-     "fit": "contain",
-     "radius": 0,
-     "shadow": false
-    },
-    {
-     "id": "ci0464",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "embed",
-     "x": 96,
-     "y": 214,
-     "w": 1728,
-     "h": 742,
-     "url": "https://kwonyujin119.github.io/test0/fx/cmd-intro/stats.html?s=2",
-     "radius": 0,
-     "shadow": false,
-     "autoplay": true,
-     "po": true
-    },
-    {
-     "id": "ci0465",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 972,
-     "w": 1560,
-     "h": 80,
-     "role": "text",
-     "html": "자료: 「화재와 인천」 2025년판 81~82쪽, 2026년판 79~80쪽의 대형화재 목록을 연도별로 셈. 피해액만으로 고른 목록이 아니어서 소액 화재도 들어 있다. 2020년은 사건 목록이 실린 2025년판에 맞춰 7건으로 적었다.",
-     "style": {
-      "fontSize": 24,
-      "color": "$muted",
-      "bold": false,
-      "lineHeight": 1.35,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0633",
-     "step": 0,
-     "anim": "none",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 1640,
-     "y": 48,
-     "w": 48,
-     "h": 6,
-     "shape": "rect",
-     "fill": "#9AA6B8",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 3,
-     "shadow": false,
-     "html": "",
-     "style": {}
-    },
-    {
-     "id": "ci0634",
-     "step": 0,
-     "anim": "none",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 1696,
-     "y": 48,
-     "w": 48,
-     "h": 6,
-     "shape": "rect",
-     "fill": "#1F4E99",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 3,
-     "shadow": false,
-     "html": "",
-     "style": {}
-    },
-    {
-     "id": "ci0635",
-     "step": 0,
-     "anim": "none",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 1752,
-     "y": 48,
-     "w": 48,
-     "h": 6,
-     "shape": "rect",
-     "fill": "#D5DCE5",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 3,
-     "shadow": false,
-     "html": "",
-     "style": {}
-    }
-   ]
-  },
-  {
-   "id": "ci-stat3",
-   "notes": "모든 칸의 세로 눈금이 같습니다. 분홍 점이 대형화재 1건입니다. 내 관할 칸을 먼저 찾아보게 합니다.\n차트는 웹 화면이라 마우스를 올리면 값이 나옵니다.",
-   "bg": {
-    "color": "#F1F3F7"
-   },
-   "transition": "fade",
-   "decor": "none",
-   "elements": [
-    {
-     "id": "ci0466",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 56,
-     "w": 1500,
-     "h": 80,
-     "role": "text",
-     "html": "화재도 대형화재도 서해소방서 관할에서 가장 많았다",
-     "style": {
-      "fontSize": 52,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.2,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0468",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 140,
-     "w": 1680,
-     "h": 50,
-     "role": "text",
-     "html": "6년간 전체 화재의 16%(1,274건), 대형화재의 3분의 1(16건)이 서해소방서 관할이다.",
-     "style": {
-      "fontSize": 28,
-      "color": "$muted",
-      "bold": false,
-      "lineHeight": 1.35,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0469",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "image",
-     "x": 96,
-     "y": 214,
-     "w": 1728,
-     "h": 742,
-     "src": "assets/cmd-intro/stat3.png",
-     "fit": "contain",
-     "radius": 0,
-     "shadow": false
-    },
-    {
-     "id": "ci0470",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "embed",
-     "x": 96,
-     "y": 214,
-     "w": 1728,
-     "h": 742,
-     "url": "https://kwonyujin119.github.io/test0/fx/cmd-intro/stats.html?s=3",
-     "radius": 0,
-     "shadow": false,
-     "autoplay": true,
-     "po": true
-    },
-    {
-     "id": "ci0471",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 972,
-     "w": 1560,
-     "h": 80,
-     "role": "text",
-     "html": "자료: 「화재와 인천」 2026년판 145쪽. 대형화재는 목록의 발생 장소를 관할 소방서로 나눠 셈(장소가 없는 2건은 언론 보도로 확인). 제물포는 옛 중부, 서해는 옛 서부소방서. 검단은 2023년부터 통계가 있다.",
-     "style": {
-      "fontSize": 24,
-      "color": "$muted",
-      "bold": false,
-      "lineHeight": 1.35,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0636",
-     "step": 0,
-     "anim": "none",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 1640,
-     "y": 48,
-     "w": 48,
-     "h": 6,
-     "shape": "rect",
-     "fill": "#9AA6B8",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 3,
-     "shadow": false,
-     "html": "",
-     "style": {}
-    },
-    {
-     "id": "ci0637",
-     "step": 0,
-     "anim": "none",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 1696,
-     "y": 48,
-     "w": 48,
-     "h": 6,
-     "shape": "rect",
-     "fill": "#1F4E99",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 3,
-     "shadow": false,
-     "html": "",
-     "style": {}
-    },
-    {
-     "id": "ci0638",
-     "step": 0,
-     "anim": "none",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 1752,
-     "y": 48,
-     "w": 48,
-     "h": 6,
-     "shape": "rect",
-     "fill": "#D5DCE5",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 3,
-     "shadow": false,
-     "html": "",
-     "style": {}
-    }
-   ]
-  },
-  {
-   "id": "ci-stat4",
-   "notes": "평균은 한 건의 대형화재에 크게 흔들립니다. 검단의 1위는 왕길동 화재 1건 때문입니다. 한 번의 지휘 판단이 관할 통계를 바꿉니다.\n차트는 웹 화면이라 마우스를 올리면 값이 나옵니다.",
-   "bg": {
-    "color": "#F1F3F7"
-   },
-   "transition": "fade",
-   "decor": "none",
-   "elements": [
-    {
-     "id": "ci0472",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 56,
-     "w": 1500,
-     "h": 80,
-     "role": "text",
-     "html": "화재 1건당 피해액은 검단이 1억 3,637만 원으로 가장 컸다",
-     "style": {
-      "fontSize": 52,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.2,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0474",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 140,
-     "w": 1680,
-     "h": 50,
-     "role": "text",
-     "html": "2024년 왕길동 화재 1건(325억 원)을 빼면 3,667만 원으로 줄어든다. 같은 2023~2025년 인천 평균은 2,955만 원이다.",
-     "style": {
-      "fontSize": 28,
-      "color": "$muted",
-      "bold": false,
-      "lineHeight": 1.35,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0475",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "image",
-     "x": 96,
-     "y": 214,
-     "w": 1728,
-     "h": 742,
-     "src": "assets/cmd-intro/stat4.png",
-     "fit": "contain",
-     "radius": 0,
-     "shadow": false
-    },
-    {
-     "id": "ci0476",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "embed",
-     "x": 96,
-     "y": 214,
-     "w": 1728,
-     "h": 742,
-     "url": "https://kwonyujin119.github.io/test0/fx/cmd-intro/stats.html?s=4",
-     "radius": 0,
-     "shadow": false,
-     "autoplay": true,
-     "po": true
-    },
-    {
-     "id": "ci0477",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 972,
-     "w": 1560,
-     "h": 80,
-     "role": "text",
-     "html": "자료: 「화재와 인천」 2026년판 145쪽(건수), 152쪽(소방서별 재산피해). 1건당 피해액 = 재산피해액 ÷ 화재 건수. 검단은 2023년부터 통계가 있어 3년 평균이다.",
      "style": {
       "fontSize": 24,
       "color": "$muted",
@@ -10112,6 +9737,679 @@
      "shadow": false,
      "html": "",
      "style": {}
+    },
+    {
+     "id": "ci0642",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1180,
+     "y": 34,
+     "w": 440,
+     "h": 32,
+     "role": "text",
+     "html": "화재 통계",
+     "style": {
+      "fontSize": 24,
+      "color": "#1F4E99",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "right",
+      "valign": "top"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ci-stat2",
+   "notes": "한 칸이 대형화재 1건입니다. 원의 넓이가 피해액입니다. 원인은 미상이 가장 많고, 확인된 것 가운데는 전기가 가장 많습니다.\n클릭 1: 짚을 곳 — 48건 가운데 34건이 2022~2024년 세 해에 몰려 있습니다\n차트는 웹 화면이라 마우스를 올리면 값이 나옵니다.",
+   "bg": {
+    "color": "#F1F3F7"
+   },
+   "transition": "fade",
+   "decor": "none",
+   "elements": [
+    {
+     "id": "ci0461",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 56,
+     "w": 1500,
+     "h": 80,
+     "role": "text",
+     "html": "대형화재 48건이 6년 재산피해의 63%를 차지했다",
+     "style": {
+      "fontSize": 52,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.2,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0463",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 140,
+     "w": 1680,
+     "h": 50,
+     "role": "text",
+     "html": "48건 가운데 34건이 2022~2024년에 일어났다.",
+     "style": {
+      "fontSize": 28,
+      "color": "$muted",
+      "bold": false,
+      "lineHeight": 1.35,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0464",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 96,
+     "y": 196,
+     "w": 1728,
+     "h": 700,
+     "src": "assets/cmd-intro/stat2.png",
+     "fit": "contain",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "ci0465",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 96,
+     "y": 196,
+     "w": 1728,
+     "h": 700,
+     "url": "https://kwonyujin119.github.io/test0/fx/cmd-intro/stats.html?s=2",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "po": true
+    },
+    {
+     "id": "ci0466",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 902,
+     "w": 1680,
+     "h": 60,
+     "role": "text",
+     "html": "<b>짚을 곳</b>&nbsp;&nbsp;&nbsp;48건 가운데 34건이 2022~2024년 세 해에 몰려 있습니다",
+     "style": {
+      "fontSize": 28,
+      "color": "#1F4E99",
+      "bold": false,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "middle",
+      "bg": "#E3EAF6",
+      "radius": 12,
+      "padding": 18
+     }
+    },
+    {
+     "id": "ci0467",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 972,
+     "w": 1560,
+     "h": 80,
+     "role": "text",
+     "html": "자료: 「화재와 인천」 2025년판 81~82쪽, 2026년판 79~80쪽의 대형화재 목록을 연도별로 셈. 피해액만으로 고른 목록이 아니어서 소액 화재도 들어 있다. 2020년은 사건 목록이 실린 2025년판에 맞춰 7건으로 적었다.",
+     "style": {
+      "fontSize": 24,
+      "color": "$muted",
+      "bold": false,
+      "lineHeight": 1.35,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0643",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1640,
+     "y": 48,
+     "w": 48,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0644",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1696,
+     "y": 48,
+     "w": 48,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#1F4E99",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0645",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1752,
+     "y": 48,
+     "w": 48,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#D5DCE5",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0646",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1180,
+     "y": 34,
+     "w": 440,
+     "h": 32,
+     "role": "text",
+     "html": "화재 통계",
+     "style": {
+      "fontSize": 24,
+      "color": "#1F4E99",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "right",
+      "valign": "top"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ci-stat3",
+   "notes": "모든 칸의 세로 눈금이 같습니다. 분홍 점이 대형화재 1건입니다. 내 관할 칸을 먼저 찾아보게 합니다.\n클릭 1: 짚을 곳 — 서해 관할에서만 대형화재 16건, 인천 전체의 3분의 1입니다\n차트는 웹 화면이라 마우스를 올리면 값이 나옵니다.",
+   "bg": {
+    "color": "#F1F3F7"
+   },
+   "transition": "fade",
+   "decor": "none",
+   "elements": [
+    {
+     "id": "ci0468",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 56,
+     "w": 1500,
+     "h": 80,
+     "role": "text",
+     "html": "화재도 대형화재도 서해소방서 관할에서 가장 많았다",
+     "style": {
+      "fontSize": 52,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.2,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0470",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 140,
+     "w": 1680,
+     "h": 50,
+     "role": "text",
+     "html": "6년간 전체 화재의 16%(1,274건), 대형화재의 3분의 1(16건)이 서해소방서 관할이다.",
+     "style": {
+      "fontSize": 28,
+      "color": "$muted",
+      "bold": false,
+      "lineHeight": 1.35,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0471",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 96,
+     "y": 196,
+     "w": 1728,
+     "h": 700,
+     "src": "assets/cmd-intro/stat3.png",
+     "fit": "contain",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "ci0472",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 96,
+     "y": 196,
+     "w": 1728,
+     "h": 700,
+     "url": "https://kwonyujin119.github.io/test0/fx/cmd-intro/stats.html?s=3",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "po": true
+    },
+    {
+     "id": "ci0473",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 902,
+     "w": 1680,
+     "h": 60,
+     "role": "text",
+     "html": "<b>짚을 곳</b>&nbsp;&nbsp;&nbsp;서해 관할에서만 대형화재 16건, 인천 전체의 3분의 1입니다",
+     "style": {
+      "fontSize": 28,
+      "color": "#1F4E99",
+      "bold": false,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "middle",
+      "bg": "#E3EAF6",
+      "radius": 12,
+      "padding": 18
+     }
+    },
+    {
+     "id": "ci0474",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 972,
+     "w": 1560,
+     "h": 80,
+     "role": "text",
+     "html": "자료: 「화재와 인천」 2026년판 145쪽. 대형화재는 목록의 발생 장소를 관할 소방서로 나눠 셈(장소가 없는 2건은 언론 보도로 확인). 제물포는 옛 중부, 서해는 옛 서부소방서. 검단은 2023년부터 통계가 있다.",
+     "style": {
+      "fontSize": 24,
+      "color": "$muted",
+      "bold": false,
+      "lineHeight": 1.35,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0647",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1640,
+     "y": 48,
+     "w": 48,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0648",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1696,
+     "y": 48,
+     "w": 48,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#1F4E99",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0649",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1752,
+     "y": 48,
+     "w": 48,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#D5DCE5",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0650",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1180,
+     "y": 34,
+     "w": 440,
+     "h": 32,
+     "role": "text",
+     "html": "화재 통계",
+     "style": {
+      "fontSize": 24,
+      "color": "#1F4E99",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "right",
+      "valign": "top"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ci-stat4",
+   "notes": "평균은 한 건의 대형화재에 크게 흔들립니다. 검단의 1위는 왕길동 화재 1건 때문입니다. 한 번의 지휘 판단이 관할 통계를 바꿉니다.\n클릭 1: 짚을 곳 — 검단의 1위는 2024년 왕길동 화재 1건(325억 원) 때문입니다\n차트는 웹 화면이라 마우스를 올리면 값이 나옵니다.",
+   "bg": {
+    "color": "#F1F3F7"
+   },
+   "transition": "fade",
+   "decor": "none",
+   "elements": [
+    {
+     "id": "ci0475",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 56,
+     "w": 1500,
+     "h": 80,
+     "role": "text",
+     "html": "화재 1건당 피해액은 검단이 1억 3,637만 원으로 가장 컸다",
+     "style": {
+      "fontSize": 52,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.2,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0477",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 140,
+     "w": 1680,
+     "h": 50,
+     "role": "text",
+     "html": "2024년 왕길동 화재 1건(325억 원)을 빼면 3,667만 원으로 줄어든다. 같은 2023~2025년 인천 평균은 2,955만 원이다.",
+     "style": {
+      "fontSize": 28,
+      "color": "$muted",
+      "bold": false,
+      "lineHeight": 1.35,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0478",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
+     "x": 96,
+     "y": 196,
+     "w": 1728,
+     "h": 700,
+     "src": "assets/cmd-intro/stat4.png",
+     "fit": "contain",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "ci0479",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "embed",
+     "x": 96,
+     "y": 196,
+     "w": 1728,
+     "h": 700,
+     "url": "https://kwonyujin119.github.io/test0/fx/cmd-intro/stats.html?s=4",
+     "radius": 0,
+     "shadow": false,
+     "autoplay": true,
+     "po": true
+    },
+    {
+     "id": "ci0480",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 902,
+     "w": 1680,
+     "h": 60,
+     "role": "text",
+     "html": "<b>짚을 곳</b>&nbsp;&nbsp;&nbsp;검단의 1위는 2024년 왕길동 화재 1건(325억 원) 때문입니다",
+     "style": {
+      "fontSize": 28,
+      "color": "#1F4E99",
+      "bold": false,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "middle",
+      "bg": "#E3EAF6",
+      "radius": 12,
+      "padding": 18
+     }
+    },
+    {
+     "id": "ci0481",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 972,
+     "w": 1560,
+     "h": 80,
+     "role": "text",
+     "html": "자료: 「화재와 인천」 2026년판 145쪽(건수), 152쪽(소방서별 재산피해). 1건당 피해액 = 재산피해액 ÷ 화재 건수. 검단은 2023년부터 통계가 있어 3년 평균이다.",
+     "style": {
+      "fontSize": 24,
+      "color": "$muted",
+      "bold": false,
+      "lineHeight": 1.35,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0651",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1640,
+     "y": 48,
+     "w": 48,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0652",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1696,
+     "y": 48,
+     "w": 48,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#1F4E99",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0653",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1752,
+     "y": 48,
+     "w": 48,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#D5DCE5",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0654",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1180,
+     "y": 34,
+     "w": 440,
+     "h": 32,
+     "role": "text",
+     "html": "화재 통계",
+     "style": {
+      "fontSize": 24,
+      "color": "#1F4E99",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "right",
+      "valign": "top"
+     }
     }
    ]
   },
@@ -10125,7 +10423,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0579",
+     "id": "ci0583",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -10141,7 +10439,7 @@
      "shadow": false
     },
     {
-     "id": "ci0478",
+     "id": "ci0482",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10163,7 +10461,7 @@
      }
     },
     {
-     "id": "ci0479",
+     "id": "ci0483",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10185,7 +10483,7 @@
      }
     },
     {
-     "id": "ci0480",
+     "id": "ci0484",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10208,7 +10506,7 @@
      "enter": true
     },
     {
-     "id": "ci0481",
+     "id": "ci0485",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10230,7 +10528,7 @@
      }
     },
     {
-     "id": "ci0482",
+     "id": "ci0486",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10250,7 +10548,7 @@
      "style": {}
     },
     {
-     "id": "ci0483",
+     "id": "ci0487",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -10272,7 +10570,7 @@
      }
     },
     {
-     "id": "ci0484",
+     "id": "ci0488",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10305,7 +10603,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0485",
+     "id": "ci0489",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10328,7 +10626,7 @@
      "enter": true
     },
     {
-     "id": "ci0486",
+     "id": "ci0490",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10350,9 +10648,9 @@
      }
     },
     {
-     "id": "ci0487",
-     "step": "up",
-     "anim": "fade",
+     "id": "ci0491",
+     "step": 0,
+     "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
@@ -10374,7 +10672,7 @@
      "delay": 0.15
     },
     {
-     "id": "ci0488",
+     "id": "ci0492",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10396,7 +10694,7 @@
      }
     },
     {
-     "id": "ci0489",
+     "id": "ci0493",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10416,7 +10714,7 @@
      "style": {}
     },
     {
-     "id": "ci0642",
+     "id": "ci0655",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10437,7 +10735,7 @@
      "enter": true
     },
     {
-     "id": "ci0490",
+     "id": "ci0494",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10466,7 +10764,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0580",
+     "id": "ci0584",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -10482,7 +10780,7 @@
      "shadow": false
     },
     {
-     "id": "ci0491",
+     "id": "ci0495",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10504,7 +10802,7 @@
      }
     },
     {
-     "id": "ci0492",
+     "id": "ci0496",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10526,7 +10824,7 @@
      }
     },
     {
-     "id": "ci0493",
+     "id": "ci0497",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10542,7 +10840,7 @@
      "shadow": false
     },
     {
-     "id": "ci0494",
+     "id": "ci0498",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10564,7 +10862,7 @@
      }
     },
     {
-     "id": "ci0495",
+     "id": "ci0499",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -10584,7 +10882,7 @@
      "style": {}
     },
     {
-     "id": "ci0496",
+     "id": "ci0500",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10606,7 +10904,7 @@
      }
     },
     {
-     "id": "ci0497",
+     "id": "ci0501",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10628,7 +10926,7 @@
      }
     },
     {
-     "id": "ci0498",
+     "id": "ci0502",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10650,7 +10948,7 @@
      }
     },
     {
-     "id": "ci0499",
+     "id": "ci0503",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10672,7 +10970,7 @@
      }
     },
     {
-     "id": "ci0500",
+     "id": "ci0504",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10694,7 +10992,7 @@
      }
     },
     {
-     "id": "ci0501",
+     "id": "ci0505",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10716,7 +11014,7 @@
      }
     },
     {
-     "id": "ci0502",
+     "id": "ci0506",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10736,7 +11034,7 @@
      "style": {}
     },
     {
-     "id": "ci0503",
+     "id": "ci0507",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10758,7 +11056,7 @@
      }
     },
     {
-     "id": "ci0504",
+     "id": "ci0508",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10778,7 +11076,7 @@
      "style": {}
     },
     {
-     "id": "ci0505",
+     "id": "ci0509",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10800,7 +11098,7 @@
      }
     },
     {
-     "id": "ci0506",
+     "id": "ci0510",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -10822,7 +11120,7 @@
      }
     },
     {
-     "id": "ci0507",
+     "id": "ci0511",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -10841,7 +11139,7 @@
      "role": "text"
     },
     {
-     "id": "ci0508",
+     "id": "ci0512",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -10863,7 +11161,7 @@
      }
     },
     {
-     "id": "ci0509",
+     "id": "ci0513",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -10885,7 +11183,7 @@
      }
     },
     {
-     "id": "ci0510",
+     "id": "ci0514",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -10907,7 +11205,7 @@
      }
     },
     {
-     "id": "ci0511",
+     "id": "ci0515",
      "step": 2,
      "anim": "up",
      "rotate": 0,
@@ -10926,7 +11224,7 @@
      "role": "text"
     },
     {
-     "id": "ci0512",
+     "id": "ci0516",
      "step": 2,
      "anim": "up",
      "rotate": 0,
@@ -10948,7 +11246,7 @@
      }
     },
     {
-     "id": "ci0513",
+     "id": "ci0517",
      "step": 2,
      "anim": "up",
      "rotate": 0,
@@ -10970,7 +11268,7 @@
      }
     },
     {
-     "id": "ci0514",
+     "id": "ci0518",
      "step": 2,
      "anim": "up",
      "rotate": 0,
@@ -10992,7 +11290,7 @@
      }
     },
     {
-     "id": "ci0515",
+     "id": "ci0519",
      "step": 2,
      "anim": "up",
      "rotate": 0,
@@ -11012,7 +11310,7 @@
      "style": {}
     },
     {
-     "id": "ci0516",
+     "id": "ci0520",
      "step": 2,
      "anim": "up",
      "rotate": 0,
@@ -11034,7 +11332,7 @@
      }
     },
     {
-     "id": "ci0517",
+     "id": "ci0521",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11067,7 +11365,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0581",
+     "id": "ci0585",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -11083,7 +11381,7 @@
      "shadow": false
     },
     {
-     "id": "ci0518",
+     "id": "ci0522",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11105,7 +11403,7 @@
      }
     },
     {
-     "id": "ci0519",
+     "id": "ci0523",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11127,7 +11425,7 @@
      }
     },
     {
-     "id": "ci0520",
+     "id": "ci0524",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11195,7 +11493,7 @@
      ]
     },
     {
-     "id": "ci0521",
+     "id": "ci0525",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -11215,7 +11513,7 @@
      "style": {}
     },
     {
-     "id": "ci0522",
+     "id": "ci0526",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -11237,7 +11535,7 @@
      }
     },
     {
-     "id": "ci0523",
+     "id": "ci0527",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11262,7 +11560,7 @@
   },
   {
    "id": "ci-sum",
-   "notes": "마무리입니다. 왜 필요한가: 현장은 판단력을 빼앗고 경험만으로는 채울 수 없기 때문입니다. 어떤 도움이 되는가: 빠르게, 절차대로, 오래, 그리고 예상이 깨질 때 알아차리게 합니다.\n클릭 1: 센터 훈련에 담아야 할 네 가지\n클릭 2: 효과는 이 지표로 측정합니다.",
+   "notes": "참고 문헌: Arnsten (2009) Nature Reviews Neuroscience 10, Klein (1998) Sources of Power, Kahneman과 Klein (2009) American Psychologist 64, Cowan (2001) Behavioral and Brain Sciences 24\n마무리입니다. 왜 필요한가: 현장은 판단력을 빼앗고 경험만으로는 채울 수 없기 때문입니다. 어떤 도움이 되는가: 빠르게, 절차대로, 오래, 그리고 예상이 깨질 때 알아차리게 합니다.\n클릭 1: 센터 훈련에 담아야 할 네 가지\n클릭 2: 효과는 이 지표로 측정합니다.",
    "bg": {
     "color": "#F1F3F7"
    },
@@ -11270,7 +11568,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0582",
+     "id": "ci0586",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -11286,7 +11584,7 @@
      "shadow": false
     },
     {
-     "id": "ci0524",
+     "id": "ci0528",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11308,7 +11606,7 @@
      }
     },
     {
-     "id": "ci0525",
+     "id": "ci0529",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11330,7 +11628,7 @@
      }
     },
     {
-     "id": "ci0526",
+     "id": "ci0530",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11349,7 +11647,7 @@
      "role": "text"
     },
     {
-     "id": "ci0527",
+     "id": "ci0531",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11371,7 +11669,7 @@
      }
     },
     {
-     "id": "ci0528",
+     "id": "ci0532",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11393,7 +11691,7 @@
      }
     },
     {
-     "id": "ci0529",
+     "id": "ci0533",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11412,7 +11710,7 @@
      "role": "text"
     },
     {
-     "id": "ci0530",
+     "id": "ci0534",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11434,7 +11732,7 @@
      }
     },
     {
-     "id": "ci0531",
+     "id": "ci0535",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11456,7 +11754,7 @@
      }
     },
     {
-     "id": "ci0532",
+     "id": "ci0536",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11477,7 +11775,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0533",
+     "id": "ci0537",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11500,7 +11798,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0534",
+     "id": "ci0538",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11523,7 +11821,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0535",
+     "id": "ci0539",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11546,7 +11844,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0536",
+     "id": "ci0540",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11567,7 +11865,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0537",
+     "id": "ci0541",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11590,7 +11888,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0538",
+     "id": "ci0542",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11613,7 +11911,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0539",
+     "id": "ci0543",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11636,7 +11934,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0540",
+     "id": "ci0544",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11657,7 +11955,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0541",
+     "id": "ci0545",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11680,7 +11978,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0542",
+     "id": "ci0546",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11703,7 +12001,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0543",
+     "id": "ci0547",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11726,7 +12024,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0544",
+     "id": "ci0548",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11747,7 +12045,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0545",
+     "id": "ci0549",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11770,7 +12068,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0546",
+     "id": "ci0550",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11793,7 +12091,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0547",
+     "id": "ci0551",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11816,7 +12114,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0548",
+     "id": "ci0552",
      "step": 2,
      "anim": "up",
      "rotate": 0,
@@ -11838,7 +12136,7 @@
      }
     },
     {
-     "id": "ci0549",
+     "id": "ci0553",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11849,7 +12147,7 @@
      "w": 1560,
      "h": 80,
      "role": "text",
-     "html": "참고 문헌: Arnsten (2009) Nature Reviews Neuroscience 10 · Klein (1998) Sources of Power · Kahneman &amp; Klein (2009) American Psychologist 64 · Cowan (2001) Behavioral and Brain Sciences 24",
+     "html": "참고 문헌은 발표자 노트에 있습니다",
      "style": {
       "fontSize": 24,
       "color": "$muted",
@@ -11871,7 +12169,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0550",
+     "id": "ci0554",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11893,9 +12191,9 @@
      }
     },
     {
-     "id": "ci0551",
-     "step": "up",
-     "anim": "fade",
+     "id": "ci0555",
+     "step": 0,
+     "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
@@ -11916,7 +12214,7 @@
      "enter": true
     },
     {
-     "id": "ci0552",
+     "id": "ci0556",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11936,7 +12234,7 @@
      "role": "text"
     },
     {
-     "id": "ci0554",
+     "id": "ci0558",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11959,7 +12257,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0555",
+     "id": "ci0559",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11982,7 +12280,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0556",
+     "id": "ci0560",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -12002,7 +12300,7 @@
      "role": "text"
     },
     {
-     "id": "ci0558",
+     "id": "ci0562",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -12025,7 +12323,7 @@
      "delay": 0.1
     },
     {
-     "id": "ci0559",
+     "id": "ci0563",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -12048,7 +12346,7 @@
      "delay": 0.1
     },
     {
-     "id": "ci0560",
+     "id": "ci0564",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -12068,7 +12366,7 @@
      "role": "text"
     },
     {
-     "id": "ci0562",
+     "id": "ci0566",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -12091,7 +12389,7 @@
      "delay": 0.2
     },
     {
-     "id": "ci0563",
+     "id": "ci0567",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -12114,7 +12412,7 @@
      "delay": 0.2
     },
     {
-     "id": "ci0564",
+     "id": "ci0568",
      "step": 2,
      "anim": "up",
      "rotate": 0,
