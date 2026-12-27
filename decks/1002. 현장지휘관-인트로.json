@@ -12,8 +12,8 @@
  },
  "transition": "fade",
  "decor": "none",
- "created": "2026-12-27T07:52:01.000Z",
- "modified": "2026-12-27T07:52:01.000Z",
+ "created": "2026-12-27T08:00:51.000Z",
+ "modified": "2026-12-27T08:00:51.000Z",
  "titleFont": "sans",
  "bodyFont": "sans",
  "footer": {
@@ -23,7 +23,7 @@
  "slides": [
   {
    "id": "ci-cover",
-   "notes": "[인트로 · 약 1분] 오늘은 세 질문으로 과정의 문을 엽니다. 지휘는 어디서 어긋났나, 우리 현장은 어떤가, 그래서 무엇으로 준비하나.",
+   "notes": "[인트로 · 약 1분] 오늘은 네 질문으로 과정의 문을 엽니다. 지휘는 어떻게 배워 왔나, 어디서 어긋났나, 우리 관할은 어떤가, 무엇으로 대비하나.",
    "bg": {
     "color": "#F1F3F7"
    },
@@ -31,7 +31,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0735",
+     "id": "ci0796",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -125,9 +125,9 @@
      "w": 900,
      "h": 50,
      "role": "text",
-     "html": "실패한 지휘 10건, 인천의 숫자, 그리고 훈련",
+     "html": "지휘체계의 역사, 실패한 지휘 10건, 인천의 숫자, 그리고 훈련",
      "style": {
-      "fontSize": 32,
+      "fontSize": 30,
       "color": "$fg",
       "bold": false,
       "lineHeight": 1.4,
@@ -144,10 +144,10 @@
      "type": "shape",
      "x": 120,
      "y": 800,
-     "w": 260,
+     "w": 200,
      "h": 10,
      "shape": "rect",
-     "fill": "#B42318",
+     "fill": "#1F3A6E",
      "stroke": "",
      "strokeWidth": 0,
      "radius": 5,
@@ -164,9 +164,31 @@
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 400,
+     "x": 336,
      "y": 800,
-     "w": 260,
+     "w": 200,
+     "h": 10,
+     "shape": "rect",
+     "fill": "#B42318",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 5,
+     "shadow": false,
+     "html": "",
+     "style": {},
+     "enter": true,
+     "delay": 0.4
+    },
+    {
+     "id": "ci0008",
+     "step": 0,
+     "anim": "wipe",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 552,
+     "y": 800,
+     "w": 200,
      "h": 10,
      "shape": "rect",
      "fill": "#1F4E99",
@@ -177,18 +199,18 @@
      "html": "",
      "style": {},
      "enter": true,
-     "delay": 0.45
+     "delay": 0.5
     },
     {
-     "id": "ci0008",
+     "id": "ci0009",
      "step": 0,
      "anim": "wipe",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 680,
+     "x": 768,
      "y": 800,
-     "w": 260,
+     "w": 200,
      "h": 10,
      "shape": "rect",
      "fill": "#0B6B62",
@@ -202,7 +224,7 @@
      "delay": 0.6
     },
     {
-     "id": "ci0009",
+     "id": "ci0010",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -210,35 +232,13 @@
      "type": "text",
      "x": 120,
      "y": 826,
-     "w": 260,
+     "w": 200,
      "h": 40,
      "role": "text",
-     "html": "실패 사례",
+     "html": "지휘체계 역사",
      "style": {
       "fontSize": 24,
-      "color": "#B42318",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0010",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 400,
-     "y": 826,
-     "w": 260,
-     "h": 40,
-     "role": "text",
-     "html": "화재 통계",
-     "style": {
-      "fontSize": 24,
-      "color": "#1F4E99",
+      "color": "#1F3A6E",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -252,9 +252,53 @@
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 680,
+     "x": 336,
      "y": 826,
-     "w": 260,
+     "w": 200,
+     "h": 40,
+     "role": "text",
+     "html": "실패 사례",
+     "style": {
+      "fontSize": 24,
+      "color": "#B42318",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0012",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 552,
+     "y": 826,
+     "w": 200,
+     "h": 40,
+     "role": "text",
+     "html": "화재 통계",
+     "style": {
+      "fontSize": 24,
+      "color": "#1F4E99",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0013",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 768,
+     "y": 826,
+     "w": 200,
      "h": 40,
      "role": "text",
      "html": "지휘 훈련",
@@ -271,8 +315,8 @@
    "noFooter": true
   },
   {
-   "id": "ci-hist",
-   "notes": "현장지휘관 훈련이 어떻게 바뀌어 왔는지 한 장으로 봅니다. 굵은 숫자가 시기, 주황 글씨가 그 변화를 만든 계기입니다.\n2014년까지는 법과 조직, 즉 체계를 만들었습니다. 지휘관 개인의 판단을 훈련하고 평가하기 시작한 것은 2015년 이후이고, 전환점은 2018년 제천입니다.\n클릭 1: 정리 한 줄",
+   "id": "ci-agenda",
+   "notes": "네 부는 이어집니다. 지휘를 어떻게 배워 왔는지 보고, 전환점이 된 제천에서 시작해 실패 사례 10건으로 넓히고, 인천 통계에서 그런 큰 현장이 얼마나 드문지 보고, 마지막으로 드문 현장을 훈련으로 준비하는 이유를 봅니다.\n클릭 1~3: 제2부, 제3부, 제4부 카드",
    "bg": {
     "color": "#F1F3F7"
    },
@@ -280,7 +324,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0646",
+     "id": "ci0681",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -296,7 +340,1084 @@
      "shadow": false
     },
     {
-     "id": "ci0012",
+     "id": "ci0093",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 64,
+     "w": 1500,
+     "h": 140,
+     "role": "text",
+     "html": "오늘은 네 가지를 묻습니다",
+     "style": {
+      "fontSize": 56,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.2,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0094",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 136,
+     "w": 1680,
+     "h": 50,
+     "role": "text",
+     "html": "앞의 답이 다음 질문으로 이어집니다",
+     "style": {
+      "fontSize": 28,
+      "color": "$muted",
+      "bold": false,
+      "lineHeight": 1.35,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0095",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 260,
+     "w": 396,
+     "h": 600,
+     "html": "",
+     "style": {
+      "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
+      "radius": 16,
+      "shadow": true
+     },
+     "role": "text"
+    },
+    {
+     "id": "ci0096",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 152,
+     "y": 300,
+     "w": 340,
+     "h": 40,
+     "role": "text",
+     "html": "제1부 현장지휘체계의 역사",
+     "style": {
+      "fontSize": 26,
+      "color": "#1F3A6E",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0097",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 152,
+     "y": 360,
+     "w": 340,
+     "h": 200,
+     "role": "text",
+     "html": "지휘는 어떻게<br>배워 왔나",
+     "style": {
+      "fontSize": 46,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.2,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0098",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 152,
+     "y": 700,
+     "w": 340,
+     "h": 130,
+     "role": "text",
+     "html": "체계를 만든 30년, 사람을 훈련한 10년",
+     "style": {
+      "fontSize": 28,
+      "color": "$fg",
+      "bold": false,
+      "lineHeight": 1.5,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0099",
+     "step": 1,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 516,
+     "y": 520,
+     "w": 30,
+     "h": 60,
+     "role": "text",
+     "html": "→",
+     "style": {
+      "fontSize": 32,
+      "color": "$muted",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "center",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0100",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 546,
+     "y": 260,
+     "w": 396,
+     "h": 600,
+     "html": "",
+     "style": {
+      "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
+      "radius": 16,
+      "shadow": true
+     },
+     "role": "text"
+    },
+    {
+     "id": "ci0101",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 578,
+     "y": 300,
+     "w": 340,
+     "h": 40,
+     "role": "text",
+     "html": "제2부 현장지휘 실패 사례",
+     "style": {
+      "fontSize": 26,
+      "color": "#B42318",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0102",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 578,
+     "y": 360,
+     "w": 340,
+     "h": 200,
+     "role": "text",
+     "html": "지휘는 어디서<br>어긋났나",
+     "style": {
+      "fontSize": 46,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.2,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0103",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 578,
+     "y": 700,
+     "w": 340,
+     "h": 130,
+     "role": "text",
+     "html": "제천을 시작으로 국내 화재 10건을 다시 읽습니다",
+     "style": {
+      "fontSize": 28,
+      "color": "$fg",
+      "bold": false,
+      "lineHeight": 1.5,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0104",
+     "step": 2,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 942,
+     "y": 520,
+     "w": 30,
+     "h": 60,
+     "role": "text",
+     "html": "→",
+     "style": {
+      "fontSize": 32,
+      "color": "$muted",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "center",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0105",
+     "step": 2,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 972,
+     "y": 260,
+     "w": 396,
+     "h": 600,
+     "html": "",
+     "style": {
+      "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
+      "radius": 16,
+      "shadow": true
+     },
+     "role": "text"
+    },
+    {
+     "id": "ci0106",
+     "step": 2,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1004,
+     "y": 300,
+     "w": 340,
+     "h": 40,
+     "role": "text",
+     "html": "제3부 인천 화재 통계",
+     "style": {
+      "fontSize": 26,
+      "color": "#1F4E99",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0107",
+     "step": 2,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1004,
+     "y": 360,
+     "w": 340,
+     "h": 200,
+     "role": "text",
+     "html": "우리 관할은<br>어떤가",
+     "style": {
+      "fontSize": 46,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.2,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0108",
+     "step": 2,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1004,
+     "y": 700,
+     "w": 340,
+     "h": 130,
+     "role": "text",
+     "html": "2020~2025년 인천의 화재와 대형화재 48건",
+     "style": {
+      "fontSize": 28,
+      "color": "$fg",
+      "bold": false,
+      "lineHeight": 1.5,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0109",
+     "step": 3,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1368,
+     "y": 520,
+     "w": 30,
+     "h": 60,
+     "role": "text",
+     "html": "→",
+     "style": {
+      "fontSize": 32,
+      "color": "$muted",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "center",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0110",
+     "step": 3,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1398,
+     "y": 260,
+     "w": 396,
+     "h": 600,
+     "html": "",
+     "style": {
+      "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
+      "radius": 16,
+      "shadow": true
+     },
+     "role": "text"
+    },
+    {
+     "id": "ci0111",
+     "step": 3,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1430,
+     "y": 300,
+     "w": 340,
+     "h": 40,
+     "role": "text",
+     "html": "제4부 현장지휘 훈련",
+     "style": {
+      "fontSize": 26,
+      "color": "#0B6B62",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0112",
+     "step": 3,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1430,
+     "y": 360,
+     "w": 340,
+     "h": 200,
+     "role": "text",
+     "html": "무엇으로<br>대비하나",
+     "style": {
+      "fontSize": 46,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.2,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0113",
+     "step": 3,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1430,
+     "y": 700,
+     "w": 340,
+     "h": 130,
+     "role": "text",
+     "html": "스트레스가 판단을 흐리는 이유, 훈련이 바꾸는 것",
+     "style": {
+      "fontSize": 28,
+      "color": "$fg",
+      "bold": false,
+      "lineHeight": 1.5,
+      "align": "left",
+      "valign": "top"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ci-ph",
+   "notes": "제1부. 오늘 다룰 실패와 숫자 앞에, 우리가 지휘를 어떻게 배워 왔는지부터 봅니다. 참사가 날 때마다 법과 조직이 먼저 바뀌었고, 사람의 판단을 훈련하기 시작한 것은 2015년 이후입니다.",
+   "bg": {
+    "color": "#F1F3F7"
+   },
+   "transition": "fade",
+   "decor": "none",
+   "elements": [
+    {
+     "id": "ci0682",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 0.08,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/cmd-intro/bg1.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "ci0656",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 150,
+     "w": 640,
+     "h": 290,
+     "role": "text",
+     "html": "<span style=\"color:#1F3A6E\">1</span>",
+     "style": {
+      "fontSize": 240,
+      "color": "#1F3A6E",
+      "bold": true,
+      "lineHeight": 1,
+      "align": "left",
+      "valign": "bottom"
+     },
+     "enter": true
+    },
+    {
+     "id": "ci0657",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 470,
+     "w": 640,
+     "h": 56,
+     "role": "text",
+     "html": "제1부 현장지휘체계의 역사",
+     "style": {
+      "fontSize": 36,
+      "color": "$muted",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0658",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 546,
+     "w": 800,
+     "h": 220,
+     "role": "text",
+     "html": "지휘는 어떻게<br>배워 왔나",
+     "style": {
+      "fontSize": 80,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.2,
+      "align": "left",
+      "valign": "top"
+     },
+     "enter": true,
+     "delay": 0.15
+    },
+    {
+     "id": "ci0659",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 790,
+     "w": 800,
+     "h": 90,
+     "role": "text",
+     "html": "법과 조직을 만든 30년, 사람의 판단을 훈련한 10년",
+     "style": {
+      "fontSize": 28,
+      "color": "$muted",
+      "bold": false,
+      "lineHeight": 1.45,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0660",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 120,
+     "y": 900,
+     "w": 80,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#1F3A6E",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0661",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1000,
+     "y": 120,
+     "w": 800,
+     "h": 840,
+     "role": "text",
+     "html": "",
+     "style": {
+      "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
+      "radius": 20,
+      "shadow": true
+     },
+     "enter": true
+    },
+    {
+     "id": "ci0662",
+     "step": 0,
+     "anim": "wipe",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1100,
+     "y": 200,
+     "w": 4,
+     "h": 680,
+     "shape": "rect",
+     "fill": "#CFD7E2",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 2,
+     "shadow": false,
+     "html": "",
+     "style": {},
+     "enter": true
+    },
+    {
+     "id": "ci0663",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1090,
+     "y": 222,
+     "w": 24,
+     "h": 24,
+     "shape": "ellipse",
+     "fill": "#FFFFFF",
+     "stroke": "#1F3A6E",
+     "strokeWidth": 4,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {},
+     "enter": true,
+     "delay": 0.2
+    },
+    {
+     "id": "ci0664",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1140,
+     "y": 196,
+     "w": 300,
+     "h": 76,
+     "role": "text",
+     "html": "1995",
+     "style": {
+      "fontSize": 64,
+      "color": "#1F3A6E",
+      "bold": true,
+      "lineHeight": 1.1,
+      "align": "left",
+      "valign": "top"
+     },
+     "enter": true,
+     "delay": 0.2
+    },
+    {
+     "id": "ci0665",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1400,
+     "y": 214,
+     "w": 380,
+     "h": 50,
+     "role": "text",
+     "html": "재난관리법",
+     "style": {
+      "fontSize": 30,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "enter": true,
+     "delay": 0.2
+    },
+    {
+     "id": "ci0666",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1090,
+     "y": 340,
+     "w": 24,
+     "h": 24,
+     "shape": "ellipse",
+     "fill": "#FFFFFF",
+     "stroke": "#1F3A6E",
+     "strokeWidth": 4,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {},
+     "enter": true,
+     "delay": 0.3
+    },
+    {
+     "id": "ci0667",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1140,
+     "y": 314,
+     "w": 300,
+     "h": 76,
+     "role": "text",
+     "html": "2004",
+     "style": {
+      "fontSize": 64,
+      "color": "#1F3A6E",
+      "bold": true,
+      "lineHeight": 1.1,
+      "align": "left",
+      "valign": "top"
+     },
+     "enter": true,
+     "delay": 0.3
+    },
+    {
+     "id": "ci0668",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1400,
+     "y": 332,
+     "w": 380,
+     "h": 50,
+     "role": "text",
+     "html": "긴급구조통제단",
+     "style": {
+      "fontSize": 30,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "enter": true,
+     "delay": 0.3
+    },
+    {
+     "id": "ci0669",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1090,
+     "y": 458,
+     "w": 24,
+     "h": 24,
+     "shape": "ellipse",
+     "fill": "#FFFFFF",
+     "stroke": "#1F3A6E",
+     "strokeWidth": 4,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {},
+     "enter": true,
+     "delay": 0.4
+    },
+    {
+     "id": "ci0670",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1140,
+     "y": 432,
+     "w": 300,
+     "h": 76,
+     "role": "text",
+     "html": "2014",
+     "style": {
+      "fontSize": 64,
+      "color": "#1F3A6E",
+      "bold": true,
+      "lineHeight": 1.1,
+      "align": "left",
+      "valign": "top"
+     },
+     "enter": true,
+     "delay": 0.4
+    },
+    {
+     "id": "ci0671",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1400,
+     "y": 450,
+     "w": 380,
+     "h": 50,
+     "role": "text",
+     "html": "표준작전절차",
+     "style": {
+      "fontSize": 30,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "enter": true,
+     "delay": 0.4
+    },
+    {
+     "id": "ci0672",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1090,
+     "y": 576,
+     "w": 24,
+     "h": 24,
+     "shape": "ellipse",
+     "fill": "#FFFFFF",
+     "stroke": "#1F3A6E",
+     "strokeWidth": 4,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {},
+     "enter": true,
+     "delay": 0.5
+    },
+    {
+     "id": "ci0673",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1140,
+     "y": 550,
+     "w": 300,
+     "h": 76,
+     "role": "text",
+     "html": "2015",
+     "style": {
+      "fontSize": 64,
+      "color": "#1F3A6E",
+      "bold": true,
+      "lineHeight": 1.1,
+      "align": "left",
+      "valign": "top"
+     },
+     "enter": true,
+     "delay": 0.5
+    },
+    {
+     "id": "ci0674",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1400,
+     "y": 568,
+     "w": 380,
+     "h": 50,
+     "role": "text",
+     "html": "시뮬레이션 훈련",
+     "style": {
+      "fontSize": 30,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "enter": true,
+     "delay": 0.5
+    },
+    {
+     "id": "ci0675",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1090,
+     "y": 694,
+     "w": 24,
+     "h": 24,
+     "shape": "ellipse",
+     "fill": "#B42318",
+     "stroke": "#B42318",
+     "strokeWidth": 4,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {},
+     "enter": true,
+     "delay": 0.6
+    },
+    {
+     "id": "ci0676",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1140,
+     "y": 668,
+     "w": 300,
+     "h": 76,
+     "role": "text",
+     "html": "2018",
+     "style": {
+      "fontSize": 64,
+      "color": "#B42318",
+      "bold": true,
+      "lineHeight": 1.1,
+      "align": "left",
+      "valign": "top"
+     },
+     "enter": true,
+     "delay": 0.6
+    },
+    {
+     "id": "ci0677",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1400,
+     "y": 686,
+     "w": 380,
+     "h": 50,
+     "role": "text",
+     "html": "제천 이후 역량 의제",
+     "style": {
+      "fontSize": 30,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "enter": true,
+     "delay": 0.6
+    },
+    {
+     "id": "ci0678",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1090,
+     "y": 812,
+     "w": 24,
+     "h": 24,
+     "shape": "ellipse",
+     "fill": "#B42318",
+     "stroke": "#B42318",
+     "strokeWidth": 4,
+     "radius": 0,
+     "shadow": false,
+     "html": "",
+     "style": {},
+     "enter": true,
+     "delay": 0.7
+    },
+    {
+     "id": "ci0679",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1140,
+     "y": 786,
+     "w": 300,
+     "h": 76,
+     "role": "text",
+     "html": "2020",
+     "style": {
+      "fontSize": 64,
+      "color": "#B42318",
+      "bold": true,
+      "lineHeight": 1.1,
+      "align": "left",
+      "valign": "top"
+     },
+     "enter": true,
+     "delay": 0.7
+    },
+    {
+     "id": "ci0680",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1400,
+     "y": 804,
+     "w": 380,
+     "h": 50,
+     "role": "text",
+     "html": "자격인증제",
+     "style": {
+      "fontSize": 30,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "enter": true,
+     "delay": 0.7
+    }
+   ],
+   "noFooter": true
+  },
+  {
+   "id": "ci-hist",
+   "notes": "현장지휘관 훈련이 어떻게 바뀌어 왔는지 한 장으로 봅니다. 굵은 숫자가 시기, 주황 글씨가 그 변화를 만든 계기입니다.\n2014년까지는 법과 조직, 즉 체계를 만들었습니다. 지휘관 개인의 판단을 훈련하고 평가하기 시작한 것은 2015년 이후이고, 전환점은 2018년 제천입니다.\n클릭 1: 정리 한 줄",
+   "bg": {
+    "color": "#F1F3F7"
+   },
+   "transition": "fade",
+   "decor": "none",
+   "elements": [
+    {
+     "id": "ci0683",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 0.08,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/cmd-intro/bg1.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "ci0015",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -318,7 +1439,7 @@
      }
     },
     {
-     "id": "ci0013",
+     "id": "ci0016",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -341,7 +1462,7 @@
      "enter": true
     },
     {
-     "id": "ci0014",
+     "id": "ci0017",
      "step": 0,
      "anim": "wipe",
      "rotate": 0,
@@ -362,7 +1483,7 @@
      "enter": true
     },
     {
-     "id": "ci0015",
+     "id": "ci0018",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -386,7 +1507,7 @@
      "delay": 0.15
     },
     {
-     "id": "ci0016",
+     "id": "ci0019",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -408,7 +1529,7 @@
      "delay": 0.15
     },
     {
-     "id": "ci0017",
+     "id": "ci0020",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -432,7 +1553,7 @@
      "delay": 0.15
     },
     {
-     "id": "ci0018",
+     "id": "ci0021",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -456,7 +1577,7 @@
      "delay": 0.15
     },
     {
-     "id": "ci0019",
+     "id": "ci0022",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -480,7 +1601,7 @@
      "delay": 0.15
     },
     {
-     "id": "ci0020",
+     "id": "ci0023",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -504,7 +1625,7 @@
      "delay": 0.25
     },
     {
-     "id": "ci0021",
+     "id": "ci0024",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -526,7 +1647,7 @@
      "delay": 0.25
     },
     {
-     "id": "ci0022",
+     "id": "ci0025",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -550,7 +1671,7 @@
      "delay": 0.25
     },
     {
-     "id": "ci0023",
+     "id": "ci0026",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -574,7 +1695,7 @@
      "delay": 0.25
     },
     {
-     "id": "ci0024",
+     "id": "ci0027",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -598,7 +1719,7 @@
      "delay": 0.25
     },
     {
-     "id": "ci0025",
+     "id": "ci0028",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -622,7 +1743,7 @@
      "delay": 0.35
     },
     {
-     "id": "ci0026",
+     "id": "ci0029",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -644,7 +1765,7 @@
      "delay": 0.35
     },
     {
-     "id": "ci0027",
+     "id": "ci0030",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -668,7 +1789,7 @@
      "delay": 0.35
     },
     {
-     "id": "ci0028",
+     "id": "ci0031",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -692,7 +1813,7 @@
      "delay": 0.35
     },
     {
-     "id": "ci0029",
+     "id": "ci0032",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -716,7 +1837,7 @@
      "delay": 0.35
     },
     {
-     "id": "ci0030",
+     "id": "ci0033",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -740,7 +1861,7 @@
      "delay": 0.45
     },
     {
-     "id": "ci0031",
+     "id": "ci0034",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -762,7 +1883,7 @@
      "delay": 0.45
     },
     {
-     "id": "ci0032",
+     "id": "ci0035",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -786,7 +1907,7 @@
      "delay": 0.45
     },
     {
-     "id": "ci0033",
+     "id": "ci0036",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -810,7 +1931,7 @@
      "delay": 0.45
     },
     {
-     "id": "ci0034",
+     "id": "ci0037",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -834,7 +1955,7 @@
      "delay": 0.45
     },
     {
-     "id": "ci0035",
+     "id": "ci0038",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -855,7 +1976,7 @@
      "delay": 0.55
     },
     {
-     "id": "ci0036",
+     "id": "ci0039",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -879,7 +2000,7 @@
      "delay": 0.55
     },
     {
-     "id": "ci0037",
+     "id": "ci0040",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -901,7 +2022,7 @@
      "delay": 0.55
     },
     {
-     "id": "ci0038",
+     "id": "ci0041",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -925,7 +2046,7 @@
      "delay": 0.55
     },
     {
-     "id": "ci0039",
+     "id": "ci0042",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -949,7 +2070,7 @@
      "delay": 0.55
     },
     {
-     "id": "ci0040",
+     "id": "ci0043",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -973,7 +2094,7 @@
      "delay": 0.55
     },
     {
-     "id": "ci0041",
+     "id": "ci0044",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -994,7 +2115,7 @@
      "delay": 0.65
     },
     {
-     "id": "ci0042",
+     "id": "ci0045",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -1018,7 +2139,7 @@
      "delay": 0.65
     },
     {
-     "id": "ci0043",
+     "id": "ci0046",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -1040,7 +2161,7 @@
      "delay": 0.65
     },
     {
-     "id": "ci0044",
+     "id": "ci0047",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -1064,7 +2185,7 @@
      "delay": 0.65
     },
     {
-     "id": "ci0045",
+     "id": "ci0048",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -1088,7 +2209,7 @@
      "delay": 0.65
     },
     {
-     "id": "ci0046",
+     "id": "ci0049",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -1112,7 +2233,7 @@
      "delay": 0.65
     },
     {
-     "id": "ci0047",
+     "id": "ci0050",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -1137,7 +2258,7 @@
      }
     },
     {
-     "id": "ci0048",
+     "id": "ci0051",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -1157,1316 +2278,106 @@
       "align": "left",
       "valign": "top"
      }
-    }
-   ]
-  },
-  {
-   "id": "ci-jc",
-   "notes": "제천은 지휘관의 판단이 공식 원인으로 지목된 첫 사례입니다. 다만 개인 판단만의 문제는 아닙니다. 무전이 18분 끊겼고, 2층 정보는 지휘선이 아닌 화재조사관 휴대전화로 갔습니다. 서장은 혼자 네다섯 개의 위협을 동시에 다뤘습니다.\n그래서 교훈은 두 가지입니다. 판단을 바꾸는 훈련, 그리고 지휘관의 작업기억을 덜어 주는 보좌와 통신 체계.\nLPG 탱크 위험은 실재하지만 냉각에 드는 인력은 작아, 2층 진입 지연을 설명하기엔 부족합니다. 탱크 용량과 화염 노출 여부는 원문 확인이 필요합니다.\n클릭 1: 오른쪽 쟁점 네 가지",
-   "bg": {
-    "color": "#F1F3F7"
-   },
-   "transition": "fade",
-   "decor": "none",
-   "elements": [
+    },
     {
-     "id": "ci0647",
+     "id": "ci0702",
      "step": 0,
      "anim": "none",
      "rotate": 0,
-     "opacity": 0.08,
-     "type": "image",
-     "x": 0,
-     "y": 0,
-     "w": 1920,
-     "h": 1080,
-     "src": "assets/cmd-intro/bg1.jpg",
-     "fit": "cover",
-     "radius": 0,
-     "shadow": false
-    },
-    {
-     "id": "ci0049",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 44,
-     "w": 1200,
-     "h": 32,
-     "role": "text",
-     "html": "전환점 · 2017년 12월 21일 제천 스포츠센터 화재 · 29명 사망",
-     "style": {
-      "fontSize": 24,
-      "color": "#B42318",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0050",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 84,
-     "w": 1680,
-     "h": 80,
-     "role": "text",
-     "html": "2층 정보는 들어왔지만, 전술은 29분 동안 바뀌지 않았다",
-     "style": {
-      "fontSize": 56,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.2,
-      "align": "left",
-      "valign": "top"
-     },
-     "enter": true
-    },
-    {
-     "id": "ci0051",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 196,
-     "w": 760,
-     "h": 40,
-     "role": "text",
-     "html": "경위",
-     "style": {
-      "fontSize": 28,
-      "color": "$muted",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0052",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 244,
-     "w": 120,
-     "h": 60,
-     "role": "text",
-     "html": "15:48",
-     "style": {
-      "fontSize": 28,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1
-    },
-    {
-     "id": "ci0053",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 250,
-     "y": 242,
-     "w": 660,
-     "h": 68,
-     "role": "text",
-     "html": "1층 필로티 주차장 천장에서 발화, 차량과 외장재로 확산",
-     "style": {
-      "fontSize": 26,
-      "color": "$fg",
-      "bold": false,
-      "lineHeight": 1.22,
-      "align": "left",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.1
-    },
-    {
-     "id": "ci0054",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 326,
-     "w": 120,
-     "h": 60,
-     "role": "text",
-     "html": "15:53",
-     "style": {
-      "fontSize": 28,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.16
-    },
-    {
-     "id": "ci0055",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 250,
-     "y": 324,
-     "w": 660,
-     "h": 68,
-     "role": "text",
-     "html": "119 신고 접수",
-     "style": {
-      "fontSize": 26,
-      "color": "$fg",
-      "bold": false,
-      "lineHeight": 1.22,
-      "align": "left",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.16
-    },
-    {
-     "id": "ci0056",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 408,
-     "w": 120,
-     "h": 60,
-     "role": "text",
-     "html": "16:02",
-     "style": {
-      "fontSize": 28,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.22
-    },
-    {
-     "id": "ci0057",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 250,
-     "y": 406,
-     "w": 660,
-     "h": 68,
-     "role": "text",
-     "html": "본부와 현장 사이 무전 <b>18분간 교신 불량</b>",
-     "style": {
-      "fontSize": 26,
-      "color": "$fg",
-      "bold": false,
-      "lineHeight": 1.22,
-      "align": "left",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.22
-    },
-    {
-     "id": "ci0058",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 108,
-     "y": 484,
-     "w": 812,
-     "h": 76,
+     "x": 1616,
+     "y": 48,
+     "w": 38,
+     "h": 6,
      "shape": "rect",
-     "fill": "#FDEDE9",
+     "fill": "#1F3A6E",
      "stroke": "",
      "strokeWidth": 0,
-     "radius": 10,
-     "shadow": false,
-     "html": "",
-     "style": {},
-     "enter": true,
-     "delay": 0.28
-    },
-    {
-     "id": "ci0059",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 490,
-     "w": 120,
-     "h": 60,
-     "role": "text",
-     "html": "16:04",
-     "style": {
-      "fontSize": 28,
-      "color": "#B42318",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.28
-    },
-    {
-     "id": "ci0060",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 250,
-     "y": 488,
-     "w": 660,
-     "h": 68,
-     "role": "text",
-     "html": "상황실이 「2층에 사람 많다」를 휴대전화로 전달(2회, 화재조사관에게)",
-     "style": {
-      "fontSize": 26,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.22,
-      "align": "left",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.28
-    },
-    {
-     "id": "ci0061",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 572,
-     "w": 120,
-     "h": 60,
-     "role": "text",
-     "html": "16:08",
-     "style": {
-      "fontSize": 28,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.34
-    },
-    {
-     "id": "ci0062",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 250,
-     "y": 570,
-     "w": 660,
-     "h": 68,
-     "role": "text",
-     "html": "구조대 도착(신고 15분 뒤, 고드름 제거 작업 중 출동)",
-     "style": {
-      "fontSize": 26,
-      "color": "$fg",
-      "bold": false,
-      "lineHeight": 1.22,
-      "align": "left",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.34
-    },
-    {
-     "id": "ci0063",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 654,
-     "w": 120,
-     "h": 60,
-     "role": "text",
-     "html": "16:15",
-     "style": {
-      "fontSize": 28,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.4
-    },
-    {
-     "id": "ci0064",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 250,
-     "y": 652,
-     "w": 660,
-     "h": 68,
-     "role": "text",
-     "html": "조사단이 추정한 2층 골든타임",
-     "style": {
-      "fontSize": 26,
-      "color": "$fg",
-      "bold": false,
-      "lineHeight": 1.22,
-      "align": "left",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.4
-    },
-    {
-     "id": "ci0065",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 108,
-     "y": 730,
-     "w": 812,
-     "h": 76,
-     "shape": "rect",
-     "fill": "#FDEDE9",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 10,
-     "shadow": false,
-     "html": "",
-     "style": {},
-     "enter": true,
-     "delay": 0.46
-    },
-    {
-     "id": "ci0066",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 736,
-     "w": 120,
-     "h": 60,
-     "role": "text",
-     "html": "16:33",
-     "style": {
-      "fontSize": 28,
-      "color": "#B42318",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.46
-    },
-    {
-     "id": "ci0067",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 250,
-     "y": 734,
-     "w": 660,
-     "h": 68,
-     "role": "text",
-     "html": "서장 2층 진입 지시(연락 뒤 29분)",
-     "style": {
-      "fontSize": 26,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.22,
-      "align": "left",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.46
-    },
-    {
-     "id": "ci0068",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 818,
-     "w": 120,
-     "h": 60,
-     "role": "text",
-     "html": "16:43",
-     "style": {
-      "fontSize": 28,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.52
-    },
-    {
-     "id": "ci0069",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 250,
-     "y": 816,
-     "w": 660,
-     "h": 68,
-     "role": "text",
-     "html": "유리창을 깨고 진입, 2층에서 19명 이미 사망",
-     "style": {
-      "fontSize": 26,
-      "color": "$fg",
-      "bold": false,
-      "lineHeight": 1.22,
-      "align": "left",
-      "valign": "middle"
-     },
-     "enter": true,
-     "delay": 0.52
-    },
-    {
-     "id": "ci0070",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 960,
-     "y": 196,
-     "w": 2,
-     "h": 700,
-     "shape": "rect",
-     "fill": "#CFD7E2",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 1,
+     "radius": 3,
      "shadow": false,
      "html": "",
      "style": {}
     },
     {
-     "id": "ci0071",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1000,
-     "y": 196,
-     "w": 800,
-     "h": 40,
-     "role": "text",
-     "html": "현장지휘 쟁점(합동조사단, 2018년 1월 · 4월)",
-     "style": {
-      "fontSize": 28,
-      "color": "$muted",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0072",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1000,
-     "y": 248,
-     "w": 800,
-     "h": 144,
-     "role": "text",
-     "html": "",
-     "style": {
-      "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
-      "radius": 14,
-      "shadow": true
-     },
-     "delay": 0.0
-    },
-    {
-     "id": "ci0073",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1032,
-     "y": 266,
-     "w": 60,
-     "h": 50,
-     "role": "text",
-     "html": "1",
-     "style": {
-      "fontSize": 36,
-      "color": "#B42318",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "delay": 0.0
-    },
-    {
-     "id": "ci0074",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1090,
-     "y": 268,
-     "w": 690,
-     "h": 40,
-     "role": "text",
-     "html": "전술 미전환",
-     "style": {
-      "fontSize": 30,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "delay": 0.0
-    },
-    {
-     "id": "ci0075",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1090,
-     "y": 310,
-     "w": 690,
-     "h": 80,
-     "role": "text",
-     "html": "구조 요청자를 알고도 「진압 후 주계단 진입」이라는 최초 계획을 유지",
-     "style": {
-      "fontSize": 24,
-      "color": "$fg",
-      "bold": false,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "delay": 0.0
-    },
-    {
-     "id": "ci0076",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1000,
-     "y": 408,
-     "w": 800,
-     "h": 144,
-     "role": "text",
-     "html": "",
-     "style": {
-      "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
-      "radius": 14,
-      "shadow": true
-     },
-     "delay": 0.08
-    },
-    {
-     "id": "ci0077",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1032,
-     "y": 426,
-     "w": 60,
-     "h": 50,
-     "role": "text",
-     "html": "2",
-     "style": {
-      "fontSize": 36,
-      "color": "#B42318",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "delay": 0.08
-    },
-    {
-     "id": "ci0078",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1090,
-     "y": 428,
-     "w": 690,
-     "h": 40,
-     "role": "text",
-     "html": "대체 진입로 미지시",
-     "style": {
-      "fontSize": 30,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "delay": 0.08
-    },
-    {
-     "id": "ci0079",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1090,
-     "y": 470,
-     "w": 690,
-     "h": 80,
-     "role": "text",
-     "html": "비상구 진입이나 유리창 파괴 진입을 지시하지 않음",
-     "style": {
-      "fontSize": 24,
-      "color": "$fg",
-      "bold": false,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "delay": 0.08
-    },
-    {
-     "id": "ci0080",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1000,
-     "y": 568,
-     "w": 800,
-     "h": 144,
-     "role": "text",
-     "html": "",
-     "style": {
-      "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
-      "radius": 14,
-      "shadow": true
-     },
-     "delay": 0.16
-    },
-    {
-     "id": "ci0081",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1032,
-     "y": 586,
-     "w": 60,
-     "h": 50,
-     "role": "text",
-     "html": "3",
-     "style": {
-      "fontSize": 36,
-      "color": "#B42318",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "delay": 0.16
-    },
-    {
-     "id": "ci0082",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1090,
-     "y": 588,
-     "w": 690,
-     "h": 40,
-     "role": "text",
-     "html": "정보 전달 단절",
-     "style": {
-      "fontSize": 30,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "delay": 0.16
-    },
-    {
-     "id": "ci0083",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1090,
-     "y": 630,
-     "w": 690,
-     "h": 80,
-     "role": "text",
-     "html": "무전이 끊겼고, 상황실 정보가 지휘선이 아닌 조사관에게 감",
-     "style": {
-      "fontSize": 24,
-      "color": "$fg",
-      "bold": false,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "delay": 0.16
-    },
-    {
-     "id": "ci0084",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1000,
-     "y": 728,
-     "w": 800,
-     "h": 144,
-     "role": "text",
-     "html": "",
-     "style": {
-      "bg": "#E9EDF3",
-      "radius": 14,
-      "shadow": false
-     },
-     "delay": 0.24
-    },
-    {
-     "id": "ci0085",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1032,
-     "y": 746,
-     "w": 60,
-     "h": 50,
-     "role": "text",
-     "html": "4",
-     "style": {
-      "fontSize": 36,
-      "color": "$muted",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "delay": 0.24
-    },
-    {
-     "id": "ci0086",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1090,
-     "y": 748,
-     "w": 690,
-     "h": 40,
-     "role": "text",
-     "html": "과부하와 우선순위(서장 해명)",
-     "style": {
-      "fontSize": 30,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "delay": 0.24
-    },
-    {
-     "id": "ci0087",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1090,
-     "y": 790,
-     "w": 690,
-     "h": 80,
-     "role": "text",
-     "html": "LPG 탱크, 3층 · 8층 구조, 고압선에 동시 대응. 탱크 냉각은 관창 1개 규모라 2층 지연을 설명하기엔 근거가 부족",
-     "style": {
-      "fontSize": 24,
-      "color": "$fg",
-      "bold": false,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "delay": 0.24
-    },
-    {
-     "id": "ci0088",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 972,
-     "w": 1560,
-     "h": 80,
-     "role": "text",
-     "html": "조치: 본부장 직위해제, 서장 등 중징계 요구 · 입건(뒤에 검찰 불기소). 시각은 보도 · 논문 기준이며 1차 발표일은 원문 확인 필요. 출처: 한국일보, 매일신문, YTN, 이데일리, KCI 논문",
-     "style": {
-      "fontSize": 24,
-      "color": "$muted",
-      "bold": false,
-      "lineHeight": 1.35,
-      "align": "left",
-      "valign": "top"
-     }
-    }
-   ]
-  },
-  {
-   "id": "ci-agenda",
-   "notes": "세 부는 이어집니다. 실패 사례에서 다섯 가지 질문을 얻고, 인천 통계에서 그 질문이 걸리는 현장이 얼마나 드물고 큰지 보고, 마지막으로 드문 현장을 훈련으로 준비하는 이유를 봅니다.\n클릭 1, 2: 제2부, 제3부 카드",
-   "bg": {
-    "color": "#F1F3F7"
-   },
-   "transition": "fade",
-   "decor": "none",
-   "elements": [
-    {
-     "id": "ci0648",
+     "id": "ci0703",
      "step": 0,
      "anim": "none",
      "rotate": 0,
-     "opacity": 0.08,
-     "type": "image",
-     "x": 0,
-     "y": 0,
-     "w": 1920,
-     "h": 1080,
-     "src": "assets/cmd-intro/bg1.jpg",
-     "fit": "cover",
-     "radius": 0,
-     "shadow": false
-    },
-    {
-     "id": "ci0089",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
      "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 64,
-     "w": 1500,
-     "h": 140,
-     "role": "text",
-     "html": "오늘은 세 가지를 묻습니다",
-     "style": {
-      "fontSize": 56,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.2,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0090",
-     "step": 0,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 136,
-     "w": 1680,
-     "h": 50,
-     "role": "text",
-     "html": "앞의 답이 다음 질문으로 이어집니다",
-     "style": {
-      "fontSize": 28,
-      "color": "$muted",
-      "bold": false,
-      "lineHeight": 1.35,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0091",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 120,
-     "y": 260,
-     "w": 528,
-     "h": 600,
+     "type": "shape",
+     "x": 1662,
+     "y": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#D5DCE5",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
      "html": "",
-     "style": {
-      "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
-      "radius": 16,
-      "shadow": true
-     },
-     "role": "text"
+     "style": {}
     },
     {
-     "id": "ci0093",
+     "id": "ci0704",
      "step": 0,
-     "anim": "up",
+     "anim": "none",
      "rotate": 0,
      "opacity": 1,
-     "type": "text",
-     "x": 160,
-     "y": 300,
-     "w": 450,
-     "h": 40,
-     "role": "text",
-     "html": "제1부 현장지휘 실패 사례",
-     "style": {
-      "fontSize": 28,
-      "color": "#B42318",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0094",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 160,
-     "y": 360,
-     "w": 450,
-     "h": 200,
-     "role": "text",
-     "html": "지휘는 어디서<br>어긋났나",
-     "style": {
-      "fontSize": 52,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.2,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0095",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 160,
-     "y": 700,
-     "w": 450,
-     "h": 130,
-     "role": "text",
-     "html": "국내 화재 10건을 지휘 단계별로 다시 읽습니다",
-     "style": {
-      "fontSize": 30,
-      "color": "$fg",
-      "bold": false,
-      "lineHeight": 1.5,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0096",
-     "step": 1,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 648,
-     "y": 520,
-     "w": 48,
-     "h": 60,
-     "role": "text",
-     "html": "→",
-     "style": {
-      "fontSize": 40,
-      "color": "$muted",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "center",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0097",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 696,
-     "y": 260,
-     "w": 528,
-     "h": 600,
+     "type": "shape",
+     "x": 1708,
+     "y": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#D5DCE5",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
      "html": "",
-     "style": {
-      "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
-      "radius": 16,
-      "shadow": true
-     },
-     "role": "text"
+     "style": {}
     },
     {
-     "id": "ci0099",
-     "step": 1,
-     "anim": "up",
+     "id": "ci0705",
+     "step": 0,
+     "anim": "none",
      "rotate": 0,
      "opacity": 1,
-     "type": "text",
-     "x": 736,
-     "y": 300,
-     "w": 450,
-     "h": 40,
-     "role": "text",
-     "html": "제2부 인천 화재 통계",
-     "style": {
-      "fontSize": 28,
-      "color": "#1F4E99",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0100",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 736,
-     "y": 360,
-     "w": 450,
-     "h": 200,
-     "role": "text",
-     "html": "우리 관할은<br>어떤가",
-     "style": {
-      "fontSize": 52,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.2,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0101",
-     "step": 1,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 736,
-     "y": 700,
-     "w": 450,
-     "h": 130,
-     "role": "text",
-     "html": "2020~2025년 인천의 화재와 대형화재 48건",
-     "style": {
-      "fontSize": 30,
-      "color": "$fg",
-      "bold": false,
-      "lineHeight": 1.5,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0102",
-     "step": 2,
-     "anim": "fade",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1224,
-     "y": 520,
-     "w": 48,
-     "h": 60,
-     "role": "text",
-     "html": "→",
-     "style": {
-      "fontSize": 40,
-      "color": "$muted",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "center",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0103",
-     "step": 2,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1272,
-     "y": 260,
-     "w": 528,
-     "h": 600,
+     "type": "shape",
+     "x": 1754,
+     "y": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#D5DCE5",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
      "html": "",
-     "style": {
-      "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
-      "radius": 16,
-      "shadow": true
-     },
-     "role": "text"
+     "style": {}
     },
     {
-     "id": "ci0105",
-     "step": 2,
-     "anim": "up",
+     "id": "ci0706",
+     "step": 0,
+     "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 1312,
-     "y": 300,
-     "w": 450,
-     "h": 40,
+     "x": 1156,
+     "y": 34,
+     "w": 440,
+     "h": 32,
      "role": "text",
-     "html": "제3부 현장지휘 훈련",
+     "html": "지휘체계 역사",
      "style": {
-      "fontSize": 28,
-      "color": "#0B6B62",
+      "fontSize": 24,
+      "color": "#1F3A6E",
       "bold": true,
       "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0106",
-     "step": 2,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1312,
-     "y": 360,
-     "w": 450,
-     "h": 200,
-     "role": "text",
-     "html": "무엇으로<br>대비하나",
-     "style": {
-      "fontSize": 52,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.2,
-      "align": "left",
-      "valign": "top"
-     }
-    },
-    {
-     "id": "ci0107",
-     "step": 2,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1312,
-     "y": 700,
-     "w": 450,
-     "h": 130,
-     "role": "text",
-     "html": "스트레스가 판단을 흐리는 이유, 훈련이 바꾸는 것",
-     "style": {
-      "fontSize": 30,
-      "color": "$fg",
-      "bold": false,
-      "lineHeight": 1.5,
-      "align": "left",
+      "align": "right",
       "valign": "top"
      }
     }
@@ -2474,7 +2385,7 @@
   },
   {
    "id": "ci-p1",
-   "notes": "제1부. 사례마다 사람을 탓하지 않고 판단이 어긋난 단계를 찾습니다. 순직 사례에는 동료가 이 자리에 있을 수 있습니다.",
+   "notes": "제2부. 사례마다 사람을 탓하지 않고 판단이 어긋난 단계를 찾습니다. 순직 사례에는 동료가 이 자리에 있을 수 있습니다.",
    "bg": {
     "color": "#F1F3F7"
    },
@@ -2482,7 +2393,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0108",
+     "id": "ci0114",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -2493,7 +2404,7 @@
      "w": 640,
      "h": 290,
      "role": "text",
-     "html": "<span style=\"color:#B42318\">1</span>",
+     "html": "<span style=\"color:#B42318\">2</span>",
      "style": {
       "fontSize": 240,
       "color": "#B42318",
@@ -2505,7 +2416,7 @@
      "enter": true
     },
     {
-     "id": "ci0109",
+     "id": "ci0115",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -2516,7 +2427,7 @@
      "w": 640,
      "h": 56,
      "role": "text",
-     "html": "제1부 현장지휘 실패 사례",
+     "html": "제2부 현장지휘 실패 사례",
      "style": {
       "fontSize": 36,
       "color": "$muted",
@@ -2527,7 +2438,7 @@
      }
     },
     {
-     "id": "ci0110",
+     "id": "ci0116",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -2551,7 +2462,7 @@
      "delay": 0.15
     },
     {
-     "id": "ci0111",
+     "id": "ci0117",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -2573,7 +2484,7 @@
      }
     },
     {
-     "id": "ci0112",
+     "id": "ci0118",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -2593,7 +2504,7 @@
      "style": {}
     },
     {
-     "id": "ci0666",
+     "id": "ci0707",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -2614,7 +2525,7 @@
      "enter": true
     },
     {
-     "id": "ci0113",
+     "id": "ci0119",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -2634,8 +2545,8 @@
    "noFooter": true
   },
   {
-   "id": "ci-numbers",
-   "notes": "숫자부터 봅니다. 10건에서 소방관 20명이 순직했고 시민 36명이 숨졌습니다.\n클릭 1: 10건 연표",
+   "id": "ci-jc",
+   "notes": "제천은 지휘관의 판단이 공식 원인으로 지목된 첫 사례입니다. 다만 개인 판단만의 문제는 아닙니다. 무전이 18분 끊겼고, 2층 정보는 지휘선이 아닌 화재조사관 휴대전화로 갔습니다. 서장은 혼자 네다섯 개의 위협을 동시에 다뤘습니다.\n그래서 교훈은 두 가지입니다. 판단을 바꾸는 훈련, 그리고 지휘관의 작업기억을 덜어 주는 보좌와 통신 체계.\nLPG 탱크 위험은 실재하지만 냉각에 드는 인력은 작아, 2층 진입 지연을 설명하기엔 부족합니다. 탱크 용량과 화염 노출 여부는 원문 확인이 필요합니다.\n클릭 1: 오른쪽 쟁점 네 가지",
    "bg": {
     "color": "#F1F3F7"
    },
@@ -2643,7 +2554,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0649",
+     "id": "ci0684",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -2659,7 +2570,1051 @@
      "shadow": false
     },
     {
-     "id": "ci0114",
+     "id": "ci0053",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 44,
+     "w": 1200,
+     "h": 32,
+     "role": "text",
+     "html": "전환점 · 2017년 12월 21일 제천 스포츠센터 화재 · 29명 사망",
+     "style": {
+      "fontSize": 24,
+      "color": "#B42318",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0054",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 84,
+     "w": 1680,
+     "h": 80,
+     "role": "text",
+     "html": "2층 정보는 들어왔지만, 전술은 29분 동안 바뀌지 않았다",
+     "style": {
+      "fontSize": 56,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.2,
+      "align": "left",
+      "valign": "top"
+     },
+     "enter": true
+    },
+    {
+     "id": "ci0055",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 196,
+     "w": 760,
+     "h": 40,
+     "role": "text",
+     "html": "경위",
+     "style": {
+      "fontSize": 28,
+      "color": "$muted",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0056",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 244,
+     "w": 120,
+     "h": 60,
+     "role": "text",
+     "html": "15:48",
+     "style": {
+      "fontSize": 28,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.1
+    },
+    {
+     "id": "ci0057",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 250,
+     "y": 242,
+     "w": 660,
+     "h": 68,
+     "role": "text",
+     "html": "1층 필로티 주차장 천장에서 발화, 차량과 외장재로 확산",
+     "style": {
+      "fontSize": 26,
+      "color": "$fg",
+      "bold": false,
+      "lineHeight": 1.22,
+      "align": "left",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.1
+    },
+    {
+     "id": "ci0058",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 326,
+     "w": 120,
+     "h": 60,
+     "role": "text",
+     "html": "15:53",
+     "style": {
+      "fontSize": 28,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.16
+    },
+    {
+     "id": "ci0059",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 250,
+     "y": 324,
+     "w": 660,
+     "h": 68,
+     "role": "text",
+     "html": "119 신고 접수",
+     "style": {
+      "fontSize": 26,
+      "color": "$fg",
+      "bold": false,
+      "lineHeight": 1.22,
+      "align": "left",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.16
+    },
+    {
+     "id": "ci0060",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 408,
+     "w": 120,
+     "h": 60,
+     "role": "text",
+     "html": "16:02",
+     "style": {
+      "fontSize": 28,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.22
+    },
+    {
+     "id": "ci0061",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 250,
+     "y": 406,
+     "w": 660,
+     "h": 68,
+     "role": "text",
+     "html": "본부와 현장 사이 무전 <b>18분간 교신 불량</b>",
+     "style": {
+      "fontSize": 26,
+      "color": "$fg",
+      "bold": false,
+      "lineHeight": 1.22,
+      "align": "left",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.22
+    },
+    {
+     "id": "ci0062",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 108,
+     "y": 484,
+     "w": 812,
+     "h": 76,
+     "shape": "rect",
+     "fill": "#FDEDE9",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 10,
+     "shadow": false,
+     "html": "",
+     "style": {},
+     "enter": true,
+     "delay": 0.28
+    },
+    {
+     "id": "ci0063",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 490,
+     "w": 120,
+     "h": 60,
+     "role": "text",
+     "html": "16:04",
+     "style": {
+      "fontSize": 28,
+      "color": "#B42318",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.28
+    },
+    {
+     "id": "ci0064",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 250,
+     "y": 488,
+     "w": 660,
+     "h": 68,
+     "role": "text",
+     "html": "상황실이 「2층에 사람 많다」를 휴대전화로 전달(2회, 화재조사관에게)",
+     "style": {
+      "fontSize": 26,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.22,
+      "align": "left",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.28
+    },
+    {
+     "id": "ci0065",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 572,
+     "w": 120,
+     "h": 60,
+     "role": "text",
+     "html": "16:08",
+     "style": {
+      "fontSize": 28,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.34
+    },
+    {
+     "id": "ci0066",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 250,
+     "y": 570,
+     "w": 660,
+     "h": 68,
+     "role": "text",
+     "html": "구조대 도착(신고 15분 뒤, 고드름 제거 작업 중 출동)",
+     "style": {
+      "fontSize": 26,
+      "color": "$fg",
+      "bold": false,
+      "lineHeight": 1.22,
+      "align": "left",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.34
+    },
+    {
+     "id": "ci0067",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 654,
+     "w": 120,
+     "h": 60,
+     "role": "text",
+     "html": "16:15",
+     "style": {
+      "fontSize": 28,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.4
+    },
+    {
+     "id": "ci0068",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 250,
+     "y": 652,
+     "w": 660,
+     "h": 68,
+     "role": "text",
+     "html": "조사단이 추정한 2층 골든타임",
+     "style": {
+      "fontSize": 26,
+      "color": "$fg",
+      "bold": false,
+      "lineHeight": 1.22,
+      "align": "left",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.4
+    },
+    {
+     "id": "ci0069",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 108,
+     "y": 730,
+     "w": 812,
+     "h": 76,
+     "shape": "rect",
+     "fill": "#FDEDE9",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 10,
+     "shadow": false,
+     "html": "",
+     "style": {},
+     "enter": true,
+     "delay": 0.46
+    },
+    {
+     "id": "ci0070",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 736,
+     "w": 120,
+     "h": 60,
+     "role": "text",
+     "html": "16:33",
+     "style": {
+      "fontSize": 28,
+      "color": "#B42318",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.46
+    },
+    {
+     "id": "ci0071",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 250,
+     "y": 734,
+     "w": 660,
+     "h": 68,
+     "role": "text",
+     "html": "서장 2층 진입 지시(연락 뒤 29분)",
+     "style": {
+      "fontSize": 26,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.22,
+      "align": "left",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.46
+    },
+    {
+     "id": "ci0072",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 818,
+     "w": 120,
+     "h": 60,
+     "role": "text",
+     "html": "16:43",
+     "style": {
+      "fontSize": 28,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.52
+    },
+    {
+     "id": "ci0073",
+     "step": 0,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 250,
+     "y": 816,
+     "w": 660,
+     "h": 68,
+     "role": "text",
+     "html": "유리창을 깨고 진입, 2층에서 19명 이미 사망",
+     "style": {
+      "fontSize": 26,
+      "color": "$fg",
+      "bold": false,
+      "lineHeight": 1.22,
+      "align": "left",
+      "valign": "middle"
+     },
+     "enter": true,
+     "delay": 0.52
+    },
+    {
+     "id": "ci0074",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 960,
+     "y": 196,
+     "w": 2,
+     "h": 700,
+     "shape": "rect",
+     "fill": "#CFD7E2",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 1,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0075",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1000,
+     "y": 196,
+     "w": 800,
+     "h": 40,
+     "role": "text",
+     "html": "현장지휘 쟁점(합동조사단, 2018년 1월 · 4월)",
+     "style": {
+      "fontSize": 28,
+      "color": "$muted",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0076",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1000,
+     "y": 248,
+     "w": 800,
+     "h": 144,
+     "role": "text",
+     "html": "",
+     "style": {
+      "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
+      "radius": 14,
+      "shadow": true
+     },
+     "delay": 0.0
+    },
+    {
+     "id": "ci0077",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1032,
+     "y": 266,
+     "w": 60,
+     "h": 50,
+     "role": "text",
+     "html": "1",
+     "style": {
+      "fontSize": 36,
+      "color": "#B42318",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "delay": 0.0
+    },
+    {
+     "id": "ci0078",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1090,
+     "y": 268,
+     "w": 690,
+     "h": 40,
+     "role": "text",
+     "html": "전술 미전환",
+     "style": {
+      "fontSize": 30,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "delay": 0.0
+    },
+    {
+     "id": "ci0079",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1090,
+     "y": 310,
+     "w": 690,
+     "h": 80,
+     "role": "text",
+     "html": "구조 요청자를 알고도 「진압 후 주계단 진입」이라는 최초 계획을 유지",
+     "style": {
+      "fontSize": 24,
+      "color": "$fg",
+      "bold": false,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "delay": 0.0
+    },
+    {
+     "id": "ci0080",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1000,
+     "y": 408,
+     "w": 800,
+     "h": 144,
+     "role": "text",
+     "html": "",
+     "style": {
+      "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
+      "radius": 14,
+      "shadow": true
+     },
+     "delay": 0.08
+    },
+    {
+     "id": "ci0081",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1032,
+     "y": 426,
+     "w": 60,
+     "h": 50,
+     "role": "text",
+     "html": "2",
+     "style": {
+      "fontSize": 36,
+      "color": "#B42318",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "delay": 0.08
+    },
+    {
+     "id": "ci0082",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1090,
+     "y": 428,
+     "w": 690,
+     "h": 40,
+     "role": "text",
+     "html": "대체 진입로 미지시",
+     "style": {
+      "fontSize": 30,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "delay": 0.08
+    },
+    {
+     "id": "ci0083",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1090,
+     "y": 470,
+     "w": 690,
+     "h": 80,
+     "role": "text",
+     "html": "비상구 진입이나 유리창 파괴 진입을 지시하지 않음",
+     "style": {
+      "fontSize": 24,
+      "color": "$fg",
+      "bold": false,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "delay": 0.08
+    },
+    {
+     "id": "ci0084",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1000,
+     "y": 568,
+     "w": 800,
+     "h": 144,
+     "role": "text",
+     "html": "",
+     "style": {
+      "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
+      "radius": 14,
+      "shadow": true
+     },
+     "delay": 0.16
+    },
+    {
+     "id": "ci0085",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1032,
+     "y": 586,
+     "w": 60,
+     "h": 50,
+     "role": "text",
+     "html": "3",
+     "style": {
+      "fontSize": 36,
+      "color": "#B42318",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "delay": 0.16
+    },
+    {
+     "id": "ci0086",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1090,
+     "y": 588,
+     "w": 690,
+     "h": 40,
+     "role": "text",
+     "html": "정보 전달 단절",
+     "style": {
+      "fontSize": 30,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "delay": 0.16
+    },
+    {
+     "id": "ci0087",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1090,
+     "y": 630,
+     "w": 690,
+     "h": 80,
+     "role": "text",
+     "html": "무전이 끊겼고, 상황실 정보가 지휘선이 아닌 조사관에게 감",
+     "style": {
+      "fontSize": 24,
+      "color": "$fg",
+      "bold": false,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "delay": 0.16
+    },
+    {
+     "id": "ci0088",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1000,
+     "y": 728,
+     "w": 800,
+     "h": 144,
+     "role": "text",
+     "html": "",
+     "style": {
+      "bg": "#E9EDF3",
+      "radius": 14,
+      "shadow": false
+     },
+     "delay": 0.24
+    },
+    {
+     "id": "ci0089",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1032,
+     "y": 746,
+     "w": 60,
+     "h": 50,
+     "role": "text",
+     "html": "4",
+     "style": {
+      "fontSize": 36,
+      "color": "$muted",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "delay": 0.24
+    },
+    {
+     "id": "ci0090",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1090,
+     "y": 748,
+     "w": 690,
+     "h": 40,
+     "role": "text",
+     "html": "과부하와 우선순위(서장 해명)",
+     "style": {
+      "fontSize": 30,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "delay": 0.24
+    },
+    {
+     "id": "ci0091",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1090,
+     "y": 790,
+     "w": 690,
+     "h": 80,
+     "role": "text",
+     "html": "LPG 탱크, 3층 · 8층 구조, 고압선에 동시 대응. 탱크 냉각은 관창 1개 규모라 2층 지연을 설명하기엔 근거가 부족",
+     "style": {
+      "fontSize": 24,
+      "color": "$fg",
+      "bold": false,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "top"
+     },
+     "delay": 0.24
+    },
+    {
+     "id": "ci0092",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 972,
+     "w": 1560,
+     "h": 80,
+     "role": "text",
+     "html": "조치: 본부장 직위해제, 서장 등 중징계 요구 · 입건(뒤에 검찰 불기소). 시각은 보도 · 논문 기준이며 1차 발표일은 원문 확인 필요. 출처: 한국일보, 매일신문, YTN, 이데일리, KCI 논문",
+     "style": {
+      "fontSize": 24,
+      "color": "$muted",
+      "bold": false,
+      "lineHeight": 1.35,
+      "align": "left",
+      "valign": "top"
+     }
+    },
+    {
+     "id": "ci0708",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1616,
+     "y": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0709",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1662,
+     "y": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#B42318",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0710",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1708,
+     "y": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#D5DCE5",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0711",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1754,
+     "y": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#D5DCE5",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0712",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 1156,
+     "y": 34,
+     "w": 440,
+     "h": 32,
+     "role": "text",
+     "html": "실패 사례",
+     "style": {
+      "fontSize": 24,
+      "color": "#B42318",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "right",
+      "valign": "top"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ci-numbers",
+   "notes": "숫자부터 봅니다. 10건에서 소방관 20명이 순직했고 시민 36명이 숨졌습니다.\n클릭 1: 10건 연표",
+   "bg": {
+    "color": "#F1F3F7"
+   },
+   "transition": "fade",
+   "decor": "none",
+   "elements": [
+    {
+     "id": "ci0685",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 0.08,
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "assets/cmd-intro/bg1.jpg",
+     "fit": "cover",
+     "radius": 0,
+     "shadow": false
+    },
+    {
+     "id": "ci0120",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -2681,7 +3636,7 @@
      }
     },
     {
-     "id": "ci0116",
+     "id": "ci0122",
      "step": 0,
      "anim": "count",
      "rotate": 0,
@@ -2704,7 +3659,7 @@
      "enter": true
     },
     {
-     "id": "ci0117",
+     "id": "ci0123",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -2726,7 +3681,7 @@
      }
     },
     {
-     "id": "ci0118",
+     "id": "ci0124",
      "step": 0,
      "anim": "count",
      "rotate": 0,
@@ -2749,7 +3704,7 @@
      "enter": true
     },
     {
-     "id": "ci0119",
+     "id": "ci0125",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -2771,7 +3726,7 @@
      }
     },
     {
-     "id": "ci0120",
+     "id": "ci0126",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -2791,7 +3746,7 @@
      "role": "text"
     },
     {
-     "id": "ci0121",
+     "id": "ci0127",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -2814,7 +3769,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0122",
+     "id": "ci0128",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -2837,7 +3792,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0123",
+     "id": "ci0129",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -2860,7 +3815,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0124",
+     "id": "ci0130",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -2880,7 +3835,7 @@
      "role": "text"
     },
     {
-     "id": "ci0125",
+     "id": "ci0131",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -2903,7 +3858,7 @@
      "delay": 0.05
     },
     {
-     "id": "ci0126",
+     "id": "ci0132",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -2926,7 +3881,7 @@
      "delay": 0.05
     },
     {
-     "id": "ci0127",
+     "id": "ci0133",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -2949,7 +3904,7 @@
      "delay": 0.05
     },
     {
-     "id": "ci0128",
+     "id": "ci0134",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -2969,7 +3924,7 @@
      "role": "text"
     },
     {
-     "id": "ci0129",
+     "id": "ci0135",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -2992,7 +3947,7 @@
      "delay": 0.1
     },
     {
-     "id": "ci0130",
+     "id": "ci0136",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3015,7 +3970,7 @@
      "delay": 0.1
     },
     {
-     "id": "ci0131",
+     "id": "ci0137",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3038,7 +3993,7 @@
      "delay": 0.1
     },
     {
-     "id": "ci0132",
+     "id": "ci0138",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3058,7 +4013,7 @@
      "role": "text"
     },
     {
-     "id": "ci0133",
+     "id": "ci0139",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3081,7 +4036,7 @@
      "delay": 0.15
     },
     {
-     "id": "ci0134",
+     "id": "ci0140",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3104,7 +4059,7 @@
      "delay": 0.15
     },
     {
-     "id": "ci0135",
+     "id": "ci0141",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3127,7 +4082,7 @@
      "delay": 0.15
     },
     {
-     "id": "ci0136",
+     "id": "ci0142",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3147,7 +4102,7 @@
      "role": "text"
     },
     {
-     "id": "ci0137",
+     "id": "ci0143",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3170,7 +4125,7 @@
      "delay": 0.2
     },
     {
-     "id": "ci0138",
+     "id": "ci0144",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3193,7 +4148,7 @@
      "delay": 0.2
     },
     {
-     "id": "ci0139",
+     "id": "ci0145",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3216,7 +4171,7 @@
      "delay": 0.2
     },
     {
-     "id": "ci0140",
+     "id": "ci0146",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3236,7 +4191,7 @@
      "role": "text"
     },
     {
-     "id": "ci0141",
+     "id": "ci0147",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3259,7 +4214,7 @@
      "delay": 0.25
     },
     {
-     "id": "ci0142",
+     "id": "ci0148",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3282,7 +4237,7 @@
      "delay": 0.25
     },
     {
-     "id": "ci0143",
+     "id": "ci0149",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3305,7 +4260,7 @@
      "delay": 0.25
     },
     {
-     "id": "ci0144",
+     "id": "ci0150",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3325,7 +4280,7 @@
      "role": "text"
     },
     {
-     "id": "ci0145",
+     "id": "ci0151",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3348,7 +4303,7 @@
      "delay": 0.3
     },
     {
-     "id": "ci0146",
+     "id": "ci0152",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3371,7 +4326,7 @@
      "delay": 0.3
     },
     {
-     "id": "ci0147",
+     "id": "ci0153",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3394,7 +4349,7 @@
      "delay": 0.3
     },
     {
-     "id": "ci0148",
+     "id": "ci0154",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3414,7 +4369,7 @@
      "role": "text"
     },
     {
-     "id": "ci0149",
+     "id": "ci0155",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3437,7 +4392,7 @@
      "delay": 0.35
     },
     {
-     "id": "ci0150",
+     "id": "ci0156",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3460,7 +4415,7 @@
      "delay": 0.35
     },
     {
-     "id": "ci0151",
+     "id": "ci0157",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3483,7 +4438,7 @@
      "delay": 0.35
     },
     {
-     "id": "ci0152",
+     "id": "ci0158",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3503,7 +4458,7 @@
      "role": "text"
     },
     {
-     "id": "ci0153",
+     "id": "ci0159",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3526,7 +4481,7 @@
      "delay": 0.4
     },
     {
-     "id": "ci0154",
+     "id": "ci0160",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3549,7 +4504,7 @@
      "delay": 0.4
     },
     {
-     "id": "ci0155",
+     "id": "ci0161",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3572,7 +4527,7 @@
      "delay": 0.4
     },
     {
-     "id": "ci0156",
+     "id": "ci0162",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3592,7 +4547,7 @@
      "role": "text"
     },
     {
-     "id": "ci0157",
+     "id": "ci0163",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3615,7 +4570,7 @@
      "delay": 0.45
     },
     {
-     "id": "ci0158",
+     "id": "ci0164",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3638,7 +4593,7 @@
      "delay": 0.45
     },
     {
-     "id": "ci0159",
+     "id": "ci0165",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -3661,7 +4616,7 @@
      "delay": 0.45
     },
     {
-     "id": "ci0160",
+     "id": "ci0166",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -3683,15 +4638,35 @@
      }
     },
     {
-     "id": "ci0667",
+     "id": "ci0713",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1640,
+     "x": 1616,
      "y": 48,
-     "w": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0714",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1662,
+     "y": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#B42318",
@@ -3703,15 +4678,15 @@
      "style": {}
     },
     {
-     "id": "ci0668",
+     "id": "ci0715",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1696,
+     "x": 1708,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -3723,15 +4698,15 @@
      "style": {}
     },
     {
-     "id": "ci0669",
+     "id": "ci0716",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1752,
+     "x": 1754,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -3743,13 +4718,13 @@
      "style": {}
     },
     {
-     "id": "ci0670",
+     "id": "ci0717",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 1180,
+     "x": 1156,
      "y": 34,
      "w": 440,
      "h": 32,
@@ -3768,7 +4743,7 @@
   },
   {
    "id": "ci-question",
-   "notes": "이 질문이 제1부 전체를 끌고 갑니다.",
+   "notes": "이 질문이 제2부 전체를 끌고 갑니다.",
    "bg": {
     "color": "#F1F3F7"
    },
@@ -3776,7 +4751,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0650",
+     "id": "ci0686",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -3792,7 +4767,7 @@
      "shadow": false
     },
     {
-     "id": "ci0161",
+     "id": "ci0167",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -3815,7 +4790,7 @@
      "enter": true
     },
     {
-     "id": "ci0162",
+     "id": "ci0168",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -3837,7 +4812,7 @@
      }
     },
     {
-     "id": "ci0163",
+     "id": "ci0169",
      "step": 0,
      "anim": "wipe",
      "rotate": 0,
@@ -3859,7 +4834,7 @@
      "delay": 0.2
     },
     {
-     "id": "ci0164",
+     "id": "ci0170",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -3881,7 +4856,7 @@
      }
     },
     {
-     "id": "ci0165",
+     "id": "ci0171",
      "step": 0,
      "anim": "wipe",
      "rotate": 0,
@@ -3903,7 +4878,7 @@
      "delay": 0.3
     },
     {
-     "id": "ci0166",
+     "id": "ci0172",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -3925,7 +4900,7 @@
      }
     },
     {
-     "id": "ci0167",
+     "id": "ci0173",
      "step": 0,
      "anim": "wipe",
      "rotate": 0,
@@ -3947,7 +4922,7 @@
      "delay": 0.4
     },
     {
-     "id": "ci0168",
+     "id": "ci0174",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -3969,7 +4944,7 @@
      }
     },
     {
-     "id": "ci0169",
+     "id": "ci0175",
      "step": 0,
      "anim": "wipe",
      "rotate": 0,
@@ -3991,7 +4966,7 @@
      "delay": 0.5
     },
     {
-     "id": "ci0170",
+     "id": "ci0176",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4013,7 +4988,7 @@
      }
     },
     {
-     "id": "ci0171",
+     "id": "ci0177",
      "step": 0,
      "anim": "wipe",
      "rotate": 0,
@@ -4035,7 +5010,7 @@
      "delay": 0.6
     },
     {
-     "id": "ci0172",
+     "id": "ci0178",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4068,7 +5043,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0651",
+     "id": "ci0687",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -4084,7 +5059,7 @@
      "shadow": false
     },
     {
-     "id": "ci0187",
+     "id": "ci0193",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4106,7 +5081,7 @@
      }
     },
     {
-     "id": "ci0189",
+     "id": "ci0195",
      "step": 0,
      "anim": "wipe",
      "rotate": 0,
@@ -4132,7 +5107,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0190",
+     "id": "ci0196",
      "step": 0,
      "anim": "wipe",
      "rotate": 0,
@@ -4158,7 +5133,7 @@
      "delay": 0.1
     },
     {
-     "id": "ci0191",
+     "id": "ci0197",
      "step": 0,
      "anim": "wipe",
      "rotate": 0,
@@ -4184,7 +5159,7 @@
      "delay": 0.2
     },
     {
-     "id": "ci0192",
+     "id": "ci0198",
      "step": 0,
      "anim": "wipe",
      "rotate": 0,
@@ -4210,7 +5185,7 @@
      "delay": 0.3
     },
     {
-     "id": "ci0193",
+     "id": "ci0199",
      "step": 0,
      "anim": "wipe",
      "rotate": 0,
@@ -4236,7 +5211,7 @@
      "delay": 0.4
     },
     {
-     "id": "ci0194",
+     "id": "ci0200",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4256,7 +5231,7 @@
      "role": "text"
     },
     {
-     "id": "ci0196",
+     "id": "ci0202",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4279,7 +5254,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0197",
+     "id": "ci0203",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4302,7 +5277,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0198",
+     "id": "ci0204",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4322,7 +5297,7 @@
      "role": "text"
     },
     {
-     "id": "ci0200",
+     "id": "ci0206",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4345,7 +5320,7 @@
      "delay": 0.06
     },
     {
-     "id": "ci0201",
+     "id": "ci0207",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4368,7 +5343,7 @@
      "delay": 0.06
     },
     {
-     "id": "ci0202",
+     "id": "ci0208",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4388,7 +5363,7 @@
      "role": "text"
     },
     {
-     "id": "ci0204",
+     "id": "ci0210",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4411,7 +5386,7 @@
      "delay": 0.12
     },
     {
-     "id": "ci0205",
+     "id": "ci0211",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4434,7 +5409,7 @@
      "delay": 0.12
     },
     {
-     "id": "ci0206",
+     "id": "ci0212",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4454,7 +5429,7 @@
      "role": "text"
     },
     {
-     "id": "ci0208",
+     "id": "ci0214",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4477,7 +5452,7 @@
      "delay": 0.18
     },
     {
-     "id": "ci0209",
+     "id": "ci0215",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4500,7 +5475,7 @@
      "delay": 0.18
     },
     {
-     "id": "ci0210",
+     "id": "ci0216",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4520,7 +5495,7 @@
      "role": "text"
     },
     {
-     "id": "ci0212",
+     "id": "ci0218",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4543,7 +5518,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0213",
+     "id": "ci0219",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4566,7 +5541,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0214",
+     "id": "ci0220",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4586,7 +5561,7 @@
      "role": "text"
     },
     {
-     "id": "ci0216",
+     "id": "ci0222",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4609,7 +5584,7 @@
      "delay": 0.3
     },
     {
-     "id": "ci0217",
+     "id": "ci0223",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -4632,7 +5607,7 @@
      "delay": 0.3
     },
     {
-     "id": "ci0218",
+     "id": "ci0224",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4654,15 +5629,35 @@
      }
     },
     {
-     "id": "ci0671",
+     "id": "ci0718",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1640,
+     "x": 1616,
      "y": 48,
-     "w": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0719",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1662,
+     "y": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#B42318",
@@ -4674,15 +5669,15 @@
      "style": {}
     },
     {
-     "id": "ci0672",
+     "id": "ci0720",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1696,
+     "x": 1708,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -4694,15 +5689,15 @@
      "style": {}
     },
     {
-     "id": "ci0673",
+     "id": "ci0721",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1752,
+     "x": 1754,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -4714,13 +5709,13 @@
      "style": {}
     },
     {
-     "id": "ci0674",
+     "id": "ci0722",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 1180,
+     "x": 1156,
      "y": 34,
      "w": 440,
      "h": 32,
@@ -4747,7 +5742,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0652",
+     "id": "ci0688",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -4763,7 +5758,7 @@
      "shadow": false
     },
     {
-     "id": "ci0219",
+     "id": "ci0225",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4785,7 +5780,7 @@
      }
     },
     {
-     "id": "ci0221",
+     "id": "ci0227",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4805,7 +5800,7 @@
      "style": {}
     },
     {
-     "id": "ci0222",
+     "id": "ci0228",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4827,7 +5822,7 @@
      }
     },
     {
-     "id": "ci0223",
+     "id": "ci0229",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4847,7 +5842,7 @@
      "style": {}
     },
     {
-     "id": "ci0224",
+     "id": "ci0230",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4869,7 +5864,7 @@
      }
     },
     {
-     "id": "ci0225",
+     "id": "ci0231",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4889,7 +5884,7 @@
      "style": {}
     },
     {
-     "id": "ci0226",
+     "id": "ci0232",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4911,7 +5906,7 @@
      }
     },
     {
-     "id": "ci0227",
+     "id": "ci0233",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4931,7 +5926,7 @@
      "style": {}
     },
     {
-     "id": "ci0228",
+     "id": "ci0234",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4953,7 +5948,7 @@
      }
     },
     {
-     "id": "ci0229",
+     "id": "ci0235",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4973,7 +5968,7 @@
      "style": {}
     },
     {
-     "id": "ci0230",
+     "id": "ci0236",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -4995,7 +5990,7 @@
      }
     },
     {
-     "id": "ci0231",
+     "id": "ci0237",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5015,7 +6010,7 @@
      "style": {}
     },
     {
-     "id": "ci0232",
+     "id": "ci0238",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5037,7 +6032,7 @@
      }
     },
     {
-     "id": "ci0233",
+     "id": "ci0239",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5057,7 +6052,7 @@
      "style": {}
     },
     {
-     "id": "ci0234",
+     "id": "ci0240",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5079,7 +6074,7 @@
      }
     },
     {
-     "id": "ci0235",
+     "id": "ci0241",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5101,7 +6096,7 @@
      }
     },
     {
-     "id": "ci0236",
+     "id": "ci0242",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5123,7 +6118,7 @@
      }
     },
     {
-     "id": "ci0237",
+     "id": "ci0243",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -5144,7 +6139,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0238",
+     "id": "ci0244",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -5165,7 +6160,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0239",
+     "id": "ci0245",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5185,7 +6180,7 @@
      "style": {}
     },
     {
-     "id": "ci0240",
+     "id": "ci0246",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5207,7 +6202,7 @@
      }
     },
     {
-     "id": "ci0241",
+     "id": "ci0247",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5229,7 +6224,7 @@
      }
     },
     {
-     "id": "ci0242",
+     "id": "ci0248",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5251,7 +6246,7 @@
      }
     },
     {
-     "id": "ci0243",
+     "id": "ci0249",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -5272,7 +6267,7 @@
      "delay": 0.04
     },
     {
-     "id": "ci0244",
+     "id": "ci0250",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5292,7 +6287,7 @@
      "style": {}
     },
     {
-     "id": "ci0245",
+     "id": "ci0251",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5314,7 +6309,7 @@
      }
     },
     {
-     "id": "ci0246",
+     "id": "ci0252",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5336,7 +6331,7 @@
      }
     },
     {
-     "id": "ci0247",
+     "id": "ci0253",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5358,7 +6353,7 @@
      }
     },
     {
-     "id": "ci0248",
+     "id": "ci0254",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -5379,7 +6374,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0249",
+     "id": "ci0255",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -5400,7 +6395,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0250",
+     "id": "ci0256",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5420,7 +6415,7 @@
      "style": {}
     },
     {
-     "id": "ci0251",
+     "id": "ci0257",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5442,7 +6437,7 @@
      }
     },
     {
-     "id": "ci0252",
+     "id": "ci0258",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5464,7 +6459,7 @@
      }
     },
     {
-     "id": "ci0253",
+     "id": "ci0259",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5486,7 +6481,7 @@
      }
     },
     {
-     "id": "ci0254",
+     "id": "ci0260",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -5507,7 +6502,7 @@
      "delay": 0.12
     },
     {
-     "id": "ci0255",
+     "id": "ci0261",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -5528,7 +6523,7 @@
      "delay": 0.12
     },
     {
-     "id": "ci0256",
+     "id": "ci0262",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5548,7 +6543,7 @@
      "style": {}
     },
     {
-     "id": "ci0257",
+     "id": "ci0263",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5570,7 +6565,7 @@
      }
     },
     {
-     "id": "ci0258",
+     "id": "ci0264",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5592,7 +6587,7 @@
      }
     },
     {
-     "id": "ci0259",
+     "id": "ci0265",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5614,7 +6609,7 @@
      }
     },
     {
-     "id": "ci0260",
+     "id": "ci0266",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -5635,7 +6630,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0261",
+     "id": "ci0267",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5655,7 +6650,7 @@
      "style": {}
     },
     {
-     "id": "ci0262",
+     "id": "ci0268",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5677,7 +6672,7 @@
      }
     },
     {
-     "id": "ci0263",
+     "id": "ci0269",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5699,7 +6694,7 @@
      }
     },
     {
-     "id": "ci0264",
+     "id": "ci0270",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5721,7 +6716,7 @@
      }
     },
     {
-     "id": "ci0265",
+     "id": "ci0271",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -5742,7 +6737,7 @@
      "delay": 0.2
     },
     {
-     "id": "ci0266",
+     "id": "ci0272",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5762,7 +6757,7 @@
      "style": {}
     },
     {
-     "id": "ci0267",
+     "id": "ci0273",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5784,7 +6779,7 @@
      }
     },
     {
-     "id": "ci0268",
+     "id": "ci0274",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5806,7 +6801,7 @@
      }
     },
     {
-     "id": "ci0269",
+     "id": "ci0275",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5828,7 +6823,7 @@
      }
     },
     {
-     "id": "ci0270",
+     "id": "ci0276",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -5849,7 +6844,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0271",
+     "id": "ci0277",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -5870,7 +6865,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0272",
+     "id": "ci0278",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5890,7 +6885,7 @@
      "style": {}
     },
     {
-     "id": "ci0273",
+     "id": "ci0279",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5912,7 +6907,7 @@
      }
     },
     {
-     "id": "ci0274",
+     "id": "ci0280",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5934,7 +6929,7 @@
      }
     },
     {
-     "id": "ci0275",
+     "id": "ci0281",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5956,7 +6951,7 @@
      }
     },
     {
-     "id": "ci0276",
+     "id": "ci0282",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -5977,7 +6972,7 @@
      "delay": 0.28
     },
     {
-     "id": "ci0277",
+     "id": "ci0283",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -5997,7 +6992,7 @@
      "style": {}
     },
     {
-     "id": "ci0278",
+     "id": "ci0284",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -6019,7 +7014,7 @@
      }
     },
     {
-     "id": "ci0279",
+     "id": "ci0285",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -6041,7 +7036,7 @@
      }
     },
     {
-     "id": "ci0280",
+     "id": "ci0286",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -6063,7 +7058,7 @@
      }
     },
     {
-     "id": "ci0281",
+     "id": "ci0287",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -6084,7 +7079,7 @@
      "delay": 0.32
     },
     {
-     "id": "ci0282",
+     "id": "ci0288",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -6105,7 +7100,7 @@
      "delay": 0.32
     },
     {
-     "id": "ci0283",
+     "id": "ci0289",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -6125,7 +7120,7 @@
      "style": {}
     },
     {
-     "id": "ci0284",
+     "id": "ci0290",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -6147,7 +7142,7 @@
      }
     },
     {
-     "id": "ci0285",
+     "id": "ci0291",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -6169,7 +7164,7 @@
      }
     },
     {
-     "id": "ci0286",
+     "id": "ci0292",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -6191,7 +7186,7 @@
      }
     },
     {
-     "id": "ci0287",
+     "id": "ci0293",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -6212,7 +7207,7 @@
      "delay": 0.36
     },
     {
-     "id": "ci0288",
+     "id": "ci0294",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -6233,7 +7228,7 @@
      "delay": 0.36
     },
     {
-     "id": "ci0289",
+     "id": "ci0295",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -6254,7 +7249,7 @@
      "delay": 0.36
     },
     {
-     "id": "ci0290",
+     "id": "ci0296",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -6275,7 +7270,7 @@
      "delay": 0.36
     },
     {
-     "id": "ci0291",
+     "id": "ci0297",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -6297,15 +7292,35 @@
      }
     },
     {
-     "id": "ci0675",
+     "id": "ci0723",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1640,
+     "x": 1616,
      "y": 48,
-     "w": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0724",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1662,
+     "y": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#B42318",
@@ -6317,15 +7332,15 @@
      "style": {}
     },
     {
-     "id": "ci0676",
+     "id": "ci0725",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1696,
+     "x": 1708,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -6337,15 +7352,15 @@
      "style": {}
     },
     {
-     "id": "ci0677",
+     "id": "ci0726",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1752,
+     "x": 1754,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -6357,13 +7372,13 @@
      "style": {}
     },
     {
-     "id": "ci0678",
+     "id": "ci0727",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 1180,
+     "x": 1156,
      "y": 34,
      "w": 440,
      "h": 32,
@@ -6390,7 +7405,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0653",
+     "id": "ci0689",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -6406,7 +7421,7 @@
      "shadow": false
     },
     {
-     "id": "ci0327",
+     "id": "ci0333",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -6428,7 +7443,7 @@
      }
     },
     {
-     "id": "ci0325",
+     "id": "ci0331",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -6450,7 +7465,7 @@
      }
     },
     {
-     "id": "ci0328",
+     "id": "ci0334",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -6472,7 +7487,7 @@
      }
     },
     {
-     "id": "ci0683",
+     "id": "ci0733",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -6493,7 +7508,7 @@
      "enter": true
     },
     {
-     "id": "ci0329",
+     "id": "ci0335",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -6510,7 +7525,7 @@
      "enter": true
     },
     {
-     "id": "ci0330",
+     "id": "ci0336",
      "step": 0,
      "anim": "count",
      "rotate": 0,
@@ -6533,7 +7548,7 @@
      "enter": true
     },
     {
-     "id": "ci0331",
+     "id": "ci0337",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -6555,7 +7570,7 @@
      }
     },
     {
-     "id": "ci0332",
+     "id": "ci0338",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -6575,7 +7590,7 @@
      "style": {}
     },
     {
-     "id": "ci0333",
+     "id": "ci0339",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -6596,7 +7611,7 @@
      "role": "text"
     },
     {
-     "id": "ci0335",
+     "id": "ci0341",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -6620,7 +7635,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0336",
+     "id": "ci0342",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -6644,7 +7659,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0337",
+     "id": "ci0343",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -6668,7 +7683,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0338",
+     "id": "ci0344",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -6692,7 +7707,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0339",
+     "id": "ci0345",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -6713,7 +7728,7 @@
      "role": "text"
     },
     {
-     "id": "ci0341",
+     "id": "ci0347",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -6737,7 +7752,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0342",
+     "id": "ci0348",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -6761,7 +7776,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0343",
+     "id": "ci0349",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -6785,7 +7800,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0344",
+     "id": "ci0350",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -6809,7 +7824,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0345",
+     "id": "ci0351",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -6830,7 +7845,7 @@
      "role": "text"
     },
     {
-     "id": "ci0347",
+     "id": "ci0353",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -6854,7 +7869,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0348",
+     "id": "ci0354",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -6878,7 +7893,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0349",
+     "id": "ci0355",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -6902,7 +7917,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0350",
+     "id": "ci0356",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -6926,7 +7941,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0351",
+     "id": "ci0357",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -6946,7 +7961,7 @@
      "style": {}
     },
     {
-     "id": "ci0352",
+     "id": "ci0358",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -6968,15 +7983,35 @@
      }
     },
     {
-     "id": "ci0679",
+     "id": "ci0728",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1640,
+     "x": 1616,
      "y": 48,
-     "w": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0729",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1662,
+     "y": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#B42318",
@@ -6988,15 +8023,15 @@
      "style": {}
     },
     {
-     "id": "ci0680",
+     "id": "ci0730",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1696,
+     "x": 1708,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -7008,15 +8043,15 @@
      "style": {}
     },
     {
-     "id": "ci0681",
+     "id": "ci0731",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1752,
+     "x": 1754,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -7028,13 +8063,13 @@
      "style": {}
     },
     {
-     "id": "ci0682",
+     "id": "ci0732",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 1180,
+     "x": 1156,
      "y": 34,
      "w": 440,
      "h": 32,
@@ -7061,7 +8096,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0654",
+     "id": "ci0690",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7077,7 +8112,7 @@
      "shadow": false
     },
     {
-     "id": "ci0355",
+     "id": "ci0361",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -7099,7 +8134,7 @@
      }
     },
     {
-     "id": "ci0353",
+     "id": "ci0359",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -7121,7 +8156,7 @@
      }
     },
     {
-     "id": "ci0356",
+     "id": "ci0362",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -7143,7 +8178,7 @@
      }
     },
     {
-     "id": "ci0688",
+     "id": "ci0739",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -7164,7 +8199,7 @@
      "enter": true
     },
     {
-     "id": "ci0357",
+     "id": "ci0363",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -7181,7 +8216,7 @@
      "enter": true
     },
     {
-     "id": "ci0358",
+     "id": "ci0364",
      "step": 0,
      "anim": "count",
      "rotate": 0,
@@ -7204,7 +8239,7 @@
      "enter": true
     },
     {
-     "id": "ci0359",
+     "id": "ci0365",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -7226,7 +8261,7 @@
      }
     },
     {
-     "id": "ci0360",
+     "id": "ci0366",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -7246,7 +8281,7 @@
      "style": {}
     },
     {
-     "id": "ci0361",
+     "id": "ci0367",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7267,7 +8302,7 @@
      "role": "text"
     },
     {
-     "id": "ci0363",
+     "id": "ci0369",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7291,7 +8326,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0364",
+     "id": "ci0370",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7315,7 +8350,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0365",
+     "id": "ci0371",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7339,7 +8374,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0366",
+     "id": "ci0372",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7363,7 +8398,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0367",
+     "id": "ci0373",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7384,7 +8419,7 @@
      "role": "text"
     },
     {
-     "id": "ci0369",
+     "id": "ci0375",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7408,7 +8443,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0370",
+     "id": "ci0376",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7432,7 +8467,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0371",
+     "id": "ci0377",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7456,7 +8491,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0372",
+     "id": "ci0378",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7480,7 +8515,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0373",
+     "id": "ci0379",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7501,7 +8536,7 @@
      "role": "text"
     },
     {
-     "id": "ci0375",
+     "id": "ci0381",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7525,7 +8560,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0376",
+     "id": "ci0382",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7549,7 +8584,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0377",
+     "id": "ci0383",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7573,7 +8608,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0378",
+     "id": "ci0384",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7597,7 +8632,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0379",
+     "id": "ci0385",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -7617,7 +8652,7 @@
      "style": {}
     },
     {
-     "id": "ci0380",
+     "id": "ci0386",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -7639,15 +8674,35 @@
      }
     },
     {
-     "id": "ci0684",
+     "id": "ci0734",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1640,
+     "x": 1616,
      "y": 48,
-     "w": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0735",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1662,
+     "y": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#B42318",
@@ -7659,15 +8714,15 @@
      "style": {}
     },
     {
-     "id": "ci0685",
+     "id": "ci0736",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1696,
+     "x": 1708,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -7679,15 +8734,15 @@
      "style": {}
     },
     {
-     "id": "ci0686",
+     "id": "ci0737",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1752,
+     "x": 1754,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -7699,13 +8754,13 @@
      "style": {}
     },
     {
-     "id": "ci0687",
+     "id": "ci0738",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 1180,
+     "x": 1156,
      "y": 34,
      "w": 440,
      "h": 32,
@@ -7732,7 +8787,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0655",
+     "id": "ci0691",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7748,7 +8803,7 @@
      "shadow": false
     },
     {
-     "id": "ci0383",
+     "id": "ci0389",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -7770,7 +8825,7 @@
      }
     },
     {
-     "id": "ci0381",
+     "id": "ci0387",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -7792,7 +8847,7 @@
      }
     },
     {
-     "id": "ci0384",
+     "id": "ci0390",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -7814,7 +8869,7 @@
      }
     },
     {
-     "id": "ci0693",
+     "id": "ci0745",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -7835,7 +8890,7 @@
      "enter": true
     },
     {
-     "id": "ci0385",
+     "id": "ci0391",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -7852,7 +8907,7 @@
      "enter": true
     },
     {
-     "id": "ci0386",
+     "id": "ci0392",
      "step": 0,
      "anim": "count",
      "rotate": 0,
@@ -7875,7 +8930,7 @@
      "enter": true
     },
     {
-     "id": "ci0387",
+     "id": "ci0393",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -7897,7 +8952,7 @@
      }
     },
     {
-     "id": "ci0388",
+     "id": "ci0394",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -7917,7 +8972,7 @@
      "style": {}
     },
     {
-     "id": "ci0389",
+     "id": "ci0395",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7938,7 +8993,7 @@
      "role": "text"
     },
     {
-     "id": "ci0391",
+     "id": "ci0397",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7962,7 +9017,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0392",
+     "id": "ci0398",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -7986,7 +9041,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0393",
+     "id": "ci0399",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8010,7 +9065,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0394",
+     "id": "ci0400",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8034,7 +9089,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0395",
+     "id": "ci0401",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8055,7 +9110,7 @@
      "role": "text"
     },
     {
-     "id": "ci0397",
+     "id": "ci0403",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8079,7 +9134,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0398",
+     "id": "ci0404",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8103,7 +9158,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0399",
+     "id": "ci0405",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8127,7 +9182,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0400",
+     "id": "ci0406",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8151,7 +9206,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0401",
+     "id": "ci0407",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8172,7 +9227,7 @@
      "role": "text"
     },
     {
-     "id": "ci0403",
+     "id": "ci0409",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8196,7 +9251,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0404",
+     "id": "ci0410",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8220,7 +9275,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0405",
+     "id": "ci0411",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8244,7 +9299,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0406",
+     "id": "ci0412",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8268,7 +9323,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0407",
+     "id": "ci0413",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -8288,7 +9343,7 @@
      "style": {}
     },
     {
-     "id": "ci0408",
+     "id": "ci0414",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -8310,15 +9365,35 @@
      }
     },
     {
-     "id": "ci0689",
+     "id": "ci0740",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1640,
+     "x": 1616,
      "y": 48,
-     "w": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0741",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1662,
+     "y": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#B42318",
@@ -8330,15 +9405,15 @@
      "style": {}
     },
     {
-     "id": "ci0690",
+     "id": "ci0742",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1696,
+     "x": 1708,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -8350,15 +9425,15 @@
      "style": {}
     },
     {
-     "id": "ci0691",
+     "id": "ci0743",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1752,
+     "x": 1754,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -8370,13 +9445,13 @@
      "style": {}
     },
     {
-     "id": "ci0692",
+     "id": "ci0744",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 1180,
+     "x": 1156,
      "y": 34,
      "w": 440,
      "h": 32,
@@ -8403,7 +9478,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0656",
+     "id": "ci0692",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8419,7 +9494,7 @@
      "shadow": false
     },
     {
-     "id": "ci0411",
+     "id": "ci0417",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -8441,7 +9516,7 @@
      }
     },
     {
-     "id": "ci0409",
+     "id": "ci0415",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -8463,7 +9538,7 @@
      }
     },
     {
-     "id": "ci0412",
+     "id": "ci0418",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -8485,7 +9560,7 @@
      }
     },
     {
-     "id": "ci0698",
+     "id": "ci0751",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -8506,7 +9581,7 @@
      "enter": true
     },
     {
-     "id": "ci0413",
+     "id": "ci0419",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -8523,7 +9598,7 @@
      "enter": true
     },
     {
-     "id": "ci0414",
+     "id": "ci0420",
      "step": 0,
      "anim": "count",
      "rotate": 0,
@@ -8546,7 +9621,7 @@
      "enter": true
     },
     {
-     "id": "ci0415",
+     "id": "ci0421",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -8568,7 +9643,7 @@
      }
     },
     {
-     "id": "ci0416",
+     "id": "ci0422",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -8588,7 +9663,7 @@
      "style": {}
     },
     {
-     "id": "ci0417",
+     "id": "ci0423",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8609,7 +9684,7 @@
      "role": "text"
     },
     {
-     "id": "ci0419",
+     "id": "ci0425",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8633,7 +9708,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0420",
+     "id": "ci0426",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8657,7 +9732,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0421",
+     "id": "ci0427",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8681,7 +9756,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0422",
+     "id": "ci0428",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8705,7 +9780,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0423",
+     "id": "ci0429",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8726,7 +9801,7 @@
      "role": "text"
     },
     {
-     "id": "ci0425",
+     "id": "ci0431",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8750,7 +9825,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0426",
+     "id": "ci0432",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8774,7 +9849,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0427",
+     "id": "ci0433",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8798,7 +9873,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0428",
+     "id": "ci0434",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8822,7 +9897,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0429",
+     "id": "ci0435",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8843,7 +9918,7 @@
      "role": "text"
     },
     {
-     "id": "ci0431",
+     "id": "ci0437",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8867,7 +9942,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0432",
+     "id": "ci0438",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8891,7 +9966,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0433",
+     "id": "ci0439",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8915,7 +9990,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0434",
+     "id": "ci0440",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -8939,7 +10014,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0435",
+     "id": "ci0441",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -8959,7 +10034,7 @@
      "style": {}
     },
     {
-     "id": "ci0436",
+     "id": "ci0442",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -8981,15 +10056,35 @@
      }
     },
     {
-     "id": "ci0694",
+     "id": "ci0746",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1640,
+     "x": 1616,
      "y": 48,
-     "w": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0747",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1662,
+     "y": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#B42318",
@@ -9001,15 +10096,15 @@
      "style": {}
     },
     {
-     "id": "ci0695",
+     "id": "ci0748",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1696,
+     "x": 1708,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -9021,15 +10116,15 @@
      "style": {}
     },
     {
-     "id": "ci0696",
+     "id": "ci0749",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1752,
+     "x": 1754,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -9041,13 +10136,13 @@
      "style": {}
     },
     {
-     "id": "ci0697",
+     "id": "ci0750",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 1180,
+     "x": 1156,
      "y": 34,
      "w": 440,
      "h": 32,
@@ -9074,7 +10169,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0657",
+     "id": "ci0693",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -9090,7 +10185,7 @@
      "shadow": false
     },
     {
-     "id": "ci0439",
+     "id": "ci0445",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -9112,7 +10207,7 @@
      }
     },
     {
-     "id": "ci0437",
+     "id": "ci0443",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -9134,7 +10229,7 @@
      }
     },
     {
-     "id": "ci0440",
+     "id": "ci0446",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -9156,7 +10251,7 @@
      }
     },
     {
-     "id": "ci0703",
+     "id": "ci0757",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -9177,7 +10272,7 @@
      "enter": true
     },
     {
-     "id": "ci0441",
+     "id": "ci0447",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -9194,7 +10289,7 @@
      "enter": true
     },
     {
-     "id": "ci0442",
+     "id": "ci0448",
      "step": 0,
      "anim": "count",
      "rotate": 0,
@@ -9217,7 +10312,7 @@
      "enter": true
     },
     {
-     "id": "ci0443",
+     "id": "ci0449",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -9239,7 +10334,7 @@
      }
     },
     {
-     "id": "ci0444",
+     "id": "ci0450",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -9259,7 +10354,7 @@
      "style": {}
     },
     {
-     "id": "ci0445",
+     "id": "ci0451",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9280,7 +10375,7 @@
      "role": "text"
     },
     {
-     "id": "ci0447",
+     "id": "ci0453",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9304,7 +10399,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0448",
+     "id": "ci0454",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9328,7 +10423,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0449",
+     "id": "ci0455",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9352,7 +10447,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0450",
+     "id": "ci0456",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9376,7 +10471,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0451",
+     "id": "ci0457",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9397,7 +10492,7 @@
      "role": "text"
     },
     {
-     "id": "ci0453",
+     "id": "ci0459",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9421,7 +10516,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0454",
+     "id": "ci0460",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9445,7 +10540,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0455",
+     "id": "ci0461",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9469,7 +10564,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0456",
+     "id": "ci0462",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9493,7 +10588,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0457",
+     "id": "ci0463",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9514,7 +10609,7 @@
      "role": "text"
     },
     {
-     "id": "ci0459",
+     "id": "ci0465",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9538,7 +10633,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0460",
+     "id": "ci0466",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9562,7 +10657,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0461",
+     "id": "ci0467",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9586,7 +10681,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0462",
+     "id": "ci0468",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9610,7 +10705,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0463",
+     "id": "ci0469",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9631,7 +10726,7 @@
      "role": "text"
     },
     {
-     "id": "ci0465",
+     "id": "ci0471",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9655,7 +10750,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0466",
+     "id": "ci0472",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9679,7 +10774,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0467",
+     "id": "ci0473",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9703,7 +10798,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0468",
+     "id": "ci0474",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -9727,7 +10822,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0469",
+     "id": "ci0475",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -9747,7 +10842,7 @@
      "style": {}
     },
     {
-     "id": "ci0470",
+     "id": "ci0476",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -9769,15 +10864,35 @@
      }
     },
     {
-     "id": "ci0699",
+     "id": "ci0752",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1640,
+     "x": 1616,
      "y": 48,
-     "w": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0753",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1662,
+     "y": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#B42318",
@@ -9789,15 +10904,15 @@
      "style": {}
     },
     {
-     "id": "ci0700",
+     "id": "ci0754",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1696,
+     "x": 1708,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -9809,15 +10924,15 @@
      "style": {}
     },
     {
-     "id": "ci0701",
+     "id": "ci0755",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1752,
+     "x": 1754,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -9829,13 +10944,13 @@
      "style": {}
     },
     {
-     "id": "ci0702",
+     "id": "ci0756",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 1180,
+     "x": 1156,
      "y": 34,
      "w": 440,
      "h": 32,
@@ -9862,7 +10977,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0658",
+     "id": "ci0694",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -9878,7 +10993,7 @@
      "shadow": false
     },
     {
-     "id": "ci0473",
+     "id": "ci0479",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -9900,7 +11015,7 @@
      }
     },
     {
-     "id": "ci0471",
+     "id": "ci0477",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -9922,7 +11037,7 @@
      }
     },
     {
-     "id": "ci0474",
+     "id": "ci0480",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -9944,7 +11059,7 @@
      }
     },
     {
-     "id": "ci0708",
+     "id": "ci0763",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -9965,7 +11080,7 @@
      "enter": true
     },
     {
-     "id": "ci0475",
+     "id": "ci0481",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -9982,7 +11097,7 @@
      "enter": true
     },
     {
-     "id": "ci0476",
+     "id": "ci0482",
      "step": 0,
      "anim": "count",
      "rotate": 0,
@@ -10005,7 +11120,7 @@
      "enter": true
     },
     {
-     "id": "ci0477",
+     "id": "ci0483",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10027,7 +11142,7 @@
      }
     },
     {
-     "id": "ci0478",
+     "id": "ci0484",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10047,7 +11162,7 @@
      "style": {}
     },
     {
-     "id": "ci0479",
+     "id": "ci0485",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10068,7 +11183,7 @@
      "role": "text"
     },
     {
-     "id": "ci0481",
+     "id": "ci0487",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10092,7 +11207,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0482",
+     "id": "ci0488",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10116,7 +11231,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0483",
+     "id": "ci0489",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10140,7 +11255,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0484",
+     "id": "ci0490",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10164,7 +11279,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0485",
+     "id": "ci0491",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10185,7 +11300,7 @@
      "role": "text"
     },
     {
-     "id": "ci0487",
+     "id": "ci0493",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10209,7 +11324,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0488",
+     "id": "ci0494",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10233,7 +11348,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0489",
+     "id": "ci0495",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10257,7 +11372,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0490",
+     "id": "ci0496",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10281,7 +11396,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0491",
+     "id": "ci0497",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -10301,7 +11416,7 @@
      "style": {}
     },
     {
-     "id": "ci0492",
+     "id": "ci0498",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -10323,15 +11438,35 @@
      }
     },
     {
-     "id": "ci0704",
+     "id": "ci0758",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1640,
+     "x": 1616,
      "y": 48,
-     "w": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0759",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1662,
+     "y": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#B42318",
@@ -10343,15 +11478,15 @@
      "style": {}
     },
     {
-     "id": "ci0705",
+     "id": "ci0760",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1696,
+     "x": 1708,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -10363,15 +11498,15 @@
      "style": {}
     },
     {
-     "id": "ci0706",
+     "id": "ci0761",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1752,
+     "x": 1754,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -10383,13 +11518,13 @@
      "style": {}
     },
     {
-     "id": "ci0707",
+     "id": "ci0762",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 1180,
+     "x": 1156,
      "y": 34,
      "w": 440,
      "h": 32,
@@ -10408,7 +11543,7 @@
   },
   {
    "id": "ci-questions",
-   "notes": "제1부의 결론입니다. 사례에서 뽑은 질문 다섯 개를 현장에서 스스로 묻습니다. 이 질문을 들고 제2부로 갑니다.",
+   "notes": "제2부의 결론입니다. 사례에서 뽑은 질문 다섯 개를 현장에서 스스로 묻습니다. 이 질문을 들고 제3부로 갑니다.",
    "bg": {
     "color": "#F1F3F7"
    },
@@ -10416,7 +11551,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0659",
+     "id": "ci0695",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -10432,7 +11567,7 @@
      "shadow": false
     },
     {
-     "id": "ci0493",
+     "id": "ci0499",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10454,7 +11589,7 @@
      }
     },
     {
-     "id": "ci0495",
+     "id": "ci0501",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10475,7 +11610,7 @@
      "role": "text"
     },
     {
-     "id": "ci0497",
+     "id": "ci0503",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10499,7 +11634,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0498",
+     "id": "ci0504",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10523,7 +11658,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0499",
+     "id": "ci0505",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10544,7 +11679,7 @@
      "role": "text"
     },
     {
-     "id": "ci0501",
+     "id": "ci0507",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10568,7 +11703,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0502",
+     "id": "ci0508",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10592,7 +11727,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0503",
+     "id": "ci0509",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10613,7 +11748,7 @@
      "role": "text"
     },
     {
-     "id": "ci0505",
+     "id": "ci0511",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10637,7 +11772,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0506",
+     "id": "ci0512",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10661,7 +11796,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0507",
+     "id": "ci0513",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10682,7 +11817,7 @@
      "role": "text"
     },
     {
-     "id": "ci0509",
+     "id": "ci0515",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10706,7 +11841,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0510",
+     "id": "ci0516",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10730,7 +11865,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0511",
+     "id": "ci0517",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10751,7 +11886,7 @@
      "role": "text"
     },
     {
-     "id": "ci0513",
+     "id": "ci0519",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10775,7 +11910,7 @@
      "delay": 0.32
     },
     {
-     "id": "ci0514",
+     "id": "ci0520",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10799,15 +11934,35 @@
      "delay": 0.32
     },
     {
-     "id": "ci0709",
+     "id": "ci0764",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1640,
+     "x": 1616,
      "y": 48,
-     "w": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0765",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1662,
+     "y": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#B42318",
@@ -10819,15 +11974,15 @@
      "style": {}
     },
     {
-     "id": "ci0710",
+     "id": "ci0766",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1696,
+     "x": 1708,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -10839,15 +11994,15 @@
      "style": {}
     },
     {
-     "id": "ci0711",
+     "id": "ci0767",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1752,
+     "x": 1754,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -10859,13 +12014,13 @@
      "style": {}
     },
     {
-     "id": "ci0712",
+     "id": "ci0768",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 1180,
+     "x": 1156,
      "y": 34,
      "w": 440,
      "h": 32,
@@ -10892,7 +12047,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0660",
+     "id": "ci0696",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -10908,7 +12063,7 @@
      "shadow": false
     },
     {
-     "id": "ci0515",
+     "id": "ci0521",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10930,7 +12085,7 @@
      }
     },
     {
-     "id": "ci0516",
+     "id": "ci0522",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -10953,7 +12108,7 @@
      "enter": true
     },
     {
-     "id": "ci0517",
+     "id": "ci0523",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10973,7 +12128,7 @@
      "style": {}
     },
     {
-     "id": "ci0518",
+     "id": "ci0524",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -10998,7 +12153,7 @@
   },
   {
    "id": "ci-p2",
-   "notes": "제2부. 출처는 인천소방본부 「화재와 인천」 2025, 2026년판입니다.",
+   "notes": "제3부. 출처는 인천소방본부 「화재와 인천」 2025, 2026년판입니다.",
    "bg": {
     "color": "#F1F3F7"
    },
@@ -11006,7 +12161,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0519",
+     "id": "ci0525",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11017,7 +12172,7 @@
      "w": 640,
      "h": 290,
      "role": "text",
-     "html": "<span style=\"color:#1F4E99\">2</span>",
+     "html": "<span style=\"color:#1F4E99\">3</span>",
      "style": {
       "fontSize": 240,
       "color": "#1F4E99",
@@ -11029,7 +12184,7 @@
      "enter": true
     },
     {
-     "id": "ci0520",
+     "id": "ci0526",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11040,7 +12195,7 @@
      "w": 640,
      "h": 56,
      "role": "text",
-     "html": "제2부 인천 화재 통계",
+     "html": "제3부 인천 화재 통계",
      "style": {
       "fontSize": 36,
       "color": "$muted",
@@ -11051,7 +12206,7 @@
      }
     },
     {
-     "id": "ci0521",
+     "id": "ci0527",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -11075,7 +12230,7 @@
      "delay": 0.15
     },
     {
-     "id": "ci0522",
+     "id": "ci0528",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11097,7 +12252,7 @@
      }
     },
     {
-     "id": "ci0523",
+     "id": "ci0529",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11117,7 +12272,7 @@
      "style": {}
     },
     {
-     "id": "ci0713",
+     "id": "ci0769",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11138,7 +12293,7 @@
      "enter": true
     },
     {
-     "id": "ci0524",
+     "id": "ci0530",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11167,7 +12322,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0661",
+     "id": "ci0697",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -11183,7 +12338,7 @@
      "shadow": false
     },
     {
-     "id": "ci0526",
+     "id": "ci0532",
      "step": 0,
      "anim": "count",
      "rotate": 0,
@@ -11206,7 +12361,7 @@
      "enter": true
     },
     {
-     "id": "ci0527",
+     "id": "ci0533",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11228,7 +12383,7 @@
      }
     },
     {
-     "id": "ci0528",
+     "id": "ci0534",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11250,7 +12405,7 @@
      }
     },
     {
-     "id": "ci0529",
+     "id": "ci0535",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11272,7 +12427,7 @@
      }
     },
     {
-     "id": "ci0530",
+     "id": "ci0536",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11294,15 +12449,15 @@
      }
     },
     {
-     "id": "ci0714",
+     "id": "ci0770",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1640,
+     "x": 1616,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#9AA6B8",
@@ -11314,15 +12469,35 @@
      "style": {}
     },
     {
-     "id": "ci0715",
+     "id": "ci0771",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1696,
+     "x": 1662,
      "y": 48,
-     "w": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0772",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1708,
+     "y": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#1F4E99",
@@ -11334,15 +12509,15 @@
      "style": {}
     },
     {
-     "id": "ci0716",
+     "id": "ci0773",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1752,
+     "x": 1754,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -11354,13 +12529,13 @@
      "style": {}
     },
     {
-     "id": "ci0717",
+     "id": "ci0774",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 1180,
+     "x": 1156,
      "y": 34,
      "w": 440,
      "h": 32,
@@ -11387,7 +12562,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0531",
+     "id": "ci0537",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11409,7 +12584,7 @@
      }
     },
     {
-     "id": "ci0533",
+     "id": "ci0539",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11431,7 +12606,7 @@
      }
     },
     {
-     "id": "ci0534",
+     "id": "ci0540",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11447,7 +12622,7 @@
      "shadow": false
     },
     {
-     "id": "ci0535",
+     "id": "ci0541",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11464,7 +12639,7 @@
      "po": true
     },
     {
-     "id": "ci0536",
+     "id": "ci0542",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11489,7 +12664,7 @@
      }
     },
     {
-     "id": "ci0537",
+     "id": "ci0543",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11511,15 +12686,15 @@
      }
     },
     {
-     "id": "ci0718",
+     "id": "ci0775",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1640,
+     "x": 1616,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#9AA6B8",
@@ -11531,15 +12706,35 @@
      "style": {}
     },
     {
-     "id": "ci0719",
+     "id": "ci0776",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1696,
+     "x": 1662,
      "y": 48,
-     "w": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0777",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1708,
+     "y": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#1F4E99",
@@ -11551,15 +12746,15 @@
      "style": {}
     },
     {
-     "id": "ci0720",
+     "id": "ci0778",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1752,
+     "x": 1754,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -11571,13 +12766,13 @@
      "style": {}
     },
     {
-     "id": "ci0721",
+     "id": "ci0779",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 1180,
+     "x": 1156,
      "y": 34,
      "w": 440,
      "h": 32,
@@ -11604,7 +12799,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0538",
+     "id": "ci0544",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11626,7 +12821,7 @@
      }
     },
     {
-     "id": "ci0540",
+     "id": "ci0546",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11648,7 +12843,7 @@
      }
     },
     {
-     "id": "ci0541",
+     "id": "ci0547",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11664,7 +12859,7 @@
      "shadow": false
     },
     {
-     "id": "ci0542",
+     "id": "ci0548",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11681,7 +12876,7 @@
      "po": true
     },
     {
-     "id": "ci0543",
+     "id": "ci0549",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11706,7 +12901,7 @@
      }
     },
     {
-     "id": "ci0544",
+     "id": "ci0550",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11728,15 +12923,15 @@
      }
     },
     {
-     "id": "ci0722",
+     "id": "ci0780",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1640,
+     "x": 1616,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#9AA6B8",
@@ -11748,15 +12943,35 @@
      "style": {}
     },
     {
-     "id": "ci0723",
+     "id": "ci0781",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1696,
+     "x": 1662,
      "y": 48,
-     "w": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0782",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1708,
+     "y": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#1F4E99",
@@ -11768,15 +12983,15 @@
      "style": {}
     },
     {
-     "id": "ci0724",
+     "id": "ci0783",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1752,
+     "x": 1754,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -11788,13 +13003,13 @@
      "style": {}
     },
     {
-     "id": "ci0725",
+     "id": "ci0784",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 1180,
+     "x": 1156,
      "y": 34,
      "w": 440,
      "h": 32,
@@ -11821,7 +13036,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0545",
+     "id": "ci0551",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11843,7 +13058,7 @@
      }
     },
     {
-     "id": "ci0547",
+     "id": "ci0553",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11865,7 +13080,7 @@
      }
     },
     {
-     "id": "ci0548",
+     "id": "ci0554",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11881,7 +13096,7 @@
      "shadow": false
     },
     {
-     "id": "ci0549",
+     "id": "ci0555",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11898,7 +13113,7 @@
      "po": true
     },
     {
-     "id": "ci0550",
+     "id": "ci0556",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -11923,7 +13138,7 @@
      }
     },
     {
-     "id": "ci0551",
+     "id": "ci0557",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11945,15 +13160,15 @@
      }
     },
     {
-     "id": "ci0726",
+     "id": "ci0785",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1640,
+     "x": 1616,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#9AA6B8",
@@ -11965,15 +13180,35 @@
      "style": {}
     },
     {
-     "id": "ci0727",
+     "id": "ci0786",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1696,
+     "x": 1662,
      "y": 48,
-     "w": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0787",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1708,
+     "y": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#1F4E99",
@@ -11985,15 +13220,15 @@
      "style": {}
     },
     {
-     "id": "ci0728",
+     "id": "ci0788",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1752,
+     "x": 1754,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -12005,13 +13240,13 @@
      "style": {}
     },
     {
-     "id": "ci0729",
+     "id": "ci0789",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 1180,
+     "x": 1156,
      "y": 34,
      "w": 440,
      "h": 32,
@@ -12038,7 +13273,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0552",
+     "id": "ci0558",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12060,7 +13295,7 @@
      }
     },
     {
-     "id": "ci0554",
+     "id": "ci0560",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12082,7 +13317,7 @@
      }
     },
     {
-     "id": "ci0555",
+     "id": "ci0561",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12098,7 +13333,7 @@
      "shadow": false
     },
     {
-     "id": "ci0556",
+     "id": "ci0562",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12115,7 +13350,7 @@
      "po": true
     },
     {
-     "id": "ci0557",
+     "id": "ci0563",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -12140,7 +13375,7 @@
      }
     },
     {
-     "id": "ci0558",
+     "id": "ci0564",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12162,15 +13397,15 @@
      }
     },
     {
-     "id": "ci0730",
+     "id": "ci0790",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1640,
+     "x": 1616,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#9AA6B8",
@@ -12182,15 +13417,35 @@
      "style": {}
     },
     {
-     "id": "ci0731",
+     "id": "ci0791",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1696,
+     "x": 1662,
      "y": 48,
-     "w": 48,
+     "w": 38,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#9AA6B8",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 3,
+     "shadow": false,
+     "html": "",
+     "style": {}
+    },
+    {
+     "id": "ci0792",
+     "step": 0,
+     "anim": "none",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "shape",
+     "x": 1708,
+     "y": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#1F4E99",
@@ -12202,15 +13457,15 @@
      "style": {}
     },
     {
-     "id": "ci0732",
+     "id": "ci0793",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "shape",
-     "x": 1752,
+     "x": 1754,
      "y": 48,
-     "w": 48,
+     "w": 38,
      "h": 6,
      "shape": "rect",
      "fill": "#D5DCE5",
@@ -12222,13 +13477,13 @@
      "style": {}
     },
     {
-     "id": "ci0733",
+     "id": "ci0794",
      "step": 0,
      "anim": "none",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 1180,
+     "x": 1156,
      "y": 34,
      "w": 440,
      "h": 32,
@@ -12247,7 +13502,7 @@
   },
   {
    "id": "ci-bridge2",
-   "notes": "다리 장입니다. 대형화재는 소방서 한 곳에 1년에 1건도 오지 않습니다(48 ÷ 63 = 0.76). 가장 많은 서해도 16건 ÷ 6년 = 2.7건입니다.\n클릭 1: 그래서 드문 현장은 경험만으로 배울 수 없다. 이것이 제3부의 첫 질문으로 이어집니다.",
+   "notes": "다리 장입니다. 대형화재는 소방서 한 곳에 1년에 1건도 오지 않습니다(48 ÷ 63 = 0.76). 가장 많은 서해도 16건 ÷ 6년 = 2.7건입니다.\n클릭 1: 그래서 드문 현장은 경험만으로 배울 수 없다. 이것이 제4부의 첫 질문으로 이어집니다.",
    "bg": {
     "color": "#F1F3F7"
    },
@@ -12255,7 +13510,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0662",
+     "id": "ci0698",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12271,7 +13526,7 @@
      "shadow": false
     },
     {
-     "id": "ci0559",
+     "id": "ci0565",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12293,7 +13548,7 @@
      }
     },
     {
-     "id": "ci0560",
+     "id": "ci0566",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12315,7 +13570,7 @@
      }
     },
     {
-     "id": "ci0561",
+     "id": "ci0567",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -12338,7 +13593,7 @@
      "enter": true
     },
     {
-     "id": "ci0562",
+     "id": "ci0568",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12360,7 +13615,7 @@
      }
     },
     {
-     "id": "ci0563",
+     "id": "ci0569",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12380,7 +13635,7 @@
      "style": {}
     },
     {
-     "id": "ci0564",
+     "id": "ci0570",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -12402,7 +13657,7 @@
      }
     },
     {
-     "id": "ci0565",
+     "id": "ci0571",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12427,7 +13682,7 @@
   },
   {
    "id": "ci-p3",
-   "notes": "제3부. 두 가지 질문에 답합니다. 왜 현장지휘 훈련이 필요한가, 현장에서 어떤 도움이 되는가.",
+   "notes": "제4부. 두 가지 질문에 답합니다. 왜 현장지휘 훈련이 필요한가, 현장에서 어떤 도움이 되는가.",
    "bg": {
     "color": "#F1F3F7"
    },
@@ -12435,7 +13690,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0566",
+     "id": "ci0572",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12446,7 +13701,7 @@
      "w": 640,
      "h": 290,
      "role": "text",
-     "html": "<span style=\"color:#0B6B62\">3</span>",
+     "html": "<span style=\"color:#0B6B62\">4</span>",
      "style": {
       "fontSize": 240,
       "color": "#0B6B62",
@@ -12458,7 +13713,7 @@
      "enter": true
     },
     {
-     "id": "ci0567",
+     "id": "ci0573",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12469,7 +13724,7 @@
      "w": 640,
      "h": 56,
      "role": "text",
-     "html": "제3부 현장지휘 훈련",
+     "html": "제4부 현장지휘 훈련",
      "style": {
       "fontSize": 36,
       "color": "$muted",
@@ -12480,7 +13735,7 @@
      }
     },
     {
-     "id": "ci0568",
+     "id": "ci0574",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -12504,7 +13759,7 @@
      "delay": 0.15
     },
     {
-     "id": "ci0569",
+     "id": "ci0575",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12526,7 +13781,7 @@
      }
     },
     {
-     "id": "ci0570",
+     "id": "ci0576",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12546,7 +13801,7 @@
      "style": {}
     },
     {
-     "id": "ci0734",
+     "id": "ci0795",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12567,7 +13822,7 @@
      "enter": true
     },
     {
-     "id": "ci0571",
+     "id": "ci0577",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12588,7 +13843,7 @@
   },
   {
    "id": "ci-why",
-   "notes": "첫 번째 질문의 답입니다. 그래프는 연구 경향을 나타낸 개념도로 실측값이 아닙니다.\n클릭 1: 상황 급변. 판단이 가장 필요할 때 판단 회로는 가장 약해집니다.\n클릭 2: 대형 화재는 드물어서(제2부의 0.76건) 실제 현장만으로는 대비할 패턴을 쌓을 수 없습니다.\n근거: Arnsten(2009), Kahneman과 Klein(2009).",
+   "notes": "첫 번째 질문의 답입니다. 그래프는 연구 경향을 나타낸 개념도로 실측값이 아닙니다.\n클릭 1: 상황 급변. 판단이 가장 필요할 때 판단 회로는 가장 약해집니다.\n클릭 2: 대형 화재는 드물어서(제3부의 0.76건) 실제 현장만으로는 대비할 패턴을 쌓을 수 없습니다.\n근거: Arnsten(2009), Kahneman과 Klein(2009).",
    "bg": {
     "color": "#F1F3F7"
    },
@@ -12596,7 +13851,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0663",
+     "id": "ci0699",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12612,7 +13867,7 @@
      "shadow": false
     },
     {
-     "id": "ci0572",
+     "id": "ci0578",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12634,7 +13889,7 @@
      }
     },
     {
-     "id": "ci0573",
+     "id": "ci0579",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12656,7 +13911,7 @@
      }
     },
     {
-     "id": "ci0574",
+     "id": "ci0580",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12672,7 +13927,7 @@
      "shadow": false
     },
     {
-     "id": "ci0575",
+     "id": "ci0581",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12694,7 +13949,7 @@
      }
     },
     {
-     "id": "ci0576",
+     "id": "ci0582",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -12714,7 +13969,7 @@
      "style": {}
     },
     {
-     "id": "ci0577",
+     "id": "ci0583",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12736,7 +13991,7 @@
      }
     },
     {
-     "id": "ci0578",
+     "id": "ci0584",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12758,7 +14013,7 @@
      }
     },
     {
-     "id": "ci0579",
+     "id": "ci0585",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12780,7 +14035,7 @@
      }
     },
     {
-     "id": "ci0580",
+     "id": "ci0586",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12802,7 +14057,7 @@
      }
     },
     {
-     "id": "ci0581",
+     "id": "ci0587",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12824,7 +14079,7 @@
      }
     },
     {
-     "id": "ci0582",
+     "id": "ci0588",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12846,7 +14101,7 @@
      }
     },
     {
-     "id": "ci0583",
+     "id": "ci0589",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12866,7 +14121,7 @@
      "style": {}
     },
     {
-     "id": "ci0584",
+     "id": "ci0590",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12888,7 +14143,7 @@
      }
     },
     {
-     "id": "ci0585",
+     "id": "ci0591",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12908,7 +14163,7 @@
      "style": {}
     },
     {
-     "id": "ci0586",
+     "id": "ci0592",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12930,7 +14185,7 @@
      }
     },
     {
-     "id": "ci0587",
+     "id": "ci0593",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -12952,7 +14207,7 @@
      }
     },
     {
-     "id": "ci0588",
+     "id": "ci0594",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -12971,7 +14226,7 @@
      "role": "text"
     },
     {
-     "id": "ci0589",
+     "id": "ci0595",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -12993,7 +14248,7 @@
      }
     },
     {
-     "id": "ci0590",
+     "id": "ci0596",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13015,7 +14270,7 @@
      }
     },
     {
-     "id": "ci0591",
+     "id": "ci0597",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13037,7 +14292,7 @@
      }
     },
     {
-     "id": "ci0592",
+     "id": "ci0598",
      "step": 2,
      "anim": "up",
      "rotate": 0,
@@ -13056,7 +14311,7 @@
      "role": "text"
     },
     {
-     "id": "ci0593",
+     "id": "ci0599",
      "step": 2,
      "anim": "up",
      "rotate": 0,
@@ -13078,7 +14333,7 @@
      }
     },
     {
-     "id": "ci0594",
+     "id": "ci0600",
      "step": 2,
      "anim": "up",
      "rotate": 0,
@@ -13100,7 +14355,7 @@
      }
     },
     {
-     "id": "ci0595",
+     "id": "ci0601",
      "step": 2,
      "anim": "up",
      "rotate": 0,
@@ -13122,7 +14377,7 @@
      }
     },
     {
-     "id": "ci0596",
+     "id": "ci0602",
      "step": 2,
      "anim": "up",
      "rotate": 0,
@@ -13142,7 +14397,7 @@
      "style": {}
     },
     {
-     "id": "ci0597",
+     "id": "ci0603",
      "step": 2,
      "anim": "up",
      "rotate": 0,
@@ -13164,7 +14419,7 @@
      }
     },
     {
-     "id": "ci0598",
+     "id": "ci0604",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -13189,7 +14444,7 @@
   },
   {
    "id": "ci-how",
-   "notes": "두 번째 질문의 답입니다. 숙련 지휘관은 대안을 비교하지 않고 상황을 알아봅니다. 반복한 절차는 스트레스에서도 자동으로 나옵니다. 예상이 깨질 때 알아차리는 힘은 디브리핑으로 길러집니다. 지휘판과 보좌는 작업기억을 대신해 줍니다.\n제1부와 잇기: 「최초 계획 고수」(제천, 부천 도장공장)는 상황 급변 줄, 「절차 · 장비 운용 미흡」은 핵심 절차 줄과 같은 문제입니다.\n클릭 1: 훈련 후 열 강조",
+   "notes": "두 번째 질문의 답입니다. 숙련 지휘관은 대안을 비교하지 않고 상황을 알아봅니다. 반복한 절차는 스트레스에서도 자동으로 나옵니다. 예상이 깨질 때 알아차리는 힘은 디브리핑으로 길러집니다. 지휘판과 보좌는 작업기억을 대신해 줍니다.\n제2부와 잇기: 「최초 계획 고수」(제천, 부천 도장공장)는 상황 급변 줄, 「절차 · 장비 운용 미흡」은 핵심 절차 줄과 같은 문제입니다.\n클릭 1: 훈련 후 열 강조",
    "bg": {
     "color": "#F1F3F7"
    },
@@ -13197,7 +14452,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0664",
+     "id": "ci0700",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -13213,7 +14468,7 @@
      "shadow": false
     },
     {
-     "id": "ci0599",
+     "id": "ci0605",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -13235,7 +14490,7 @@
      }
     },
     {
-     "id": "ci0600",
+     "id": "ci0606",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -13257,7 +14512,7 @@
      }
     },
     {
-     "id": "ci0601",
+     "id": "ci0607",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -13325,7 +14580,7 @@
      ]
     },
     {
-     "id": "ci0602",
+     "id": "ci0608",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -13345,7 +14600,7 @@
      "style": {}
     },
     {
-     "id": "ci0603",
+     "id": "ci0609",
      "step": 1,
      "anim": "fade",
      "rotate": 0,
@@ -13367,7 +14622,7 @@
      }
     },
     {
-     "id": "ci0604",
+     "id": "ci0610",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -13400,7 +14655,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0665",
+     "id": "ci0701",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -13416,7 +14671,7 @@
      "shadow": false
     },
     {
-     "id": "ci0605",
+     "id": "ci0611",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -13438,7 +14693,7 @@
      }
     },
     {
-     "id": "ci0606",
+     "id": "ci0612",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -13460,7 +14715,7 @@
      }
     },
     {
-     "id": "ci0607",
+     "id": "ci0613",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -13479,7 +14734,7 @@
      "role": "text"
     },
     {
-     "id": "ci0608",
+     "id": "ci0614",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -13501,7 +14756,7 @@
      }
     },
     {
-     "id": "ci0609",
+     "id": "ci0615",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -13523,7 +14778,7 @@
      }
     },
     {
-     "id": "ci0610",
+     "id": "ci0616",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -13542,7 +14797,7 @@
      "role": "text"
     },
     {
-     "id": "ci0611",
+     "id": "ci0617",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -13564,7 +14819,7 @@
      }
     },
     {
-     "id": "ci0612",
+     "id": "ci0618",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -13586,7 +14841,7 @@
      }
     },
     {
-     "id": "ci0613",
+     "id": "ci0619",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13607,7 +14862,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0614",
+     "id": "ci0620",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13630,7 +14885,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0615",
+     "id": "ci0621",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13653,7 +14908,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0616",
+     "id": "ci0622",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13676,7 +14931,7 @@
      "delay": 0.0
     },
     {
-     "id": "ci0617",
+     "id": "ci0623",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13697,7 +14952,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0618",
+     "id": "ci0624",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13720,7 +14975,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0619",
+     "id": "ci0625",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13743,7 +14998,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0620",
+     "id": "ci0626",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13766,7 +15021,7 @@
      "delay": 0.08
     },
     {
-     "id": "ci0621",
+     "id": "ci0627",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13787,7 +15042,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0622",
+     "id": "ci0628",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13810,7 +15065,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0623",
+     "id": "ci0629",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13833,7 +15088,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0624",
+     "id": "ci0630",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13856,7 +15111,7 @@
      "delay": 0.16
     },
     {
-     "id": "ci0625",
+     "id": "ci0631",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13877,7 +15132,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0626",
+     "id": "ci0632",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13900,7 +15155,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0627",
+     "id": "ci0633",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13923,7 +15178,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0628",
+     "id": "ci0634",
      "step": 1,
      "anim": "up",
      "rotate": 0,
@@ -13946,7 +15201,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci0629",
+     "id": "ci0635",
      "step": 2,
      "anim": "up",
      "rotate": 0,
@@ -13968,7 +15223,7 @@
      }
     },
     {
-     "id": "ci0630",
+     "id": "ci0636",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -13993,7 +15248,7 @@
   },
   {
    "id": "ci-close",
-   "notes": "세 부를 한 줄씩 다시 묶습니다.\n클릭 1: 세 부의 결론\n클릭 2: 과정 내내 반복할 질문, 그 순간 나라면.",
+   "notes": "네 부를 한 줄씩 다시 묶습니다.\n클릭 1: 네 부의 결론\n클릭 2: 과정 내내 반복할 질문, 그 순간 나라면.",
    "bg": {
     "color": "#F1F3F7"
    },
@@ -14001,7 +15256,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0631",
+     "id": "ci0637",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -14023,7 +15278,7 @@
      }
     },
     {
-     "id": "ci0632",
+     "id": "ci0638",
      "step": 0,
      "anim": "up",
      "rotate": 0,
@@ -14046,16 +15301,16 @@
      "enter": true
     },
     {
-     "id": "ci0633",
+     "id": "ci0639",
      "step": 1,
      "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
      "x": 120,
-     "y": 420,
+     "y": 392,
      "w": 1680,
-     "h": 130,
+     "h": 100,
      "html": "",
      "style": {
       "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
@@ -14066,21 +15321,21 @@
      "role": "text"
     },
     {
-     "id": "ci0635",
+     "id": "ci0641",
      "step": 1,
      "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
      "x": 150,
-     "y": 455,
-     "w": 240,
+     "y": 412,
+     "w": 280,
      "h": 60,
      "role": "text",
-     "html": "제1부 실패 사례",
+     "html": "제1부 지휘체계 역사",
      "style": {
       "fontSize": 26,
-      "color": "#B42318",
+      "color": "#1F3A6E",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -14089,20 +15344,20 @@
      "delay": 0.0
     },
     {
-     "id": "ci0636",
+     "id": "ci0642",
      "step": 1,
      "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 390,
-     "y": 420,
-     "w": 1380,
-     "h": 130,
+     "x": 440,
+     "y": 392,
+     "w": 1330,
+     "h": 100,
      "role": "text",
-     "html": "10건에서 비슷한 판단의 어긋남이 되풀이해 나타났습니다",
+     "html": "체계를 만든 30년 뒤, 이제는 사람의 판단을 훈련합니다",
      "style": {
-      "fontSize": 34,
+      "fontSize": 32,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
@@ -14112,16 +15367,16 @@
      "delay": 0.0
     },
     {
-     "id": "ci0637",
+     "id": "ci0643",
      "step": 1,
      "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
      "x": 120,
-     "y": 570,
+     "y": 508,
      "w": 1680,
-     "h": 130,
+     "h": 100,
      "html": "",
      "style": {
       "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
@@ -14132,21 +15387,21 @@
      "role": "text"
     },
     {
-     "id": "ci0639",
+     "id": "ci0645",
      "step": 1,
      "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
      "x": 150,
-     "y": 605,
-     "w": 240,
+     "y": 528,
+     "w": 280,
      "h": 60,
      "role": "text",
-     "html": "제2부 화재 통계",
+     "html": "제2부 실패 사례",
      "style": {
       "fontSize": 26,
-      "color": "#1F4E99",
+      "color": "#B42318",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -14155,20 +15410,20 @@
      "delay": 0.1
     },
     {
-     "id": "ci0640",
+     "id": "ci0646",
      "step": 1,
      "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 390,
-     "y": 570,
-     "w": 1380,
-     "h": 130,
+     "x": 440,
+     "y": 508,
+     "w": 1330,
+     "h": 100,
      "role": "text",
-     "html": "대형화재 48건이 6년 재산피해의 63%를 냈습니다. 관할 기준 1년 0.76건",
+     "html": "10건에서 비슷한 판단의 어긋남이 되풀이해 나타났습니다",
      "style": {
-      "fontSize": 34,
+      "fontSize": 32,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
@@ -14178,16 +15433,16 @@
      "delay": 0.1
     },
     {
-     "id": "ci0641",
+     "id": "ci0647",
      "step": 1,
      "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
      "x": 120,
-     "y": 720,
+     "y": 624,
      "w": 1680,
-     "h": 130,
+     "h": 100,
      "html": "",
      "style": {
       "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
@@ -14198,21 +15453,21 @@
      "role": "text"
     },
     {
-     "id": "ci0643",
+     "id": "ci0649",
      "step": 1,
      "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
      "x": 150,
-     "y": 755,
-     "w": 240,
+     "y": 644,
+     "w": 280,
      "h": 60,
      "role": "text",
-     "html": "제3부 지휘 훈련",
+     "html": "제3부 화재 통계",
      "style": {
       "fontSize": 26,
-      "color": "#0B6B62",
+      "color": "#1F4E99",
       "bold": true,
       "lineHeight": 1.4,
       "align": "left",
@@ -14221,20 +15476,20 @@
      "delay": 0.2
     },
     {
-     "id": "ci0644",
+     "id": "ci0650",
      "step": 1,
      "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
-     "x": 390,
-     "y": 720,
-     "w": 1380,
-     "h": 130,
+     "x": 440,
+     "y": 624,
+     "w": 1330,
+     "h": 100,
      "role": "text",
-     "html": "드문 현장의 판단은 반복 훈련과 디브리핑으로 만듭니다",
+     "html": "대형화재 48건이 6년 재산피해의 63%를 냈습니다. 관할 기준 1년 0.76건",
      "style": {
-      "fontSize": 34,
+      "fontSize": 32,
       "color": "$title",
       "bold": true,
       "lineHeight": 1.4,
@@ -14244,14 +15499,80 @@
      "delay": 0.2
     },
     {
-     "id": "ci0645",
+     "id": "ci0651",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 120,
+     "y": 740,
+     "w": 1680,
+     "h": 100,
+     "html": "",
+     "style": {
+      "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
+      "radius": 16,
+      "shadow": true
+     },
+     "delay": 0.3,
+     "role": "text"
+    },
+    {
+     "id": "ci0653",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 150,
+     "y": 760,
+     "w": 280,
+     "h": 60,
+     "role": "text",
+     "html": "제4부 지휘 훈련",
+     "style": {
+      "fontSize": 26,
+      "color": "#0B6B62",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "middle"
+     },
+     "delay": 0.3
+    },
+    {
+     "id": "ci0654",
+     "step": 1,
+     "anim": "up",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "text",
+     "x": 440,
+     "y": 740,
+     "w": 1330,
+     "h": 100,
+     "role": "text",
+     "html": "드문 현장의 판단은 반복 훈련과 디브리핑으로 만듭니다",
+     "style": {
+      "fontSize": 32,
+      "color": "$title",
+      "bold": true,
+      "lineHeight": 1.4,
+      "align": "left",
+      "valign": "middle"
+     },
+     "delay": 0.3
+    },
+    {
+     "id": "ci0655",
      "step": 2,
      "anim": "up",
      "rotate": 0,
      "opacity": 1,
      "type": "text",
      "x": 120,
-     "y": 900,
+     "y": 878,
      "w": 1680,
      "h": 60,
      "role": "text",
