@@ -12,8 +12,8 @@
  },
  "transition": "fade",
  "decor": "none",
- "created": "2026-12-27T09:40:32.000Z",
- "modified": "2026-12-27T09:40:32.000Z",
+ "created": "2026-12-27T11:45:37.000Z",
+ "modified": "2026-12-27T11:45:37.000Z",
  "titleFont": "sans",
  "bodyFont": "sans",
  "footer": {
@@ -31,7 +31,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0795",
+     "id": "ci0797",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -61,7 +61,7 @@
      "y": 80,
      "w": 780,
      "h": 920,
-     "src": "assets/cmd-intro/cover.jpg",
+     "src": "assets/cmd-intro/cover2.jpg",
      "fit": "cover",
      "radius": 20,
      "shadow": true
@@ -324,7 +324,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0681",
+     "id": "ci0682",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -912,465 +912,42 @@
      "style": {}
     },
     {
-     "id": "ci0661",
+     "id": "ci0702",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
      "opacity": 1,
-     "type": "text",
+     "type": "shape",
+     "x": 1024,
+     "y": 144,
+     "w": 800,
+     "h": 840,
+     "shape": "rect",
+     "fill": "#DCE3EE",
+     "stroke": "",
+     "strokeWidth": 0,
+     "radius": 18,
+     "shadow": false,
+     "html": "",
+     "style": {},
+     "enter": true
+    },
+    {
+     "id": "ci0681",
+     "step": 0,
+     "anim": "fade",
+     "rotate": 0,
+     "opacity": 1,
+     "type": "image",
      "x": 1000,
      "y": 120,
      "w": 800,
      "h": 840,
-     "role": "text",
-     "html": "",
-     "style": {
-      "bg": "linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 100%)",
-      "radius": 20,
-      "shadow": true
-     },
+     "src": "assets/cmd-intro/ch0.jpg",
+     "fit": "cover",
+     "radius": 18,
+     "shadow": true,
      "enter": true
-    },
-    {
-     "id": "ci0662",
-     "step": 0,
-     "anim": "wipe",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 1100,
-     "y": 200,
-     "w": 4,
-     "h": 680,
-     "shape": "rect",
-     "fill": "#CFD7E2",
-     "stroke": "",
-     "strokeWidth": 0,
-     "radius": 2,
-     "shadow": false,
-     "html": "",
-     "style": {},
-     "enter": true
-    },
-    {
-     "id": "ci0663",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 1090,
-     "y": 222,
-     "w": 24,
-     "h": 24,
-     "shape": "ellipse",
-     "fill": "#FFFFFF",
-     "stroke": "#1F3A6E",
-     "strokeWidth": 4,
-     "radius": 0,
-     "shadow": false,
-     "html": "",
-     "style": {},
-     "enter": true,
-     "delay": 0.2
-    },
-    {
-     "id": "ci0664",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1140,
-     "y": 196,
-     "w": 300,
-     "h": 76,
-     "role": "text",
-     "html": "1995",
-     "style": {
-      "fontSize": 64,
-      "color": "#1F3A6E",
-      "bold": true,
-      "lineHeight": 1.1,
-      "align": "left",
-      "valign": "top"
-     },
-     "enter": true,
-     "delay": 0.2
-    },
-    {
-     "id": "ci0665",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1400,
-     "y": 214,
-     "w": 380,
-     "h": 50,
-     "role": "text",
-     "html": "재난관리법",
-     "style": {
-      "fontSize": 30,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "enter": true,
-     "delay": 0.2
-    },
-    {
-     "id": "ci0666",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 1090,
-     "y": 340,
-     "w": 24,
-     "h": 24,
-     "shape": "ellipse",
-     "fill": "#FFFFFF",
-     "stroke": "#1F3A6E",
-     "strokeWidth": 4,
-     "radius": 0,
-     "shadow": false,
-     "html": "",
-     "style": {},
-     "enter": true,
-     "delay": 0.3
-    },
-    {
-     "id": "ci0667",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1140,
-     "y": 314,
-     "w": 300,
-     "h": 76,
-     "role": "text",
-     "html": "2004",
-     "style": {
-      "fontSize": 64,
-      "color": "#1F3A6E",
-      "bold": true,
-      "lineHeight": 1.1,
-      "align": "left",
-      "valign": "top"
-     },
-     "enter": true,
-     "delay": 0.3
-    },
-    {
-     "id": "ci0668",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1400,
-     "y": 332,
-     "w": 380,
-     "h": 50,
-     "role": "text",
-     "html": "긴급구조통제단",
-     "style": {
-      "fontSize": 30,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "enter": true,
-     "delay": 0.3
-    },
-    {
-     "id": "ci0669",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 1090,
-     "y": 458,
-     "w": 24,
-     "h": 24,
-     "shape": "ellipse",
-     "fill": "#FFFFFF",
-     "stroke": "#1F3A6E",
-     "strokeWidth": 4,
-     "radius": 0,
-     "shadow": false,
-     "html": "",
-     "style": {},
-     "enter": true,
-     "delay": 0.4
-    },
-    {
-     "id": "ci0670",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1140,
-     "y": 432,
-     "w": 300,
-     "h": 76,
-     "role": "text",
-     "html": "2014",
-     "style": {
-      "fontSize": 64,
-      "color": "#1F3A6E",
-      "bold": true,
-      "lineHeight": 1.1,
-      "align": "left",
-      "valign": "top"
-     },
-     "enter": true,
-     "delay": 0.4
-    },
-    {
-     "id": "ci0671",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1400,
-     "y": 450,
-     "w": 380,
-     "h": 50,
-     "role": "text",
-     "html": "표준작전절차",
-     "style": {
-      "fontSize": 30,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "enter": true,
-     "delay": 0.4
-    },
-    {
-     "id": "ci0672",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 1090,
-     "y": 576,
-     "w": 24,
-     "h": 24,
-     "shape": "ellipse",
-     "fill": "#FFFFFF",
-     "stroke": "#1F3A6E",
-     "strokeWidth": 4,
-     "radius": 0,
-     "shadow": false,
-     "html": "",
-     "style": {},
-     "enter": true,
-     "delay": 0.5
-    },
-    {
-     "id": "ci0673",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1140,
-     "y": 550,
-     "w": 300,
-     "h": 76,
-     "role": "text",
-     "html": "2015",
-     "style": {
-      "fontSize": 64,
-      "color": "#1F3A6E",
-      "bold": true,
-      "lineHeight": 1.1,
-      "align": "left",
-      "valign": "top"
-     },
-     "enter": true,
-     "delay": 0.5
-    },
-    {
-     "id": "ci0674",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1400,
-     "y": 568,
-     "w": 380,
-     "h": 50,
-     "role": "text",
-     "html": "시뮬레이션 훈련",
-     "style": {
-      "fontSize": 30,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "enter": true,
-     "delay": 0.5
-    },
-    {
-     "id": "ci0675",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 1090,
-     "y": 694,
-     "w": 24,
-     "h": 24,
-     "shape": "ellipse",
-     "fill": "#B42318",
-     "stroke": "#B42318",
-     "strokeWidth": 4,
-     "radius": 0,
-     "shadow": false,
-     "html": "",
-     "style": {},
-     "enter": true,
-     "delay": 0.6
-    },
-    {
-     "id": "ci0676",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1140,
-     "y": 668,
-     "w": 300,
-     "h": 76,
-     "role": "text",
-     "html": "2018",
-     "style": {
-      "fontSize": 64,
-      "color": "#B42318",
-      "bold": true,
-      "lineHeight": 1.1,
-      "align": "left",
-      "valign": "top"
-     },
-     "enter": true,
-     "delay": 0.6
-    },
-    {
-     "id": "ci0677",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1400,
-     "y": 686,
-     "w": 380,
-     "h": 50,
-     "role": "text",
-     "html": "제천 이후 역량 의제",
-     "style": {
-      "fontSize": 30,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "enter": true,
-     "delay": 0.6
-    },
-    {
-     "id": "ci0678",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "shape",
-     "x": 1090,
-     "y": 812,
-     "w": 24,
-     "h": 24,
-     "shape": "ellipse",
-     "fill": "#B42318",
-     "stroke": "#B42318",
-     "strokeWidth": 4,
-     "radius": 0,
-     "shadow": false,
-     "html": "",
-     "style": {},
-     "enter": true,
-     "delay": 0.7
-    },
-    {
-     "id": "ci0679",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1140,
-     "y": 786,
-     "w": 300,
-     "h": 76,
-     "role": "text",
-     "html": "2020",
-     "style": {
-      "fontSize": 64,
-      "color": "#B42318",
-      "bold": true,
-      "lineHeight": 1.1,
-      "align": "left",
-      "valign": "top"
-     },
-     "enter": true,
-     "delay": 0.7
-    },
-    {
-     "id": "ci0680",
-     "step": 0,
-     "anim": "up",
-     "rotate": 0,
-     "opacity": 1,
-     "type": "text",
-     "x": 1400,
-     "y": 804,
-     "w": 380,
-     "h": 50,
-     "role": "text",
-     "html": "자격인증제",
-     "style": {
-      "fontSize": 30,
-      "color": "$title",
-      "bold": true,
-      "lineHeight": 1.4,
-      "align": "left",
-      "valign": "top"
-     },
-     "enter": true,
-     "delay": 0.7
     }
    ],
    "noFooter": true
@@ -1385,7 +962,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0682",
+     "id": "ci0683",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -2264,7 +1841,7 @@
      }
     },
     {
-     "id": "ci0701",
+     "id": "ci0703",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -2284,7 +1861,7 @@
      "style": {}
     },
     {
-     "id": "ci0702",
+     "id": "ci0704",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -2304,7 +1881,7 @@
      "style": {}
     },
     {
-     "id": "ci0703",
+     "id": "ci0705",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -2324,7 +1901,7 @@
      "style": {}
     },
     {
-     "id": "ci0704",
+     "id": "ci0706",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -2344,7 +1921,7 @@
      "style": {}
     },
     {
-     "id": "ci0705",
+     "id": "ci0707",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -2488,7 +2065,7 @@
      "style": {}
     },
     {
-     "id": "ci0706",
+     "id": "ci0708",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -2538,7 +2115,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0683",
+     "id": "ci0684",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -3469,7 +3046,7 @@
      }
     },
     {
-     "id": "ci0707",
+     "id": "ci0709",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -3489,7 +3066,7 @@
      "style": {}
     },
     {
-     "id": "ci0708",
+     "id": "ci0710",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -3509,7 +3086,7 @@
      "style": {}
     },
     {
-     "id": "ci0709",
+     "id": "ci0711",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -3529,7 +3106,7 @@
      "style": {}
     },
     {
-     "id": "ci0710",
+     "id": "ci0712",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -3549,7 +3126,7 @@
      "style": {}
     },
     {
-     "id": "ci0711",
+     "id": "ci0713",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -3582,7 +3159,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0684",
+     "id": "ci0685",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -4622,7 +4199,7 @@
      }
     },
     {
-     "id": "ci0712",
+     "id": "ci0714",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -4642,7 +4219,7 @@
      "style": {}
     },
     {
-     "id": "ci0713",
+     "id": "ci0715",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -4662,7 +4239,7 @@
      "style": {}
     },
     {
-     "id": "ci0714",
+     "id": "ci0716",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -4682,7 +4259,7 @@
      "style": {}
     },
     {
-     "id": "ci0715",
+     "id": "ci0717",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -4702,7 +4279,7 @@
      "style": {}
     },
     {
-     "id": "ci0716",
+     "id": "ci0718",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -4735,7 +4312,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0685",
+     "id": "ci0686",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5027,7 +4604,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0686",
+     "id": "ci0687",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5613,7 +5190,7 @@
      }
     },
     {
-     "id": "ci0717",
+     "id": "ci0719",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5633,7 +5210,7 @@
      "style": {}
     },
     {
-     "id": "ci0718",
+     "id": "ci0720",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5653,7 +5230,7 @@
      "style": {}
     },
     {
-     "id": "ci0719",
+     "id": "ci0721",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5673,7 +5250,7 @@
      "style": {}
     },
     {
-     "id": "ci0720",
+     "id": "ci0722",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5693,7 +5270,7 @@
      "style": {}
     },
     {
-     "id": "ci0721",
+     "id": "ci0723",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -5726,7 +5303,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0687",
+     "id": "ci0688",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7276,7 +6853,7 @@
      }
     },
     {
-     "id": "ci0722",
+     "id": "ci0724",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7296,7 +6873,7 @@
      "style": {}
     },
     {
-     "id": "ci0723",
+     "id": "ci0725",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7316,7 +6893,7 @@
      "style": {}
     },
     {
-     "id": "ci0724",
+     "id": "ci0726",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7336,7 +6913,7 @@
      "style": {}
     },
     {
-     "id": "ci0725",
+     "id": "ci0727",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7356,7 +6933,7 @@
      "style": {}
     },
     {
-     "id": "ci0726",
+     "id": "ci0728",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7389,7 +6966,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0688",
+     "id": "ci0689",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7471,7 +7048,7 @@
      }
     },
     {
-     "id": "ci0732",
+     "id": "ci0734",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -7967,7 +7544,7 @@
      }
     },
     {
-     "id": "ci0727",
+     "id": "ci0729",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -7987,7 +7564,7 @@
      "style": {}
     },
     {
-     "id": "ci0728",
+     "id": "ci0730",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8007,7 +7584,7 @@
      "style": {}
     },
     {
-     "id": "ci0729",
+     "id": "ci0731",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8027,7 +7604,7 @@
      "style": {}
     },
     {
-     "id": "ci0730",
+     "id": "ci0732",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8047,7 +7624,7 @@
      "style": {}
     },
     {
-     "id": "ci0731",
+     "id": "ci0733",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8080,7 +7657,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0689",
+     "id": "ci0690",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8162,7 +7739,7 @@
      }
     },
     {
-     "id": "ci0738",
+     "id": "ci0740",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -8658,7 +8235,7 @@
      }
     },
     {
-     "id": "ci0733",
+     "id": "ci0735",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8678,7 +8255,7 @@
      "style": {}
     },
     {
-     "id": "ci0734",
+     "id": "ci0736",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8698,7 +8275,7 @@
      "style": {}
     },
     {
-     "id": "ci0735",
+     "id": "ci0737",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8718,7 +8295,7 @@
      "style": {}
     },
     {
-     "id": "ci0736",
+     "id": "ci0738",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8738,7 +8315,7 @@
      "style": {}
     },
     {
-     "id": "ci0737",
+     "id": "ci0739",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8771,7 +8348,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0690",
+     "id": "ci0691",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -8853,7 +8430,7 @@
      }
     },
     {
-     "id": "ci0744",
+     "id": "ci0746",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -9349,7 +8926,7 @@
      }
     },
     {
-     "id": "ci0739",
+     "id": "ci0741",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -9369,7 +8946,7 @@
      "style": {}
     },
     {
-     "id": "ci0740",
+     "id": "ci0742",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -9389,7 +8966,7 @@
      "style": {}
     },
     {
-     "id": "ci0741",
+     "id": "ci0743",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -9409,7 +8986,7 @@
      "style": {}
     },
     {
-     "id": "ci0742",
+     "id": "ci0744",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -9429,7 +9006,7 @@
      "style": {}
     },
     {
-     "id": "ci0743",
+     "id": "ci0745",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -9462,7 +9039,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0691",
+     "id": "ci0692",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -9544,7 +9121,7 @@
      }
     },
     {
-     "id": "ci0750",
+     "id": "ci0752",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10040,7 +9617,7 @@
      }
     },
     {
-     "id": "ci0745",
+     "id": "ci0747",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -10060,7 +9637,7 @@
      "style": {}
     },
     {
-     "id": "ci0746",
+     "id": "ci0748",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -10080,7 +9657,7 @@
      "style": {}
     },
     {
-     "id": "ci0747",
+     "id": "ci0749",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -10100,7 +9677,7 @@
      "style": {}
     },
     {
-     "id": "ci0748",
+     "id": "ci0750",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -10120,7 +9697,7 @@
      "style": {}
     },
     {
-     "id": "ci0749",
+     "id": "ci0751",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -10153,7 +9730,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0692",
+     "id": "ci0693",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -10235,7 +9812,7 @@
      }
     },
     {
-     "id": "ci0756",
+     "id": "ci0758",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -10848,7 +10425,7 @@
      }
     },
     {
-     "id": "ci0751",
+     "id": "ci0753",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -10868,7 +10445,7 @@
      "style": {}
     },
     {
-     "id": "ci0752",
+     "id": "ci0754",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -10888,7 +10465,7 @@
      "style": {}
     },
     {
-     "id": "ci0753",
+     "id": "ci0755",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -10908,7 +10485,7 @@
      "style": {}
     },
     {
-     "id": "ci0754",
+     "id": "ci0756",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -10928,7 +10505,7 @@
      "style": {}
     },
     {
-     "id": "ci0755",
+     "id": "ci0757",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -10961,7 +10538,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0693",
+     "id": "ci0694",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -11043,7 +10620,7 @@
      }
     },
     {
-     "id": "ci0762",
+     "id": "ci0764",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -11422,7 +10999,7 @@
      }
     },
     {
-     "id": "ci0757",
+     "id": "ci0759",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -11442,7 +11019,7 @@
      "style": {}
     },
     {
-     "id": "ci0758",
+     "id": "ci0760",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -11462,7 +11039,7 @@
      "style": {}
     },
     {
-     "id": "ci0759",
+     "id": "ci0761",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -11482,7 +11059,7 @@
      "style": {}
     },
     {
-     "id": "ci0760",
+     "id": "ci0762",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -11502,7 +11079,7 @@
      "style": {}
     },
     {
-     "id": "ci0761",
+     "id": "ci0763",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -11535,7 +11112,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0694",
+     "id": "ci0695",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -11918,7 +11495,7 @@
      "delay": 0.32
     },
     {
-     "id": "ci0763",
+     "id": "ci0765",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -11938,7 +11515,7 @@
      "style": {}
     },
     {
-     "id": "ci0764",
+     "id": "ci0766",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -11958,7 +11535,7 @@
      "style": {}
     },
     {
-     "id": "ci0765",
+     "id": "ci0767",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -11978,7 +11555,7 @@
      "style": {}
     },
     {
-     "id": "ci0766",
+     "id": "ci0768",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -11998,7 +11575,7 @@
      "style": {}
     },
     {
-     "id": "ci0767",
+     "id": "ci0769",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12031,7 +11608,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0695",
+     "id": "ci0696",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12256,7 +11833,7 @@
      "style": {}
     },
     {
-     "id": "ci0768",
+     "id": "ci0770",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -12306,7 +11883,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0696",
+     "id": "ci0697",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12433,7 +12010,7 @@
      }
     },
     {
-     "id": "ci0769",
+     "id": "ci0771",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12453,7 +12030,7 @@
      "style": {}
     },
     {
-     "id": "ci0770",
+     "id": "ci0772",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12473,7 +12050,7 @@
      "style": {}
     },
     {
-     "id": "ci0771",
+     "id": "ci0773",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12493,7 +12070,7 @@
      "style": {}
     },
     {
-     "id": "ci0772",
+     "id": "ci0774",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12513,7 +12090,7 @@
      "style": {}
     },
     {
-     "id": "ci0773",
+     "id": "ci0775",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12670,7 +12247,7 @@
      }
     },
     {
-     "id": "ci0774",
+     "id": "ci0776",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12690,7 +12267,7 @@
      "style": {}
     },
     {
-     "id": "ci0775",
+     "id": "ci0777",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12710,7 +12287,7 @@
      "style": {}
     },
     {
-     "id": "ci0776",
+     "id": "ci0778",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12730,7 +12307,7 @@
      "style": {}
     },
     {
-     "id": "ci0777",
+     "id": "ci0779",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12750,7 +12327,7 @@
      "style": {}
     },
     {
-     "id": "ci0778",
+     "id": "ci0780",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12907,7 +12484,7 @@
      }
     },
     {
-     "id": "ci0779",
+     "id": "ci0781",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12927,7 +12504,7 @@
      "style": {}
     },
     {
-     "id": "ci0780",
+     "id": "ci0782",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12947,7 +12524,7 @@
      "style": {}
     },
     {
-     "id": "ci0781",
+     "id": "ci0783",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12967,7 +12544,7 @@
      "style": {}
     },
     {
-     "id": "ci0782",
+     "id": "ci0784",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -12987,7 +12564,7 @@
      "style": {}
     },
     {
-     "id": "ci0783",
+     "id": "ci0785",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -13144,7 +12721,7 @@
      }
     },
     {
-     "id": "ci0784",
+     "id": "ci0786",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -13164,7 +12741,7 @@
      "style": {}
     },
     {
-     "id": "ci0785",
+     "id": "ci0787",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -13184,7 +12761,7 @@
      "style": {}
     },
     {
-     "id": "ci0786",
+     "id": "ci0788",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -13204,7 +12781,7 @@
      "style": {}
     },
     {
-     "id": "ci0787",
+     "id": "ci0789",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -13224,7 +12801,7 @@
      "style": {}
     },
     {
-     "id": "ci0788",
+     "id": "ci0790",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -13381,7 +12958,7 @@
      }
     },
     {
-     "id": "ci0789",
+     "id": "ci0791",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -13401,7 +12978,7 @@
      "style": {}
     },
     {
-     "id": "ci0790",
+     "id": "ci0792",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -13421,7 +12998,7 @@
      "style": {}
     },
     {
-     "id": "ci0791",
+     "id": "ci0793",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -13441,7 +13018,7 @@
      "style": {}
     },
     {
-     "id": "ci0792",
+     "id": "ci0794",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -13461,7 +13038,7 @@
      "style": {}
     },
     {
-     "id": "ci0793",
+     "id": "ci0795",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -13494,7 +13071,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0697",
+     "id": "ci0698",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -13785,7 +13362,7 @@
      "style": {}
     },
     {
-     "id": "ci0794",
+     "id": "ci0796",
      "step": 0,
      "anim": "fade",
      "rotate": 0,
@@ -13835,7 +13412,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0698",
+     "id": "ci0699",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -14436,7 +14013,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0699",
+     "id": "ci0700",
      "step": 0,
      "anim": "none",
      "rotate": 0,
@@ -14639,7 +14216,7 @@
    "decor": "none",
    "elements": [
     {
-     "id": "ci0700",
+     "id": "ci0701",
      "step": 0,
      "anim": "none",
      "rotate": 0,
