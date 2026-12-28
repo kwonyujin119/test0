@@ -363,10 +363,12 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
     }
 
     heroStats();
-    const none = loadedOnce && !list.length && !hero && !(grouped && folders.length);
+    const failed = loadedOnce && !listOk && !decks.length; // 목록을 못 받음 — 폴더가 「비어 있음」처럼 보이지 않게 알림
+    const none = failed || (loadedOnce && !list.length && !hero && !(grouped && folders.length));
     empty.style.display = none ? '' : 'none';
     if (none) {
-      empty.innerHTML = kw ? `<b>"${esc(kw)}" 이(가) 들어간 교안이 없습니다</b><span>검색 칸을 비우면 전체가 보입니다.</span>`
+      empty.innerHTML = failed ? `<b>교안 목록을 불러오지 못했습니다</b><span>인터넷 연결이 끊겼거나 GitHub 요청 한도에 걸렸습니다. 교안은 지워지지 않았습니다. 잠시 뒤 다시 시도해 주세요.</span><button type="button" class="btn ink" data-retry>${icon('redo', 16)}다시 불러오기</button>`
+        : kw ? `<b>"${esc(kw)}" 이(가) 들어간 교안이 없습니다</b><span>검색 칸을 비우면 전체가 보입니다.</span>`
         : shut ? `<b>${icon('lock', 18)} Lock · 잠긴 폴더입니다</b><span>${codeWord(vf)}를 넣으면 볼 수 있습니다.</span><button type="button" class="btn ink" data-unlock>${icon('unlock', 16)}${Access.hasCode(vf) ? '폴더 코드' : '접속코드'} 넣고 보기</button>`
         : vf ? `<b>이 폴더는 비어 있습니다</b><span>${GUEST ? '관리자가 교안을 넣으면 여기에 보입니다.' : '목록의 교안을 이 폴더로 끌어다 놓거나, 교안의 ⋯ 메뉴(휴대폰은 길게 누르기)에서 [폴더로 옮기기] 를 고르세요.'}</span>`
         : filter === 'draft' ? '<b>저장하지 않은 작업본이 없습니다</b><span>편집하다가 저장하지 않고 닫으면 여기에 모입니다.</span>'
@@ -375,6 +377,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
               : `<b>첫 교안을 만들어 보세요</b><span>새 교안을 만들거나 PowerPoint 파일을 이 화면에 끌어다 놓으세요.</span><button class="btn ink" id="emptyNew">${icon('plus')}새 교안</button>`;
       const en = $('emptyNew'); if (en) en.onclick = () => $('btnNew').click();
       const ul = empty.querySelector('[data-unlock]'); if (ul) ul.onclick = () => unlockFolder(vf);
+      const rt = empty.querySelector('[data-retry]'); if (rt) rt.onclick = () => { rt.disabled = true; refresh(); };
     }
     /* 불러오기 전: 빈 카드 자리 */
     if (!loadedOnce) for (let i = 0; i < 6; i++) { const c = document.createElement('div'); c.className = 'deck-card ghost'; c.innerHTML = '<div class="deck-thumb loading"></div><div class="deck-body"><div class="line"></div><div class="line short"></div></div>'; grid.appendChild(c); }
@@ -726,7 +729,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
         loadDeck(d).then(deck => { if (deck.slides && deck.slides.length) drawSlide(t, deck.slides[0], deck); else t.classList.remove('loading'); }).catch(() => t.classList.remove('loading'));
       });
       th.appendChild(mo);
-    } else th.innerHTML = shut ? `<div class="folder-empty folder-locked">${icon('lock', 34)}<span>Lock</span></div>` : `<div class="folder-empty">${icon('folder', 34)}<span>비어 있음</span></div>`;
+    } else th.innerHTML = shut ? `<div class="folder-empty folder-locked">${icon('lock', 34)}<span>Lock</span></div>` : `<div class="folder-empty">${icon('folder', 34)}<span>${!listOk && !decks.length ? '불러오지 못함' : '비어 있음'}</span></div>`;
     if (f.locked) th.insertAdjacentHTML('beforeend', `<span class="folder-lock-badge" title="${GUEST ? `잠긴 폴더 — ${codeWord(f)}를 넣으면 볼 수 있습니다` : Access.hasCode(f) ? '코드 잠금 — 관리자가 정한 폴더 코드를 받은 사람만 볼 수 있습니다' : '잠금 — 게스트는 관리자 접속코드를 넣어야 볼 수 있습니다'}">${icon('lock', 14)}${GUEST ? 'Lock' : lockKind(f)}</span>`);
     th.onclick = () => openFolder(f.id);
     th.onkeydown = (ev) => { if (ev.key === 'Enter' && ev.target === th) openFolder(f.id); };
