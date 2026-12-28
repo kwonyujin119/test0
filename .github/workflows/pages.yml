@@ -33,6 +33,9 @@ jobs:
       # 한 화면이 불러오는 스크립트끼리 같은 이름을 두 번 선언하면 뒤 스크립트가 멈춤 (문법 검사로는 안 잡힘)
       - name: Check duplicate top-level names
         run: node tools/check-globals.js
+      # 토큰 없이 보는 기기용 교안 목록 (GitHub API 한도에 걸려 목록이 비는 일 방지)
+      - name: Build deck list
+        run: python3 tools/build-deck-list.py
       - uses: actions/configure-pages@v5
         with:
           enablement: true

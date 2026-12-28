@@ -8,3 +8,6 @@ decks/*.tmp
 best/.trash/
 best/*.tmp
 generated-images/
+
+# 배포 때 만드는 교안 목록 (tools/build-deck-list.py)
+decks/_list.json

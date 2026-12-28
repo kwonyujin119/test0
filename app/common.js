@@ -1820,8 +1820,19 @@ const API = {
   async list() {
     if (this.mode === 'server') { const r = await fetch('api/decks', { cache: 'no-store' }); if (!r.ok) throw new Error('내 PC 서버가 목록을 주지 않았습니다 (' + r.status + ')'); return r.json(); }
     if (this.mode === 'github') {
-      const files = await GH.dir('decks');
-      return files.filter(f => /\.json$/i.test(f.name)).map(f => {
+      /* 토큰 없이 Pages 에서 볼 때: 배포 때 만든 목록 파일(decks/_list.json)을 먼저 읽음 — GitHub API 는 토큰 없이 1시간에 60번(같은 인터넷 주소 기준)뿐이라
+         학교처럼 여러 기기가 한 회선을 쓰면 금방 막히고, 그러면 목록이 비어 폴더가 「비어 있음」으로 보였음 */
+      const fromPages = async () => {
+        const r = await fetch('decks/_list.json', { cache: 'no-store' }); if (!r.ok) return null;
+        const j = await r.json(); return Array.isArray(j) ? j.filter(f => f && typeof f.name === 'string' && /\.json$/i.test(f.name)) : null;
+      };
+      let files = null;
+      if (!GH.token && GH.onPages) files = await fromPages().catch(() => null);
+      if (!files) {
+        try { files = await GH.dir('decks'); }
+        catch (e) { if (GH.onPages) files = await fromPages().catch(() => null); if (!files) throw e; } // 토큰이 있어도 API 가 막히면 배포된 목록으로
+      }
+      return files.filter(f => /\.json$/i.test(f.name) && f.name !== '_list.json').map(f => {
         const name = f.name.replace(/\.json$/i, '');
         return { name, title: name, slides: '', theme: '', modified: '', size: f.size, sha: f.sha || '', partial: true }; // sha: 내용이 같은지 (목록 화면이 기억해 둔 제목·저장 시각을 그대로 써도 되는지)
       });
