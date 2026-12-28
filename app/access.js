@@ -17,6 +17,8 @@ const Access = {
     let s = null; try { s = JSON.parse(localStorage.getItem(this.KEY) || 'null'); } catch (e) { }
     if (s && s.role === 'admin' && !(s.at && Date.now() - s.at < this.ADMIN_DAYS * 864e5)) s = null; // 기간이 지난 관리자 모드
     if (s && s.role !== 'admin' && s.role !== 'guest') s = null;
+    /* 쓰는 동안에는 기한을 늘림: 마지막으로 연 날부터 30일 (하루에 한 번만 기록) */
+    if (s && s.role === 'admin' && Date.now() - s.at > 864e5) { s.at = Date.now(); try { localStorage.setItem(this.KEY, JSON.stringify(s)); } catch (e) { } }
     this._st = s; return s;
   },
   _save(s) { this._st = s; try { if (s) localStorage.setItem(this.KEY, JSON.stringify(s)); else localStorage.removeItem(this.KEY); } catch (e) { } this.apply(); },
@@ -119,10 +121,15 @@ const Access = {
     if (hasBest) block(BestDocs, ['add', 'remove', 'update'], 'reject');
     this._guarded = hasAPI || hasStore;
   },
+  /* 관리자 입장 주소: 코드를 넣은 뒤 지금 화면으로 돌아오게 back= 을 붙임 */
+  loginHref() {
+    const here = (location.pathname.split('/').pop() || 'index.html') + location.search + location.hash;
+    return /^index\.html/.test(here) ? 'index.html?mode=1' : 'index.html?mode=1&back=' + encodeURIComponent(here);
+  },
   /* 지금 모드를 보여 주는 작은 표식 (첫 화면 · 작업장 머리에 붙임) */
   chip() {
     const a = this.isAdmin;
-    return `<a class="ws-chip ${a ? 'admin' : 'guest'}" href="index.html?mode=1" title="${a ? '관리자 모드 — 편집·저장할 수 있습니다. 누르면 모드를 바꿉니다' : '게스트 모드 — 보기만 할 수 있습니다. 누르면 관리자로 입장할 수 있습니다'}">${typeof icon === 'function' ? icon(a ? 'unlock' : 'eye', 14) : ''}<span>${a ? '관리자' : '게스트 · 보기 전용'}</span></a>`;
+    return `<a class="ws-chip ${a ? 'admin' : 'guest'}" href="${esc(this.loginHref())}" title="${a ? '관리자 모드 — 편집·저장할 수 있습니다. 누르면 모드를 바꿉니다' : '게스트 모드 — 보기만 할 수 있습니다. 누르면 관리자로 입장할 수 있습니다'}">${typeof icon === 'function' ? icon(a ? 'unlock' : 'eye', 14) : ''}<span>${a ? '관리자' : '게스트 · 보기 전용'}</span></a>`;
   },
   /* 접속코드 창. 맞으면 true */
   prompt(opts) {
@@ -198,3 +205,11 @@ if (typeof ICONS !== 'undefined') Object.assign(ICONS, {
 if (typeof icon === 'function') document.querySelectorAll('[data-ic]').forEach(n => { if (!n.firstChild || !n.firstChild.firstChild) n.innerHTML = icon(n.dataset.ic); });
 Access.apply();
 document.addEventListener('DOMContentLoaded', () => Access.apply());
+/* 다른 탭에서 관리자로 들어왔거나(storage) 뒤로 가기로 예전 화면이 그대로 되살아났을 때(pageshow persisted),
+   이 화면이 아직 예전 모드(게스트 · 잠김)로 그려져 있으면 새로 불러온다 */
+(() => {
+  const was = Access.isAdmin;
+  const recheck = () => { Access._st = undefined; if (Access.isAdmin !== was) location.reload(); };
+  addEventListener('storage', e => { if (e.key === Access.KEY || e.key === null) recheck(); });
+  addEventListener('pageshow', e => { if (e.persisted) recheck(); });
+})();

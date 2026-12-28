@@ -154,7 +154,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
   }
   if (GUEST) {
     notice.style.display = 'none'; notice.className = 'hub-notice guest'; // 목록만 남김 — 게스트 안내는 머리의 '게스트' 표식으로 충분 (사용자 지시 2026-12-01)
-    notice.innerHTML = `${icon('eye', 15)} <b>보기 전용(게스트)</b> 으로 들어왔습니다. 교안을 열어 발표할 수 있고, 고치거나 저장하는 일은 할 수 없습니다. <a href="index.html?mode=1">관리자로 입장</a>`;
+    notice.innerHTML = `${icon('eye', 15)} <b>보기 전용(게스트)</b> 으로 들어왔습니다. 교안을 열어 발표할 수 있고, 고치거나 저장하는 일은 할 수 없습니다. <a href="${esc(Access.loginHref())}">관리자로 입장</a>`;
   }
 
   /* ---------- 창: 글 입력 · 확인 (브라우저 기본 창 대신) ---------- */

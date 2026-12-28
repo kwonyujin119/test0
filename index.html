@@ -288,9 +288,11 @@ body { margin: 0; background: var(--bg); color: var(--ink); overflow: hidden; fo
     const admin = Access.isAdmin;
     secret.classList.toggle('locked', !admin);
   }
-  async function toAdmin() { if (await Access.prompt()) paint(); }
+  /* 다른 화면의 「관리자로 입장」에서 왔으면(back=) 코드를 넣은 뒤 그 화면으로 돌아감. 같은 폴더의 .html 주소만 받음 */
+  const backTo = (() => { const b = new URLSearchParams(location.search).get('back') || ''; return /^[\w.-]+\.html(?:[?#][^\s]*)?$/.test(b) ? b : ''; })();
+  async function toAdmin() { if (await Access.prompt()) { if (backTo) { location.replace(backTo); return; } paint(); } }
   paint();
-  if (new URLSearchParams(location.search).has('mode') && !Access.isAdmin) setTimeout(toAdmin, 150);
+  if (new URLSearchParams(location.search).has('mode')) { if (!Access.isAdmin) setTimeout(toAdmin, 150); else if (backTo) location.replace(backTo); }
 })();
 </script>
 <script src="app/pwa.js"></script>

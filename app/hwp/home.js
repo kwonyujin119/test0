@@ -121,7 +121,7 @@ const HwpHome = (() => {
   function notice(panelShown) {
     const n = $('hmNotice'); n.hidden = false; n.className = 'hub-notice'; n.innerHTML = '';
     const link = (id, label) => `<a href="#" id="${id}">${label}</a>`;
-    if (GUEST) { n.className += ' guest'; n.innerHTML = `${icon('eye', 15)}<span>보기 전용입니다. hwpx 문서를 읽고 인쇄할 수 있습니다. <a href="index.html?mode=1">관리자로 입장</a></span>`; return; }
+    if (GUEST) { n.className += ' guest'; n.innerHTML = `${icon('eye', 15)}<span>보기 전용입니다. hwpx 문서를 읽고 인쇄할 수 있습니다. <a href="${esc(Access.loginHref())}">관리자로 입장</a></span>`; return; }
     if (panelShown) { n.hidden = true; return; }
     const repo = GH.cfg ? `${esc(GH.cfg.owner)}/${esc(GH.cfg.repo)}` : '';
     if (legacy.n) n.innerHTML = `${icon('lock', 15)}<span>예전 잠긴 문서함에 문서${legacy.n > 0 ? ' ' + legacy.n + '개' : ''}가 남아 있습니다. ${link('hmMigrate', '모두 공통 저장소로 옮기기')} — 한 번만 문서함 암호를 넣으면 어느 기기 · 게스트 화면에서도 보입니다.</span>`;
