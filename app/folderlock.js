@@ -30,6 +30,13 @@ const FolderLock = {
     this._id = f.id; return String(f.name || '잠긴 폴더');
   },
   screen(folderName) {
-    return `<div class="pend show"><div class="pend-t">잠긴 교안입니다</div><div style="color:#c9cbd1;max-width:560px;padding:0 20px;text-align:center;font-size:15px;line-height:1.65;word-break:keep-all">「${esc(folderName)}」 폴더는 잠겨 있습니다(Lock). ${this._coded ? '관리자에게 받은 폴더 코드' : '관리자 접속코드'}를 넣으면 볼 수 있습니다.</div><div class="pend-a"><a class="btn ink" href="gyoan.html#f=${encodeURIComponent(this._id || '')}">${this._coded ? '폴더 코드' : '접속코드'} 넣고 보기</a><a class="btn" href="index.html?mode=1">관리자로 입장</a><a class="btn" href="gyoan.html">교안 목록으로</a></div></div>`;
+    return `<div class="pend show"><div class="pend-t">잠긴 교안입니다</div><div style="color:#c9cbd1;max-width:560px;padding:0 20px;text-align:center;font-size:15px;line-height:1.65;word-break:keep-all">「${esc(folderName)}」 폴더는 잠겨 있습니다(Lock). ${this._coded ? '관리자에게 받은 폴더 코드' : '관리자 접속코드'}를 넣으면 볼 수 있습니다.</div><div class="pend-a"><a class="btn ink" href="gyoan.html#f=${encodeURIComponent(this._id || '')}">${this._coded ? '폴더 코드' : '접속코드'} 넣고 보기</a><a class="btn" href="index.html?mode=1&back=${encodeURIComponent((location.pathname.split('/').pop() || '') + location.search + location.hash)}">관리자로 입장</a><a class="btn" href="gyoan.html">교안 목록으로</a></div></div>`;
   },
 };
+/* 발표 화면은 access.js 를 싣지 않으므로 여기서 같은 감시: 관리자로 바뀌면 잠금 화면을 새로 불러와 풂 */
+if (typeof Access === 'undefined') (() => {
+  const was = FolderLock.isAdmin();
+  const recheck = () => { if (FolderLock.isAdmin() !== was) location.reload(); };
+  addEventListener('storage', e => { if (e.key === 'ws:access' || e.key === null) recheck(); });
+  addEventListener('pageshow', e => { if (e.persisted) recheck(); });
+})();
