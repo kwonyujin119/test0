@@ -6,6 +6,8 @@
 
 - **「펌프차(인천)」 = 인천소방 펌프차 3D 모델**(2026-12-15 사용자 확정). 「펌프차(인천) 띄워」라고 하면 보기 화면 https://kwonyujin119.github.io/test0/fx/profile-truck/truck.html 을 띄운다(교안 · 화면에 넣을 때는 `fx/profile-truck/truck.js` 모듈). 만드는 법 · 표시 규칙(빨간 화살표 금지 등)은 `docs/vehicles.md`.
 
+- **「(집로컬)현장지휘 교안」 세션에서 넘어오는 자료는 묻지 않고 PRES(test0)에 올린다**(사용자 지시, 2026-12-29). 허브(`kwonyujin119/claude-hub` `handoffs/`)나 세션 메시지로 받으면 바로 처리한다. 단일 HTML 교안은 `fx/<이름>/index.html` 에 그대로 두고(고치지 않음), 새 번호 교안(`decks/N. 제목.json`, 폴더 `fmxl5zm20s2v`)에 표지 그림 + 전체 화면 embed 1장으로 넣는다(1004 와 같은 방식, 쪽을 나누지 않음). 올리기 전 개인정보만 훑는다.
+
 ## 변경은 PR 없이 바로 main 에 병합한다
 
 교안 목록(GitHub Pages)은 `main` 브랜치만 배포한다. 작업 브랜치에 푸시만 하면 목록에 보이지 않는다.
