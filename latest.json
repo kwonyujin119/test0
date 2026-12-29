@@ -1,10 +1,10 @@
 {
  "date": "2026-12-29",
- "generatedAt": "2026-12-29T13:12+09:00",
- "feedsOk": 18,
+ "generatedAt": "2026-12-29T13:23+09:00",
+ "feedsOk": 19,
  "feeds": 19,
- "articles": 1316,
- "issues": 936,
+ "articles": 1411,
+ "issues": 947,
  "method": "여러 언론이 함께 다룬 정도 + 시장 핵심어 + 최신순 (AI 사용 안 함)",
  "items": [
   {
@@ -14,8 +14,8 @@
    "source": "연합뉴스",
    "time": "2026-12-29T07:14+09:00",
    "category": "국내 증시",
-   "sources": 51,
-   "articles": 55,
+   "sources": 52,
+   "articles": 56,
    "keywords": [
     "달러",
     "금값",
@@ -24,7 +24,7 @@
     "나스닥",
     "증시"
    ],
-   "score": 222,
+   "score": 226,
    "related": [
     {
      "title": "뉴욕증시, 기술주 약세·美쿠바 공습여파에 하락…나스닥 0.4%↓",
@@ -55,8 +55,8 @@
    "source": "연합뉴스",
    "time": "2026-12-29T11:26+09:00",
    "category": "국내 증시",
-   "sources": 22,
-   "articles": 27,
+   "sources": 24,
+   "articles": 29,
    "keywords": [
     "코스피",
     "코스닥",
@@ -65,7 +65,7 @@
     "뉴욕증시",
     "급등"
    ],
-   "score": 107,
+   "score": 115,
    "related": [
     {
      "title": "코스피, 장 초반 1%대 상승…코스닥도 강세",
@@ -249,13 +249,91 @@
   },
   {
    "rank": 7,
-   "title": "[2027 산업기상도①] 수출 1조3000억달러 시대…AI 반도체·고부가 선박 이끈다",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5feW9DMUpjc3V1R011R3BhaHpJRmttZWJZc3h1ODd4dXFIVnhHcW1pOE5iVTg5UUVwWVg0dnlkT3Z1RVZEQ2RveVRkdEQ1Yk5PNmt0NTFqNzFtZE11akIyZkhXUWV0MW9DemtR?oc=5",
-   "source": "대한데일리",
-   "time": "2026-12-29T13:06+09:00",
+   "title": "[장중수급포착] 스피어, 외국인/기관 동시 순매수… 주가 +17.97%",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBWODhWcC1kbGFVSWRvWU83bVFwVHJxdGZ1NWRHUlZEWTRoMkRHMlBOcVBKdjBqN2pLV2JqM3A5OW45UjJVY2VuMG9XV3hBSHFMVXV5WWhkempqN2Vk?oc=5",
+   "source": "뉴스핌",
+   "time": "2026-12-29T11:30+09:00",
+   "category": "국내 증시",
+   "sources": 1,
+   "articles": 48,
+   "keywords": [
+    "주가",
+    "외국인",
+    "기관",
+    "순매수"
+   ],
+   "score": 57,
+   "related": [
+    {
+     "title": "[장중수급포착] STX엔진, 외국인/기관 동시 순매수… 주가 +5.24%",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81OEJQS2xoLUZrVUY2d18xUDN6MUdhNjRENFBaejA5N2g4R0J2Y0JfTm1KM3N2X3h4Q05uSEFkZlJiWEl4OS1ZYUNSRmhLbnNXMC0tMEJSdXFCQjVz?oc=5"
+    },
+    {
+     "title": "[장중수급포착] 비나텍, 외국인/기관 동시 순매수… 주가 +6.05%",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1UbmRPbnZRamFDSFhHc01LNEIzMTZ1d19VWTVTeklLdjh4UnQxNmJwOXZGYkZoVldkdjgwdFQydXZleHR3R0IxOFdPYzEzOWFXX3ZXcWJLeDdfQVNa?oc=5"
+    },
+    {
+     "title": "[장중수급포착] 에스투더블유, 외국인/기관 동시 순매수… 주가 +12.65%",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE94MGIyWUstSEJuSGp3R09tSlBMRU5iclpFV1dwQk1FZnVVQzFIYml2dFV0RUhMU2dZNnhmd1p6Rll3akJnTkZ6SFZMVWI1eElNMmo1UUZLQUt0MjVp?oc=5"
+    },
+    {
+     "title": "[장중수급포착] 멜콘, 외국인/기관 동시 순매수… 주가 +15.98%",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE53ZXdvZi1DYlhwbnM1UEhCLUVnUzI0NF9NellWME4tU0traEZQaUVZRXlfRHQ5U28wa2Z4Uzg0cUQtNEZ5TjlzM19pSmJ6Vm9aRm5EMGU3M1Jxdk0z?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "title": "올해 개미 29조원 손실…코스피 7764 넘어야 본전",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPNTZQR09yUWcteGswNDdqYktvazZaOW1YdGtrQllINjZZWGlmR1ZDdkNsVVJpc2tHaUdTMHpEdnRMelpReHJiT1dPaUJOWmJscVNFMWNTYThYcTY3Q09CLXZVYnJJQUVuR2MyN29hNEJwMUFfVXJqYkhOTHV6RnJQSw?oc=5",
+   "source": "이데일리",
+   "time": "2026-12-29T10:04+09:00",
+   "category": "국내 증시",
+   "sources": 11,
+   "articles": 12,
+   "keywords": [
+    "코스피",
+    "증시",
+    "급등",
+    "외국인"
+   ],
+   "score": 55,
+   "related": [
+    {
+     "title": "올 코스피 급등락에… 외국인 48조 이익·개미 28조 손실",
+     "source": "문화일보",
+     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE81RFlra1VUcW9Iak81R0hMRHlYRVVtQm9sc0hYU0lRckF5dTRQOGNtUFhFalF5QndnWWFULWpIWkNwR3p0N3BXTWFyTUlBUTJn?oc=5"
+    },
+    {
+     "title": "정부 ‘코스피 부양’ 역설… 올해 외국인 48조 쓸어갈때 개미는 울었다",
+     "source": "문화일보",
+     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9hWGttdWxsd0dDNG0tSWJrcGYzZ29ZeHRaQmh6eEhjNTFjVzVqVXRjX1g1Uk1feWdRZmdWRGxPVHdWSlhEVTN6Z1NGT1J0MUdN?oc=5"
+    },
+    {
+     "title": "코스피 7,764 가야 개미 '본전'…올해 개인 약 29조 손실 추정, 외국인은 48조 이익",
+     "source": "포커스타임즈",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1PQzlqWmFta1NtNDk2cS1FZE8xSTM4NlBjTmhRejhHcXBmdUZlZFM1Ml9NVzdjNUZ0MmY1WVl0Qk5kdkxsVkJsVUw1UVl3UHpMV3h4RmhiLWI?oc=5"
+    },
+    {
+     "title": "개미들 올해 코스피서 29조원 손실 추정...\"지수 7764 돼야 본전\"",
+     "source": "금융소비자뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9LZzlwZEoyOTNjYi14ZFBWdk1ET3lfUjRXdGZ5OFdubEtiZDNrbl9nNXdSdFNNcXFCSnp2Znd0Tk9fY1dlRFl4VlRwR0dUQ25lT3dKcGJYdzVEelVrVEdUc1B4Uzc4czZuWHc?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "title": "최태원 “경제계, 수출 1조 달러 성과 기술·사람에 재투자하겠다”",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE0wV3ZwZ09lSlpKOWFybzBGLUFURGdkSHZ0M0tJZ2tHMWFnNXZwU1dKc1ZmYS1fM25na3dpb2JrLXVxZHZyVWViUGRyUGJkb25NOGfSAVNBVV95cUxQZWVvX1VnVWtybG9DdXQzVXhXNDZ0emdCdElsRnpwLXRZMUpOcVBGbksxRXpqMmJXdm5GenM2THktVVFwakl6YkZlZkI0V0o2bklrYw?oc=5",
+   "source": "서울경제",
+   "time": "2026-12-29T12:00+09:00",
    "category": "정책 · 무역",
-   "sources": 10,
-   "articles": 10,
+   "sources": 9,
+   "articles": 9,
    "keywords": [
     "달러",
     "수출",
@@ -263,8 +341,13 @@
     "AI",
     "규제"
    ],
-   "score": 49,
+   "score": 45,
    "related": [
+    {
+     "title": "[2027 산업기상도①] 수출 1조3000억달러 시대…AI 반도체·고부가 선박 이끈다",
+     "source": "대한데일리",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5feW9DMUpjc3V1R011R3BhaHpJRmttZWJZc3h1ODd4dXFIVnhHcW1pOE5iVTg5UUVwWVg0dnlkT3Z1RVZEQ2RveVRkdEQ1Yk5PNmt0NTFqNzFtZE11akIyZkhXUWV0MW9DemtR?oc=5"
+    },
     {
      "title": "경제계 “AI 시대 투자·혁신이 성장 좌우…수출 1조달러 넘어 새 도약”",
      "source": "브릿지경제",
@@ -279,16 +362,11 @@
      "title": "수출 1조달러 넘었지만 '투자 주저할 수 있다'...최태원 “다음 세대 길 열어야 할 때”",
      "source": "전자신문",
      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9zZUF1UWR1a0g4NWJIZGJtMUlROVpyaHg4QjU2Y3ROVTU3NmRtY2NKZnprTGdNQTNtb0pWWVRPUFZKMkhpOVV5U0RjWktKdw?oc=5"
-    },
-    {
-     "title": "[신년사] 윤진식 무협 회장 \"수출 1조 달러 성장세 지속···해외시장 전략 발전시킬 것\"",
-     "source": "서울파이낸스",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0xN3p2bTd2S3dNNDJ3c2QyUVhOYmhFdVNQZ2kxRmQwSDhfVndnMkdfU3R1a1ZrSHVEeDFSMjMwLTNENGVRUDV0dUpGU3RPQnk0UHJuVEhuZDRfcE1DLXVEMi02MjdTUVpWUFE?oc=5"
     }
    ]
   },
   {
-   "rank": 8,
+   "rank": 10,
    "title": "中企 37% \"내년 수출 증가할 것\"…신규 진출 희망 국가는 美中日",
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1JX0ZnMVVDSF9hUTJBSzA3SGdZTFQwanBxYkdDZmkxTWI3Y0JXcVNabXlNZG05OWFPN29lMTBGdHpaNHNQQmJTMEd1WWxCc2VSMU1zalRVWWRLS2PSAWBBVV95cUxPWjJ3NnhqQkM0dkw3Vk9FdWlrbFM5RlNhT3JaaENOdzlVVjAzamZNckxrUkVfeHMtOEhiY0tEVldDME1PTnR2bHlqQTFrWW5MdF9YcGtqNGtTWTU5b0FIcnk?oc=5",
    "source": "연합뉴스",
@@ -329,7 +407,7 @@
    ]
   },
   {
-   "rank": 9,
+   "rank": 11,
    "title": "[코인 예측] 비트코인(BTC) 4만 7,500달러 터치 확률 48%…하루 22%p 급락",
    "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1keWpTcUpkLXBMWEh0QngteWhGRkxaVGJSeTFob0hnbTBMbzhmUGswSDJjdmxsWEpfYXB1YmNxVFlpUTRSajYzQVpB?oc=5",
    "source": "코인리더스",
@@ -370,85 +448,45 @@
    ]
   },
   {
-   "rank": 10,
-   "title": "올 코스피 급등락에… 외국인 48조 이익·개미 28조 손실",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE81RFlra1VUcW9Iak81R0hMRHlYRVVtQm9sc0hYU0lRckF5dTRQOGNtUFhFalF5QndnWWFULWpIWkNwR3p0N3BXTWFyTUlBUTJn?oc=5",
-   "source": "문화일보",
-   "time": "2026-12-29T11:53+09:00",
-   "category": "국내 증시",
-   "sources": 6,
-   "articles": 7,
-   "keywords": [
-    "코스피",
-    "증시",
-    "급등",
-    "외국인"
-   ],
-   "score": 35,
-   "related": [
-    {
-     "title": "정부 ‘코스피 부양’ 역설… 올해 외국인 48조 쓸어갈때 개미는 울었다",
-     "source": "문화일보",
-     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9hWGttdWxsd0dDNG0tSWJrcGYzZ29ZeHRaQmh6eEhjNTFjVzVqVXRjX1g1Uk1feWdRZmdWRGxPVHdWSlhEVTN6Z1NGT1J0MUdN?oc=5"
-    },
-    {
-     "title": "코스피 7,764 가야 개미 '본전'…올해 개인 약 29조 손실 추정, 외국인은 48조 이익",
-     "source": "포커스타임즈",
-     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1PQzlqWmFta1NtNDk2cS1FZE8xSTM4NlBjTmhRejhHcXBmdUZlZFM1Ml9NVzdjNUZ0MmY1WVl0Qk5kdkxsVkJsVUw1UVl3UHpMV3h4RmhiLWI?oc=5"
-    },
-    {
-     "title": "[T나는 증시] 코스피 7,764가 개미 본전...개미 -29조에 외국인은 +48조 추정",
-     "source": "티제이비",
-     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1ybUFJSmpOZlJzUGdDQzFhVDY4UFhnZzRtUkJIRWt3bzFTNjM2QXZpYnJWeE9DTzRwaklYbzBsWlVJeGxmY3I3V0FUZWRXblQ2MjJPbFRIZEktRjhY?oc=5"
-    },
-    {
-     "title": "‘롤러코스터 증시’에 개미 올해 29조 손실...코스피 7764 돼야 본전",
-     "source": "ESG경제",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBObzRraVE4eVByWGt4akh6ZW41X2o2d1EtVlZQZ2hrR0JuUmFWVkNDbjF3NUVDcVZHS0pwWDBFOW5VMk56YnZkay1aMGxnbUpNaHdjbzUwdUt0YmFrTU1UR2N6cEh5M1Q1dy1kTQ?oc=5"
-    }
-   ]
-  },
-  {
-   "rank": 11,
-   "title": "[코스피] 42.09p(0.82%) 오른 5,181.18(개장)",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB5S3FiM2lldGxueGx5dHozQ1hVOExYWXlCVngtYzctTXVwNi1yS2QtZXRPQ0ZSQmRTcl96TTdoSzhFOXZRVDVsY29iVDVUbll4eXgxcnA1VnQ5dTTSAWBBVV95cUxOQlZ2Q1ViSVpXay1BM2c2aTlxM3FRT1hORjhVSnBUZ1lfS2xaYzR5VTlTZ01qNG84ZGdQQjVRdkVDQXJQbmEzT201cS05UVR6Ym5xd1FvaHVuS2FuTHBpcm8?oc=5",
-   "source": "연합뉴스",
-   "time": "2026-12-29T09:01+09:00",
-   "category": "국내 증시",
-   "sources": 5,
-   "articles": 7,
-   "keywords": [
-    "코스피",
-    "코스닥",
-    "증시",
-    "배당"
-   ],
-   "score": 32,
-   "related": [
-    {
-     "title": "美 쿠바 공습에 뉴욕 증시 하락…코스피, 0.82% 상승 5181.18 개장",
-     "source": "전자신문",
-     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5GcVI4TlJ0clQyZng0RFRKNHZqRGVNV1paVmdqREs0R19PZC1CeXBCbHA2Mk1lMGNMM0ZCS2IzR3VJMzVzb2pOTFlMaDUxUQ?oc=5"
-    },
-    {
-     "title": "코스피, 0.82% 오른 5,181.18 개장…코스닥도 강세",
-     "source": "연합뉴스TV",
-     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5GdlBWOGIwVVlUMktPNmo1SE9aaXYxeU1OaXNoYklVQmY1NVdwYTFjdjZETlBmOW9zeXRVc1JUN1hsMFVCS3c1alpkNXQyTU1JZE5kYVBPdnhVWWRWZlpVRi1xT0thdUk?oc=5"
-    },
-    {
-     "title": "코스피, 연말 배당락에도 0.82% 상승 출발",
-     "source": "스트레이트뉴스",
-     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBCU2ZFXzVlUjZtVnZpZi1PbTlxSWF1VkdLZHExcFlRcHM2Z1ppWUxuNDF4LV9sdl8tY1RvZUNKVi1Iai1FdHE1N1hBSWNDQlFzSHd5YWZac2hlRldORXNXckJWNm00aTkzWGl3dFRvc2JGbzjSAXdBVV95cUxOM1FuTzZDWXRMRzdEc3FmNVNYU2M3YkkzelFvVEdLNmlXeUh4ek5LZkxPZ2pFQ0h0WXdnbVhFWTJfb0hGT01xVlBVQjlnYTRRaklXZHZyVUtPN3pyVmUxNlRpTFkyRV9ySGxJX1QzQ0xPSUhtaTFQRQ?oc=5"
-    },
-    {
-     "title": "코스피, 0.82% 오른 5180선 출발",
-     "source": "서울경제TV",
-     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE94dkpkSGMxSE1CT2Y5cWdLSE81bTBGZDhJVmtwOVlPQnI2bnVNazhqRnh4cDlSZU1wRkY4V1NNRUljekdPaThEZ1NvaVljbGtMUzVNdkZONWhMc0FVTUlEUU5hNUg?oc=5"
-    }
-   ]
-  },
-  {
    "rank": 12,
+   "title": "[장중수급포착] 노타, 외국인 6일 연속 순매수행진... 주가 +17.75%",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9yWW5JVGVPREd2RFB6OUJUaGhiTlFYazNKMGUxWmtqMWFYRFdvQ0R4SnpubEduemE1UUI2UEVRa2FHRktoOGpmU1NodFNSNTBSd0RMYllvSUJISHdK?oc=5",
+   "source": "뉴스핌",
+   "time": "2026-12-29T11:30+09:00",
+   "category": "국내 증시",
+   "sources": 1,
+   "articles": 30,
+   "keywords": [
+    "주가",
+    "외국인",
+    "순매수"
+   ],
+   "score": 38,
+   "related": [
+    {
+     "title": "[장중수급포착] 넥스틸, 외국인 5일 연속 순매수행진... 주가 +2.51%",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5FbUNJTW90NmwwLTdsTVZQNnhKOHRHb1p1Wm1BYjRzQ1hRbjFmbEEzY3VUdWl3V0w2WTJwcEVUWWpYU2hHQlZRbTItTzcycXRJQ1l0ZXU3NjJkZXNI?oc=5"
+    },
+    {
+     "title": "[장중수급포착] 지아이이노베이션, 외국인 5일 연속 순매수행진... 주가 +12.85%",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE54cWtPbXRFYjNIWko0MktqU0lHbGpzTThZbUdkODdLZmpzUXVyWXQwTXoxVGlOZzhoRjFEMmFpSW1zUU1BZVh0SkdueWg5VUFQenVFZ19UdVcwUzVz?oc=5"
+    },
+    {
+     "title": "[장중수급포착] 에스오에스랩, 외국인 5일 연속 순매수행진... 주가 +9.55%",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE4wODFnakR3TzdaSkNDa1ZGM2JFdVkzUmpkNzl1Sk9PVk84VU9vcmMteUw3aU1Jbm5FQjM3eEJWdVJTc0s4YlljLTRkX2U2d21OdmxuTko5QVZtLTZl?oc=5"
+    },
+    {
+     "title": "[장중수급포착] 우양에이치씨, 외국인 9일 연속 순매수행진... 주가 +2.95%",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9fZHlJa20wRlU0X0E3MFhGQjRpYlBsVnVpNElJdGZGTzdOc2otbXJqQTFFbzN1Nk1nQmF2dThaNU5vV2piVGFxWVRpb0xLVm40R21qUzVaRUVKcEtT?oc=5"
+    }
+   ]
+  },
+  {
+   "rank": 13,
    "title": "[특징주] 전날 급락한 반도체株 반등…삼성전자·SK하이닉스 강세",
    "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1RekpKOUl6NTRSSVpYTE9pUG5JLU5jSnhyTnpib1hQanNkRzRnNHlKbHhlajJ0RUlBUDVHVW94WnFWb05ya3cyQUZCbXNhQ1owRldvZXoxRXNYZkdD?oc=5",
    "source": "뉴스핌",
@@ -484,7 +522,7 @@
    ]
   },
   {
-   "rank": 13,
+   "rank": 14,
    "title": "[외환] 원/달러 환율 1.7원 오른 1,335.8원(15:30 기준가)",
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5YYjZmekdhb3dubHRXcFRFSG5zVmo0dXpiRmg5RVNFb2tySTdPYy0zc0RVQ0FPd0ZUZ2FKNWh2d2pFckRiRjNQdjFBWmU3RVJvZmVZbUt6a0REbk3SAWBBVV95cUxObWdLT3cxbFNmOTVZeU5yQjVWQlhkR0ZXVkpuTlpVT0h5T2hobnY3eEx5Z0JyUXVTa3hpOXhMeU93Z1ROX2wzcENnVTE4X09NV2dqRkNCeE9EOGxBVDFmamE?oc=5",
    "source": "연합뉴스",
@@ -517,12 +555,12 @@
     {
      "title": "원·달러 환율, 2.2원 오른 1336.3원",
      "source": "Chosunbiz",
-     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSmpuTWlRbzJWeDJWQXdtak9xbXNoYlZReFhtWUczb1dIY1k4TFctS1pMTDlQOURubDhTZTE3VmRwcjdGSGFRNUQ2QzZEX3gxSzFYQmxjZ3Uzd0RmRUpOTHFEVm9Ga1BhenlGVm5aRWE4UGM0TWVValpXZGZjZWJhZjJDTmhjZw?oc=5"
+     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSmpuTWlRbzJWeDJWQXdtak9xbXNoYlZReFhtWUczb1dIY1k4TFctS1pMTDlQOURubDhTZTE3VmRwcjdGSGFRNUQ2QzZEX3gxSzFYQmxjZ3Uzd0RmRUpOTHFEVm9Ga1BhenlGVm5aRWE4UGM0TWVValpXZGZjZWJhZjJDTmhjZ9IBmgFBVV95cUxPdDJmYkNvVGNvTW1PZWRHNldFR3dfRnk4RjVZN0ljSUEtd1NYWnFWeW54NThyYnk0akZySUFDSmJoT0FCSS1SdFVnZlFZQS1tSll5ZEZpZjFZdHZHUEF6OE1LdWtLc1VqRnRFeUNTU0hOc2t5RlYzbkV2Q083SXdQYkZlT1dkSWpnbnhWYklnWWRxeFFJY0E4Z0t3?oc=5"
     }
    ]
   },
   {
-   "rank": 14,
+   "rank": 15,
    "title": "코스피, 2.05% 내려 5,139로 마감…코스닥 강보합",
    "link": "https://www.yna.co.kr/view/AKR20261228119600008",
    "source": "연합뉴스",
@@ -556,55 +594,19 @@
      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5LcGpDWE82aV84ZjA2bWtYR1pLejIyQ05DNDVKa3lVeHlKS080LUJrOE00LWdLVmRJOTBJSmJackZ6RDR5TWJQa2UwNVpLMkRiazF2YmNQOVZMR0hhMlRLT0lPWDVMQQ?oc=5"
     }
    ]
-  },
-  {
-   "rank": 15,
-   "title": "코스피 7,764 돼야 개미 본전…고점매수에 29조원 손실 추정",
-   "link": "https://www.yna.co.kr/view/AKR20261228151800003",
-   "source": "연합뉴스",
-   "time": "2026-12-29T06:00+09:00",
-   "category": "국내 증시",
-   "sources": 5,
-   "articles": 5,
-   "keywords": [
-    "코스피"
-   ],
-   "score": 25,
-   "related": [
-    {
-     "title": "고점에 83조 베팅한 개미…코스피 7764 돼야 ‘본전’",
-     "source": "시사저널",
-     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE50SmRJOXBwNi1IamJ6cmp1QVVvRzNXZVpsN0ZabTg5NHFLWXU1WlZ4dTJRRVNvdkJIcjRMOUFXWkF1VFZ4c1F0UFNDODJITjd0UWlzelkwX0R1WXc5VGZad0VxZXRub1JYQVVpbFpia9IBc0FVX3lxTFBkSDM4TmxSekZDR1cyS01fQVpDRHBucV9YaXVBQ21fczZsS3BocmIzMUxPUUVDaExKcU03NDB0Mml1NllsUlF6bDl2cnJObmFQREl6dFZzcUYxUUppN1B1UHpaTE85bFowOEF5dkpTNWxZeHc?oc=5"
-    },
-    {
-     "title": "\"코스피 7,764 돼야 개미 본전…29조원 손실\"",
-     "source": "연합뉴스TV",
-     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBwMHpUZ2V0bnE0RDhNcFkzaEduaUpoOFNadXN5RG9LeS1Sa2xJalgteWJVZ2ZiS3g3Qk9Fa2Q3bjhvc29mWVhYUkhoWm5pNlpGakJLWF9RaUg1NGVXcGJzOTFmaTRObmM?oc=5"
-    },
-    {
-     "title": "고점에 83조 원 쏟아부은 개미들…코스피 어디까지 올라야 ‘본전’일까",
-     "source": "JTBC",
-     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBRY0RaOE1mX0RKdFRqZFNFVEhmR2tGc0VlOWs4anppeGh0d1RxVnpEVzVJaFp1SVhvUHJvWkl5Sk9mN1kwLTNsMk9jOEZMYUhrbHhicQ?oc=5"
-    },
-    {
-     "title": "코스피 7764까지 올라야 개미 본전...고점에 물려 29조원 손실 추정",
-     "source": "조선일보",
-     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOSzRnQXA5UWZtUGhmelYtNWYxTTRuUVFXUldsZjdZZXd6M1g1MG1LN01mblVyNWx5dXgyTk9ZNVAwcmlTQmZjRXZEX1dmQU9DVHVGQkYwTHR6cC10b1docEI1akgwOTJtcHJYc0tWcGs4Mm1Yb1N5SW10MTNjX1hIbQ?oc=5"
-    }
-   ]
   }
  ],
- "feedItems": 90,
+ "feedItems": 95,
  "byFeed": [
   {
    "name": "구글 뉴스 · 경제 헤드라인",
    "items": [
     {
      "rank": 1,
-     "title": "고점에 83조 원 쏟아부은 개미들…코스피 어디까지 올라야 ‘본전’일까",
-     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBRY0RaOE1mX0RKdFRqZFNFVEhmR2tGc0VlOWs4anppeGh0d1RxVnpEVzVJaFp1SVhvUHJvWkl5Sk9mN1kwLTNsMk9jOEZMYUhrbHhicQ?oc=5",
-     "source": "JTBC",
-     "time": "2026-12-29T08:59+09:00",
+     "title": "코스피 7764까지 올라야 개미 본전...고점에 물려 29조원 손실 추정",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOSzRnQXA5UWZtUGhmelYtNWYxTTRuUVFXUldsZjdZZXd6M1g1MG1LN01mblVyNWx5dXgyTk9ZNVAwcmlTQmZjRXZEX1dmQU9DVHVGQkYwTHR6cC10b1docEI1akgwOTJtcHJYc0tWcGs4Mm1Yb1N5SW10MTNjX1hIbQ?oc=5",
+     "source": "조선일보",
+     "time": "2026-12-29T08:22+09:00",
      "category": "국내 증시",
      "sources": 5,
      "score": 25
@@ -661,8 +663,8 @@
      "source": "연합뉴스TV",
      "time": "2026-12-29T08:02+09:00",
      "category": "국내 증시",
-     "sources": 51,
-     "score": 222
+     "sources": 52,
+     "score": 226
     },
     {
      "rank": 2,
@@ -671,8 +673,8 @@
      "source": "브릿지경제",
      "time": "2026-12-29T12:20+09:00",
      "category": "국내 증시",
-     "sources": 22,
-     "score": 107
+     "sources": 24,
+     "score": 115
     },
     {
      "rank": 3,
@@ -701,8 +703,8 @@
      "source": "문화일보",
      "time": "2026-12-29T11:53+09:00",
      "category": "국내 증시",
-     "sources": 6,
-     "score": 35
+     "sources": 11,
+     "score": 55
     }
    ]
   },
@@ -716,8 +718,8 @@
      "source": "공감신문",
      "time": "2026-12-29T11:20+09:00",
      "category": "국내 증시",
-     "sources": 51,
-     "score": 222
+     "sources": 52,
+     "score": 226
     },
     {
      "rank": 2,
@@ -726,8 +728,8 @@
      "source": "매일경제 마켓",
      "time": "2026-12-29T09:48+09:00",
      "category": "국내 증시",
-     "sources": 22,
-     "score": 107
+     "sources": 24,
+     "score": 115
     },
     {
      "rank": 3,
@@ -826,8 +828,8 @@
      "source": "www.ebn.co.kr",
      "time": "2026-12-29T09:31+09:00",
      "category": "국내 증시",
-     "sources": 22,
-     "score": 107
+     "sources": 24,
+     "score": 115
     },
     {
      "rank": 2,
@@ -881,8 +883,8 @@
      "source": "한스경제",
      "time": "2026-12-29T08:50+09:00",
      "category": "국내 증시",
-     "sources": 51,
-     "score": 222
+     "sources": 52,
+     "score": 226
     },
     {
      "rank": 2,
@@ -916,13 +918,13 @@
     },
     {
      "rank": 5,
-     "title": "이중 압박을 받던 세계 금값이 3,600달러 선을 돌파했다.",
-     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxORmktLVBabThxMVZNN1ZvSVI3cm00M2pTeEIwMl9sQkZpQnZGUWNqZkx0NGI2ZDBRb25GR211RXExMTlxM0FoX3FJVmh1U3hZS2J4MTNXdFdPMTFBa18taTQyelA3cjJpQm90OXFnZE9nd2IzRjNzOG43ZUJubXNiRQ?oc=5",
-     "source": "Vietnam.vn",
-     "time": "2026-12-29T09:46+09:00",
+     "title": "연준 추가 금리 인상 전망에 금값 3,600달러 아래로 급락",
+     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPQWtGckpBRlQ3bm14bDJpODRjall5UDlXanhXX3NHMG43R284S1V6am9PUkFta2J2YUdoS2NJd1F1R1RHYnJaa19VMDRGVnU3cVo3WXZxT3NwSlhaYVBzZy1DdjFLdnJPbEM4STVDbjM0d0hPSTg1YnJvVUpKNlFKZHNsUjM3ZjFJR1U2QTJhMEJvWjl2Wkk5Mk9CQ0k0ZTVmd0JvS2pvZDZudko1c05jUFdVWHRfM3ZWUW9UXzdCOA?oc=5",
+     "source": "www.tmgm.com",
+     "time": "2026-12-29T06:53+09:00",
      "category": "거시 · 금리",
-     "sources": 3,
-     "score": 24
+     "sources": 2,
+     "score": 19
     }
    ]
   },
@@ -941,7 +943,7 @@
     },
     {
      "rank": 2,
-     "title": "NH투자 \"이마트 내년 영업이익 93% 증가 전망, 홈플러스 부진에 반사이익 본격화\"",
+     "title": "NH투자 \"이마트 내년 영업이익 93% 증가 전망, 홈플러스 부진 따른 반사이익 본격화\"",
      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5oODdSbGNLdnNpWlotSFdVSXBSQW5hZnU1V1c4Mk9naFhSMmJjTEZwak4zQmFWNmhSR25yeUpkZzIxQVdDV282cEVndGxzSmE1Um93UW1DZkluTFlXN09OT1A3QXpTU0xMTFZmbC03NWx2blk?oc=5",
      "source": "비즈니스포스트",
      "time": "2026-12-29T10:27+09:00",
@@ -991,8 +993,8 @@
      "source": "알파경제",
      "time": "2026-12-29T07:10+09:00",
      "category": "국내 증시",
-     "sources": 51,
-     "score": 222
+     "sources": 52,
+     "score": 226
     },
     {
      "rank": 2,
@@ -1001,11 +1003,21 @@
      "source": "데이터투자",
      "time": "2026-12-29T10:24+09:00",
      "category": "국내 증시",
-     "sources": 22,
-     "score": 107
+     "sources": 24,
+     "score": 115
     },
     {
      "rank": 3,
+     "title": "[장중수급포착] 한미반도체, 외국인/기관 동시 순매수… 주가 +1.96%",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9zV1VLRmtXanY5QW0yRjRJUF9fRXBoaXF1R2h4OVNhZWxUVmcza0luVVkydFNGQWtaVzNkS0J6RDdkSjFiQkdWWl8zREczZG9pdzl4Rkc0S2stVWNP?oc=5",
+     "source": "뉴스핌",
+     "time": "2026-12-29T10:17+09:00",
+     "category": "국내 증시",
+     "sources": 1,
+     "score": 57
+    },
+    {
+     "rank": 4,
      "title": "[특징주] 전날 급락한 반도체株 반등…삼성전자·SK하이닉스 강세",
      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1RekpKOUl6NTRSSVpYTE9pUG5JLU5jSnhyTnpib1hQanNkRzRnNHlKbHhlajJ0RUlBUDVHVW94WnFWb05ya3cyQUZCbXNhQ1owRldvZXoxRXNYZkdD?oc=5",
      "source": "뉴스핌",
@@ -1015,7 +1027,7 @@
      "score": 30
     },
     {
-     "rank": 4,
+     "rank": 5,
      "title": "[마감]美, 대중 반도체 통제 강화 우려에…코스피 2% 급락·5130선 후퇴",
      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5pUlUzcXRpeERWcXRFNlN6bDVjQkU1Z2Q0cnc4WEJwMDJLUnplaWhPX0wwYTJORF91V19PMTc0VWVBQzdHTktHNXJKbk84V3c3R1V4bFd2ejNXOFctSzluWXk4aTZkTzlVOHZRYjJR?oc=5",
      "source": "알파경제",
@@ -1023,16 +1035,6 @@
      "category": "정책 · 무역",
      "sources": 3,
      "score": 21
-    },
-    {
-     "rank": 5,
-     "title": "코스피 개인 2조원 투매에 흔들…반도체 악재 겹친 삼성전자·SK하이닉스 > 뉴스",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5Od3AwSFBhZ3ZNazg1dVVxdDZaTEo5WGgyY3pyWFlFTzRzSEZEam1KMWd2bl9veUprNHRwc0NjcUtyUHZiQVgycXFpdTdjdThvVV92aVdNTUJJREVNbWp3ajdpWDdZbGhpNEdwMQ?oc=5",
-     "source": "지데일리",
-     "time": "2026-12-28T17:16+09:00",
-     "category": "국내 증시",
-     "sources": 3,
-     "score": 18
     }
    ]
   },
@@ -1046,8 +1048,8 @@
      "source": "대한데일리",
      "time": "2026-12-29T13:06+09:00",
      "category": "정책 · 무역",
-     "sources": 10,
-     "score": 49
+     "sources": 9,
+     "score": 45
     },
     {
      "rank": 2,
@@ -1074,7 +1076,7 @@
      "title": "의약품 수출 증가율 내년 둔화…美 현지 생산·관세 영향",
      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBHY0RBQko1TmdWWjdVOUs4V1JXSTJxdUR4dXB5akFMaVdtRmlHSGlOaEEzSEI3a0MzRmRac19iUGItT1hPeFlhUFMxZDlWZ0FZd3hDV2RMd0Yzak5aTmI1NHR0OGFDVEN4?oc=5",
      "source": "자본시장뉴스",
-     "time": "2026-12-29T10:30+09:00",
+     "time": "2026-12-29T12:43+09:00",
      "category": "정책 · 무역",
      "sources": 1,
      "score": 11
@@ -1093,7 +1095,58 @@
   },
   {
    "name": "구글 뉴스 · 외국인 수급",
-   "items": []
+   "items": [
+    {
+     "rank": 1,
+     "title": "'미중 반도체 전운' 선반영? 코스피·코스닥 1%대 강세",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1EWG9wQzlkUk5zQkcxdGNmMGM2YjNKaGtQeE9xR2l1VFJvbmZaM1V2YkVsWXZFRVZQYjh0TEx5ekVUUGJHUXZGT2x1ZGt5SFRsY2h5VkRrMlJvRXPSAWBBVV95cUxNZjdITGNXM3JsSlJpaU5qMUZOcTRBd0hKSWhKaXgyYlR5bjUzZWpKZkx0UHhXa3NOcEZuQnI1QWVTUXN2QjZWejFRTlZBQ2NVTTJpZm9PZnlyS2lLejNRX3U?oc=5",
+     "source": "연합뉴스",
+     "time": "2026-12-29T11:26+09:00",
+     "category": "국내 증시",
+     "sources": 24,
+     "score": 115
+    },
+    {
+     "rank": 2,
+     "title": "[장중수급포착] 스피어, 외국인/기관 동시 순매수… 주가 +17.97%",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBWODhWcC1kbGFVSWRvWU83bVFwVHJxdGZ1NWRHUlZEWTRoMkRHMlBOcVBKdjBqN2pLV2JqM3A5OW45UjJVY2VuMG9XV3hBSHFMVXV5WWhkempqN2Vk?oc=5",
+     "source": "뉴스핌",
+     "time": "2026-12-29T11:30+09:00",
+     "category": "국내 증시",
+     "sources": 1,
+     "score": 57
+    },
+    {
+     "rank": 3,
+     "title": "[T나는 증시] 코스피 7,764가 개미 본전...개미 -29조에 외국인은 +48조 추정",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1ybUFJSmpOZlJzUGdDQzFhVDY4UFhnZzRtUkJIRWt3bzFTNjM2QXZpYnJWeE9DTzRwaklYbzBsWlVJeGxmY3I3V0FUZWRXblQ2MjJPbFRIZEktRjhY?oc=5",
+     "source": "티제이비",
+     "time": "2026-12-29T10:52+09:00",
+     "category": "국내 증시",
+     "sources": 11,
+     "score": 55
+    },
+    {
+     "rank": 4,
+     "title": "[장중수급포착] 노타, 외국인 6일 연속 순매수행진... 주가 +17.75%",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9yWW5JVGVPREd2RFB6OUJUaGhiTlFYazNKMGUxWmtqMWFYRFdvQ0R4SnpubEduemE1UUI2UEVRa2FHRktoOGpmU1NodFNSNTBSd0RMYllvSUJISHdK?oc=5",
+     "source": "뉴스핌",
+     "time": "2026-12-29T11:30+09:00",
+     "category": "국내 증시",
+     "sources": 1,
+     "score": 38
+    },
+    {
+     "rank": 5,
+     "title": "코스피 7764까지 올라야 개미 본전...고점에 물려 29조원 손실 추정",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOSzRnQXA5UWZtUGhmelYtNWYxTTRuUVFXUldsZjdZZXd6M1g1MG1LN01mblVyNWx5dXgyTk9ZNVAwcmlTQmZjRXZEX1dmQU9DVHVGQkYwTHR6cC10b1docEI1akgwOTJtcHJYc0tWcGs4Mm1Yb1N5SW10MTNjX1hIbQ?oc=5",
+     "source": "조선일보",
+     "time": "2026-12-29T08:22+09:00",
+     "category": "국내 증시",
+     "sources": 5,
+     "score": 25
+    }
+   ]
   },
   {
    "name": "구글 뉴스 · 공시 · 배당",
@@ -1130,16 +1183,6 @@
     },
     {
      "rank": 4,
-     "title": "코스피 배당락과 14조원 배당금의 교차…연말 증시와 환율의 변수",
-     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9pYUlFODRMNEh5SXJKZ3p5V0xva1YxNjVWVzZIVkt2WXZJZjVJbFhJRjJaZGxHMHRzcnRvYldTWUtjTUswanJEbm5aTEJ1aWRlUXlXRm5rT0pQV0t6X1pWSmUyVkxoYjJ5?oc=5",
-     "source": "시사프리즘",
-     "time": "2026-12-29T08:53+09:00",
-     "category": "국내 증시",
-     "sources": 1,
-     "score": 14
-    },
-    {
-     "rank": 5,
      "title": "美 쿠바 공습에 외국인 배당 53억달러…환율 1350원 경계",
      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1xUUUwUVVjRWd0ZnF4RE9Gc1hMekF6ci1pSXlORTV6dE95U2prN1ZGTmVobEc5bWFJcUtDNy1zQ2xMV2M5VWF3OFkyTVZLXzEwRnlfaTFFNE1YZWF1LU43SnFaaVpDSy11UGc?oc=5",
      "source": "OBC 뉴스",
@@ -1147,6 +1190,16 @@
      "category": "환율 · 원자재",
      "sources": 2,
      "score": 14
+    },
+    {
+     "rank": 5,
+     "title": "11월 주식 발행액 3조원 육박…삼성바이오로직스 유상증자 영향",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1HVGxlb2ZwcGRmTXNITENUd0pnWXBkei1oaURYNDQxaDItNlVZMWVXQU1DOGVJWUptTzhnaHJYSVVZQTgyX2FHNlR6RTVSNUxZbWxVMEY2bmpaYUY5NFhwZzQ3bzlRaUlwemtN?oc=5",
+     "source": "BBS불교방송",
+     "time": "2026-12-29T10:51+09:00",
+     "category": "기업 · 실적",
+     "sources": 2,
+     "score": 12
     }
    ]
   },
@@ -1220,16 +1273,6 @@
     },
     {
      "rank": 2,
-     "title": "로봇 상장기업 2026년 12월 브랜드평판...레인보우로보틱스, 두산, LIG D&A 順",
-     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1Kd3ZmenY1TkxlVEtNM3VLX2Q1XzQ5TXYwOGpLQ1hfX2sxN3JfVDMtZFBiallvTzZTTll0RTE0UkY5UUQ0VEkyaTRZRVBIRlhNRGhnTmNuT3AwY1BVLTJMQ1d3ZUlnc01MNHRZbTd5VWN4UQ?oc=5",
-     "source": "에너지신문",
-     "time": "2026-12-29T10:31+09:00",
-     "category": "기업 · 실적",
-     "sources": 3,
-     "score": 17
-    },
-    {
-     "rank": 3,
      "title": "[특징주] 제논, 상장 3거래일째 급등⋯공모가 5배 육박",
      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1CRWRvV1Juc25mNlp3YlJlUU9sY1VGMGo5VGV0Z1Y1eHNpaEp4M1dWY24zckhoV0RQNE5TbTlLeWFfNWNtQ29Hc2h5T2xCMGprX3JWY2xsSnI0UQ?oc=5",
      "source": "브릿지경제",
@@ -1239,7 +1282,7 @@
      "score": 15
     },
     {
-     "rank": 4,
+     "rank": 3,
      "title": "코스닥 IPO 시장 얼어붙었다…신규 상장 22.6% 급감, 16곳 내년으로",
      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rWDh0VVRFSVp1dVBkNUpEWkd1ZEJkeDJtSnJSckdnc3IwX1c2ejVxMngwMG45SEJ1aFRwNXl5WDlYZTdyZHdrSWRMc2lHVUxRbHBwd25Xc3BuUQ?oc=5",
      "source": "아주경제",
@@ -1247,6 +1290,16 @@
      "category": "기업 · 실적",
      "sources": 2,
      "score": 15
+    },
+    {
+     "rank": 4,
+     "title": "로봇 상장기업 2026년 12월 브랜드평판...레인보우로보틱스, 두산, LIG D&A 順",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1Kd3ZmenY1TkxlVEtNM3VLX2Q1XzQ5TXYwOGpLQ1hfX2sxN3JfVDMtZFBiallvTzZTTll0RTE0UkY5UUQ0VEkyaTRZRVBIRlhNRGhnTmNuT3AwY1BVLTJMQ1d3ZUlnc01MNHRZbTd5VWN4UQ?oc=5",
+     "source": "에너지신문",
+     "time": "2026-12-29T10:31+09:00",
+     "category": "기업 · 실적",
+     "sources": 2,
+     "score": 13
     },
     {
      "rank": 5,
@@ -1270,8 +1323,8 @@
      "source": "연합뉴스",
      "time": "2026-12-29T11:26+09:00",
      "category": "국내 증시",
-     "sources": 22,
-     "score": 107
+     "sources": 24,
+     "score": 115
     },
     {
      "rank": 2,
@@ -1325,8 +1378,8 @@
      "source": "연합뉴스",
      "time": "2026-12-29T07:14+09:00",
      "category": "국내 증시",
-     "sources": 51,
-     "score": 222
+     "sources": 52,
+     "score": 226
     },
     {
      "rank": 2,
@@ -1335,8 +1388,8 @@
      "source": "연합뉴스",
      "time": "2026-12-29T11:26+09:00",
      "category": "국내 증시",
-     "sources": 22,
-     "score": 107
+     "sources": 24,
+     "score": 115
     },
     {
      "rank": 3,
@@ -1380,8 +1433,8 @@
      "source": "한국경제",
      "time": "2026-12-29T07:03+09:00",
      "category": "국내 증시",
-     "sources": 51,
-     "score": 222
+     "sources": 52,
+     "score": 226
     },
     {
      "rank": 2,
@@ -1390,8 +1443,8 @@
      "source": "한국경제",
      "time": "2026-12-29T09:32+09:00",
      "category": "국내 증시",
-     "sources": 22,
-     "score": 107
+     "sources": 24,
+     "score": 115
     },
     {
      "rank": 3,
