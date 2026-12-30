@@ -931,6 +931,7 @@ function renderImage(e, node, theme, mode) {
     return;
   }
   const img = document.createElement('img');
+  if (mode === 'thumb') img.loading = 'lazy'; // 목록 · 장 목록의 작은 그림: 화면에 보일 때 받음 (src 보다 먼저 정해야 함)
   img.src = API.resolveSrc(e.src); img.draggable = false; img.alt = ''; img.decoding = 'async';
   if (API.mode === 'github' && !/^(data:|blob:|https?:)/i.test(e.src)) img.onerror = () => { if (img.dataset.fb) return; img.dataset.fb = '1'; img.src = GH.rawUrl(e.src); };
   img.style.objectFit = e.fit || 'contain';
@@ -1826,15 +1827,18 @@ const API = {
         const r = await fetch('decks/_list.json', { cache: 'no-store' }); if (!r.ok) return null;
         const j = await r.json(); return Array.isArray(j) ? j.filter(f => f && typeof f.name === 'string' && /\.json$/i.test(f.name)) : null;
       };
-      let files = null;
-      if (!GH.token && GH.onPages) files = await fromPages().catch(() => null);
+      let files = null, pub = null;
+      if (GH.onPages) pub = fromPages().catch(() => null); // 토큰이 있어도 같이 받아 둠 — 내용(sha)이 같은 교안은 이 요약으로 제목 · 표지를 그림
+      if (!GH.token && GH.onPages) files = await pub;
       if (!files) {
         try { files = await GH.dir('decks'); }
-        catch (e) { if (GH.onPages) files = await fromPages().catch(() => null); if (!files) throw e; } // 토큰이 있어도 API 가 막히면 배포된 목록으로
+        catch (e) { if (pub) files = await pub; if (!files) throw e; } // 토큰이 있어도 API 가 막히면 배포된 목록으로
       }
+      const sums = {}; for (const f of (await pub) || []) if (f.sum && f.sha) sums[f.name] = f;
       return files.filter(f => /\.json$/i.test(f.name) && f.name !== '_list.json').map(f => {
         const name = f.name.replace(/\.json$/i, '');
-        return { name, title: name, slides: '', theme: '', modified: '', size: f.size, sha: f.sha || '', partial: true }; // sha: 내용이 같은지 (목록 화면이 기억해 둔 제목·저장 시각을 그대로 써도 되는지)
+        const s = sums[f.name], sum = s && f.sha && s.sha === f.sha ? s.sum : null; // 배포된 요약은 내용(sha)이 같을 때만 — 방금 웹에서 고친 교안은 원본을 읽음
+        return { name, title: name, slides: '', theme: '', modified: '', size: f.size, sha: f.sha || '', partial: true, sum }; // sha: 내용이 같은지 (목록 화면이 기억해 둔 제목·저장 시각을 그대로 써도 되는지)
       });
     }
     const all = this._local();
