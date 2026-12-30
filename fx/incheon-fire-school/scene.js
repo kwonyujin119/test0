@@ -234,9 +234,6 @@ const groundG = new T.Group(); root.add(groundG);
 function flat(w, d, m, x, z, y = 0.02, rep) { const g = new T.PlaneGeometry(w, d); g.rotateX(-Math.PI / 2); if (rep) { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / rep, uv.getY(i) * d / rep); } const o = new T.Mesh(g, m); o.position.set(x, y, z); o.receiveShadow = true; groundG.add(o); return o; }
 { const pl = new T.Mesh(boxGeo(76, 3.4, 60, 6, 6), ground.conc); pl.position.set(-6, 1.7, -36); pl.castShadow = pl.receiveShadow = true; groundG.add(pl); }  // 북쪽 큰 마당(항공사진) = 본관동 1층 높이
 flat(76, 60, ground.conc, -6, -36, 3.42, 6);
-flat(26, 34, ground.asphalt, 24, 22, .03, 8);          // 본관동 동쪽 주차장(사진 2 · 항공)
-for (let i = 0; i < 8; i++) { flat(5, .15, ground.line, 33, 9 + i * 2.7, .05); flat(5, .15, ground.line, 17.5, 26 + i * 2.7, .05); }
-{ const pl = new T.Mesh(boxGeo(30, 3.4, 10, 6, 6), ground.conc); pl.position.set(-2, 1.7, 3); pl.castShadow = pl.receiveShadow = true; groundG.add(pl); flat(30, 10, ground.conc, -2, 3, 3.42, 6); }  // 마당 ↔ 본관동 1층 테라스
 flat(520, 14, ground.asphalt, 0, 92, .02, 8);          // 남쪽 길(추정)
 for (let x = -250; x < 250; x += 9) flat(4, .2, ground.line, x, 92, .05);
 /* ---------- 건물 묶음 ---------- */
@@ -247,133 +244,146 @@ function hitbox(b, w, h, d, x, y, z) { const o = new T.Mesh(new T.BoxGeometry(w,
 const rooms = []; // 방 이름표 {pos, text, b, floor}
 function room(b, text, x, y, z, floor, fact) { rooms.push({ p: new T.Vector3(x, y, z), text, b: b.g.name, floor, fact }); }
 
-/* ===== 제2청사 (2011, 지상4/지하1, 1,711㎡) ===== */
+/* ===== 본관동(제2청사, 2011, 지상4/지하1, 1,711㎡) =====
+   항공사진(위에서): 북쪽 폭 약 25 m, 남쪽으로 가며 동쪽 면이 두 번 안으로 꺾이는 계단꼴 평면, 정북에서 14° 남짓 틀어짐
+   지붕: 북쪽 띠 어두운 유리 옥탑, 가운데 서쪽 흰 루버, 서쪽 가장자리 설비 3개, 나머지 청록 방수 도장. 북쪽에 낮은 부속동 · 계단실, 북동쪽 주차 한 줄
+   사진 2(주차장 쪽): 맨 아래 필로티 주차층, 위 4개 층, 튀어나온 파란 격자 유리 매스(새매 무늬), 지붕 위로 솟은 석재 계단탑
+   사진 1(거리 쪽): 석재 벽에 IFA 휘장 · 「인천소방학교」, 격자 큰 창, 맨 위 유리 띠 + 경사 지붕, 1층 앞 난간 테라스 · 계단, 큰 소나무
+   치수는 사진 비율로 잰 추정 */
 {
-  const b = building('main', { name: '본관동(제2청사)', sub: '2011 · 지상4층 / 지하1층(필로티) · 1,711.31㎡', rows: ['4층 응급처치실습실 · 휴게실 · 탈의실', '3층 시민체험장 · 강의실 · 탈의실', '2층 지휘훈련실', '1층 학교장실 · 사무실', '지하 지하저수조'] });
-  const g = b.g; g.position.set(0, 0, 22); g.rotation.y = .19;   // 항공사진: 부지 남쪽 끝, 남북으로 긴 직사각형, 10° 남짓 틀어짐
-  const W = 20, D = 26, FH = 3.9, H = FH * 4;                 // 가로세로 비 약 20 × 26 m(항공사진), 층당 390~505㎡
-  // 사진 2장(사용자 제공) + 항공사진 기준
-  //  · 주차장 쪽(동): 맨 아래 필로티 주차층, 그 위 4개 층. 가운데 튀어나온 파란 격자 유리 매스(새매 무늬), 왼쪽(남) 계단식 테라스, 지붕 위로 솟은 석재 계단탑(세로 유리창)
-  //  · 마당 쪽(북): 석재 벽에 IFA 휘장 · 「인천소방학교」, 위층 격자 창, 맨 위 유리 띠 + 한쪽으로 올라가는 경사 지붕, 앞 난간 테라스 · 계단
-  //  · 항공: 청록 평지붕, 서쪽 가장자리 옥상 설비
-  const t = .3, P = 3.4, H4 = FH * 4, TOP = P + H4, SM = mat.stone;
-  const SX = { sx: 1.5, sy: .75 };
-  // 필로티(지하1층, 주차장 쪽으로 열림): 서쪽 절반은 벽, 동쪽 절반은 기둥
-  box(g, t, P, D, SM, -W / 2, P / 2, 0, SX);
-  box(g, W / 2, P, t, SM, -W / 4, P / 2, -D / 2, SX); box(g, W / 2, P, t, SM, -W / 4, P / 2, D / 2, SX);
-  box(g, t, P, D, SM, 0, P / 2, 0, SX);
-  for (const x of [W / 2 - .5, W / 4]) for (let i = 0; i < 4; i++) box(g, .7, P, .7, SM, x, P / 2, -D / 2 + .5 + i * (D - 1) / 3, SX);
-  box(g, W, .45, D, SM, 0, P - .2, 0, SX);                                    // 필로티 천장(1층 바닥)
-  // 1~4층 석재 몸체(남쪽 끝 3 · 4층은 계단식으로 물러남)
-  const SB = 3.5;                                                             // 물러난 깊이
-  const body = (z0, z1, y0, y1) => { const d = z1 - z0, zc = (z0 + z1) / 2, h = y1 - y0, yc = (y0 + y1) / 2;
-    box(g, W, h, t, SM, 0, yc, z0, SX); box(g, W, h, t, SM, 0, yc, z1, SX); box(g, t, h, d, SM, -W / 2, yc, zc, SX); box(g, t, h, d, SM, W / 2, yc, zc, SX); };
-  body(-D / 2, D / 2, P, P + FH * 2);
-  body(-D / 2, D / 2 - SB, P + FH * 2, P + FH * 3);
-  body(-D / 2, D / 2 - SB * 2, P + FH * 3, TOP);
-  for (let f = 1; f <= 4; f++) box(g, W + .4, .22, (f <= 2 ? D : f === 3 ? D - SB : D - SB * 2) + .4, SM, 0, P + f * FH - .1, (f <= 2 ? 0 : f === 3 ? -SB / 2 : -SB), SX);
-  // 계단식 테라스 난간
-  const rail = (x0, x1, z, y) => { box(g, x1 - x0, .06, .06, mat.frame, (x0 + x1) / 2, y + 1.1, z, { plain: true }); const n = Math.round((x1 - x0) / .6); const im = new T.InstancedMesh(new T.BoxGeometry(.04, 1.1, .04), mat.frame, n + 1), m4 = new T.Matrix4(); for (let i = 0; i <= n; i++) im.setMatrixAt(i, m4.makeTranslation(x0 + (x1 - x0) * i / n, y + .55, z)); g.add(im); };
-  rail(-W / 2, W / 2, D / 2 - .1, P + FH * 2); rail(-W / 2, W / 2, D / 2 - SB - .1, P + FH * 3); rail(-W / 2, W / 2, D / 2 - SB * 2 - .1, TOP);
-  // 동쪽 유리 매스(1~4층, 1.6 m 튀어나옴, 폭 12 m) + 석재 테두리
-  { const zc = -2, w = 12, y0 = P, h = H4, x = W / 2 + .8;
-    box(g, 1.6, h + .6, .5, SM, x, y0 + h / 2, zc - w / 2, SX); box(g, 1.6, h + .6, .5, SM, x, y0 + h / 2, zc + w / 2, SX);
-    box(g, 1.9, .6, w + .5, SM, x + .1, y0 + h + .3, zc, SX);
-    box(g, .12, h, w, mat.blueGlass, x + .7, y0 + h / 2, zc, { plain: true });
-    const cols = 6, rows = 8, gm = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), mat.frame, cols + rows + 2), m4 = new T.Matrix4(); let k = 0;
-    for (let i = 0; i <= cols; i++) gm.setMatrixAt(k++, m4.makeScale(.18, h, .1).setPosition(x + .78, y0 + h / 2, zc - w / 2 + i * w / cols));
-    for (let j = 0; j <= rows; j++) gm.setMatrixAt(k++, new T.Matrix4().makeScale(.18, j % 2 ? .07 : .16, w).setPosition(x + .78, y0 + j * h / rows, zc));
+  const b = building('main', { name: '본관동(제2청사)', sub: '2011 · 지상4층 / 지하1층(필로티) · 1,711.31㎡', rows: ['4층 응급처치실습실 · 휴게실 · 탈의실', '3층 시민체험장 · 강의실 · 탈의실', '2층 지휘훈련실', '1층 학교장실 · 사무실', '지하 지하저수조 · 필로티 주차'] });
+  const g = b.g; g.position.set(0, 0, 22); g.rotation.y = .24;
+  const FH = 3.9, P = 3.4, H4 = FH * 4, TOP = P + H4, t = .3, SM = mat.stone, SX = { sx: 1.5, sy: .75 };
+  // 평면(로컬 x = 동, z = 남)
+  const PL = [[-12.5, -12.5], [12.5, -12.5], [12.5, -4], [9.9, -4], [9.9, 2.5], [4.9, 2.5], [4.9, 12.5], [-12.5, 12.5]];
+  const shapeOf = (pts, k = 1) => { const sh = new T.Shape(); pts.forEach(([x, z], i) => i ? sh.lineTo(x * k, -z * k) : sh.moveTo(x * k, -z * k)); sh.closePath(); return sh; };
+  const plate = (pts, y, h, m, k = 1) => { const eg = new T.ExtrudeGeometry(shapeOf(pts, k), { depth: h, bevelEnabled: false }); eg.rotateX(-Math.PI / 2); const o = add(g, eg, m, 0, y, 0); return o; };
+  const wall = (x0, z0, x1, z1, y0, h, m = SM, par = g) => { const len = Math.hypot(x1 - x0, z1 - z0); const o = box(par, len, h, t, m, (x0 + x1) / 2, y0 + h / 2, (z0 + z1) / 2, SX); o.rotation.y = -Math.atan2(z1 - z0, x1 - x0); return o; };
+  const ring = (y0, h) => PL.forEach((p0, i) => { const p1 = PL[(i + 1) % PL.length]; wall(p0[0], p0[1], p1[0], p1[1], y0, h); });
+  // 필로티(지하1층): 북동쪽(x > 0, z < -4)은 기둥만, 나머지는 벽
+  wall(-12.5, -12.5, 0, -12.5, 0, P); wall(0, -12.5, 0, -4, 0, P); wall(0, -4, 9.9, -4, 0, P);
+  for (let i = 3; i < PL.length; i++) { const p0 = PL[i], p1 = PL[(i + 1) % PL.length]; wall(p0[0], p0[1], p1[0], p1[1], 0, P); }
+  for (const x of [4.2, 8.4, 12.2]) for (const z of [-12.2, -8, -4.3]) box(g, .7, P, .7, SM, x, P / 2, z, SX);
+  plate(PL, P - .45, .45, SM);
+  // 1~4층 몸체 + 층 띠
+  ring(P, H4);
+  for (let f = 1; f <= 4; f++) plate(PL, P + f * FH - .22, .22, SM, 1.012);
+  // 지붕
+  const teal = new T.MeshStandardMaterial({ color: 0x4aa596, roughness: .7 }); shellMats.push(teal); clipMats.push(teal); teal.userData.op = 1;
+  plate(PL, TOP, .12, teal, .985);
+  const rail = (x0, z0, x1, z1, y) => { const len = Math.hypot(x1 - x0, z1 - z0), ry = -Math.atan2(z1 - z0, x1 - x0); const o = box(g, len, .06, .06, mat.frame, (x0 + x1) / 2, y + 1.1, (z0 + z1) / 2, { plain: true }); o.rotation.y = ry; const n = Math.max(1, Math.round(len / .8)); const im = new T.InstancedMesh(new T.BoxGeometry(.04, 1.1, .04), mat.frame, n + 1), m4 = new T.Matrix4(); for (let i = 0; i <= n; i++) im.setMatrixAt(i, m4.makeTranslation(x0 + (x1 - x0) * i / n, y + .55, z0 + (z1 - z0) * i / n)); g.add(im); };
+  PL.forEach((p0, i) => { const p1 = PL[(i + 1) % PL.length]; rail(p0[0], p0[1], p1[0], p1[1], TOP); });
+  // 북쪽 띠 유리 옥탑(어두운 유리) + 한쪽으로 올라가는 경사 지붕(사진 1)
+  { const x0 = -11, x1 = 11, z0 = -12, z1 = -5, gh = 2.8, rise = 2.0, w = x1 - x0, d = z1 - z0, xc = (x0 + x1) / 2, zc = (z0 + z1) / 2;
+    box(g, w, gh, .12, mat.glass, xc, TOP + gh / 2, z0, { plain: true }); box(g, w, gh, .12, mat.glass, xc, TOP + gh / 2, z1, { plain: true });
+    box(g, .12, gh, d, mat.glass, x0, TOP + gh / 2, zc, { plain: true }); box(g, .12, gh, d, mat.glass, x1, TOP + gh / 2, zc, { plain: true });
+    const mm = new T.InstancedMesh(new T.BoxGeometry(.1, gh, .16), mat.frame, 24), m4 = new T.Matrix4(); for (let i = 0; i < 12; i++) { mm.setMatrixAt(i, m4.makeTranslation(x0 + i * w / 11, TOP + gh / 2, z0 - .05)); mm.setMatrixAt(12 + i, m4.makeTranslation(x0 + i * w / 11, TOP + gh / 2, z1 + .05)); } g.add(mm);
+    const roofG = new T.MeshStandardMaterial({ color: 0x2a3440, roughness: .15, metalness: .7, envMapIntensity: 1.3 }); shellMats.push(roofG); clipMats.push(roofG); roofG.userData.op = 1;
+    const roof = box(g, Math.hypot(w, rise) + .8, .25, d + .8, roofG, xc, TOP + gh + rise / 2, zc, { plain: true }); roof.rotation.z = Math.atan2(rise, w);
+    const fas = box(g, Math.hypot(w, rise) + .8, .5, .25, mat.paint, xc, TOP + gh + rise / 2, z0 - .4, { plain: true }); fas.rotation.z = Math.atan2(rise, w);
+    const tri = new T.Shape(); tri.moveTo(x0, 0); tri.lineTo(x1, 0); tri.lineTo(x1, rise - .1); tri.lineTo(x0, 0);
+    for (const z of [z0, z1]) add(g, new T.ShapeGeometry(tri), mat.glass, 0, TOP + gh, z, { cast: false });
+    add(g, new T.PlaneGeometry(d, rise - .1), mat.glass, x1, TOP + gh + (rise - .1) / 2, zc, { ry: Math.PI / 2, cast: false }); }
+  // 흰 루버(가운데 서쪽)
+  { const x0 = -9, x1 = 2, z0 = -2.5, z1 = 3.8; const n = 16, im = new T.InstancedMesh(new T.BoxGeometry(x1 - x0, .12, .22), mat.paint, n), m4 = new T.Matrix4();
+    for (let i = 0; i < n; i++) im.setMatrixAt(i, m4.makeTranslation((x0 + x1) / 2, TOP + 3.0, z0 + i * (z1 - z0) / (n - 1))); im.castShadow = true; g.add(im);
+    for (const x of [x0, x1]) for (const z of [z0, z1]) box(g, .25, 3, .25, mat.paint, x, TOP + 1.5, z, { plain: true }); }
+  // 옥상 설비 3개(서쪽 가장자리)
+  for (let i = 0; i < 3; i++) box(g, 1.5, 1.2, 1.8, new T.MeshStandardMaterial({ color: 0x5f8a6e, roughness: .6, metalness: .3 }), -11, TOP + .7, 3 + i * 3.2, { plain: true });
+  for (const dx of [0, .8]) add(g, new T.CylinderGeometry(.06, .06, 3.2, 6), mat.frame, 6 + dx, TOP + 1.7, 0);
+  // 계단 · 승강기 탑(첫 꺾임 모서리, 지붕 위 6 m, 세로 유리창)
+  { const cx = 7.6, cz = -1.6, tw = 4.6, th = TOP + 6 - P;
+    box(g, tw, th, tw, SM, cx, P + th / 2, cz, SX);
+    box(g, 1.4, th - 3, .12, mat.blueGlass, cx, P + 1.5 + (th - 3) / 2, cz + tw / 2 + .02, { plain: true });
+    box(g, .12, th - 3, 1.2, mat.blueGlass, cx + tw / 2 + .02, P + 1.5 + (th - 3) / 2, cz, { plain: true });
+    box(g, tw + .5, .4, tw + .5, SM, cx, P + th + .2, cz, SX); }
+  // 북쪽 면 파란 격자 유리 매스(1~4층, 1.6 m 튀어나옴, 폭 11 m) + 새매 무늬
+  { const xc = 6.2, w = 11, y0 = P, h = H4, z = -12.5 - .8;
+    box(g, .5, h + .6, 1.6, SM, xc - w / 2, y0 + h / 2, z, SX); box(g, .5, h + .6, 1.6, SM, xc + w / 2, y0 + h / 2, z, SX);
+    box(g, w + .5, .6, 1.9, SM, xc, y0 + h + .3, z - .1, SX);
+    box(g, w, h, .12, mat.blueGlass, xc, y0 + h / 2, z - .7, { plain: true });
+    const cols = 5, rows = 8, gm = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), mat.frame, cols + rows + 2), m4 = new T.Matrix4(); let k = 0;
+    for (let i = 0; i <= cols; i++) gm.setMatrixAt(k++, m4.makeScale(.18, h, .12).setPosition(xc - w / 2 + i * w / cols, y0 + h / 2, z - .78));
+    for (let j = 0; j <= rows; j++) gm.setMatrixAt(k++, new T.Matrix4().makeScale(w, j % 2 ? .07 : .16, .12).setPosition(xc, y0 + j * h / rows, z - .78));
     g.add(gm);
-    // 새매 무늬(조류 충돌 방지 스티커)
     const bird = ctex(128, 64, (c) => { c.fillStyle = '#0d1520'; c.beginPath(); c.moveTo(64, 30); c.quadraticCurveTo(36, 8, 4, 22); c.quadraticCurveTo(34, 24, 56, 40); c.lineTo(64, 58); c.lineTo(72, 40); c.quadraticCurveTo(94, 24, 124, 22); c.quadraticCurveTo(92, 8, 64, 30); c.fill(); });
     const bm = new T.MeshBasicMaterial({ map: bird, transparent: true, side: T.DoubleSide }); clipMats.push(bm);
-    for (const [zz, yy] of [[-4, 12.5], [1, 13.2], [3.5, 10.6], [-2.5, 9.4], [-5, 15.8], [4, 15.2], [-1, 6.8]]) { const o = new T.Mesh(new T.PlaneGeometry(1.1, .55), bm); o.position.set(x + .85, P + yy - 3.4, zc + zz); o.rotation.y = Math.PI / 2; g.add(o); } }
-  // 계단 · 승강기 탑(지붕 위로 6 m, 세로 유리창)
-  { const cx = W / 2 - 2.6, cz = 6, tw = 5, th = TOP + 6.2 - P;
-    box(g, tw, th, tw, SM, cx, P + th / 2, cz, SX);
-    box(g, .12, th - 3, 1.4, mat.blueGlass, cx + tw / 2 + .02, P + 1.5 + (th - 3) / 2, cz, { plain: true });
-    for (let i = 0; i < 6; i++) box(g, .16, .08, 1.5, mat.frame, cx + tw / 2 + .06, P + 2 + i * (th - 3) / 6, cz, { plain: true });
-    box(g, tw + .5, .4, tw + .5, SM, cx, P + th + .2, cz, SX); }
-  // 지붕: 청록 방수 도장 + 난간 + 옥상 설비(서쪽 가장자리) + 안테나
-  const roofD = D - SB * 2, roofZ = -SB;
-  const teal = new T.MeshStandardMaterial({ color: 0x3f9e8f, roughness: .7 }); shellMats.push(teal); clipMats.push(teal); teal.userData.op = 1;
-  box(g, W - .4, .2, roofD - .4, teal, 0, TOP + .05, roofZ, { plain: true });
-  rail(-W / 2, W / 2, roofZ - roofD / 2 + .1, TOP);
-  for (let i = 0; i < 4; i++) box(g, 1.6, 1.3, 1.6, mat.roofGray, -W / 2 + 1.4, TOP + .8, -D / 2 + 3 + i * 3, { plain: true });
-  for (const dx of [0, .8]) add(g, new T.CylinderGeometry(.06, .06, 3.2, 6), mat.frame, 3 + dx, TOP + 1.7, 2);
-  // 마당 쪽(북) 맨 위 유리 띠 + 한쪽으로 올라가는 경사 지붕(첫 사진)
-  { const zc = -D / 2 + 3.2, d = 6.4, gh = 2.8, rise = 2.2;
-    box(g, W - 1, gh, .12, mat.glass, 0, TOP + gh / 2, zc - d / 2, { plain: true });
-    box(g, .12, gh, d, mat.glass, -W / 2 + .5, TOP + gh / 2, zc, { plain: true }); box(g, .12, gh, d, mat.glass, W / 2 - .5, TOP + gh / 2, zc, { plain: true });
-    const mm = new T.InstancedMesh(new T.BoxGeometry(.1, gh, .16), mat.frame, 12), m4 = new T.Matrix4(); for (let i = 0; i < 12; i++) mm.setMatrixAt(i, m4.makeTranslation(-W / 2 + .5 + i * (W - 1) / 11, TOP + gh / 2, zc - d / 2 - .05)); g.add(mm);
-    const roof = box(g, Math.hypot(W, rise) + 1, .3, d + 1, mat.paint, 0, TOP + gh + rise / 2, zc, { plain: true }); roof.rotation.z = Math.atan2(rise, W);
-    const tri = new T.Shape(); tri.moveTo(-W / 2 + .5, 0); tri.lineTo(W / 2 - .5, 0); tri.lineTo(W / 2 - .5, rise - .1); tri.lineTo(-W / 2 + .5, 0);
-    add(g, new T.ShapeGeometry(tri), mat.glass, 0, TOP + gh, zc - d / 2, { cast: false }); }
+    for (const [dx, yy] of [[-3.5, 12.5], [1, 13.2], [3.5, 10.6], [-2, 9.4], [-4.2, 15.8], [4, 15.2], [-.5, 6.8]]) { const o = new T.Mesh(new T.PlaneGeometry(1.1, .55), bm); o.position.set(xc + dx, yy, z - .86); g.add(o); } }
   // 창
   const win = Windows(g);
   for (let f = 0; f < 4; f++) {
-    const y = P + f * FH + 2.1, zs = f < 2 ? D / 2 : f === 2 ? D / 2 - SB : D / 2 - SB * 2;
-    for (let i = 0; i < 4; i++) win.add(-7 + i * 4.6, y, zs + .16, 1.2, 1.4, 'S');
-    for (let i = 0; i < 3; i++) win.add(-W / 2 - .16, y, -8 + i * 7, 1.2, 1.4, 'W');
-    win.add(W / 2 + .16, y, 9, .9, 1.2, 'E');                                // 계단탑 남쪽 작은 창(사진 왼쪽)
-    if (f === 0) for (let i = 0; i < 6; i++) win.add(-1 + i * 1.9, y, -D / 2 - .16, 1.2, 1.4, 'N');   // 마당 쪽 1층
-    if (f === 3) for (let i = 0; i < 4; i++) win.add(1 + i * 2.2, y, -D / 2 - .16, 1.0, 1.0, 'N');     // 마당 쪽 4층 작은 창
+    const y = P + f * FH + 2.1;
+    for (let i = 0; i < 4; i++) win.add(-10.5 + i * 4.2, y, 12.5 + .16, 1.2, 1.4, 'S');                       // 남
+    win.add(.5, y, 12.5 + .16, 1.2, 1.4, 'S'); win.add(2.8, y, 12.5 + .16, 1.0, 1.2, 'S');
+    for (let i = 0; i < 3; i++) win.add(4.9 + .16, y, 4.5 + i * 3, 1.2, 1.4, 'E');                             // 둘째 꺾임 면
+    win.add(7.4, y, 2.5 + .16, 1.2, 1.4, 'S');
+    win.add(9.9 + .16, y, -1.5 + 2.6, .9, 1.2, 'E');                                                           // 계단탑 옆
+    win.add(11.2, y, -4 + .16, .9, 1.2, 'S');
+    win.add(12.5 + .16, y, -8.2, 1.2, 1.4, 'E');
+    for (let i = 0; i < 2; i++) win.add(-9.5 + i * 3.2, y, -12.5 - .16, 1.2, 1.4, 'N');                         // 북(유리 매스 왼쪽)
+    if (f !== 1) for (let i = 0; i < 4; i++) win.add(-12.5 - .16, y, 2 + i * 2.6, 1.2, 1.4, 'W');               // 서(2층은 글자 벽)
   }
   win.build();
-  // 마당 쪽 격자 큰 창(2~3층 왼쪽)
-  { const x0 = -W / 2 + 1, w = 5, y0 = P + FH + .7, h = FH * 2 - 1.4;
-    box(g, w, h, .1, mat.blueGlass, x0 + w / 2, y0 + h / 2, -D / 2 - .1, { plain: true });
-    const gm = new T.InstancedMesh(new T.BoxGeometry(1, 1, .14), mat.frame, 12), m4 = new T.Matrix4(); let k = 0;
-    for (let i = 0; i <= 5; i++) gm.setMatrixAt(k++, m4.makeScale(.09, h, 1).setPosition(x0 + i * w / 5, y0 + h / 2, -D / 2 - .16));
-    for (let j = 0; j <= 4; j++) gm.setMatrixAt(k++, new T.Matrix4().makeScale(w, .09, 1).setPosition(x0 + w / 2, y0 + j * h / 4, -D / 2 - .16));
-    gm.count = k; g.add(gm); }
-  // 휘장 + 글자(마당 쪽 2층 벽)
+  // 서쪽(거리 쪽) 면: 휘장 + 글자, 격자 큰 창, 1층 앞 테라스 · 계단(사진 1)
   { const em = ctex(256, 300, (c) => { c.fillStyle = '#1f4fa0'; c.beginPath(); c.moveTo(20, 20); c.lineTo(236, 20); c.lineTo(236, 170); c.quadraticCurveTo(236, 260, 128, 290); c.quadraticCurveTo(20, 260, 20, 170); c.closePath(); c.fill(); c.strokeStyle = '#ffffff'; c.lineWidth = 10; c.stroke(); c.fillStyle = '#fff'; c.font = 'bold 54px sans-serif'; c.textAlign = 'center'; c.fillText('I F A', 128, 92); c.fillStyle = '#d9b44a'; c.beginPath(); c.ellipse(128, 175, 60, 34, 0, 0, 7); c.fill(); });
     em.wrapS = em.wrapT = T.ClampToEdgeWrapping; const m = new T.MeshStandardMaterial({ map: em, transparent: true, roughness: .4 }); clipMats.push(m);
-    const o = new T.Mesh(new T.PlaneGeometry(1.4, 1.65), m); o.position.set(-.8, P + FH * 1.55, -D / 2 - .17); o.rotation.y = Math.PI; g.add(o); }
-  signPlane(g, '인천소방학교', '#1f4fa0', -6.2, P + FH * 1.55, -D / 2 - .17, 9, 1.4, Math.PI);
-  // 마당 쪽 1층 테라스 · 난간 · 현관
-  box(g, W + 1, .3, 3, ground.conc, 0, P - .15, -D / 2 - 1.5, { plain: true });
-  rail(-W / 2 - .5, W / 2 + .5, -D / 2 - 3, P);
-  box(g, 3, 2.6, .2, mat.glass, 6, P + 1.3, -D / 2 - .12, { plain: true });
-  // 필로티 아래 차 · 주차장 차(사진)
-  for (const [x, z, c] of [[W / 4 + 2.6, -5, 0xe9ecef], [W / 4 + 2.6, 2, 0xb9bec4], [W / 4 + 2.6, -11, 0x2b2f36]]) car(g, x, z, Math.PI / 2, c);
-  // 큰 소나무(첫 사진: 마당 쪽 오른쪽)
-  { const pine = new T.Group(); pine.position.set(W / 2 + 2.5, P, -D / 2 - 4); g.add(pine);
-    add(pine, new T.CylinderGeometry(.28, .42, 10, 8), new T.MeshStandardMaterial({ color: 0x6b4a34, roughness: 1 }), 0, 5, 0);
+    const o = new T.Mesh(new T.PlaneGeometry(1.4, 1.65), m); o.position.set(-12.5 - .17, P + FH * 1.55, 8.6); o.rotation.y = -Math.PI / 2; g.add(o); }
+  signPlane(g, '인천소방학교', '#1f4fa0', -12.5 - .17, P + FH * 1.55, 2.6, 9, 1.4, -Math.PI / 2);
+  { const z0 = -11.5, w = 5.2, y0 = P + FH + .7, h = FH * 2 - 1.4, x = -12.5 - .1;
+    box(g, .1, h, w, mat.blueGlass, x, y0 + h / 2, z0 + w / 2, { plain: true });
+    const gm = new T.InstancedMesh(new T.BoxGeometry(.14, 1, 1), mat.frame, 12), m4 = new T.Matrix4(); let k = 0;
+    for (let i = 0; i <= 5; i++) gm.setMatrixAt(k++, m4.makeScale(1, h, .09).setPosition(x - .06, y0 + h / 2, z0 + i * w / 5));
+    for (let j = 0; j <= 4; j++) gm.setMatrixAt(k++, new T.Matrix4().makeScale(1, .09, w).setPosition(x - .06, y0 + j * h / 4, z0 + w / 2));
+    gm.count = k; g.add(gm); }
+  box(g, 3.2, .3, 25.4, ground.conc, -12.5 - 1.6, P - .15, 0, { plain: true });
+  rail(-12.5 - 3.2, -12.5, -12.5 - 3.2, 12.5, P);
+  for (let i = 0; i < 10; i++) box(g, 3.2, .34, .32, ground.conc, -12.5 - 1.6, .17 + i * .34, 12.5 + .2 + (9 - i) * .32, { plain: true });   // 남서 모서리 계단
+  for (let i = 0; i < 6; i++) box(g, .12, P - .3, .12, mat.frame, -12.5 - 3.1, (P - .3) / 2, -12 + i * 4.9, { plain: true });
+  box(g, .2, 2.6, 3, mat.glass, -12.5 - .12, P + 1.3, -2, { plain: true });                                    // 서쪽 1층 현관
+  // 북쪽 낮은 부속동 · 계단실(항공사진)
+  box(g, 13, 7, 6, SM, -3, 3.5, -12.5 - 5, SX); plate([[-9.5, -21], [3.5, -21], [3.5, -15], [-9.5, -15]], 7, .15, mat.roofGray);
+  box(g, 5, 10.5, 6, SM, -6.5, 5.25, -12.5 - 11, SX); box(g, 5.3, .3, 6.3, mat.roofGray, -6.5, 10.6, -23.5, { plain: true });
+  for (let i = 0; i < 2; i++) box(g, 2.6, .4, 1.6, mat.glass, -1 + i * 3.4, 7.3, -18, { plain: true });
+  // 북동쪽 주차 한 줄(항공사진 · 사진 2) + 차
+  { const pg = new T.PlaneGeometry(30, 12); pg.rotateX(-Math.PI / 2); const uv = pg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 30 / 8, uv.getY(i) * 12 / 8); const pk = new T.Mesh(pg, ground.asphalt); pk.position.set(22, .04, -14); pk.receiveShadow = true; g.add(pk);
+    for (let i = 0; i <= 10; i++) { const o = new T.Mesh(new T.PlaneGeometry(.15, 5), ground.line); o.rotation.x = -Math.PI / 2; o.position.set(9 + i * 2.6, .06, -17); g.add(o); }
+    [[10.3, 0xf1f2f3], [12.9, 0xd9dbde], [15.5, 0x8a9099], [18.1, 0xe8e9ea], [20.7, 0x30343a], [23.3, 0xb32020], [28.5, 0xc9ccd0]].forEach(([x, c]) => car(g, x, -17, Math.PI / 2, c));
+    for (const [x, z, c] of [[6.5, -10, 0xe9ecef], [10.5, -9, 0xb9bec4], [3, -7.5, 0x2b2f36]]) car(g, x, z, Math.PI / 2, c); }   // 필로티 아래
+  // 큰 소나무(사진 1: 거리 쪽 면 옆)
+  { const pine = new T.Group(); pine.position.set(-17.5, 0, -6); g.add(pine);
+    add(pine, new T.CylinderGeometry(.28, .42, 12, 8), new T.MeshStandardMaterial({ color: 0x6b4a34, roughness: 1 }), 0, 6, 0);
     const fm = new T.MeshStandardMaterial({ color: 0x2c4a2a, roughness: .95 });
-    for (const [y, r, ox, oz] of [[5.5, 2.6, .8, .4], [7.6, 2.9, -.6, .2], [9.6, 2.4, .5, -.5], [11.3, 1.8, -.2, .3]]) { const f = add(pine, new T.IcosahedronGeometry(r, 1), fm, ox, y, oz); f.scale.set(1.25, .55, 1.1); } }
-  // ---- 내부(벽 반투명 · 단면 때 보임) ---- (1층 바닥 = 필로티 위 3.4 m)
-  const I = b.inner; I.position.y = 3.4; const r0 = rooms.length;
-  for (let f = 0; f <= 4; f++) box(I, W - .6, .25, D - .6, mat.slab, 0, f * FH, 0, { plain: true, cast: false });
-  box(I, W - .6, .25, D - .6, mat.slab, 0, -3.6, 0, { plain: true, cast: false });
-  box(I, 6, 2.4, 4, mat.water, -4, -2.2, -4, { plain: true, cast: false });                      // 지하저수조
-  room(b, '지하저수조', -4, -1, -4, 0);
-  const wallIn = (x, z, w, d, f) => box(I, w, FH - .3, d, mat.wallIn, x, f * FH + (FH - .3) / 2 + .12, z, { plain: true, cast: false });
-  const desks = (f, x0, z0, nx, nz, dx, dz, w = 1.4, d = .7) => { for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { box(I, w, .75, d, mat.desk, x0 + i * dx, f * FH + .5, z0 + j * dz, { plain: true, cast: false }); box(I, .5, .5, .5, mat.chair, x0 + i * dx, f * FH + .37, z0 + j * dz + d, { plain: true, cast: false }); } };
-  // 1층: 학교장실 · 사무실 · 복도
-  wallIn(-3, 0, .15, D - 1, 0); wallIn(5, -2, 15, .15, 0);
-  desks(0, 0, -7, 4, 2, 2.6, 2.6); box(I, 2.6, .75, 1.1, mat.desk, -8, .5, -5, { plain: true, cast: false });
-  room(b, '학교장실', -8, 1.6, -5, 1); room(b, '사무실', 4, 1.6, -6, 1); room(b, '현관 · 복도', 4, 1.6, 6, 1);
-  // 2층: 지휘훈련실(큰 방, 화면 벽 · 지휘 탁자)
-  box(I, 14, 2.2, .15, mat.screen, 1, FH + 1.8, -D / 2 + .7, { plain: true, cast: false });
-  for (let i = 0; i < 4; i++) { box(I, 3.2, .78, 1.4, mat.desk, -6 + i * 4.2, FH + .52, -3, { plain: true, cast: false }); box(I, 3.0, .5, .1, mat.screen, -6 + i * 4.2, FH + 1.2, -3.5, { plain: true, cast: false }); }
-  box(I, 5, .8, 3, mat.desk, 2, FH + .52, 3, { plain: true, cast: false });
-  room(b, '지휘훈련실', 1, FH + 1.8, -1, 2);
-  // 3층: 시민체험장 · 강의실
-  wallIn(0, 0, .15, D - 1, 2);
-  desks(2, 2.5, -6, 4, 4, 2.2, 2.8, 1.6, .6);
-  box(I, 5, .1, 5, mat.mat, -6, 2 * FH + .2, 0, { plain: true, cast: false });
-  room(b, '강의실', 6, 2 * FH + 1.8, -1, 3); room(b, '시민체험장', -6, 2 * FH + 1.8, 0, 3);
-  // 4층: 응급처치실습실(실습 매트 · 마네킹 자리)
-  for (let i = 0; i < 5; i++) for (let j = 0; j < 2; j++) { box(I, 1.9, .5, .9, mat.bed, -7 + i * 3.4, 3 * FH + .35, -4 + j * 4, { plain: true, cast: false }); box(I, .9, .25, .4, mat.chair, -7 + i * 3.4, 3 * FH + .7, -4 + j * 4, { plain: true, cast: false }); }
-  wallIn(6, 5, .15, 8, 3);
-  room(b, '응급처치실습실', -1, 3 * FH + 1.8, -2, 4); room(b, '휴게실 · 탈의실', 9, 3 * FH + 1.8, 5, 4);
-  for (let i = r0; i < rooms.length; i++) rooms[i].p.y += 3.4;
-  hitbox(b, W + 3, H + 10, D + 4, 0, (H + 10) / 2, 0);
+    for (const [y, r, ox, oz] of [[7, 2.6, .8, .4], [9.2, 2.9, -.6, .2], [11.4, 2.4, .5, -.5], [13.2, 1.8, -.2, .3]]) { const f = add(pine, new T.IcosahedronGeometry(r, 1), fm, ox, y, oz); f.scale.set(1.25, .55, 1.1); } }
+  // ---- 내부(벽 반투명 · 단면 때 보임) ----
+  const I = b.inner; I.position.y = P; const r0 = rooms.length;
+  const islab = (y) => { const eg = new T.ExtrudeGeometry(shapeOf(PL, .985), { depth: .22, bevelEnabled: false }); eg.rotateX(-Math.PI / 2); const o = new T.Mesh(eg, mat.slab); o.position.y = y; o.receiveShadow = true; I.add(o); };
+  for (let f = 0; f <= 4; f++) islab(f * FH);
+  islab(-P + .05);
+  box(I, 6, 2.4, 5, mat.water, -8, -P + 1.4, 7, { plain: true, cast: false }); room(b, '지하저수조', -8, -P + 2.6, 7, 0);
+  const wi = (x, z, w, d, f) => box(I, w, FH - .3, d, mat.wallIn, x, f * FH + (FH - .3) / 2 + .12, z, { plain: true, cast: false });
+  const dk = (f, x, z, w = 1.4, d = .7) => { box(I, w, .75, d, mat.desk, x, f * FH + .5, z, { plain: true, cast: false }); box(I, .5, .5, .5, mat.chair, x, f * FH + .37, z + d, { plain: true, cast: false }); };
+  // 1층
+  wi(-4, -8, .15, 8.5, 0); wi(2, -4, 12, .15, 0);
+  box(I, 2.6, .75, 1.1, mat.desk, -8.5, .5, -8, { plain: true, cast: false });
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) dk(0, 0 + i * 2.6, -10 + j * 2.6);
+  room(b, '학교장실', -8.5, 1.6, -8, 1); room(b, '사무실', 3, 1.6, -8, 1); room(b, '현관 · 복도', -7, 1.6, 3, 1);
+  // 2층 지휘훈련실
+  box(I, 14, 2.2, .15, mat.screen, -2, FH + 1.8, -11.6, { plain: true, cast: false });
+  for (let i = 0; i < 4; i++) { box(I, 3, .78, 1.4, mat.desk, -9 + i * 4, FH + .52, -6, { plain: true, cast: false }); box(I, 2.8, .5, .1, mat.screen, -9 + i * 4, FH + 1.2, -6.5, { plain: true, cast: false }); }
+  box(I, 5, .8, 3, mat.desk, -4, FH + .52, 2, { plain: true, cast: false });
+  room(b, '지휘훈련실', -3, FH + 1.8, -4, 2);
+  // 3층
+  wi(-2, 2, 21, .15, 2);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) dk(2, -10 + i * 3, 4.5 + j * 2.6, 1.6, .6);
+  box(I, 6, .1, 5, mat.mat, -2, 2 * FH + .2, -7, { plain: true, cast: false });
+  room(b, '강의실', -5, 2 * FH + 1.8, 8, 3); room(b, '시민체험장', -2, 2 * FH + 1.8, -7, 3);
+  // 4층
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 2; j++) { box(I, 1.9, .5, .9, mat.bed, -9 + i * 3.6, 3 * FH + .35, -9 + j * 4, { plain: true, cast: false }); box(I, .9, .25, .4, mat.chair, -9 + i * 3.6, 3 * FH + .7, -9 + j * 4, { plain: true, cast: false }); }
+  wi(-4, 7, .15, 10, 3);
+  room(b, '응급처치실습실', -2, 3 * FH + 1.8, -7, 4); room(b, '휴게실 · 탈의실', -8, 3 * FH + 1.8, 8, 4);
+  for (let i = r0; i < rooms.length; i++) rooms[i].p.y += P;
+  hitbox(b, 34, TOP + 9, 32, 0, (TOP + 9) / 2, -3);
 }
-
-for (const [x, z, c] of [[33, 10.4, 0xf1f2f3], [33, 13.1, 0x8a9099], [33, 18.5, 0xe8e9ea], [33, 21.2, 0x30343a], [33, 26.6, 0xc9ccd0]]) car(root, x, z, 0, c);
 /* ---------- 주변 아파트 · 큰 건물(위치 추정, 이름 없음) ---------- */
 {
   const g = new T.Group(); root.add(g);
@@ -424,14 +434,14 @@ const labelsEl = document.getElementById('labels');
 const LB = [];
 function label(text, sub, pos, cls, data) { const d = document.createElement('div'); d.className = 'lb ' + (cls || ''); d.innerHTML = text + (sub ? `<small>${sub}</small>` : ''); labelsEl.appendChild(d); const o = { d, pos, data }; LB.push(o); return o; }
 const BL = [
-  ['main', '인천소방학교 본관동', '필로티 + 지상4층', new T.Vector3(0, 30, 22)],
+  ['main', '인천소방학교 본관동', '필로티 + 지상4층', new T.Vector3(2, 31, 20)],
 ].map(([id, t, s, p, c]) => label(t, s, p, c, { id }));
 const siteLb = label('주변은 단순화', '다른 건물은 넣지 않음 · 지형과 숲만', new T.Vector3(-6, 6, -40), 'est');
 root.updateMatrixWorld(true);
 const roomLB = rooms.map(r => { const o = label(r.text, '', r.p.clone().applyMatrix4(B[r.b].g.matrixWorld), r.fact ? 'room' : 'room est', r); o.d.style.display = 'none'; return o; });
 
 /* ---------- 카메라 조작(직접 구현: 끌기 회전 · 오른쪽 끌기/두 손가락 이동 · 휠/집기 확대) ---------- */
-const ctl = { tgt: new T.Vector3(0, 8, 4), r: 120, th: .9, ph: 1.0 };
+const ctl = { tgt: new T.Vector3(2, 8, 16), r: 105, th: 2.0, ph: .95 };
 let goal = null, dirty = true;
 function applyCam() { const { tgt, r, th, ph } = ctl; cam.position.set(tgt.x + r * Math.sin(ph) * Math.sin(th), tgt.y + r * Math.cos(ph), tgt.z + r * Math.sin(ph) * Math.cos(th)); cam.lookAt(tgt); }
 const ptrs = new Map(); let pinch0 = 0, moved = 0;
@@ -440,7 +450,7 @@ cv.addEventListener('pointermove', e => {
   const p = ptrs.get(e.pointerId); if (!p) return; dirty = true; const dx = e.clientX - p.x, dy = e.clientY - p.y; moved += Math.abs(dx) + Math.abs(dy);
   if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; p.x = e.clientX; p.y = e.clientY; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0) ctl.r = Math.min(520, Math.max(18, ctl.r * pinch0 / d)); pinch0 = d; pan(dx / 2, dy / 2); }
   else if (p.b === 2 || p.sh) { pan(dx, dy); p.x = e.clientX; p.y = e.clientY; }
-  else { ctl.th -= dx * .005; ctl.ph = Math.min(1.45, Math.max(.05, ctl.ph - dy * .005)); p.x = e.clientX; p.y = e.clientY; }
+  else { ctl.th -= dx * .005; ctl.ph = Math.min(1.45, Math.max(.03, ctl.ph - dy * .005)); p.x = e.clientX; p.y = e.clientY; }
 });
 function pan(dx, dy) { const k = ctl.r / 900; const f = new T.Vector3(Math.sin(ctl.th), 0, Math.cos(ctl.th)), rgt = new T.Vector3(f.z, 0, -f.x); ctl.tgt.addScaledVector(rgt, -dx * k).addScaledVector(f, -dy * k); }
 let multi = false;
@@ -450,10 +460,10 @@ cv.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('wheel', e => { e.preventDefault(); goal = null; ctl.r = Math.min(520, Math.max(18, ctl.r * Math.exp(e.deltaY * .0012))); dirty = true; }, { passive: false });
 
 const VIEWS = {
-  all: { tgt: [0, 8, 4], r: 120, th: .9, ph: 1.0 },
-  park: { tgt: [6, 10, 22], r: 52, th: 1.75, ph: 1.32 },       // 주차장 쪽(동)에서 올려다봄(사진 2)
-  yard: { tgt: [-2, 12, 14], r: 50, th: 2.95, ph: 1.28 },      // 마당 쪽(북) 정면(사진 1)
-  top: { tgt: [0, 0, 18], r: 90, th: .19, ph: .08 },           // 위에서(항공사진과 비교)
+  all: { tgt: [2, 8, 16], r: 105, th: 2.0, ph: .95 },
+  park: { tgt: [4, 10, 12], r: 48, th: 2.45, ph: 1.34 },       // 북동쪽 주차장에서 올려다봄(사진 2)
+  street: { tgt: [-10, 10, 20], r: 46, th: -1.2, ph: 1.32 },   // 서쪽 거리 쪽(사진 1)
+  top: { tgt: [0, 0, 20], r: 80, th: 0, ph: .03 },             // 위에서(항공사진과 비교)
 };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function flyTo(v) { if (reduce) { ctl.tgt.set(...v.tgt); ctl.r = v.r; ctl.th = v.th; ctl.ph = v.ph; dirty = true; return; } goal = { tgt: new T.Vector3(...v.tgt), r: v.r, th: v.th, ph: v.ph }; let d = goal.th - ctl.th; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; goal.th = ctl.th + d; }
@@ -484,7 +494,7 @@ function setView(v) {
   for (const m of [ground.grass, ground.asphalt, ground.paving, ground.line, ground.yellow]) { m.transparent = under; m.opacity = under ? .22 : 1; m.depthWrite = !under; m.needsUpdate = true; }
   cutPlane.constant = cutY(cutLevel); cutV.textContent = LEVEL_NAME[cutLevel]; dirty = true;
 }
-document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { setView(b.dataset.v); if (b.dataset.v !== 'out') flyTo({ tgt: [0, 10, 22], r: 62, th: 1.2, ph: .9 }); });
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { setView(b.dataset.v); if (b.dataset.v !== 'out') flyTo({ tgt: [0, 10, 20], r: 60, th: 2.2, ph: .9 }); });
 cutEl.oninput = () => { cutLevel = +cutEl.value; setView('cut'); };
 document.getElementById('lab').onclick = e => { showLabels = !showLabels; e.currentTarget.setAttribute('aria-pressed', showLabels); dirty = true; };
 document.getElementById('hide').onclick = e => { document.body.classList.toggle('min'); const mn = document.body.classList.contains('min'); e.currentTarget.textContent = mn ? '펼치기' : '접기'; e.currentTarget.setAttribute('aria-expanded', !mn); };
