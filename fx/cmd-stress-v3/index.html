@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>현장지휘와 스트레스의 이해 v3</title>
+<meta name="claude:search" content="화재 현장지휘관을 위한 7장짜리 16:9 강의 교안 v3. 도착 직후 상황판단, 극심한 스트레스가 생기는 구조, 전전두피질·편도체·기저핵의 변화와 다섯 증상, 스트레스 조절 실험, XVR 지휘 훈련의 효과를 돌려 볼 수 있는 3D 뇌, 화재 건물, 훈련실 모형으로 설명한다. 소방 교육 슬라이드.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2629;--mid:#1c5556;--ink:#f5f2e8;--mute:#b3cbc6;--line:#ffffff2e;--pfc:#7cc0ff;--amy:#ff7a66;--cau:#f2d14a;--put:#ffa347;--hip:#c9adff;--red:#c8261b}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;display:flex;flex-direction:column;overflow:hidden}
+#view{flex:1;position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:radial-gradient(1100px 760px at var(--gx,66%) 46%,var(--mid),#103a3d 55%,var(--bg))}
+#c{position:absolute;inset:0;width:1600px;height:900px;touch-action:none;cursor:grab}#c:active{cursor:grabbing}
+#ov{position:absolute;inset:0;width:1600px;height:900px;pointer-events:none}
+.lb{position:absolute;pointer-events:none;transform:translateY(-50%);line-height:1.25;white-space:nowrap}
+.lb b{display:block;font-size:29px}.lb span{font-size:23px;color:var(--ink)}
+.lb.r{text-align:right;transform:translate(-100%,-50%)}
+section{position:absolute;inset:0;padding:70px 80px;display:none;pointer-events:none;font-size:26px;line-height:1.5}
+section.on{display:block}section button,section input,section a{pointer-events:auto}
+.t{width:640px}.t.w{width:760px}
+h1{font-size:92px;line-height:1.12;margin:0;letter-spacing:-.02em}h2{font-size:52px;line-height:1.18;margin:0 0 24px;letter-spacing:-.015em}h3{font-size:30px;line-height:1.3;margin:0 0 4px}
+p{margin:0 0 18px}.mu{color:var(--mute)}small{font-size:22px;color:var(--mute)}
+dl{margin:0}dt{font-weight:700;font-size:30px}dd{margin:0 0 20px;color:var(--ink)}
+.rows>div{display:grid;gap:4px 28px;padding:15px 0;border-top:1px solid var(--line)}
+.foot{position:absolute;left:80px;right:80px;bottom:34px;font-size:22px;color:var(--mute)}
+button{font:inherit;color:inherit;background:#ffffff14;border:1px solid #ffffff4d;border-radius:10px;cursor:pointer}
+button:hover{background:#ffffff26}button:focus-visible,input:focus-visible{outline:3px solid var(--pfc);outline-offset:3px}
+section button{font-size:25px;padding:14px 22px;min-height:64px}button[aria-pressed=true]{background:var(--ink);color:#0f2f31;border-color:var(--ink)}
+.p{color:var(--pfc)}.a{color:var(--amy)}.u{color:var(--put)}.k{color:var(--cau)}.h{color:var(--hip)}
+input[type=range]{width:100%;height:50px;accent-color:var(--amy);margin:0}
+.bar{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;margin:9px 0;font-size:24px}.bar i{display:block;height:18px;border-radius:9px;background:#ffffff1c;overflow:hidden}.bar u{display:block;height:100%;border-radius:9px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.nd{position:absolute;border-radius:16px;padding:24px 26px;font-size:27px;line-height:1.42}.nd h3{margin-bottom:8px;font-size:32px}.ln{position:absolute;inset:0;width:1600px;height:900px}
+.sy{background:#ffffff17;border-radius:12px;height:112px;padding:15px 22px;margin-top:12px;font-size:25px;line-height:1.4}.sy b{display:block;font-size:30px;line-height:1.35}
+.ch{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:6px;margin-top:8px}.ch span{background:#1c5fa8;padding:12px 10px 12px 28px;font-size:23px;line-height:1.35;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}.ch span:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);padding-left:16px}.ch em{font-style:normal;color:#d5e6f7}
+.col{position:absolute;top:158px;width:385px}.col .big{font-size:36px;font-weight:700;line-height:1.25}.col .st{display:inline-block;font-size:25px;font-weight:700;padding:3px 14px;border-radius:8px;margin:8px 0 18px}
+#breath{width:190px;height:190px;border-radius:50%;background:var(--pfc);color:#08262a;display:grid;place-items:center;font-weight:700;font-size:28px;transform:scale(.95);text-align:center}
+#nav{display:flex;align-items:center;gap:8px;padding:6px max(10px,env(safe-area-inset-left));background:#071c1e;min-height:58px}
+#nav button{height:44px;padding:0 14px;font-size:15px;white-space:nowrap}#pos{flex:1;text-align:center;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute)}
+#notes{display:none;background:#f5f2e8;color:#14292b;padding:16px 20px 22px;max-height:34vh;overflow:auto;font-size:17px}#notes p{margin:0 0 8px;max-width:75ch}#notes b{font-size:18px}
+body.n #notes{display:block}
+#toc{position:absolute;z-index:5;inset:0;background:#071c1ef5;overflow:auto;padding:22px;display:none}body.m #toc{display:block}
+#toc div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;max-width:1100px;margin:auto}#toc button{padding:12px 16px;text-align:left;min-height:48px;font-size:16px}
+#load{position:absolute;right:300px;top:420px;font-size:26px;color:var(--mute)}
+@media(max-width:600px) and (orientation:portrait){#view{flex:none;height:56.25vw}#notes{display:block;flex:1;max-height:none}#nav .x{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<main id="view"><div id="stage">
+<canvas id="c" role="img" aria-label="돌려 볼 수 있는 3D 모형"></canvas><svg id="ov" viewBox="0 0 1600 900" aria-hidden="true"></svg><div id="lbs"></div><div id="load">3D 모형을 불러오는 중</div>
+
+<section data-n="표지"><div style="padding-top:190px"><h1>현장지휘와<br>스트레스의 이해</h1><p style="font-size:33px;line-height:1.45;margin-top:34px;width:600px">시간과 위험에 쫓기는 순간, 지휘관의 뇌에서 일어나는 일과 훈련으로 대비하는 방법</p></div><div class="foot">화재 현장지휘관 교육</div></section>
+
+<section data-n="현장 도착 직후 상황판단"><div class="t" style="width:570px"><h2>현장 도착 직후<br>상황판단</h2><div class="rows">
+<div><h3 class="p">구조대상자</h3>있는가, 몇 명인가, 어디에 있는가. 아직 생존할 수 있는 공간인가.</div>
+<div><h3 class="a">화재와 건물 위험성</h3>어디서 타고 어디로 번지는가. 붕괴, 폭발, 급격한 연소 확대 징후가 있는가.</div>
+<div><h3 class="k">대원 안전</h3>지금 들어갈 수 있는가. 무엇이 보이면 즉시 나오게 할 것인가.</div>
+<div><h3>필요 자원</h3>지금 인원과 장비로 되는가. 더 부를 것은 무엇인가.</div></div></div><div class="foot">상황이 바뀔 때마다 네 가지를 다시 확인합니다. 세부 절차는 소속 기관의 표준작전절차(SOP)가 우선합니다.</div></section>
+
+<section data-n="극심한 스트레스"><h2>빨라도 위험하고 늦어도 위험하다,<br>그래서 극심한 스트레스가 된다</h2>
+<svg class="ln" viewBox="0 0 1600 900" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f5f2e8"/></marker></defs><g fill="none" stroke="#f5f2e8" stroke-width="4" marker-end="url(#ar)"><path d="M388 500H436"/><path d="M694 470C722 470 716 372 748 372"/><path d="M694 530C722 530 716 628 748 628"/><path d="M1068 372C1110 372 1112 440 1146 456"/><path d="M1068 628C1110 628 1112 560 1146 544"/></g></svg>
+<div class="nd" style="left:80px;top:374px;width:306px;height:262px;background:#ffffff1a"><h3>소방 업무의 특수성</h3>“안에 아이가 있어요!”<br>몇 층인지는 모른다.<br>연기는 점점 짙어진다.<br>되돌릴 기회는 없다.</div>
+<div class="nd" style="left:440px;top:395px;width:252px;height:210px;background:var(--ink);color:#0f2f31"><h3>신속한 의사결정</h3>대원들이 지시를 기다린다.</div>
+<div class="nd" style="left:752px;top:266px;width:314px;height:212px;background:var(--red)"><h3>서두르면</h3><b>대원 위험 증가</b><br>계단 상태를 모른 채 대원을 들여보낸다.</div>
+<div class="nd" style="left:752px;top:522px;width:314px;height:212px;background:#1c5fa8"><h3>대응이 늦으면</h3><b>구조 기회 감소</b><br>확인하는 동안 아이가 버틸 시간이 줄어든다.</div>
+<div style="position:absolute;left:1140px;width:400px;top:690px;text-align:center"><b class="a" style="font-size:40px">극심한 스트레스</b><br>편도체가 경보를 울린다</div>
+<div class="foot">두 위험을 동시에 책임지는 사람이 현장지휘관입니다.</div></section>
+
+<section data-n="상황 판단과 목표 설정"><h2>상황 판단과 목표 설정이 흔들리는 과정</h2>
+<div class="col" style="left:80px"><div class="big p">전전두피질</div><span class="st" id="b1"></span><p><b>배외측: 머릿속 상황판</b><br>대원 위치, 진입 시각, 우선순위를 붙들고 목표를 유지한다.</p><p><b>복내측: 감정의 브레이크</b><br>위험과 이득을 따지고 편도체의 경보를 누른다.</p><p id="b1t"></p></div>
+<div id="md" style="position:absolute;left:0;right:0;top:158px;display:flex;gap:10px;justify-content:center"><button data-x="0" style="min-height:54px;padding:8px 20px">평소</button><button data-x="1" style="min-height:54px;padding:8px 20px">극심한 스트레스</button><button data-x="2" style="min-height:54px;padding:8px 20px">참모의 한마디</button></div>
+<div style="position:absolute;left:500px;top:655px;width:600px;display:grid;grid-template-columns:1fr 1fr;gap:34px;font-size:25px;line-height:1.42"><div><b class="a" style="font-size:32px">편도체</b><br><b id="b2"></b><br><span id="b2t"></span></div><div><b class="u" style="font-size:32px">기저핵</b><br><b id="b3"></b><br><span id="b3t"></span></div></div>
+<div class="col" style="left:1125px;width:410px;top:158px"><div class="big" id="syh"></div><div id="sy"><div class="sy"><b class="p">머리가 하얘진다</b><span></span></div><div class="sy"><b class="a">시야가 좁아진다</b><span></span></div><div class="sy"><b class="u">융통성이 떨어진다</b><span></span></div><div class="sy"><b class="a">충동적으로 반응한다</b><span></span></div><div class="sy"><b class="h">기억이 흐려진다</b><span></span></div></div></div></section>
+
+<section data-n="실험: 스트레스를 올려 보자" data-m="5"><div class="t w"><h2>적당한 긴장은 돕고,<br>과부하는 무너뜨린다</h2><input type="range" id="stress" min="0" max="100" value="35" aria-label="스트레스 강도"><div id="pre" style="display:flex;gap:10px;margin:8px 0 18px"></div><div id="bars"></div><div style="display:grid;grid-template-columns:330px 1fr;gap:28px;margin-top:20px"><svg id="chart" viewBox="0 0 330 210" aria-hidden="true"></svg><div aria-live="polite"><h3 id="sh"></h3><p id="sq" style="font-size:29px;font-weight:700;line-height:1.35;margin:4px 0 8px;color:var(--cau)"></p><span id="sp" style="font-size:23px;line-height:1.4;display:block"></span></div></div></div><div class="foot">무전은 만든 예시이고, 막대와 곡선은 측정값이 아닌 개념값입니다.</div></section>
+
+<section data-n="XVR 지휘 훈련과 현장의 변화"><div style="width:650px"><h2>XVR 훈련은 무너지는 시점을<br>늦추고, 버틸 습관을 만든다</h2><div class="rows">
+<div><h3 class="p">늦춘다</h3>비슷한 압박을 훈련에서 미리 겪으면<div class="ch"><span>스트레스 저항성이<br>높아지고</span><span>과부하에 늦게<br>이르러</span><span>판단을 더 오래 지킨다<br><em>기대되는 효과</em></span></div></div>
+<div><h3 class="u">버틴다</h3>편도체와 기저핵이 주도권을 잡아도, 몸에 밴 올바른 지휘 절차가 먼저 나온다.</div>
+<div><h3>그래서 반복할 것</h3>네 가지 상황판단, 철수 기준 선언, 복창. 매번 다른 상황에서 연습하고, 끝나면 되짚는다.</div></div></div>
+<svg id="xc" viewBox="0 0 760 300" style="position:absolute;left:790px;top:540px;width:740px;height:285px" role="img" aria-label="훈련 전에는 판단 여유가 일찍 떨어지고, 훈련 후에는 늦게 떨어지며 습관이 받쳐 준다는 개념도"></svg>
+<div class="foot">그래프는 개념도입니다. 압박 훈련의 불안 감소와 수행 향상은 연구로 확인됐고(Saunders 외, 1996), 뇌 기능 저하의 지연은 이를 바탕으로 한 해석입니다.</div></section>
+
+<section data-n="다음 출동부터, 숨 한 번과 질문 세 개"><div style="width:800px"><h2>다음 출동부터, 숨 한 번과 질문 세 개</h2><div class="rows">
+<div><h3>한 번 숨 쉰다</h3>4초 들이쉬고 6초 내쉰다.</div>
+<div><h3 class="p">목표: 왜 이 결정을 하는가?</h3>“3층 아이를 구조하기 위해 1개 조를 진입시킨다.”</div>
+<div><h3 class="k">예상: 무슨 일이 일어날 것인가?</h3>“3분 안에 3층에 도달한다. 안 되면 다시 판단한다.”</div>
+<div><h3 class="a">위험과 이득: 감수할 만한 위험인가?</h3>“계단은 아직 안전하다. 불이 닿으면 철수한다.”</div></div>
+<div style="background:var(--ink);color:#0f2f31;border-radius:14px;padding:18px 24px;margin-top:14px;font-size:25px"><b style="font-size:28px">오늘 우리 팀이 정할 것</b><br>철수 기준 세 가지, 한마디를 해 줄 참모, 진입 시간을 관리할 사람</div></div>
+<div style="position:absolute;right:120px;top:640px;width:560px;display:flex;align-items:center;justify-content:center;gap:50px"><div id="breath" style="width:130px;height:130px;font-size:21px;line-height:1.3">4초 들숨<br>6초 날숨</div><button id="bgo">함께 숨쉬기</button></div>
+<div class="foot">대원에게 즉각적인 위험이 있으면 멈추지 말고 철수 명령부터 내립니다. 세 질문은 Cohen-Hatton·Honey(2015)의 지휘관 훈련을 바탕으로 했습니다.</div></section>
+</div><div id="toc"><div></div></div></main>
+<nav id="nav"><button id="bp" aria-label="이전 슬라이드">이전</button><button id="bn" aria-label="다음 슬라이드">다음</button><span id="pos"></span><button id="bm">목차</button><button id="bt" class="x">강사 노트</button><button id="bf" class="x">전체 화면</button></nav>
+<aside id="notes"></aside>
+<script src="brain-data.js"></script>
+<script type="module">
+import {createScene} from './scene.js';
+const $=i=>document.getElementById(i),stage=$('stage'),secs=[...document.querySelectorAll('section')],C={p:'var(--pfc)',a:'var(--amy)',k:'var(--cau)',u:'var(--put)',h:'var(--hip)',w:'var(--ink)'};
+const L=(t,s,at,x,y,c='w',r=0,raw=0)=>({t,s,at,x,y,c,r,raw});
+const B={ox:330,oy:-10,d:520};
+const V=[
+ {az:-34,el:5,d:415,ox:370,oy:10},
+ {site:1,az:17,el:12,d:680,ox:310,oy:-15,L:[L('구조대상자','3층 침실',[-48,36,2],815,215,'p',1,1),L('불이 난 곳','2층 거실',[-62,-16,-12],815,420,'a',1,1),L('진입 대원','계단과 2층',[8,-8,8],1440,280,'k',0,1),L('추가 자원','지원대, 구급대',[118,-44,10],1440,470,'w',0,1),L('현장지휘관','전체가 보이는 위치',[96,-58,72],1275,775,'w',1,1)]},
+ {az:-24,el:5,d:850,ox:545,oy:45,glass:.9,amy:1,hyp:.6,lc:1,paths:{hyp:1,lc:1,n1:.8,n2:.8,n4:.8,n5:.8,n6:.8}},
+ {az:-24,el:5,d:690,ox:0,oy:-22,glass:.93,amy:1,put:1},
+ {ox:410,oy:0,d:560,az:-20,el:5,glass:1},
+ {room:1,az:-12,el:11,d:710,ox:350,oy:-190},
+ {az:-24,el:5,d:680,ox:400,oy:-90,glass:.9,dl:1,vm:1,amy:.3,cau:.85,put:.35,paths:{brake:1,plan:1}}
+];
+const N=[
+ '도입입니다. “최근 출동에서 가장 빨리 결정해야 했던 순간”을 떠올려 달라고 부탁하세요.',
+ '네 가지를 읽기 전에 “도착해서 30초 안에 무엇부터 보십니까?”라고 먼저 묻고, 나온 답을 네 항목에 묶어 주세요. 인명 정보는 확인된 것과 추정한 것을 나누게 합니다. 진입 결정과 철수 기준은 함께 정합니다.',
+ '왼쪽에서 오른쪽으로 따라가며 설명합니다. 두 갈래가 동시에 작용한다는 점이 핵심입니다. “서두를 때와 늦을 때, 어느 쪽이 더 부담스러웠습니까?”라고 물어 보세요. 스트레스는 지휘관이 약해서가 아니라 업무의 구조에서 생깁니다.',
+ '“평소”, “극심한 스트레스”, “참모의 한마디” 순서로 누르세요. 증상은 본인이 알아차리기 어려우므로 옆에서 깨워 주는 사람이 필요하다는 점이 결론입니다. 한마디는 예시이니 우리 팀 말투로 바꾸게 하세요. 전전두피질이 꺼지는 것이 아니라 균형이 기우는 것입니다. 기저핵 전체가 강해지는 것도 아닙니다. 습관을 맡는 조가비핵 쪽으로 기울고, 목표에 맞춰 행동을 고르는 미상핵 쪽은 약해집니다. 다섯 증상은 같은 비중으로 실었으니 강조할 항목은 말로 조절하세요. 융통성과 충동 반응을 깊게 다룰 때는 “상황이 바뀌었는데 같은 지시를 반복한 적이 있습니까?”, “무전으로 소리친 뒤 후회한 적이 있습니까?”라고 묻고, 강사의 경험을 먼저 짧게 들려주면 말문이 열립니다. 특정인을 비난하는 자리가 되지 않게 하고, 의지가 약해서가 아니라 뇌가 습관과 경보 쪽으로 기운 결과라고 짚어 주세요. 충동 반응에는 공격뿐 아니라 결정을 피하는 것도 들어갑니다. 뇌 변화와 현장 증상의 연결은 합리적인 해석이며, 현장 지휘관의 뇌를 직접 측정한 결과는 아닙니다. 근거: Arnsten 2009, Schwabe·Wolf 2009.',
+ '강사가 슬라이더를 천천히 올리고, 바뀌는 무전을 실제 말투로 읽어 주세요. 교육생에게 “어느 단계까지 가 봤습니까?”라고 묻습니다. 목표는 스트레스를 없애는 것이 아니라 적당한 구간에 오래 머무는 것입니다. 이 말로 다음 장의 훈련 이야기로 넘어갑니다.',
+ '세 가지를 분명히 해 주세요. 흐름은 “훈련으로 저항성이 높아진다, 그래서 과부하에 늦게 이른다, 그래서 판단을 더 오래 지킨다”입니다. 첫째, 습관은 옳고 그름을 가리지 않습니다. 훈련에서 철수 기준을 말하지 않고 넘어가면 그것도 습관이 됩니다. 둘째, 같은 시나리오만 되풀이하면 한 가지 전술에 굳어지니 상황을 바꿔 가며 훈련합니다. 셋째, “늦춘다”는 압박 훈련 연구를 바탕으로 한 기대 효과이며, XVR로 전전두피질 기능 저하가 늦어지는지 직접 측정한 연구는 찾지 못했습니다. 또 영국 현장 33건 연구에서 지휘관들은 계획을 건너뛰고 실행으로 가는 경향이 있었으므로, 훈련 중 “목표, 예상 결과, 위험과 이득”을 소리 내어 말하게 하면 좋습니다. 근거: Saunders 외 1996, Cohen-Hatton 외 2015. 3D 뇌는 fsaverage, Neuromorphometrics, AAL 데이터로 만들었으며 상업적으로 쓰려면 이용 조건을 확인해야 합니다.',
+ '세 질문을 화면에서 읽어 주는 데서 그치지 말고, 2장의 화재 건물 상황을 놓고 두세 명에게 직접 소리 내어 말하게 하세요. 이어서 팀별로 아래 세 가지를 실제로 정하고 마칩니다. 소리 내어 말하면 참모가 빈틈을 지적할 수 있습니다. 세 질문은 영국 지휘관 훈련 연구에서 가져왔고, 호흡과 묶은 순서는 이 교안의 제안입니다. 뇌 그림은 되찾고 싶은 상태를 나타낸 것이며, 호흡 한 번으로 이렇게 바뀐다는 뜻은 아닙니다.'];
+
+
+let sc=null,i=0,v={},lab=[];
+try{sc=createScene($('c'));$('load').remove()}catch(e){$('load').textContent='이 기기에서는 3D 화면을 열 수 없습니다.'}
+const cl=(a,b,c)=>Math.max(b,Math.min(c,a));
+function labels(l=[]){const y=l.map(o=>`<div class="lb${o.r?' r':''}" style="left:${o.x}px;top:${o.y}px;color:${C[o.c]}"><b>${o.t}</b>${o.s?`<span>${o.s}</span>`:''}</div>`).join('');$('lbs').innerHTML=y;const e=[...$('lbs').children];
+ $('ov').innerHTML=l.map(o=>`<g style="stroke:${C[o.c]};fill:${C[o.c]}"><line stroke-width="2"/><circle r="6"/></g>`).join('');lab=l.map((o,k)=>({...o,w:e[k].offsetWidth,g:$('ov').children[k]}))}
+sc?.frame(pr=>{for(const o of lab){const [x,y]=pr(o.at,o.raw),l=o.r?o.x-o.w:o.x,r=l+o.w,ln=o.g.children[0],near=x<l?l-12:x>r?r+12:cl(x,l,r),yy=x<l||x>r?o.y:o.y+(y>o.y?38:-38);ln.setAttribute('x1',near);ln.setAttribute('y1',yy);ln.setAttribute('x2',x);ln.setAttribute('y2',y);o.g.children[1].setAttribute('cx',x);o.g.children[1].setAttribute('cy',y)}});
+
+// stress simulator
+const pf=s=>Math.exp(-(((s-.35)/.36)**2)),am=s=>.12+.86*s**1.3,hb=s=>.18+.78*s**1.5;let st=35;
+const lv=[['여유',5],['적당한 긴장',35],['높음',65],['극심함',95]];
+$('pre').innerHTML=lv.map(l=>`<button data-v="${l[1]}">${l[0]}</button>`).join('');
+const bs=[['상황판 유지','--pfc'],['감정 브레이크','--pfc'],['위협 반응','--amy'],['습관 의존','--put']];$('bars').innerHTML=bs.map(b=>`<div class="bar"><span>${b[0]}</span><i><u style="background:var(${b[1]})"></u></i></div>`).join('');
+{const X=s=>12+s*306,Y=q=>168-q*140,cv=f=>Array.from({length:41},(_,k)=>(k?'L':'M')+X(k/40).toFixed(1)+' '+Y(f(k/40)).toFixed(1)).join('');
+$('chart').innerHTML=`<path d="M12 20V168H322" fill="none" stroke="#ffffff66"/><path d="${cv(pf)}" fill="none" style="stroke:var(--pfc)" stroke-width="5"/><path d="${cv(am)}" fill="none" style="stroke:var(--amy)" stroke-width="5"/><text x="167" y="200" text-anchor="middle" font-size="22" fill="currentColor">스트레스 강도</text><circle r="9" style="fill:var(--pfc)"/><circle r="9" style="fill:var(--amy)"/>`}
+function sim(){const s=st/100,p=pf(s),a=am(s),h=hb(s);$('stress').value=st;[p,p*.92+.04,a,h].forEach((q,k)=>$('bars').children[k].querySelector('u').style.width=q*100+'%');
+ const d=$('chart').querySelectorAll('circle');[[0,p],[1,a]].forEach(([k,q])=>{d[k].setAttribute('cx',12+s*306);d[k].setAttribute('cy',168-q*140)});
+ const T=st<18?['여유, 각성 부족','“별일 없겠지. 천천히 봅시다.”','초기 징후를 놓치기 쉽다.']:st<52?['적당한 긴장','“1조, 위치와 공기 잔량 보고. 계단이 막히면 사다리로 바꾼다.”','확인하고, 다음 수를 준비한다.']:st<78?['높은 스트레스','“뭐라고? 다시 말해! 1조 어디야?”','듣고도 놓치고, 되묻는 일이 늘어난다.']:['극심한 스트레스','“계단으로 들어가! 빨리! 들어가라고!”','보고를 듣지 않고 같은 지시를 반복한다.'];$('sh').textContent=T[0]+'의 무전';$('sq').textContent=T[1];$('sp').textContent=T[2];
+ document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===st));
+ if(i===4)sc?.patch({dl:p,vm:p*.92,cau:p*.9,amy:a,put:h,lc:s,hyp:s*.8},{brake:p*.95,lc:s>.55?s:0,n1:s>.55?s:0,n2:s>.55?s:0,habit:s>.6?h:0})}
+$('stress').oninput=e=>{st=+e.target.value;sim()};$('pre').onclick=e=>{const b=e.target.closest('button');if(b){st=+b.dataset.v;sim()}};
+
+// normal / extreme comparison
+let ex=1;const MD=[{s:['기능 유지','#1c5fa8'],t:'새 정보에 맞춰 목표와 계획을 바꿀 수 있다.',a:['경보 조절됨','위협을 알리되 지나치지 않다.'],b:['목표에 맞는 행동','습관과 목표가 균형을 이룬다.'],v:{dl:1,vm:1,amy:.25,put:.2,cau:.8},p:{brake:1,plan:1}},{s:['기능 저하','#c8261b'],t:'정보를 놓치고 목표가 흐려진다. 위험과 이득을 저울질하기 어렵다.',a:['반응성 증가','작은 위협에도 크게 반응한다.'],b:['습관 모드 가동','익숙한 행동이 먼저 나온다.'],v:{dl:.22,vm:.2,amy:1,put:1,cau:.05},p:{habit:1,lc:1,hyp:1}}];
+const SY=[["방금 들은 무전도 잊는다", "불길 한 곳만 보인다", "막힌 계단으로 또 진입시킨다", "확인 없이 지시하고 소리친다", "강렬한 장면만 남고 순서가 섞인다"], ["“방금 무전, 복창해 주십시오.”", "“건물 뒤쪽도 확인하시겠습니까?”", "“처음과 달라진 게 있습니까?”", "“3초만 있다가 결정하십시오.”", "“시간대별로 적어 두겠습니다.”"]];
+function mode(){const m=MD[ex?1:0],hp=ex===2;$('syh').textContent=hp?'참모가 깨우는 한마디':'실제로 나타나는 증상';[...$('sy').children].forEach((e,k)=>{e.lastElementChild.textContent=SY[+hp][k];e.style.background=hp?'#1c5fa8':'';e.firstElementChild.style.color=hp?'#fff':''});$('b1').textContent=m.s[0];$('b1').style.background=m.s[1];$('b1t').textContent=m.t;$('b2').textContent=m.a[0];$('b2t').textContent=m.a[1];$('b3').textContent=m.b[0];$('b3t').textContent=m.b[1];$('sy').parentElement.style.opacity=ex?1:.35;document.querySelectorAll('#md button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.x===ex));if(i===3)sc?.patch(m.v,m.p)}
+$('md').onclick=e=>{const b=e.target.closest('button');if(b){ex=+b.dataset.x;mode()}};
+{const y=s=>28+s*200,f=(c,w)=>Array.from({length:61},(_,n)=>{const x=n/60;return (n?'L':'M')+(20+x*560).toFixed(1)+' '+y(1-(.34+.6/(1+Math.exp((x-c)/w)))).toFixed(1)}).join('');
+$('xc').innerHTML=`<defs><marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f5f2e8"/></marker></defs><rect x="22" y="176" width="560" height="50" style="fill:var(--put)" opacity=".9"/><text x="300" y="209" text-anchor="middle" font-size="23" font-weight="700" fill="#10292b">훈련으로 몸에 밴 습관이 받쳐 준다</text><path d="M20 14V228H586" fill="none" stroke="#ffffff80" stroke-width="2"/><path d="${f(.3,.055)}" fill="none" style="stroke:var(--amy)" stroke-width="6"/><path d="${f(.63,.06)}" fill="none" style="stroke:var(--pfc)" stroke-width="6"/><path d="M212 108H350" stroke="#f5f2e8" stroke-width="3" marker-end="url(#ax)"/><text x="281" y="96" text-anchor="middle" font-size="23" fill="#f5f2e8">늦춘다</text><text x="78" y="128" font-size="24" font-weight="700" style="fill:var(--amy)">훈련 전</text><text x="410" y="78" font-size="24" font-weight="700" style="fill:var(--pfc)">훈련 후</text><text x="600" y="210" font-size="23" style="fill:var(--put)">버틴다</text><text x="300" y="260" text-anchor="middle" font-size="22" fill="#b3cbc6">압박이 이어지는 시간</text><text x="600" y="44" font-size="22" fill="#b3cbc6">전전두피질의</text><text x="600" y="72" font-size="22" fill="#b3cbc6">판단 여유</text>`}
+
+// breath
+let ba=0;$('bgo').onclick=()=>{clearTimeout(ba);const o=$('breath');let n=0;const go=()=>{if(n===4){o.innerHTML='이제<br>세 질문';return}const inn=n%2===0,t=inn?4:6;o.textContent=inn?'들이쉬기':'내쉬기';o.style.transition=`transform ${t}s ease-in-out`;o.style.transform=`scale(${inn?1.35:.85})`;n++;ba=setTimeout(go,t*1000)};go()};
+
+// navigation
+$('toc').firstElementChild.innerHTML=secs.map((s,n)=>`<button data-n="${n}">${n+1}. ${s.dataset.n}</button>`).join('');
+$('toc').onclick=e=>{const b=e.target.closest('button');document.body.classList.remove('m');if(b)go(+b.dataset.n)};
+function go(n,j){i=cl(n,0,secs.length-1);const was=v.site||v.room;v=V[i];secs.forEach((s,k)=>s.classList.toggle('on',k===i));stage.style.setProperty('--gx',50+(v.ox||0)/16+'%');$('c').style.visibility=v.none?'hidden':'';
+ const {L:l,none,...g}=v;sc?.set(g,j||g.site||g.room||was);labels(l);if(i===4)sim();if(i===3)mode();
+ $('pos').textContent=`${i+1} / ${secs.length}  ${secs[i].dataset.n}`;$('notes').innerHTML=`<p><b>${secs[i].dataset.n}</b></p><p>${N[i]}</p>`;$('bp').disabled=!i;$('bn').disabled=i===secs.length-1;
+ try{history.replaceState(null,'','#s'+(i+1))}catch(e){}window.claude?.hot?.snapshot?.(()=>({i,st,ex}))}
+$('bp').onclick=()=>go(i-1);$('bn').onclick=()=>go(i+1);$('bm').onclick=()=>document.body.classList.toggle('m');$('bt').onclick=()=>{document.body.classList.toggle('n');fit()};
+$('bf').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{})};
+addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight'||e.key==='PageDown')go(i+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(i-1);else if(e.key==='Escape')document.body.classList.remove('m');else if(e.key==='n'||e.key==='N')$('bt').click()});
+let k=1;function fit(){const r=$('view').getBoundingClientRect();k=Math.min(r.width/1600,r.height/900);stage.style.transform=`translate(${(r.width-1600*k)/2}px,${(r.height-900*k)/2}px) scale(${k})`;sc?.size(k*devicePixelRatio)}
+const ro=new ResizeObserver(fit);ro.observe($('view'));fit();
+// drag to rotate, wheel or pinch to zoom, tap to answer
+const pt=new Map();let mv=0,pd=0;const cv=$('c');
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===1)mv=0};
+cv.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o||!sc)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===2){const [a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(pd/d);pd=d;mv=99;return}mv+=Math.abs(dx)+Math.abs(dy);if(mv<6)return;const s=v.site||v.room;sc.goal.az-=dx*.32;if(s)sc.goal.az=cl(sc.goal.az,-28,58);sc.goal.el=cl(sc.goal.el+dy*.25,s?2:-55,s?45:80);sc.cur.az=sc.goal.az;sc.cur.el=sc.goal.el;sc.wake()};
+const zoom=f=>{sc.goal.d=cl(sc.goal.d*f,300,900);sc.wake()};
+cv.onpointerup=cv.onpointercancel=e=>{pt.delete(e.pointerId);pd=0};
+cv.addEventListener('wheel',e=>{e.preventDefault();sc&&zoom(1+Math.sign(e.deltaY)*.06)},{passive:false});
+const boot=d=>{st=d.st??35;ex=d.ex??1;sim();mode();go(d.i??((+(location.hash.match(/^#s(\d+)$/)||[])[1]||1)-1),true)};
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#s(\d+)$/);if(m&&m[1]-1!==i)go(m[1]-1)});
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+window.deck={go,sc};
+document.fonts?.ready.then(()=>labels(V[i].L));
+</script></body></html>
