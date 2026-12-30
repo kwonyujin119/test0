@@ -1858,7 +1858,17 @@ const API = {
       } else {
         // 토큰 없이 Pages 에서 볼 때는 배포된 파일을 직접 읽음 (요청 한도 없음)
         if (!GH.token && GH.onPages) { try { const r = await fetch('decks/' + encodeURIComponent(name) + '.json', { cache: 'no-store' }); if (r.ok) text = await r.text(); } catch (e) { } }
-        if (text == null) text = await GH.raw('decks/' + name + '.json');
+        if (text == null) {
+          try { text = await GH.raw('decks/' + name + '.json'); }
+          catch (e) {
+            /* 토큰이 만료 · 잘못됐거나(401) 요청 한도(403 · 429)면, Pages 에 배포된 파일로 엶 — 보기 · 발표는 되게. 저장은 새 토큰이 있어야 함 */
+            if (!(GH.onPages && [401, 403, 429].includes(e.status))) throw e;
+            const r = await fetch('decks/' + encodeURIComponent(name) + '.json', { cache: 'no-store' }).catch(() => null);
+            if (!(r && r.ok)) throw e;
+            text = await r.text();
+            if (!API._fbTold && typeof toast === 'function') { API._fbTold = true; setTimeout(() => toast(e.status === 401 ? 'GitHub 토큰이 만료되어 사이트에 올라간 판으로 열었습니다 — 고쳐서 저장하려면 교안 목록의 [GitHub 연결]에서 새 토큰을 넣어 주세요' : 'GitHub 요청 한도에 걸려 사이트에 올라간 판으로 열었습니다', 6000), 600); }
+          }
+        }
         if (text == null) throw none();
       }
     } catch (e) {
