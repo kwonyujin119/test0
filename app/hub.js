@@ -259,6 +259,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
       const got = decks.find(x => x.name === k);
       if (!got) decks.push(v.entry); else if (!got._read) fillMeta(got, v.entry.title, v.entry.slides, v.entry._when);
     }
+    for (const d of decks) if (d.partial && !d._read && d.sum) fillMeta(d, d.sum.title, d.sum.n, d.sum.when); // 배포된 요약 (교안 파일을 받지 않음)
     for (const d of decks) if (d.partial && !d._read) { const m = deckMeta[d.name]; if (m && d.sha && m.sha === d.sha) fillMeta(d, m.title, m.slides, m.when); }
     if (listOk) { let gone = false; for (const k in deckMeta) if (!decks.some(d => d.name === k)) { delete deckMeta[k]; gone = true; } if (gone) saveMeta(); }
     const unknown = decks.filter(d => d.partial && !d._read);
@@ -303,6 +304,8 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
       return deck;
     });
   }
+  /* 표지만 그릴 때: 배포된 요약의 첫 장이 있으면 교안 파일을 받지 않음 (마우스 올려 미리 넘기기 · 발표 · 편집은 원본) */
+  function thumbDeck(d) { const c = d.sum && d.sum.cover; return c && Array.isArray(c.slides) ? Promise.resolve(c) : loadDeck(d); }
   function drawSlide(box, slide, deck) {
     const s = renderSlide(slide, deck, { mode: 'thumb' });
     box.insertBefore(s, box.firstChild); box.classList.remove('loading');
@@ -409,7 +412,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
     resume.querySelector('[data-go=present]').onclick = () => openPresent(d.name);
     if (!GUEST) resume.querySelector('[data-more]').onclick = (ev) => actionMenu(ev.currentTarget, d, main);
     pressMenu(resume, d, main);
-    loadDeck(d).then(deck => {
+    thumbDeck(d).then(deck => {
       meta();
       resume.querySelector('.resume-title').textContent = d.title;
       if (!deck.slides || !deck.slides.length) return;
@@ -465,7 +468,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
     body.innerHTML = `<div class="deck-text"><div class="deck-title" title="${esc(d.title)}">${esc(d.title)}</div><div class="deck-meta">${meta()}</div></div>
       <div class="deck-actions"><button class="btn sm" data-a="present">${icon('play', 14)}발표</button>${GUEST ? '' : `<button class="btn sm" data-a="edit">${icon('edit', 14)}편집</button>`}</div>
       ${GUEST ? '' : `<button class="btn icon ghost kebab" data-more title="더 보기" aria-label="${esc(d.title)} 더 보기">${icon('dots')}</button>`}`;
-    loadDeck(d).then(deck => {
+    thumbDeck(d).then(deck => {
       if (d.partial) { body.querySelector('.deck-title').textContent = d.title; body.querySelector('.deck-meta').innerHTML = meta(); }
       if (!deck.slides || !deck.slides.length) { th.classList.remove('loading'); return; }
       drawSlide(th, deck.slides[0], deck);
@@ -726,7 +729,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
       const mo = document.createElement('div'); mo.className = 'folder-mosaic n' + Math.min(4, ds.length);
       ds.slice(0, 4).forEach(d => {
         const t = document.createElement('div'); t.className = 'fm loading'; mo.appendChild(t);
-        loadDeck(d).then(deck => { if (deck.slides && deck.slides.length) drawSlide(t, deck.slides[0], deck); else t.classList.remove('loading'); }).catch(() => t.classList.remove('loading'));
+        thumbDeck(d).then(deck => { if (deck.slides && deck.slides.length) drawSlide(t, deck.slides[0], deck); else t.classList.remove('loading'); }).catch(() => t.classList.remove('loading'));
       });
       th.appendChild(mo);
     } else th.innerHTML = shut ? `<div class="folder-empty folder-locked">${icon('lock', 34)}<span>Lock</span></div>` : `<div class="folder-empty">${icon('folder', 34)}<span>${!listOk && !decks.length ? '불러오지 못함' : '비어 있음'}</span></div>`;
@@ -769,7 +772,7 @@ if (!document.querySelector('link[href$="pres-fx.css"]')) document.head.insertAd
       pressMenu(it, d, card, (at) => { hidePeek(); actionMenu(null, d, card, at); });
       list.appendChild(it);
       const th = it.querySelector('.fp-thumb');
-      loadDeck(d).then(deck => { if (deck.slides && deck.slides.length && el.isConnected) drawSlide(th, deck.slides[0], deck); else th.classList.remove('loading'); }).catch(() => th.classList.remove('loading'));
+      thumbDeck(d).then(deck => { if (deck.slides && deck.slides.length && el.isConnected) drawSlide(th, deck.slides[0], deck); else th.classList.remove('loading'); }).catch(() => th.classList.remove('loading'));
     });
     el.querySelector('.fp-open').onclick = () => { hidePeek(); openFolder(f.id); };
     el.addEventListener('mouseleave', (ev) => { if (card.contains(ev.relatedTarget)) return; clearTimeout(peekT); peekT = setTimeout(hidePeek, 220); });
