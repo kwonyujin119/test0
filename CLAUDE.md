@@ -36,6 +36,8 @@ GitHub 로그인이나 `gh` 설치를 사용자에게 부탁하지 않는다.
 
 ## 이미지 생성 (GPT · Gemini)
 
+- **[집] GPT 이미지 생성 대화창 카드(사용자 지시, 2026-12-30).** 이미지 세션이 사용자 확인(예: 공개 사이트에 「올려」)을 기다리면, 사용자에게 다시 입력을 부탁하는 대신 그 대화창을 바로 띄운다: 창 열기 도구(`open_session_in`)를 먼저 시도하고, 안 되면 대화창 링크 https://claude.ai/code/session_01Q2eQ3nbqbHLcuudt9f7zey 를 답 맨 위에 카드처럼 따로 둔다.
+
 - 이미지 프롬프트를 쓰거나 `gpt_generate_image` · `gemini_generate_image` 를 부르기 전에 `tools/image-prompting/GUIDE.md` 를 읽고 따른다.
 - **ChatGPT(웹)로 그림을 만들 때는 GPT-6.3 Astra 의 Light 추론까지만 쓴다(사용자 지시, 2026-12-15).** Medium · Heavy 등 더 높은 단계나 상위 모델로 올리지 않는다.
 - 사용자는 Claude 가 준 프롬프트를 그대로 실행한다. 첫 결과물이 바로 쓸 수 있도록 목적·대상·비율을 확인하고, 교육 내용(절차·안전수칙)의 정확성을 Claude 가 먼저 검수한다.
