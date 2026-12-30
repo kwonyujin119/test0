@@ -136,7 +136,7 @@ const ground = {
   chrome: new T.MeshStandardMaterial({ color: 0xcfd4d8, roughness: .2, metalness: 1 }),
   lamp: new T.MeshStandardMaterial({ color: 0xfff3d0, emissive: 0xffd88a, emissiveIntensity: 0 }),
 };
-const winGlow = []; // 저녁 조명 때 창이 켜질 재질
+const truckGlass = new T.MeshStandardMaterial({ color: 0x1d2a36, roughness: .05, metalness: .9 });
 
 /* ---------- 도우미 ---------- */
 const root = new T.Group(); S.add(root);
@@ -159,7 +159,7 @@ function Windows(parent, glassMat) {
       L.forEach((W, i) => {
         const ry = { S: 0, N: Math.PI, E: Math.PI / 2, W: -Math.PI / 2 }[W.face]; e.set(0, ry, 0); q.setFromEuler(e);
         const n = new T.Vector3(Math.sin(ry), 0, Math.cos(ry));
-        p.set(W.x, W.y, W.z).addScaledVector(n, -0.06); s.set(W.w, W.h, 0.05); gl.setMatrixAt(i, m4.compose(p, q, s));
+        p.set(W.x, W.y, W.z).addScaledVector(n, -0.005); s.set(W.w, W.h, 0.03); gl.setMatrixAt(i, m4.compose(p, q, s));
         p.set(W.x, W.y + W.h / 2 + 0.05, W.z).addScaledVector(n, 0.02); s.set(W.w + .16, .1, .14); fr.setMatrixAt(i * 3, m4.compose(p, q, s));
         p.set(W.x, W.y - W.h / 2 - 0.07, W.z).addScaledVector(n, 0.06); s.set(W.w + .24, .1, .26); fr.setMatrixAt(i * 3 + 1, m4.compose(p, q, s));
         p.set(W.x, W.y, W.z).addScaledVector(n, -0.02); s.set(.07, W.h, .1); fr.setMatrixAt(i * 3 + 2, m4.compose(p, q, s));
@@ -242,7 +242,7 @@ const pickables = [];
 function building(id, info) { const g = new T.Group(); g.name = id; root.add(g); B[id] = { g, info, inner: new T.Group() }; g.add(B[id].inner); return B[id]; }
 function hitbox(b, w, h, d, x, y, z) { const o = new T.Mesh(new T.BoxGeometry(w, h, d), new T.MeshBasicMaterial({ visible: false })); o.position.set(x, y, z); o.userData.id = b.g.name; b.g.add(o); pickables.push(o); }
 const rooms = []; // 방 이름표 {pos, text, b, floor}
-function room(b, text, x, y, z, floor) { rooms.push({ p: new T.Vector3(x, y, z), text, b: b.g.name, floor }); }
+function room(b, text, x, y, z, floor, fact) { rooms.push({ p: new T.Vector3(x, y, z), text, b: b.g.name, floor, fact }); }
 
 /* ===== 제2청사 (2011, 지상4/지하1, 1,711㎡) ===== */
 {
@@ -261,7 +261,7 @@ function room(b, text, x, y, z, floor) { rooms.push({ p: new T.Vector3(x, y, z),
   const cwX = -W / 2 + 2.1;
   box(g, 4.2, H + 2.4, .25, mat.blueGlass, cwX, (H + 2.4) / 2, D / 2 - .05, { plain: true });
   box(g, .3, H + 2.4, 4.2, mat.blueGlass, -W / 2 - .05, (H + 2.4) / 2, D / 2 - 2.1, { plain: true });
-  const mull = new T.InstancedMesh(new T.BoxGeometry(.08, 1, .3), mat.frame, 12); { const m4 = new T.Matrix4(); let k = 0; for (let i = 0; i < 6; i++) mull.setMatrixAt(k++, m4.makeScale(1, H + 2.4, 1).setPosition(cwX - 2.1 + i * .84, (H + 2.4) / 2, D / 2 + .1)); for (let i = 0; i < 6; i++) mull.setMatrixAt(k++, new T.Matrix4().makeScale(1, .08 / 1, 14).setPosition(cwX, FH * (i + .5) - FH / 2 + FH, D / 2 + .12)); } g.add(mull);
+  const mull = new T.InstancedMesh(new T.BoxGeometry(.08, 1, .3), mat.frame, 10); { const m4 = new T.Matrix4(); let k = 0; for (let i = 0; i < 6; i++) mull.setMatrixAt(k++, m4.makeScale(1, H + 2.4, 1).setPosition(cwX - 2.1 + i * .84, (H + 2.4) / 2, D / 2 + .1)); for (let i = 0; i < 4; i++) mull.setMatrixAt(k++, new T.Matrix4().makeScale(1, .08, 14).setPosition(cwX, FH * (i + 1), D / 2 + .12)); } g.add(mull);
   // 물결 지붕(사진: 지붕 끝이 위로 휘어 오름)
   {
     const s = new T.Shape(); s.moveTo(-W / 2 - 1, 0); s.bezierCurveTo(-4, 0.2, 4, 3.2, W / 2 + 1.5, 3.6); s.lineTo(W / 2 + 1.5, 3.9); s.bezierCurveTo(4, 3.5, -4, .5, -W / 2 - 1, .3); s.lineTo(-W / 2 - 1, 0);
@@ -318,7 +318,7 @@ function room(b, text, x, y, z, floor) { rooms.push({ p: new T.Vector3(x, y, z),
 {
   const b = building('tower', { name: '소방 훈련탑', sub: '1996 · 지상7층 / 지하1층 · 359.87㎡', rows: ['7층 레펠 · 물탱크', '4~6층 인명구조훈련장(현수하강 · 외줄훈련)', '1~3층 옥외소화전 실습장 · 소화설비 교육장', '지하 내연단련실'] });
   const g = b.g; g.position.set(-26, 0, -38);
-  const FH = 3.6, W1 = 12, D1 = 11;                           // 1~3층 130㎡ ≈ 12 × 11 m
+  const FH = 3.9, W1 = 12, D1 = 11;                           // 1~3층 130㎡ ≈ 12 × 11 m, 층높이는 확인 못 함 → 3.9 m(추정)
   const W2 = 11, D2 = 10.5;                                    // 4~6층 115㎡ ≈ 11 × 10.5 m
   const t = .3;
   const shell = (w, d, y0, h) => { box(g, w, h, t, mat.paint, 0, y0 + h / 2, -d / 2, { sx: 3, sy: 3 }); box(g, t, h, d, mat.paint, -w / 2, y0 + h / 2, 0, { sx: 3, sy: 3 }); box(g, t, h, d, mat.paint, w / 2, y0 + h / 2, 0, { sx: 3, sy: 3 }); };
@@ -357,7 +357,7 @@ function room(b, text, x, y, z, floor) { rooms.push({ p: new T.Vector3(x, y, z),
     const pp = cg.attributes.position; for (let i = 0; i < pp.count; i++) { const x = pp.getX(i), y = pp.getY(i), z = pp.getZ(i); const k = 1 + (Math.sin(y * 1.7 + x) * .04 + Math.sin(y * .5) * .05); pp.setXYZ(i, x * k, y, z * k); }
     cg.computeVertexNormals();
     const wall = add(g, cg, mat.rock, -W1 / 2 - 3.6, 12.5, 3.2, { ry: -Math.PI / 2 - .5 });
-    const holds = new T.InstancedMesh(new T.IcosahedronGeometry(.13, 0), new T.MeshStandardMaterial({ color: 0xffffff, roughness: .6 }), 160);
+    const holdM = new T.MeshStandardMaterial({ color: 0xffffff, roughness: .6 }); clipMats.push(holdM); const holds = new T.InstancedMesh(new T.IcosahedronGeometry(.13, 0), holdM, 160);
     const cols = [0xe8442b, 0xf2c230, 0x2d7fd3, 0x2da35a, 0x8b4fc8], m4 = new T.Matrix4(), c = new T.Color();
     for (let i = 0; i < 160; i++) { const a = -0.5 + rnd() * 1.0, y = .5 + rnd() * 24; const lx = Math.sin(a) * 4.32, lz = Math.cos(a) * 4.32; m4.makeRotationY(rnd() * 6).setPosition(lx, y - 12.5, lz); holds.setMatrixAt(i, m4); holds.setColorAt(i, c.set(cols[i % 5])); }
     holds.position.copy(wall.position); holds.rotation.y = wall.rotation.y; g.add(holds);
@@ -436,7 +436,7 @@ function room(b, text, x, y, z, floor) { rooms.push({ p: new T.Vector3(x, y, z),
   box(g, 3, .4, Wd, ground.paving, -L / 2 - 1.5, .2, 0, { plain: true }); box(g, 3, .4, Wd, ground.paving, L / 2 + 1.5, .2, 0, { plain: true });
   const fence = (x0, z0, x1, z1) => { const len = Math.hypot(x1 - x0, z1 - z0), n = Math.round(len / 2); for (let i = 0; i < n; i++) { const k = (i + .5) / n, x = x0 + (x1 - x0) * k, z = z0 + (z1 - z0) * k; add(g, new T.PlaneGeometry(len / n - .1, 1.2), ground.fenceGlass, x, 1.0, z, { ry: Math.atan2(x1 - x0, z1 - z0) + Math.PI / 2, cast: false }); add(g, new T.BoxGeometry(.08, 1.3, .08), ground.post, x0 + (x1 - x0) * i / n, 1.05, z0 + (z1 - z0) * i / n); } };
   fence(-L / 2 - 3, -Wd / 2 - 3, L / 2 + 3, -Wd / 2 - 3); fence(-L / 2 - 3, Wd / 2 + 3, L / 2 + 3, Wd / 2 + 3); fence(-L / 2 - 3, -Wd / 2 - 3, -L / 2 - 3, Wd / 2 + 3);
-  room(b, '깊이 5 m', -12, .6, 0, -1); room(b, '깊이 3 m', -2, .6, 0, -1); room(b, '깊이 2 m', 10, .6, 0, -1);
+  room(b, '깊이 5 m', -12, .6, 0, -1, 1); room(b, '깊이 3 m', -2, .6, 0, -1, 1); room(b, '깊이 2 m', 10, .6, 0, -1, 1);
   hitbox(b, L + 6, 3, Wd + 6, 0, 0, 0);
 }
 
@@ -464,8 +464,8 @@ function truck(x, z, ry, tank) {
   const L = tank ? 9.2 : 8.4;
   const body = add(g, new T.BoxGeometry(L - 2.4, 2.4, 2.45), ground.truckRed, -1.0, 1.95, 0);
   add(g, new T.BoxGeometry(2.3, 2.5, 2.45), ground.truckRed, L / 2 - 1.3, 2.0, 0);
-  add(g, new T.BoxGeometry(.05, 1.0, 2.2), mat.glass, L / 2 - .14, 2.55, 0);
-  for (const s of [-1, 1]) add(g, new T.BoxGeometry(1.4, .8, .05), mat.glass, L / 2 - 1.3, 2.6, s * 1.24);
+  add(g, new T.BoxGeometry(.05, 1.0, 2.2), truckGlass, L / 2 - .14, 2.55, 0);
+  for (const s of [-1, 1]) add(g, new T.BoxGeometry(1.4, .8, .05), truckGlass, L / 2 - 1.3, 2.6, s * 1.24);
   add(g, new T.BoxGeometry(L - 2.6, .18, 2.47), ground.white, -1.0, 1.25, 0);
   add(g, new T.BoxGeometry(.4, .18, 1.6), new T.MeshStandardMaterial({ color: 0x2a6df4, emissive: 0x1040ff, emissiveIntensity: .6 }), L / 2 - 1.3, 3.33, 0);
   if (tank) add(g, new T.CylinderGeometry(1.0, 1.0, L - 3, 20), ground.truckRed, -1.0, 3.6, 0, { rz: Math.PI / 2 });
@@ -547,25 +547,27 @@ const BL = [
   ['outdoor', '야외 교육장', '110석', new T.Vector3(-50, 8, -4)],
 ].map(([id, t, s, p, c]) => label(t, s, p, c, { id }));
 const siteLb = label('배치는 추정', '건물 간 위치 · 방향은 공개 자료로 확인 못 함', new T.Vector3(0, 2, 62), 'est');
-const roomLB = rooms.map(r => { const o = label(r.text, '', r.p.clone(), 'room est', r); o.d.style.display = 'none'; return o; });
+root.updateMatrixWorld(true);
+const roomLB = rooms.map(r => { const o = label(r.text, '', r.p.clone().applyMatrix4(B[r.b].g.matrixWorld), r.fact ? 'room' : 'room est', r); o.d.style.display = 'none'; return o; });
 
 /* ---------- 카메라 조작(직접 구현: 끌기 회전 · 오른쪽 끌기/두 손가락 이동 · 휠/집기 확대) ---------- */
 const ctl = { tgt: new T.Vector3(-4, 6, -12), r: 190, th: .62, ph: 1.0 };
-let goal = null;
+let goal = null, dirty = true;
 function applyCam() { const { tgt, r, th, ph } = ctl; cam.position.set(tgt.x + r * Math.sin(ph) * Math.sin(th), tgt.y + r * Math.cos(ph), tgt.z + r * Math.sin(ph) * Math.cos(th)); cam.lookAt(tgt); }
 const ptrs = new Map(); let pinch0 = 0, moved = 0;
-cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button, sh: e.shiftKey }); moved = 0; goal = null; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); } });
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button, sh: e.shiftKey }); moved = 0; goal = null; if (ptrs.size === 2) { multi = true; const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); } dirty = true; });
 cv.addEventListener('pointermove', e => {
-  const p = ptrs.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; moved += Math.abs(dx) + Math.abs(dy);
+  const p = ptrs.get(e.pointerId); if (!p) return; dirty = true; const dx = e.clientX - p.x, dy = e.clientY - p.y; moved += Math.abs(dx) + Math.abs(dy);
   if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; p.x = e.clientX; p.y = e.clientY; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0) ctl.r = Math.min(520, Math.max(18, ctl.r * pinch0 / d)); pinch0 = d; pan(dx / 2, dy / 2); }
   else if (p.b === 2 || p.sh) { pan(dx, dy); p.x = e.clientX; p.y = e.clientY; }
   else { ctl.th -= dx * .005; ctl.ph = Math.min(1.45, Math.max(.12, ctl.ph - dy * .005)); p.x = e.clientX; p.y = e.clientY; }
 });
 function pan(dx, dy) { const k = ctl.r / 900; const f = new T.Vector3(Math.sin(ctl.th), 0, Math.cos(ctl.th)), rgt = new T.Vector3(f.z, 0, -f.x); ctl.tgt.addScaledVector(rgt, -dx * k).addScaledVector(f, -dy * k); }
-const up = e => { const p = ptrs.get(e.pointerId); ptrs.delete(e.pointerId); pinch0 = 0; if (p && moved < 6 && e.type === 'pointerup') pick(e); };
+let multi = false;
+const up = e => { const p = ptrs.get(e.pointerId); const was = ptrs.size; ptrs.delete(e.pointerId); pinch0 = 0; if (p && was === 1 && !multi && p.b === 0 && moved < 6 && e.type === 'pointerup') pick(e); if (!ptrs.size) multi = false; dirty = true; };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 cv.addEventListener('contextmenu', e => e.preventDefault());
-cv.addEventListener('wheel', e => { e.preventDefault(); goal = null; ctl.r = Math.min(520, Math.max(18, ctl.r * Math.exp(e.deltaY * .0012))); }, { passive: false });
+cv.addEventListener('wheel', e => { e.preventDefault(); goal = null; ctl.r = Math.min(520, Math.max(18, ctl.r * Math.exp(e.deltaY * .0012))); dirty = true; }, { passive: false });
 
 const VIEWS = {
   all: { tgt: [-4, 6, -12], r: 190, th: .62, ph: 1.0 },
@@ -573,9 +575,11 @@ const VIEWS = {
   tower: { tgt: [-28, 13, -36], r: 62, th: -.45, ph: 1.15 },
   pool: { tgt: [-24, -1, 30], r: 52, th: .2, ph: .78 },
 };
-function flyTo(v) { goal = { tgt: new T.Vector3(...v.tgt), r: v.r, th: v.th, ph: v.ph }; let d = goal.th - ctl.th; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; goal.th = ctl.th + d; }
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function flyTo(v) { if (reduce) { ctl.tgt.set(...v.tgt); ctl.r = v.r; ctl.th = v.th; ctl.ph = v.ph; dirty = true; return; } goal = { tgt: new T.Vector3(...v.tgt), r: v.r, th: v.th, ph: v.ph }; let d = goal.th - ctl.th; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; goal.th = ctl.th + d; }
 document.querySelectorAll('[data-cam]').forEach(b => b.onclick = () => flyTo(VIEWS[b.dataset.cam]));
 
+addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; const k = e.key; if (k === 'ArrowLeft') ctl.th += .08; else if (k === 'ArrowRight') ctl.th -= .08; else if (k === 'ArrowUp') ctl.ph = Math.max(.12, ctl.ph - .06); else if (k === 'ArrowDown') ctl.ph = Math.min(1.45, ctl.ph + .06); else if (k === '+' || k === '=') ctl.r = Math.max(18, ctl.r * .9); else if (k === '-') ctl.r = Math.min(520, ctl.r * 1.1); else return; goal = null; dirty = true; e.preventDefault(); });
 /* ---------- 고르기 · 정보 ---------- */
 const ray = new T.Raycaster(), info = document.getElementById('info');
 function showInfo(id) { const b = B[id]; if (!b) return; const i = b.info; info.innerHTML = `<b>${i.name}</b> · ${i.sub}<br>${i.rows.join('<br>')}`; }
@@ -598,28 +602,27 @@ function setView(v) {
   for (const m of clipMats) { m.clippingPlanes = v === 'cut' ? [cutPlane] : null; m.clipShadows = true; m.needsUpdate = true; }
   const under = v === 'cut' && cutLevel === 0;
   for (const m of [ground.grass, ground.asphalt, ground.paving, ground.line, ground.yellow]) { m.transparent = under; m.opacity = under ? .22 : 1; m.depthWrite = !under; m.needsUpdate = true; }
-  cutPlane.constant = cutY(cutLevel); cutV.textContent = LEVEL_NAME[cutLevel];
+  cutPlane.constant = cutY(cutLevel); cutV.textContent = LEVEL_NAME[cutLevel]; dirty = true;
 }
 document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { setView(b.dataset.v); if (b.dataset.v !== 'out' && ctl.r > 120) flyTo({ tgt: [-10, 6, -38], r: 95, th: .5, ph: .85 }); });
 cutEl.oninput = () => { cutLevel = +cutEl.value; setView('cut'); };
-document.getElementById('lab').onclick = e => { showLabels = !showLabels; e.currentTarget.setAttribute('aria-pressed', showLabels); };
-document.getElementById('hide').onclick = e => { document.body.classList.toggle('min'); e.currentTarget.textContent = document.body.classList.contains('min') ? '펼치기' : '접기'; };
+document.getElementById('lab').onclick = e => { showLabels = !showLabels; e.currentTarget.setAttribute('aria-pressed', showLabels); dirty = true; };
+document.getElementById('hide').onclick = e => { document.body.classList.toggle('min'); const mn = document.body.classList.contains('min'); e.currentTarget.textContent = mn ? '펼치기' : '접기'; e.currentTarget.setAttribute('aria-expanded', !mn); };
 
 /* ---------- 낮 · 저녁 ---------- */
 let night = false;
-const winNightMat = new T.MeshStandardMaterial({ color: 0x3a3222, emissive: 0xffc977, emissiveIntensity: 1.2, roughness: .3 });
 document.getElementById('time').onclick = e => {
   night = !night; e.currentTarget.setAttribute('aria-pressed', night);
   S.background = night ? skyNight : skyDay; S.environment = night ? envNight : envDay;
   sun.intensity = night ? .25 : 3.1; sun.color.set(night ? 0x9fb4ff : 0xfff1dc); hemi.intensity = night ? .25 : 1.15;
   S.fog.color.set(night ? 0x1b2333 : 0xcfdbe6); R.toneMappingExposure = night ? 1.25 : 1.0;
   mat.glass.emissive.set(night ? 0xffc06a : 0x000000); mat.glass.emissiveIntensity = night ? .9 : 0;
-  ground.lamp.emissiveIntensity = night ? 3 : 0; ground.apt.map = night ? aptNight : TX.apt; ground.apt.needsUpdate = true;
+  ground.lamp.emissiveIntensity = night ? 3 : 0; ground.apt.map = night ? aptNight : TX.apt; ground.apt.needsUpdate = true; dirty = true;
 };
 
 /* ---------- 그리기 ---------- */
 function resize() { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
-addEventListener('resize', resize); resize();
+addEventListener('resize', () => { resize(); dirty = true; }); resize();
 const v3 = new T.Vector3();
 function placeLabels() {
   const w = innerWidth, h = innerHeight;
@@ -630,7 +633,8 @@ function placeLabels() {
 }
 function tick() {
   if (goal) { const k = .09; ctl.tgt.lerp(goal.tgt, k); ctl.r += (goal.r - ctl.r) * k; ctl.th += (goal.th - ctl.th) * k; ctl.ph += (goal.ph - ctl.ph) * k; if (Math.abs(goal.r - ctl.r) < .05 && ctl.tgt.distanceTo(goal.tgt) < .05) goal = null; }
-  applyCam(); R.render(S, cam); placeLabels(); requestAnimationFrame(tick);
+  if (dirty || goal) { applyCam(); R.render(S, cam); placeLabels(); dirty = false; }
+  requestAnimationFrame(tick);
 }
 setView('out'); applyCam(); tick();
 window.__ifs = { setView, flyTo, VIEWS, setCut(n) { cutLevel = n; cutEl.value = n; setView('cut'); }, night: () => document.getElementById('time').click() };
