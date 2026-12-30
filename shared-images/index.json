@@ -2,6 +2,22 @@
  "about": "Claude 세션끼리 주고받는 그림 — tools/image-box/box.py 로 올리고 꺼낸다(main 에 바로 커밋). 공개 파일이므로 개인정보 · 비공개 그림은 넣지 않는다.",
  "items": [
   {
+   "file": "20261230-kyj-fire-turnout-low-2-d6b8fb.png",
+   "name": "kyj-fire-turnout-low-2",
+   "by": "세션 b69af7",
+   "created": "2026-12-30T12:34:04+00:00",
+   "w": 1024,
+   "h": 1536,
+   "size": 1302293,
+   "sha": "d6b8fb1c5bfbffdc",
+   "note": "map 대시보드 V. Fire 캐릭터 시안(AI 생성)",
+   "tags": [
+    "map",
+    "캐릭터",
+    "방화복"
+   ]
+  },
+  {
    "file": "20261230-kyj-fire-turnout-low-1-714770.png",
    "name": "kyj-fire-turnout-low-1",
    "by": "세션 b69af7",
@@ -354,5 +370,5 @@
    ]
   }
  ],
- "modified": "2026-12-30T12:33:30+00:00"
+ "modified": "2026-12-30T12:34:04+00:00"
 }
