@@ -273,8 +273,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); overflow: hidden; fo
     if (!was) return;
     justDragged = true; setTimeout(() => { justDragged = false; }, 0);
     hub.classList.remove('dragging'); hub.classList.add('back'); hub.style.transform = ''; secret.classList.remove('drop-on'); sync();
-    /* SECRET 이 아닌 곳에 놓으면: 관리자 → 게스트(보기 전용)로 전환. 손이 살짝 미끄러진 것(60px 이하)은 무시 */
-    if (!hit) { if (up && far && Access.isAdmin) { Access.enterGuest(); const [x, y] = center(hub); ripple(x, y, 'rgba(142,154,184,.9)', 2); paint(); } return; }
+    /* SECRET 이 아닌 곳에 놓으면: 관리자 → 게스트(보기 전용)로 전환 — 빗나간 끌기로 모르게 바뀌지 않게 먼저 물음(사용자 지시 2026-12-30). 60px 이하는 무시 */
+    if (!hit) { if (up && far && Access.isAdmin && confirm('관리자 모드를 끄고 게스트(보기 전용)로 바꿀까요?\n\nSECRET 에 놓으려던 것이면 [취소]를 누르세요.')) { Access.enterGuest(); const [x, y] = center(hub); ripple(x, y, 'rgba(142,154,184,.9)', 2); paint(); toast('게스트(보기 전용)로 바꿨습니다', 2400); } return; }
     const [x, y] = center(secret); ripple(x, y, getComputedStyle(document.documentElement).getPropertyValue('--secret'), 3);
     if (Access.isAdmin || await Access.prompt({ title: '관리자 접속코드', desc: '접속코드를 넣으면 관리자로 입장해 SECRET 을 엽니다.', ok: '입장' })) location.href = 'secret.html';
   };
