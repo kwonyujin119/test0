@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>인천소방학교 제2캠퍼스 3D (심곡동)</title>
+<style>
+:root{--ink:#14233B;--mute:#4A5771;--line:#DDE2E9;--acc:#B42318}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfd9e3;font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink)}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+#labels{position:fixed;inset:0;pointer-events:none}
+.lb{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:14px;font-weight:700;color:#fff;background:rgba(20,35,59,.82);padding:4px 9px;border-radius:7px;line-height:1.3}
+.lb small{display:block;font-weight:500;font-size:12px;opacity:.85}
+.lb.room{background:rgba(255,255,255,.92);color:var(--ink);font-size:13px;border:1px solid var(--line)}
+.lb.est::after{content:" 추정";font-weight:500;font-size:11px;color:#ffd7a8}
+.lb.room.est::after{color:#9a5b00}
+#panel{position:fixed;left:14px;top:14px;width:min(340px,calc(100vw - 28px));background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 6px 24px rgba(20,35,59,.12)}
+#panel h1{font-size:18px;margin:0 0 2px}
+#panel p{margin:0 0 10px;font-size:13px;color:var(--mute);line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+button{font:inherit;font-size:13px;padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+label.sl{display:block;font-size:13px;margin-top:8px;color:var(--mute)}
+input[type=range]{width:100%}
+#info{font-size:13px;line-height:1.5;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);min-height:40px}
+#info b{font-size:14px}
+#hide{position:absolute;right:10px;top:10px;padding:3px 8px;font-size:12px}
+#foot{position:fixed;right:12px;bottom:10px;font-size:11px;color:#3b4a63;background:rgba(255,255,255,.8);padding:4px 8px;border-radius:6px;max-width:60vw}
+body.min #panel>*:not(h1):not(#hide){display:none}
+@media (max-width:640px){#panel{top:auto;bottom:40px;max-height:45vh;overflow:auto}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="인천소방학교 제2캠퍼스 3D 모형. 끌어서 돌리고, 휠이나 두 손가락으로 확대합니다."></canvas>
+<div id="labels"></div>
+<div id="panel">
+  <button id="hide" type="button">접기</button>
+  <h1>인천소방학교 제2캠퍼스</h1>
+  <p>인천 서해구 심곡로100번길 8-13(옛 본교, 1996~2025). 끌어서 돌리기, 휠로 확대, 건물을 누르면 정보.</p>
+  <div class="row" role="group" aria-label="보기">
+    <button data-v="out" aria-pressed="true">외관</button>
+    <button data-v="xray" aria-pressed="false">벽 반투명</button>
+    <button data-v="cut" aria-pressed="false">층 단면</button>
+  </div>
+  <label class="sl" id="cutl" hidden>단면 높이: <b id="cutv">2층</b><input id="cut" type="range" min="0" max="8" step="1" value="2"></label>
+  <div class="row" role="group" aria-label="시점">
+    <button data-cam="all">전체</button>
+    <button data-cam="main">제2청사</button>
+    <button data-cam="tower">훈련탑</button>
+    <button data-cam="pool">수영장</button>
+  </div>
+  <div class="row">
+    <button id="time" type="button" aria-pressed="false">저녁 조명</button>
+    <button id="lab" type="button" aria-pressed="true">이름표</button>
+  </div>
+  <div id="info">건물을 누르면 층수 · 면적 · 층별 용도가 나옵니다.</div>
+</div>
+<div id="foot">층수 · 면적 · 층별 용도: 인천소방학교 누리집 시설안내. 외관 색 · 형태: 같은 누리집 사진. 건물 배치 · 방 구획은 추정(「추정」 표시).</div>
+<script src="../../sim/scene3d/vendor/three.min.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
