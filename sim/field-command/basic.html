@@ -1723,7 +1723,7 @@ function drawBrief() {
    <div style="display:flex;flex-direction:column;gap:16px">
     <div class="panel brk"><div class="ph"><span>상황 개요</span><span>${esc(C.version || '')}</span></div>
      <dl class="kv"><dt>장소</dt><dd>${esc(m.place)}</dd><dt>시각</dt><dd>${esc(m.time)}</dd><dt>기상</dt><dd>${esc(m.weather)}</dd><dt>상황</dt><dd>${esc(m.summary)}</dd><dt>훈련 목표</dt><dd>${esc(m.goal)}</dd></dl></div>
-    <div class="panel"><div class="ph"><span>평가 영역</span><span>배점 ${total}</span></div><div class="areas">${AREAS.map(a => `<div><span>${esc(a.name)}</span><b>${a.max}</b></div>`).join('')}</div></div>
+    <div class="panel"><div class="ph"><span>평가 영역</span><span>배점 ${total - ((AREAS.find(a => a.key === 'QA') || {}).max || 0)} + 질의응답 ${(AREAS.find(a => a.key === 'QA') || {}).max || 0}(교관)</span></div><div class="areas">${AREAS.map(a => `<div><span>${esc(a.name)}</span><b>${a.max}</b></div>`).join('')}</div></div>
     <div class="panel"><div class="ph"><span>등장 인물</span><span>${cast.length}</span></div><ul class="cast" id="castL">${cast.map(c => `<li><span class="av" data-av="${esc(c.img || c.id)}">${esc(c.id)}</span><div><b>${esc(c.role)}</b><small>${esc(c.desc || '')}</small></div></li>`).join('')}</ul></div>
    </div>
    <div class="panel"><div class="ph"><span>진행 단계</span><span>완료 ${n}/${NS}</span></div>
@@ -2195,7 +2195,7 @@ function drawDebrief() {
   $('#dbBox').innerHTML = `<div class="eyebrow">강평 · SCN-01</div><h1 class="pt">${esc((C.meta || {}).title || '인천 공장 화재')} · 훈련 결과</h1>
   <div class="dbf">
    <div class="full panel brk" style="padding:0"><div class="kpi"><div><small>획득 점수</small><b>${got}<span> / ${pos}</span></b></div><div><small>판단 적절</small><b>${ok}<span> / ${n}</span></b></div><div><small>완료 단계</small><b>${dn}<span> / ${NS}</span></b></div><div><small>${prog.mode === 'full' ? '소요 시간' : '응답 문항'}</small><b>${prog.mode === 'full' && sec ? `${pad2(sec / 3600 | 0)}:${pad2((sec / 60 | 0) % 60)}<span>:${pad2(sec % 60)}</span>` : `${an}<span> / ${n}</span>`}</b></div></div></div>
-   <div class="panel"><div class="ph"><span>평가 영역별</span><span>획득 / 출제</span></div>${AREAS.map(a => { const x = per[a.key], r = x.pos ? x.got / x.pos : 0; return `<div class="abar"><span>${esc(a.name)}</span><div class="tr"><i data-w="${(r * 100).toFixed(1)}" class="${r < .5 ? 'lo' : r < .8 ? 'md' : ''}"></i></div><span class="v">${x.got}/${x.pos}<small>평가표 ${a.max}</small></span></div>` }).join('')}
+   <div class="panel"><div class="ph"><span>평가 영역별</span><span>획득 / 출제</span></div>${AREAS.map(a => { const x = per[a.key], r = x.pos ? x.got / x.pos : 0; return `<div class="abar"><span>${esc(a.name)}</span><div class="tr"><i data-w="${(r * 100).toFixed(1)}" class="${r < .5 ? 'lo' : r < .8 ? 'md' : ''}"></i></div><span class="v">${x.pos ? x.got + '/' + x.pos : '교관 채점'}<small>평가표 ${a.max}</small></span></div>` }).join('')}
     <p style="font-size:12px;color:var(--mu);margin:10px 0 0">막대 색: 80% 이상 녹색 · 50~79% 황색 · 50% 미만 적색</p></div>
    <div class="panel"><div class="ph"><span>전략 흐름</span><span>${swi >= 0 ? '전환 ' + esc(STAGES[swi].clock || '') : ''}</span></div>
     <div class="tl" style="margin-top:28px">${STAGES.map((s, i) => `<div class="${s.strategy || 'none'} ${i === swi ? 'sw' : ''}" title="${esc(s.title)}"><b>S${s.no}</b>${esc(s.clock || '')}</div>`).join('')}</div>
