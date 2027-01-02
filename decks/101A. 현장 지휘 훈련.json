@@ -4,7 +4,7 @@
  "transition": "fade",
  "decor": "none",
  "created": "2026-12-06T13:00:00.000Z",
- "modified": "2027-01-01T04:40:00.000Z",
+ "modified": "2027-01-02T09:15:47.000Z",
  "footer": {
   "text": "현장 지휘 훈련",
   "num": false,
@@ -388,9 +388,9 @@
      "x": 1686,
      "y": 448,
      "w": 176,
-     "h": 120,
+     "h": 156,
      "role": "text",
-     "html": "기본편<br><span style=\"font-size:20px;font-weight:400;color:#9AA3B2\">클릭만으로 진행</span>",
+     "html": "기본편<br><span style=\"font-size:20px;font-weight:400;color:#9AA3B2\">클릭만으로 진행</span><br><span style=\"font-size:17px;font-weight:700;color:#2bb6c9\">v.b9.2 · 01.02 수정</span>",
      "style": {
       "fontSize": 34,
       "color": "#E8ECF4",
